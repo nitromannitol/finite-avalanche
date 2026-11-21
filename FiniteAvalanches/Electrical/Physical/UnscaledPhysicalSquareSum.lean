@@ -2,7 +2,7 @@ import FiniteAvalanches.Electrical.Physical.UnscaledSquareSum
 import FiniteAvalanches.Electrical.Geometry.PhysicalTilingStream
 import FiniteAvalanches.Electrical.Plane.SquareSlices
 
-/-! The sharp sum on the existing physical BSST carrier, without constructing a new drawing. -/
+/-! The physical square of an original copy on the existing drawing, and its carrier. -/
 
 open Set
 open scoped BigOperators Classical

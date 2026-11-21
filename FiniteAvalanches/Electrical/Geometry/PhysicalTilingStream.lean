@@ -1,4 +1,4 @@
-import FiniteAvalanches.External.BSST
+import FiniteAvalanches.Electrical.Geometry.BSSTStream
 
 set_option autoImplicit false
 
@@ -7,8 +7,9 @@ open FiniteAvalanches.Electrical.StatementGeometry
 open FiniteAvalanches.Electrical.BSST
 open scoped Classical
 
-/-! Physical chart adapter, face stream, and square tiling on the actual source carriers
-`Source.PlaneEmbedding` and `Source.OuterArc`, derived from the registered classical BSST input. -/
+/-! Physical chart sides on the source carriers `Source.PlaneEmbedding` and `Source.OuterArc`:
+chart faces, the source edge square as a copied square, incident stream values and the squares
+of zero-current copies. -/
 
 namespace FiniteAvalanches.Electrical.PhysicalTiling
 

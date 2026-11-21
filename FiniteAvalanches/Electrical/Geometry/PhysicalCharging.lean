@@ -3,8 +3,7 @@ import FiniteAvalanches.Electrical.Geometry.Charging
 import FiniteAvalanches.Electrical.Geometry.BoundaryMidpoints
 import FiniteAvalanches.Electrical.Plane.SplitFormation
 
-/-! Midpoint trial values and once-per-copy charging on physical squares.
-The split-terminal height placement is an explicit geometric predecessor. -/
+/-! Copy squares, side and segment midpoints, and midpoint trial values on physical squares. -/
 set_option autoImplicit false
 namespace FiniteAvalanches.Electrical.PhysicalCharging
 open StatementGeometry BSST Plane Geometry

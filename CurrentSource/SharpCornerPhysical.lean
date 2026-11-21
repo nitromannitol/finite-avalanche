@@ -1,7 +1,7 @@
 import CurrentSource.MinimumCornerTransfer
 import FiniteAvalanches.Electrical.Physical.Undilated.Meaning
 
-/-! The undilated physical square sum consumes the minimum-face corner transfer. -/
+/-! Source voltages and corner oscillations on the undilated physical squares. -/
 
 namespace FiniteAvalanches.Electrical.Plane.SourceLattice.CurrentMinimumCorners
 open LatticeProb

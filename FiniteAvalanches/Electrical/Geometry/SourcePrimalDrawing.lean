@@ -1,6 +1,9 @@
 import FiniteAvalanches.Electrical.Geometry.FiniteLatticeDrawing
 import FiniteAvalanches.Electrical.Geometry.FiniteConnectedSpan
-import FiniteAvalanches.Electrical.Geometry.SourceChartApplication
+import FiniteAvalanches.Electrical.Geometry.EdgeCharts
+import FiniteAvalanches.External.ArcStraightening
+import FiniteAvalanches.Electrical.Geometry.BSSTStream
+import Lean
 
 /-! Planar drawings of the contracted lattice network. -/
 

@@ -1,5 +1,6 @@
 import CurrentSource.PhysicalHeightCanonical
-import CurrentSource.GaugedMinimumSquares
+import CurrentSource.SignedMinimumSquares
+import CurrentSource.HeightGauge
 import CurrentSource.MinimumTrialCharacterization
 import CurrentSource.SplitCurrentScalar
 import CurrentSource.SplitWeightedEnergy

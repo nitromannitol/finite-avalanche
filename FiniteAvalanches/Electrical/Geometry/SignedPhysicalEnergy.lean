@@ -3,7 +3,7 @@ import FiniteAvalanches.Electrical.Physical.UnscaledPhysicalSquareSum
 import FiniteAvalanches.Electrical.Energy
 import FiniteAvalanches.Electrical.ChordSplit.CopiedDiagram
 
-/-! Sharp energy from charge27 and sum144 on the identical original physical carrier. -/
+/-! The copy square as the physical square, and the boundary values and range of the signed trial. -/
 namespace FiniteAvalanches.Electrical.PhysicalCharging
 open StatementGeometry Plane Geometry SplitStep ChordSplit
 open scoped Classical BigOperators

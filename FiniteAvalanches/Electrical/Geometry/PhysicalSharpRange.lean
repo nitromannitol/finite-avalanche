@@ -7,8 +7,8 @@ import FiniteAvalanches.Electrical.Plane.ZeroSegments
 import FiniteAvalanches.Electrical.Geometry.PhysicalTilingStream
 import Mathlib.Data.List.Nodup
 
-/-! Sharp physical incident ranges and containment in the triple dilation
-of an attained largest-current original-copy square. -/
+/-! Rises along linked forward paths of balanced finite directed graphs, and vertical segments
+in the triple dilation of a square. -/
 set_option autoImplicit false
 namespace FiniteAvalanches.Electrical.PhysicalSharpRange
 open StatementGeometry BSST Plane

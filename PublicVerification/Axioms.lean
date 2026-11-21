@@ -23,14 +23,11 @@ import FiniteAvalanches.Electrical.Geometry.FiniteLatticeDrawing
 import FiniteAvalanches.Electrical.Geometry.IncidenceApplication
 import FiniteAvalanches.Electrical.Geometry.OrientedDrawing
 import FiniteAvalanches.Electrical.Geometry.PolarDual
-import FiniteAvalanches.Electrical.Geometry.PolarElectrical
 import FiniteAvalanches.Electrical.Geometry.PolarStream
 import FiniteAvalanches.Electrical.Geometry.SourceAlphaBond
 import FiniteAvalanches.Electrical.Geometry.SourceAlphaCopies
-import FiniteAvalanches.Electrical.Geometry.SourceChartApplication
 import FiniteAvalanches.Electrical.Geometry.SourceDualFaceMerger
 import FiniteAvalanches.Electrical.Geometry.SourceDualPath
-import FiniteAvalanches.Electrical.Geometry.SourceFacePlacementApplication
 import FiniteAvalanches.Electrical.Geometry.SourceHDual
 import FiniteAvalanches.Electrical.Geometry.SourceMarkedFace
 import FiniteAvalanches.Electrical.Geometry.SourcePrimalDrawing
@@ -56,7 +53,6 @@ import FiniteAvalanches.Electrical.Response
 import FiniteAvalanches.Electrical.Trees.PairingGroves
 import FiniteAvalanches.External.AllMinorsMatrixTree
 import FiniteAvalanches.External.ArcStraightening
-import FiniteAvalanches.External.BSST
 import FiniteAvalanches.External.BarlowMassonAdjacentPath
 import FiniteAvalanches.External.ClassicalBeurling
 import FiniteAvalanches.External.ColoredWilson
@@ -215,7 +211,6 @@ import FiniteAvalanchesCurrent.BoundaryMeanApplication
 #print axioms FiniteAvalanches.External.ProvedConsumers.voltage_exact_type
 #print axioms FiniteAvalanches.External.SandpileLimit.exists_infiniteVolumeLaw
 #print axioms FiniteAvalanches.External.allMinors_matrixTree
-#print axioms FiniteAvalanches.External.bsst_square_tiling
 #print axioms FiniteAvalanches.External.disk_alternation_impossible
 #print axioms FiniteAvalanches.External.finite_plane_dual_bond_cycle
 #print axioms FiniteAvalanches.External.finite_plane_dual_connected

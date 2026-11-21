@@ -1,7 +1,7 @@
 import FiniteAvalanches.Electrical.Geometry.SignedPhysicalEnergy
 import FiniteAvalanches.Electrical.SplitStep.OrderedBoundary
 
-/-! Derive both adjacent-copy terminal heights from actual physical boundary-step data. -/
+/-! The alpha-side midpoint of a physical copy square. -/
 namespace FiniteAvalanches.Electrical.PhysicalCharging
 open StatementGeometry Plane Geometry SplitStep ChordSplit
 open scoped Classical BigOperators

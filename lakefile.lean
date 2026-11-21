@@ -80,7 +80,6 @@ lean_lib CurrentSource where
     .one `CurrentSource.CurrentSplitAssembly,
     .one `CurrentSource.FullIntegerLaw,
     .one `CurrentSource.FullIntegerRadius,
-    .one `CurrentSource.GaugedMinimumSquares,
     .one `CurrentSource.HeightGauge,
     .one `CurrentSource.HeightGreen,
     .one `CurrentSource.MinimumCornerTransfer,

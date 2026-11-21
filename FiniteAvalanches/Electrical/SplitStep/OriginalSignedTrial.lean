@@ -1,8 +1,7 @@
 import FiniteAvalanches.Electrical.SplitStep.SignedBoundaryTrial
 import FiniteAvalanches.Electrical.SplitStep.BoundaryPositive
 
-/-! The physical trial on the literal original lattice copy and split carriers.
-The original-face transport and boundary-step construction are separate conditional inputs. -/
+/-! Source voltages and alpha-copy currents on the original lattice copy. -/
 namespace FiniteAvalanches.Electrical.SplitStep
 open LatticeProb StatementGeometry Source BSST Plane.SourceLattice LatticeDrawing PhysicalCharging
 open scoped Classical BigOperators

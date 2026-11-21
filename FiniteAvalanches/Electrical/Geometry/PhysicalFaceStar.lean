@@ -121,8 +121,7 @@ run_cmd do
       let axs ← collectAxioms name
       for ax in axs do
         unless #[`propext,`Classical.choice,`Quot.sound,
-            `FiniteAvalanches.External.plane_vertex_face_star,
-            `FiniteAvalanches.External.bsst_square_tiling].contains ax do
+            `FiniteAvalanches.External.plane_vertex_face_star].contains ax do
           throwError "UNEXPECTED_CLOSURE {name}: {ax}"
       logInfo m!"ALL_OWNED_CLOSURE {name}: {axs.toList}"
       count := count+1

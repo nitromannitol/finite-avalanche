@@ -1,8 +1,7 @@
 import FiniteAvalanches.Electrical.Geometry.PolarDual
-import FiniteAvalanches.External.BSST
+import FiniteAvalanches.Electrical.Geometry.BSSTStream
 
-/-! The registered intrinsic construction gives the literal source stream for
-EVERY given physical outer arc, with original copied currents and ground. -/
+/-! Stream increments along the copies of the polar dual of a physical outer arc. -/
 set_option autoImplicit false
 namespace FiniteAvalanches.Electrical.Source
 open StatementGeometry BSST
