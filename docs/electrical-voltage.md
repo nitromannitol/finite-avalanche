@@ -8,6 +8,4 @@ The reference network uses `Repair8.voltage`, with internally proved connectivit
 
 Energy sums each original copied edge once. Literal loops contribute zero, and parallel edges keep their identities. The grounded Green kernel is the unit-current Poisson solution. The means theorem (Lemma 7.1) joins the conjugacy identity on every edge copy, the signed boundary voltage and indicator means, and the total mean, equal to the grounded diagonal and the original energy.
 
-The registered BSST assumption requires distinct poles. Transport through `source_voltage_eq_voltage` preserves its normalized specification and uses the assumption; it does not prove that standard theorem.
-
 See the [source-domain module](../FiniteAvalanches/Electrical/Geometry/CurrentSourceVoltage.lean), [reference voltage](../FiniteAvalanches/Electrical/Reference/Voltage.lean), [actual-network transports](../FiniteAvalanches/Electrical/CurrentVoltageApplicability.lean), and [means theorem](../FiniteAvalanches/Electrical/Reference/BoundaryMeans.lean).
