@@ -169,7 +169,7 @@ and records how the Lean statements read the paper.
 
 ## Size
 
-About 254,300 lines of Lean in 1,553 files, of which about 200,700 lines are code once comments
+About 252,600 lines of Lean in 1,548 files, of which about 199,200 lines are code once comments
 and blank lines are removed, on top of mathlib and Lattice-Probability. The comparator surface under
 `FiniteAvalanchesAudit/` and the axiom query `PublicVerification/` are not counted.
 
