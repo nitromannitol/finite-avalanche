@@ -90,7 +90,7 @@ def inspect_contents(root, dependencies=False):
         checked(root,e)
     registry = read_json(regular(root, 'audit/trusted-inputs.json'))
     require(registry['schema_version'] == 4 and registry['kind'] == 'STANDARD_EXTERNAL_RESULTS', 'Wrong registry schema')
-    require(len(registry['inputs']) == 25, 'Expected exact25 registered declarations')
+    require(len(registry['inputs']) == 24, 'Expected exact24 registered declarations')
     names = set()
     owners = set()
     paths_owned = set()
@@ -143,7 +143,7 @@ def inspect_contents(root, dependencies=False):
         else:
             proved.add(name)
         ids.add(e['id'])
-    require(len(assumptions) == 1 and len(proved) == 24, 'Expected 1 assumption and 24 proved results')
+    require(len(assumptions) == 0 and len(proved) == 24, 'Expected no assumption and 24 proved results')
     require(names == set(inventory['registered_external_inputs']), 'Registered identity set differs')
     require(len(used) == 0 and used == set(inventory['main_external_inputs']), 'Expected no Main inputs')
     # Count actual declarations, not strings in doc comments or registry summaries.
@@ -191,9 +191,9 @@ def require_reviewed(root):
                 isinstance(r.get('reviewer'), str) and r['reviewer'] and
                 re.fullmatch(r'[0-9a-f]{64}', r.get('evidence_sha256','')),
                 'Missing independent exact-subject review: ' + key)
-    require(record['final_source_meaning_and_input_review'].get('registered_inputs') == 25 and
+    require(record['final_source_meaning_and_input_review'].get('registered_inputs') == 24 and
             record['final_source_meaning_and_input_review'].get('main_inputs') == 0,
-            'Review does not cover current 25-result, no-input boundary')
+            'Review does not cover current 24-result, no-input boundary')
 
 
 def registered_inputs(root):
@@ -244,6 +244,6 @@ if __name__ == '__main__':
         if not args.static:
             require_reviewed(args.root)
         print('STATIC INVENTORY ONLY' if args.static else 'REVIEWED SOURCE INVENTORY')
-        print('25 registered results; 1 assumption, not used by Main, and 24 proved results. No build/comparator result asserted.')
+        print('24 registered results, all proved; no assumption. No build/comparator result asserted.')
     except (ValueError, KeyError, TypeError, OSError, StopIteration, subprocess.CalledProcessError) as error:
         raise SystemExit('Invalid current release disclosure: ' + str(error)) from error

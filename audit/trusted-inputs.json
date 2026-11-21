@@ -2341,101 +2341,6 @@
       "proof_provider": "FiniteAvalanches/Wilson/Lattice/RaySeededProof.lean"
     },
     {
-      "id": "external:bsst-intrinsic-square-tiling:v1",
-      "state": "EXTERNAL_ASSUMPTION",
-      "kind": "STANDARD",
-      "declaration": {
-        "path": "FiniteAvalanches/External/BSST.lean",
-        "export": "FiniteAvalanches.External.bsst_square_tiling",
-        "sha256": "1ab5b9d19bb598d86198bbae849f808e361f4e0812c88f2ca884600be5ecee7c",
-        "code_sha256": "93b29013ea3791b8b2396a077fc6053506a9d23447de86275463573347faebb6",
-        "complete_file": "import FiniteAvalanches.Electrical.Geometry.BSSTStream\n\nset_option autoImplicit false\nopen FiniteAvalanches.Electrical\nopen FiniteAvalanches.Electrical.StatementGeometry\nopen FiniteAvalanches.Electrical.BSST\nopen FiniteAvalanches.Electrical.Source (Plane drawingTrace augmentedGraph voltage mass)\nopen scoped Classical\nnamespace FiniteAvalanches.External\n\n/-- Classical intrinsic stream/square corollary of Brooks–Smith–Stone–Tutte (1940),\n§§3.3 and 4.1–4.3, printed pp319–322, on the actual complement faces and original\ncopied wires. Auxiliary existence, every auxiliary arc, physical given-chart side\ncompatibility, unique signed-current stream, and original closed-square coverage\nare included. No chart or cyclic-order existence, vertex-range bound, split,\nlogarithmic or moment conclusion is trusted. -/\naxiom bsst_square_tiling :\n∀ {V E : Type} [Fintype V] [Fintype E]\n    (J : CopiedGraph V E) (D : Drawing J)\n    (hc : (supportGraph J.left J.right).Preconnected)\n    (alpha beta : V) (_hne : alpha ≠ beta)\n    (F : Face D) (_ha : incident D alpha F) (_hb : incident D beta F)\n    (_houter : ¬Bornology.IsBounded (faceRegion D F)),\n    let phi := voltage J alpha beta hc\n    let M := mass J phi\n    Nonempty (AuxiliaryArc D F alpha beta) ∧\n    ∀ A : AuxiliaryArc D F alpha beta,\n    ∃ face0 face1 : E ⊕ Unit → Face A.drawing,\n      (∀ z, edgeFaces A.drawing z = {face0 z,face1 z}) ∧\n      (∀ z (c : Source.EdgeChart A.drawing z),\n        negativeChartFace A.drawing z c = face0 z ∧\n        positiveChartFace A.drawing z c = face1 z) ∧\n      (∃! psi : Face A.drawing → ℝ,\n        (∀ e, psi (face1 (.inl e))-psi (face0 (.inl e)) =\n          phi (J.left e)-phi (J.right e)) ∧\n        psi (face0 (.inr ())) = 0 ∧ psi (face1 (.inr ())) = M) ∧\n      ∀ psi : Face A.drawing → ℝ,\n        ((∀ e, psi (face1 (.inl e))-psi (face0 (.inl e)) =\n          phi (J.left e)-phi (J.right e)) ∧\n          psi (face0 (.inr ())) = 0 ∧ psi (face1 (.inr ())) = M) →\n        (∀ F, 0 ≤ psi F ∧ psi F ≤ M) ∧\n        (∀ e f : E, e ≠ f → Disjoint\n          (interior (copiedSquare J phi psi (fun e => face0 (.inl e))\n            (fun e => face1 (.inl e)) e))\n          (interior (copiedSquare J phi psi (fun e => face0 (.inl e))\n            (fun e => face1 (.inl e)) f))) ∧\n        (⋃ e : E, copiedSquare J phi psi (fun e => face0 (.inl e))\n          (fun e => face1 (.inl e)) e) = Set.Icc 0 1 ×ˢ Set.Icc 0 M\n\nend FiniteAvalanches.External\n"
-      },
-      "sources": [
-        {
-          "id": "Brooks-Smith-Stone-Tutte1940",
-          "doi": "10.1215/S0012-7094-40-00718-9",
-          "doi_url": "https://doi.org/10.1215/S0012-7094-40-00718-9",
-          "url": "https://carlo-hamalainen.net/stuff/Brooks,%20Smith,%20Stone,%20Tutte%20-%20The%20dissection%20of%20rectangles%20into%20squares%20(1940).pdf",
-          "pdf_sha256": "8dd79517e3dd2ffe8c2f5f47e79be722f1fc701cf0cb31b00e9deedc254f9c5f",
-          "text_sha256": "9c9b03c6a6f8bd82edbccf2ee8178e0e567907b5d15958fe7069243f5544990c",
-          "scope": "Minimal intrinsic stream/square COROLLARY of the complete original-wire construction and geometric polar duality in sections3.3,4.1–4.3, printed319–322, with electrical/embedding definitions sections1.1–1.2,2.1,3.2. Auxiliary arc existence and every arc; actual complement faces; physical right/left compatibility for every GIVEN oriented chart (not chart existence); unique original signed-current stream with exterior0/M; all actual face values in0/M; original closed squares have disjoint interiors and cover [0,1]×[0,M]. Loops, parallel original IDs and zero-current point squares retained. No new paper result or chart/order/range/split/log/moment conclusion trusted."
-        }
-      ],
-      "semantic_files": [
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/OrientedDrawing.lean",
-          "sha256": "e35be4510b6e6c66759cbfe0816114389ae9a588152d734dcedd2c002b587113",
-          "code_sha256": "d9608c9e0228a58bf8ea338178891db77ac7c0660f4b556e13058a9d57359f4b"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/SourceVoltage.lean",
-          "sha256": "b56876f149e9eb52fda40b3b248eb9bdbd509751db287afbc640d0cd689e1940",
-          "code_sha256": "5e039052747ecac9b050ad4eafe1115ea6c4a1ec2a96427cdb1684d4163ab2d6",
-          "bytes": 3954
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/DrawingProperness.lean",
-          "sha256": "15c1273e35148834e13c9f60b5b69da29f6edfb5f7f997e66d037183f250d86d",
-          "code_sha256": "05719c735d341bba47b596d6377808e617e02a69502aaeb793c56be42c379169"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/BSST.lean",
-          "sha256": "04b25805949ce4d98cb10b0e89c20ad94fd0f0cc0a80f9d43fd3c705d3d40af3",
-          "code_sha256": "d979c184ab4d0935692fd1676903a2bba1c4c1aa29042dd279ead7e91bb81d6c"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/BSSTStream.lean",
-          "sha256": "dd8c9dbb33ef5956ffbb6c0f1e591b0423891552770237c2cda75c8f5533dc43",
-          "code_sha256": "acb9d075cc5daf51a7cb1c10324ae3558982738006ac98144679b8dc805d657b"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/DiskDrawing.lean",
-          "sha256": "07b1c6153681c28b67bad0d96efec950dfec8af52512e4d7c259ba88bc15edb6",
-          "code_sha256": "0c0c292ffe93d7a093017d0c63727eca491441592f6e83e74599999ff1f0ad9b"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Energy.lean",
-          "sha256": "ad812be30911f8ac969d788ff4faf9b424289478ebb65c5951b8809936a60512",
-          "code_sha256": "6592ede9193fb8e7556fabda224ac0a8e8aeba08cfcb12ce209076f007ae1c80"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Network.lean",
-          "sha256": "13c017aea891f5e61f4a81f5395248e38d4a9f1b42df5eafa3d4b29e3f0a01bc",
-          "code_sha256": "88feb05af0457bf2e3589c4b600feca685de3c5df391ffdd6b1354c5b0de248f"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Dirichlet.lean",
-          "sha256": "2ab1a7acb311a36421dac92188777f4661dbc2625ff2e2f72ef1c1e7b3998027",
-          "code_sha256": "65004d2fddcd4a1aac152332e7f5f27b1cd3d9295aab630ac3465d1d48f36ea1"
-        },
-        {
-          "path": ".lake/packages/mathlib/Mathlib/Topology/Connected/Clopen.lean",
-          "sha256": "2ed1aedcef28426ca9c64a5611ac2c9c12f2b704acce39008fba799045e257e6"
-        },
-        {
-          "path": ".lake/packages/mathlib/Mathlib/Topology/Homeomorph/Defs.lean",
-          "sha256": "6f45ca36b035cc11b2ed772fd988bbe4311883599a7b997e59efc41526f84a71"
-        },
-        {
-          "path": ".lake/packages/mathlib/Mathlib/Topology/UnitInterval.lean",
-          "sha256": "bcbf9eef48204c47f264e0786a48310d7810a9ecd2eacf106f44294d0f7f4cc4"
-        },
-        {
-          "path": "lake-manifest.json",
-          "sha256": "587b1884c8cb1b75626debe43cececfb47b5e7aa6741c8e53a10c55467757220",
-          "role": "dependency_configuration"
-        },
-        {
-          "path": "lean-toolchain",
-          "sha256": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
-          "role": "dependency_configuration"
-        }
-      ],
-      "used_by_main": false,
-      "final_current_source_and_consumption_review": "PASS_AUDITED_EXTERNAL_ASSUMPTION"
-    },
-    {
       "id": "external:plane-vertex-face-star:v1",
       "state": "PROVED",
       "kind": "STANDARD",
@@ -3659,13 +3564,8 @@
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/PolarStream.lean",
-          "sha256": "c4d270f3d712c5ddc7c1b2fe2a31066ccabf6a43f3aa6cd809b7bb192f9a4eda",
-          "code_sha256": "9ee492eafcf5021078701adcd31776cfd68cf96c977fa0c665907702c1af1b3f"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/PolarElectrical.lean",
-          "sha256": "f19e48b09d5dcc261097a8ec59bff8191bfdfa8f38593baa26a34b0dfedc764b",
-          "code_sha256": "3cd8649cdf57daa0087eb7dce96bb63923d22ffa363544968aa1187cf3013e7e"
+          "sha256": "e43c7d5e810a07725bb2282864ea76dbfe8516d5cb4460d8ce798e1c4458e1ff",
+          "code_sha256": "397cf80e5c0a2ea877292eb2d12f5404368305b34d7bedfaf3224c2813a4b471"
         }
       ],
       "used_by_main": true,
@@ -3715,11 +3615,6 @@
           "code_sha256": "d979c184ab4d0935692fd1676903a2bba1c4c1aa29042dd279ead7e91bb81d6c"
         },
         {
-          "path": "FiniteAvalanches/External/BSST.lean",
-          "sha256": "1ab5b9d19bb598d86198bbae849f808e361f4e0812c88f2ca884600be5ecee7c",
-          "code_sha256": "93b29013ea3791b8b2396a077fc6053506a9d23447de86275463573347faebb6"
-        },
-        {
           "path": "FiniteAvalanches/External/PlaneVertexFaceStar.lean",
           "sha256": "5f1cbdaa6c69ab238dd58c6b3a633476e222baee48b5ffcdfcbb902686eb0f75",
           "code_sha256": "a392cefcdf6cf494e74bcf27dd87fd747906180a84441866b0bf92de38839544"
@@ -3733,11 +3628,6 @@
           "path": "FiniteAvalanches/Electrical/Geometry/EdgeCharts.lean",
           "sha256": "050056bcf8d4a2b0186b5763d2b6c97629ecbeb852b50b3231a1f7054e00039b",
           "code_sha256": "89ac5ef99866f94f7e48106bd01fb7abba8c7f1cf2c22562e1051c3cc8369c8e"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/SourceChartApplication.lean",
-          "sha256": "7d48186742c77787cd20601e1586f617377dba8ae42a7d697ecf7fa57026bc39",
-          "code_sha256": "f673ea3638cbcd68b1c8f47428c3169102a195cc9d1a60452d85c13f032ce81d"
         },
         {
           "path": "lean-toolchain",
@@ -3955,13 +3845,8 @@
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/PolarStream.lean",
-          "sha256": "c4d270f3d712c5ddc7c1b2fe2a31066ccabf6a43f3aa6cd809b7bb192f9a4eda",
-          "code_sha256": "9ee492eafcf5021078701adcd31776cfd68cf96c977fa0c665907702c1af1b3f"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/PolarElectrical.lean",
-          "sha256": "f19e48b09d5dcc261097a8ec59bff8191bfdfa8f38593baa26a34b0dfedc764b",
-          "code_sha256": "3cd8649cdf57daa0087eb7dce96bb63923d22ffa363544968aa1187cf3013e7e"
+          "sha256": "e43c7d5e810a07725bb2282864ea76dbfe8516d5cb4460d8ce798e1c4458e1ff",
+          "code_sha256": "397cf80e5c0a2ea877292eb2d12f5404368305b34d7bedfaf3224c2813a4b471"
         }
       ],
       "used_by_main": true,
@@ -4095,8 +3980,8 @@
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/SourcePrimalDrawing.lean",
-          "sha256": "c26711d9a4eb3e378c424aa54cbb0fe38ee00c9c82a010d37fcf64f1ef8ca549",
-          "code_sha256": "e9b89863354559aa80420b12b5f09b64f314e8b7b0d8c0daafd49a65db3b6e6d"
+          "sha256": "3933f8893965d81bee58dd6c5fdecf9d9dc427becfdcf1e0c4c10cb001a07b34",
+          "code_sha256": "8611416e5d252fca548af0ff1cadd6b6d7097f09b40c676e1bee95a1c462cf84"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/FiniteLatticeDrawing.lean",
@@ -4184,19 +4069,9 @@
           "code_sha256": "ec176ef73e5748947c1c6f32004f722c69cd7b3ca8d40de4fc0cd92a96ac413b"
         },
         {
-          "path": "FiniteAvalanches/Electrical/Geometry/SourceChartApplication.lean",
-          "sha256": "7d48186742c77787cd20601e1586f617377dba8ae42a7d697ecf7fa57026bc39",
-          "code_sha256": "f673ea3638cbcd68b1c8f47428c3169102a195cc9d1a60452d85c13f032ce81d"
-        },
-        {
           "path": "FiniteAvalanches/Electrical/Geometry/EdgeCharts.lean",
           "sha256": "050056bcf8d4a2b0186b5763d2b6c97629ecbeb852b50b3231a1f7054e00039b",
           "code_sha256": "89ac5ef99866f94f7e48106bd01fb7abba8c7f1cf2c22562e1051c3cc8369c8e"
-        },
-        {
-          "path": "FiniteAvalanches/External/BSST.lean",
-          "sha256": "1ab5b9d19bb598d86198bbae849f808e361f4e0812c88f2ca884600be5ecee7c",
-          "code_sha256": "93b29013ea3791b8b2396a077fc6053506a9d23447de86275463573347faebb6"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/BSSTStream.lean",
@@ -4307,11 +4182,6 @@
           "path": "FiniteAvalanches/Electrical/Geometry/SourceDualPath.lean",
           "sha256": "7d971ce8f5a772f17e1689ba2d0f414a77a0f1f7e9626a8de04b2ad63640322f",
           "code_sha256": "56709dec77a908950c43a0dbea5ab53f4c344f451c3a561ae1791f12cfe5ab5f"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/SourceFacePlacementApplication.lean",
-          "sha256": "93184e6b36835a7679cdc315d34e698cfd346207dd67cd34f593349baa34db3d",
-          "code_sha256": "137d08a5938a40b2934e70fd4e22c06c0b8b2f47fa9a8090d68e73c484154cd2"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/ComplementFaces.lean",
@@ -5598,8 +5468,8 @@
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/SourcePrimalDrawing.lean",
-          "sha256": "c26711d9a4eb3e378c424aa54cbb0fe38ee00c9c82a010d37fcf64f1ef8ca549",
-          "code_sha256": "e9b89863354559aa80420b12b5f09b64f314e8b7b0d8c0daafd49a65db3b6e6d"
+          "sha256": "3933f8893965d81bee58dd6c5fdecf9d9dc427becfdcf1e0c4c10cb001a07b34",
+          "code_sha256": "8611416e5d252fca548af0ff1cadd6b6d7097f09b40c676e1bee95a1c462cf84"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/FiniteLatticeDrawing.lean",
@@ -5687,19 +5557,9 @@
           "code_sha256": "ec176ef73e5748947c1c6f32004f722c69cd7b3ca8d40de4fc0cd92a96ac413b"
         },
         {
-          "path": "FiniteAvalanches/Electrical/Geometry/SourceChartApplication.lean",
-          "sha256": "7d48186742c77787cd20601e1586f617377dba8ae42a7d697ecf7fa57026bc39",
-          "code_sha256": "f673ea3638cbcd68b1c8f47428c3169102a195cc9d1a60452d85c13f032ce81d"
-        },
-        {
           "path": "FiniteAvalanches/Electrical/Geometry/EdgeCharts.lean",
           "sha256": "050056bcf8d4a2b0186b5763d2b6c97629ecbeb852b50b3231a1f7054e00039b",
           "code_sha256": "89ac5ef99866f94f7e48106bd01fb7abba8c7f1cf2c22562e1051c3cc8369c8e"
-        },
-        {
-          "path": "FiniteAvalanches/External/BSST.lean",
-          "sha256": "1ab5b9d19bb598d86198bbae849f808e361f4e0812c88f2ca884600be5ecee7c",
-          "code_sha256": "93b29013ea3791b8b2396a077fc6053506a9d23447de86275463573347faebb6"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/BSSTStream.lean",
@@ -5810,11 +5670,6 @@
           "path": "FiniteAvalanches/Electrical/Geometry/SourceDualPath.lean",
           "sha256": "7d971ce8f5a772f17e1689ba2d0f414a77a0f1f7e9626a8de04b2ad63640322f",
           "code_sha256": "56709dec77a908950c43a0dbea5ab53f4c344f451c3a561ae1791f12cfe5ab5f"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/SourceFacePlacementApplication.lean",
-          "sha256": "93184e6b36835a7679cdc315d34e698cfd346207dd67cd34f593349baa34db3d",
-          "code_sha256": "137d08a5938a40b2934e70fd4e22c06c0b8b2f47fa9a8090d68e73c484154cd2"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/ComplementFaces.lean",
@@ -5973,8 +5828,8 @@
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/SourcePrimalDrawing.lean",
-          "sha256": "c26711d9a4eb3e378c424aa54cbb0fe38ee00c9c82a010d37fcf64f1ef8ca549",
-          "code_sha256": "e9b89863354559aa80420b12b5f09b64f314e8b7b0d8c0daafd49a65db3b6e6d"
+          "sha256": "3933f8893965d81bee58dd6c5fdecf9d9dc427becfdcf1e0c4c10cb001a07b34",
+          "code_sha256": "8611416e5d252fca548af0ff1cadd6b6d7097f09b40c676e1bee95a1c462cf84"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/FiniteLatticeDrawing.lean",
@@ -6062,19 +5917,9 @@
           "code_sha256": "ec176ef73e5748947c1c6f32004f722c69cd7b3ca8d40de4fc0cd92a96ac413b"
         },
         {
-          "path": "FiniteAvalanches/Electrical/Geometry/SourceChartApplication.lean",
-          "sha256": "7d48186742c77787cd20601e1586f617377dba8ae42a7d697ecf7fa57026bc39",
-          "code_sha256": "f673ea3638cbcd68b1c8f47428c3169102a195cc9d1a60452d85c13f032ce81d"
-        },
-        {
           "path": "FiniteAvalanches/Electrical/Geometry/EdgeCharts.lean",
           "sha256": "050056bcf8d4a2b0186b5763d2b6c97629ecbeb852b50b3231a1f7054e00039b",
           "code_sha256": "89ac5ef99866f94f7e48106bd01fb7abba8c7f1cf2c22562e1051c3cc8369c8e"
-        },
-        {
-          "path": "FiniteAvalanches/External/BSST.lean",
-          "sha256": "1ab5b9d19bb598d86198bbae849f808e361f4e0812c88f2ca884600be5ecee7c",
-          "code_sha256": "93b29013ea3791b8b2396a077fc6053506a9d23447de86275463573347faebb6"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/BSSTStream.lean",
@@ -6185,11 +6030,6 @@
           "path": "FiniteAvalanches/Electrical/Geometry/SourceDualPath.lean",
           "sha256": "7d971ce8f5a772f17e1689ba2d0f414a77a0f1f7e9626a8de04b2ad63640322f",
           "code_sha256": "56709dec77a908950c43a0dbea5ab53f4c344f451c3a561ae1791f12cfe5ab5f"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/SourceFacePlacementApplication.lean",
-          "sha256": "93184e6b36835a7679cdc315d34e698cfd346207dd67cd34f593349baa34db3d",
-          "code_sha256": "137d08a5938a40b2934e70fd4e22c06c0b8b2f47fa9a8090d68e73c484154cd2"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/ComplementFaces.lean",
@@ -7037,8 +6877,8 @@
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/SourcePrimalDrawing.lean",
-          "sha256": "c26711d9a4eb3e378c424aa54cbb0fe38ee00c9c82a010d37fcf64f1ef8ca549",
-          "code_sha256": "e9b89863354559aa80420b12b5f09b64f314e8b7b0d8c0daafd49a65db3b6e6d"
+          "sha256": "3933f8893965d81bee58dd6c5fdecf9d9dc427becfdcf1e0c4c10cb001a07b34",
+          "code_sha256": "8611416e5d252fca548af0ff1cadd6b6d7097f09b40c676e1bee95a1c462cf84"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/FiniteLatticeDrawing.lean",
@@ -7126,19 +6966,9 @@
           "code_sha256": "ec176ef73e5748947c1c6f32004f722c69cd7b3ca8d40de4fc0cd92a96ac413b"
         },
         {
-          "path": "FiniteAvalanches/Electrical/Geometry/SourceChartApplication.lean",
-          "sha256": "7d48186742c77787cd20601e1586f617377dba8ae42a7d697ecf7fa57026bc39",
-          "code_sha256": "f673ea3638cbcd68b1c8f47428c3169102a195cc9d1a60452d85c13f032ce81d"
-        },
-        {
           "path": "FiniteAvalanches/Electrical/Geometry/EdgeCharts.lean",
           "sha256": "050056bcf8d4a2b0186b5763d2b6c97629ecbeb852b50b3231a1f7054e00039b",
           "code_sha256": "89ac5ef99866f94f7e48106bd01fb7abba8c7f1cf2c22562e1051c3cc8369c8e"
-        },
-        {
-          "path": "FiniteAvalanches/External/BSST.lean",
-          "sha256": "1ab5b9d19bb598d86198bbae849f808e361f4e0812c88f2ca884600be5ecee7c",
-          "code_sha256": "93b29013ea3791b8b2396a077fc6053506a9d23447de86275463573347faebb6"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/BSSTStream.lean",
@@ -7251,11 +7081,6 @@
           "code_sha256": "56709dec77a908950c43a0dbea5ab53f4c344f451c3a561ae1791f12cfe5ab5f"
         },
         {
-          "path": "FiniteAvalanches/Electrical/Geometry/SourceFacePlacementApplication.lean",
-          "sha256": "93184e6b36835a7679cdc315d34e698cfd346207dd67cd34f593349baa34db3d",
-          "code_sha256": "137d08a5938a40b2934e70fd4e22c06c0b8b2f47fa9a8090d68e73c484154cd2"
-        },
-        {
           "path": "FiniteAvalanches/Electrical/Geometry/ComplementFaces.lean",
           "sha256": "2e0c687e542010e8c6836e3e07d69b6412acac343e3ccc632327bb410ba3a669",
           "code_sha256": "521bdc9e227a536e46f8623fb81b7b3217175f3693b16e2432a70ce12cc99cd0"
@@ -7279,11 +7104,6 @@
           "path": "FiniteAvalanches/External/PlaneVertexFaceStar.lean",
           "sha256": "5f1cbdaa6c69ab238dd58c6b3a633476e222baee48b5ffcdfcbb902686eb0f75",
           "code_sha256": "a392cefcdf6cf494e74bcf27dd87fd747906180a84441866b0bf92de38839544"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/PolarElectrical.lean",
-          "sha256": "f19e48b09d5dcc261097a8ec59bff8191bfdfa8f38593baa26a34b0dfedc764b",
-          "code_sha256": "3cd8649cdf57daa0087eb7dce96bb63923d22ffa363544968aa1187cf3013e7e"
         },
         {
           "path": "FiniteAvalanches/Support/Plane/DualConnectedIncidence.lean",
@@ -8117,8 +7937,8 @@
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/SourcePrimalDrawing.lean",
-          "sha256": "c26711d9a4eb3e378c424aa54cbb0fe38ee00c9c82a010d37fcf64f1ef8ca549",
-          "code_sha256": "e9b89863354559aa80420b12b5f09b64f314e8b7b0d8c0daafd49a65db3b6e6d"
+          "sha256": "3933f8893965d81bee58dd6c5fdecf9d9dc427becfdcf1e0c4c10cb001a07b34",
+          "code_sha256": "8611416e5d252fca548af0ff1cadd6b6d7097f09b40c676e1bee95a1c462cf84"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/FiniteLatticeDrawing.lean",
@@ -8206,19 +8026,9 @@
           "code_sha256": "ec176ef73e5748947c1c6f32004f722c69cd7b3ca8d40de4fc0cd92a96ac413b"
         },
         {
-          "path": "FiniteAvalanches/Electrical/Geometry/SourceChartApplication.lean",
-          "sha256": "7d48186742c77787cd20601e1586f617377dba8ae42a7d697ecf7fa57026bc39",
-          "code_sha256": "f673ea3638cbcd68b1c8f47428c3169102a195cc9d1a60452d85c13f032ce81d"
-        },
-        {
           "path": "FiniteAvalanches/Electrical/Geometry/EdgeCharts.lean",
           "sha256": "050056bcf8d4a2b0186b5763d2b6c97629ecbeb852b50b3231a1f7054e00039b",
           "code_sha256": "89ac5ef99866f94f7e48106bd01fb7abba8c7f1cf2c22562e1051c3cc8369c8e"
-        },
-        {
-          "path": "FiniteAvalanches/External/BSST.lean",
-          "sha256": "1ab5b9d19bb598d86198bbae849f808e361f4e0812c88f2ca884600be5ecee7c",
-          "code_sha256": "93b29013ea3791b8b2396a077fc6053506a9d23447de86275463573347faebb6"
         },
         {
           "path": "FiniteAvalanches/Electrical/Geometry/BSSTStream.lean",
@@ -8331,11 +8141,6 @@
           "code_sha256": "56709dec77a908950c43a0dbea5ab53f4c344f451c3a561ae1791f12cfe5ab5f"
         },
         {
-          "path": "FiniteAvalanches/Electrical/Geometry/SourceFacePlacementApplication.lean",
-          "sha256": "93184e6b36835a7679cdc315d34e698cfd346207dd67cd34f593349baa34db3d",
-          "code_sha256": "137d08a5938a40b2934e70fd4e22c06c0b8b2f47fa9a8090d68e73c484154cd2"
-        },
-        {
           "path": "FiniteAvalanches/Electrical/Geometry/ComplementFaces.lean",
           "sha256": "2e0c687e542010e8c6836e3e07d69b6412acac343e3ccc632327bb410ba3a669",
           "code_sha256": "521bdc9e227a536e46f8623fb81b7b3217175f3693b16e2432a70ce12cc99cd0"
@@ -8359,11 +8164,6 @@
           "path": "FiniteAvalanches/External/PlaneVertexFaceStar.lean",
           "sha256": "5f1cbdaa6c69ab238dd58c6b3a633476e222baee48b5ffcdfcbb902686eb0f75",
           "code_sha256": "a392cefcdf6cf494e74bcf27dd87fd747906180a84441866b0bf92de38839544"
-        },
-        {
-          "path": "FiniteAvalanches/Electrical/Geometry/PolarElectrical.lean",
-          "sha256": "f19e48b09d5dcc261097a8ec59bff8191bfdfa8f38593baa26a34b0dfedc764b",
-          "code_sha256": "3cd8649cdf57daa0087eb7dce96bb63923d22ffa363544968aa1187cf3013e7e"
         },
         {
           "path": ".lake/packages/mathlib/Mathlib/Logic/Relation.lean",
