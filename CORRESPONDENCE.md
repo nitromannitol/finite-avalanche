@@ -47,11 +47,10 @@ declaration.
 
 ## Results from the literature
 
-The registry [`audit/trusted-inputs.json`](audit/trusted-inputs.json) and the README list the 25
-registered results from the literature. Theorem 1.1 assumes none of them: 24 are proved in Lean,
-each with the statement text of the axiom it replaces (22 used by the proofs of the numbered
-statements and two that these proofs do not use), and the remaining one, the square tiling of
-Brooks, Smith, Stone and Tutte (`bsst_square_tiling`), is an axiom that no numbered statement uses.
+The registry [`audit/trusted-inputs.json`](audit/trusted-inputs.json) and the README list the 24
+registered results from the literature. Theorem 1.1 assumes none of them: all 24 are proved in
+Lean, each with the statement text of the axiom it replaces (22 used by the proofs of the numbered
+statements and two that these proofs do not use), and the library declares no axiom.
 Where the Lean proof of a registered result takes a different route from the cited source, the
 route is recorded here.
 

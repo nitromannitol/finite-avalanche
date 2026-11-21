@@ -9,9 +9,8 @@ abstract: >-
   satisfies P(radius > M) <= C (log(M + 2))^(-a). All 17 numbered statements
   of the paper are proved, together with the 22 results from the literature
   that the proofs cite and two further registered results; none of these
-  proofs assumes a result from the literature. One further literature result,
-  the square tiling of Brooks, Smith, Stone and Tutte, used by none of the
-  numbered statements, remains declared as an axiom.
+  proofs assumes a result from the literature, and the formalization declares
+  no axiom.
 type: software
 authors:
   - family-names: Bou-Rabee

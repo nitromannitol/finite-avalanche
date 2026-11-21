@@ -12,9 +12,7 @@ statements of the paper are stated and proved in Lean, the main theorem among th
 the literature is assumed by Theorem 1.1 or the other numbered statements: the 22 registered results
 their proofs use are proved in Lean, as are two further registered results, and each of the 17
 statements depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The
-repository still declares one literature result as an axiom, the square tiling of Brooks, Smith,
-Stone and Tutte, which none of the numbered statements uses (see
-[Standing assumptions and scope](#standing-assumptions-and-scope)).
+library declares no axiom (see [Standing assumptions and scope](#standing-assumptions-and-scope)).
 
 The development is built on [mathlib](https://github.com/leanprover-community/mathlib4) and the
 shared library [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability)
@@ -125,12 +123,7 @@ and records how the Lean statements read the paper.
    [`CORRESPONDENCE.md`](CORRESPONDENCE.md) records where a proof takes a different route from the
    cited source.
 
-   The repository still declares one literature result as an axiom, registered in the same
-   registry: the square tiling of Brooks, Smith, Stone and Tutte (`bsst_square_tiling`, in
-   [`FiniteAvalanches/External/BSST.lean`](FiniteAvalanches/External/BSST.lean)). None of the 17
-   numbered statements uses it. It is referenced by four auxiliary modules of
-   `FiniteAvalanches/Electrical/Geometry/` outside the proof of every numbered statement:
-   `SourceChartApplication`, `PhysicalTilingStream`, `PolarStream` and `PhysicalFaceStar`.
+   Every registered result is proved, and the library declares no axiom.
 2. **The model.** Sandpiles are integer fields on `ℤ²`; the stationary law is a probability
    measure on all of `ℤ² → ℤ`, and Theorem 1.1 quantifies over every integer field, not only the
    stable ones. Toppling sequences are finite lists of legal topplings.
@@ -149,10 +142,10 @@ and records how the Lean statements read the paper.
   [`FiniteAvalanchesAudit/MainOrigin/Challenge.lean`](FiniteAvalanchesAudit/MainOrigin/Challenge.lean)
   contains one intentional statement-level `sorry`, which the solution proves.
 - **Exact axiom boundary.** [`PublicVerification/Axioms.lean`](PublicVerification/Axioms.lean)
-  prints 69 axiom reports, and [`scripts/check_public_axioms.py`](scripts/check_public_axioms.py)
+  prints 68 axiom reports, and [`scripts/check_public_axioms.py`](scripts/check_public_axioms.py)
   checks each of them: Theorem 1.1 uses exactly the three standard axioms, the 24 proved results
   from the literature use only the standard axioms, and every other report lists only standard
-  and registered axioms. The review-gated check requires a current source review.
+  axioms. The review-gated check requires a current source review.
 - **Warning-free build.** The continuous-integration build compiles every module with warnings
   treated as errors.
 - **Independent check of the statement.** The challenge in
@@ -162,8 +155,8 @@ and records how the Lean statements read the paper.
   nanoda kernels, passed in continuous integration for the earlier sources with 19 and with 8
   literature inputs and for the previous source without literature inputs, whose pair permits
   exactly the three standard axioms. The current source leaves this pair unchanged: a fresh
-  capture of Theorem 1.1 reproduces it exactly. The pair has been independently reviewed for the
-  current source; its comparator check runs in continuous integration.
+  capture of Theorem 1.1 reproduces it exactly. The pair awaits independent review for the
+  current source before its comparator check can run.
 - **Pinned toolchain and dependencies.** Lean `v4.32.0`, mathlib
   `81a5d257c8e410db227a6665ed08f64fea08e997` and Lattice-Probability
   `68722ce2d464119e90b373829d2761624b1f6a75`, recorded in [`lake-manifest.json`](lake-manifest.json).
@@ -191,7 +184,7 @@ bash scripts/ci_build.sh  # the build and the axiom checks run by the continuous
 ```
 
 `scripts/ci_build.sh` checks the registry of external inputs
-(`scripts/check_public_inputs.py`), builds every module with warnings as errors, prints the 69
+(`scripts/check_public_inputs.py`), builds every module with warnings as errors, prints the 68
 axiom reports of `PublicVerification/Axioms.lean`, and checks them
 (`scripts/check_public_axioms.py`). `lake build` alone builds the library. Further notes are in
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
