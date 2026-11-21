@@ -89,23 +89,5 @@ theorem edgeOsc_signedHeight (Q : PlaneEmbedding (sourceGraph D P marked))
   · simpa only [neg_one_mul] using edgeOsc_reflectHeight D P marked Q A phi psi
       epsilon y0 hepsilon e
 
-/-- Square16 applies to the signed-height minimum trial through exact oscillation equality;
-the original stream law is used only on the original field. -/
-theorem source_signed_edgeOsc_sum_sixteen
-    (hD : ((lattice 2).induce (↑D : Set (Site 2))).Connected)
-    (Q : PlaneEmbedding (sourceGraph D P marked)) (A : OuterArc Q (alpha D P) (beta D P))
-    (psi : A.embedding.Face → ℝ)
-    (hpsi : stream_spec Q (alpha D P) (beta D P) A (Repair8.voltage D P hD marked) psi)
-    (sigma : ℝ) (hsigma : sigma = 1 ∨ sigma = -1) (j : Copy D P marked)
-    (hpj : 0 < |Repair8.voltage D P hD marked (copyA D P marked j) -
-      Repair8.voltage D P hD marked (copyB D P marked j)|) (y0 : ℝ) :
-    let phi := Repair8.voltage D P hD marked
-    let p := |phi (copyA D P marked j) - phi (copyB D P marked j)|
-    (∑ e, (edgeOsc D P marked Q A phi (fun F => sigma * psi F) (p / 2)
-      (sigma * y0) (by positivity) e)^2) ≤ 16 * (1 + Real.log (2 / p)) := by
-  intro phi p
-  simp only [edgeOsc_signedHeight D P marked Q A phi psi sigma hsigma]
-  exact source_edgeOsc_sum_sixteen D P marked hD Q A psi hpsi j hpj y0
-
 end
 end FiniteAvalanches.Electrical.Plane.SourceLattice.CurrentMinimumCorners

@@ -9,20 +9,6 @@ open LatticeProb StatementGeometry Source BSST Plane.SourceLattice LatticeDrawin
 open scoped Classical
 noncomputable section
 
-/-- The physical stream exists uniquely on each supplied original marked outer arc. -/
-theorem original_physical_stream_existsUnique
-    (D : Finset (Site 2)) (P : OneSet D)
-    (hD : ((lattice 2).induce (↑D : Set (Site 2))).Connected)
-    (marked : MarkedCopy D P) (B : PlaneEmbedding (originalGraph D P marked))
-    (A : OuterArc B (alpha D P) (beta D P)) :
-    ∃! psi : A.embedding.Face → ℝ,
-      Source.stream_spec B (alpha D P) (beta D P) A (Repair8.voltage D P hD marked) psi := by
-  have h := Source.existsUnique_polar_stream (originalGraph D P marked) B
-    (Repair8.graph_connected D P hD marked).preconnected
-    (alpha D P) (beta D P) (by intro he; cases he) A
-  rw [original_physical_voltage_eq D P hD marked] at h
-  exact h
-
 /-- Pull the signed physical current back along the supplied equivalence of all faces. -/
 theorem original_stream_pullback_of_side_equations
     (D : Finset (Site 2)) (P : OneSet D) (marked : MarkedCopy D P)

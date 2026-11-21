@@ -109,49 +109,6 @@ theorem physical_incident_values_extrema {V E : Type} [Fintype V] [Fintype E]
   rw [hlo.csInf_eq,hhi.csSup_eq]
   rfl
 
-/-- The exact degree-four physical range, with all finite-star prerequisites discharged. -/
-theorem physical_vertex_range {V E : Type} [Fintype V] [Fintype E]
-    (J : CopiedGraph V E) (D : Source.PlaneEmbedding J)
-    (hc : (supportGraph J.left J.right).Preconnected)
-    (alpha beta : V) (hne : alpha ≠ beta) (A : Source.OuterArc D alpha beta)
-    (psi : A.embedding.Face → ℝ)
-    (hpsi : Source.stream_spec D alpha beta A (Source.voltage J alpha beta hc) psi)
-    (x : {v : V // v ≠ alpha ∧ v ≠ beta})
-    (hdeg : Geometry.degree J.left J.right x.val ≤ 4) :
-    let hx := Plane.incidenceDarts_nonempty J.left J.right alpha beta hne hc x.val
-    sSup (incidentValues A.embedding.drawing psi x.val)-
-      sInf (incidentValues A.embedding.drawing psi x.val) ≤
-      4*Plane.largestCurrent J.left J.right (Source.voltage J alpha beta hc) x.val hx := by
-  intro hx
-  obtain ⟨hface,hfinite,_,hstar⟩ := physical_original_face_star J D hc alpha beta A x
-  apply PhysicalVertexRange13.internal_physical_span_le_four_largest J D alpha beta A
-    (Source.voltage J alpha beta hc) psi hpsi x.val hx hdeg
-  · intro e
-    exact (PhysicalTiling.physical_edgeFaces_eq J D hc alpha beta hne A (.inl e)).trans
-      (Set.pair_comm _ _)
-  · exact hfinite
-  · exact hface
-  · exact hstar
-
-/-- The genuine unique physical stream satisfies the exact degree-four range. -/
-theorem physical_unique_stream_range {V E : Type} [Fintype V] [Fintype E]
-    (J : CopiedGraph V E) (D : Source.PlaneEmbedding J)
-    (hc : (supportGraph J.left J.right).Preconnected)
-    (alpha beta : V) (hne : alpha ≠ beta) (A : Source.OuterArc D alpha beta)
-    (x : {v : V // v ≠ alpha ∧ v ≠ beta})
-    (hdeg : Geometry.degree J.left J.right x.val ≤ 4) :
-    let hx := Plane.incidenceDarts_nonempty J.left J.right alpha beta hne hc x.val
-    ∃! psi : A.embedding.Face → ℝ,
-      Source.stream_spec D alpha beta A (Source.voltage J alpha beta hc) psi ∧
-      sSup (incidentValues A.embedding.drawing psi x.val)-
-        sInf (incidentValues A.embedding.drawing psi x.val) ≤
-        4*Plane.largestCurrent J.left J.right (Source.voltage J alpha beta hc) x.val hx := by
-  intro hx
-  obtain ⟨psi,hpsi,huniq⟩ := (PhysicalTiling.physical_stream_tiling J D hc alpha beta hne A).1
-  refine ⟨psi,⟨hpsi,physical_vertex_range J D hc alpha beta hne A psi hpsi x hdeg⟩,?_⟩
-  intro psi' hpsi'
-  exact huniq psi' hpsi'.1
-
 end
 end FiniteAvalanches.Electrical.PhysicalFaceStar14
 
