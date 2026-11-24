@@ -38,5 +38,6 @@ source without literature inputs, passed the comparator workflow in continuous i
 current source leaves that pair unchanged: the capture above, run on the current source,
 reproduces the six files exactly. The independent release review and comparator review of the
 current source and pair are recorded in `audit/release-eligibility.json` and
-`audit/comparator-review.json`, bound to the current source inventory; the comparator run of the
-current pair is made by the workflow.
+`audit/comparator-review.json`, bound to the current source inventory. The comparator workflow
+runs the current pair in continuous integration, and `audit/comparator-review.json` records its
+passing run.
