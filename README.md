@@ -9,10 +9,14 @@ A Lean 4 formalization of the paper
 > [*Sandpile avalanches in two dimensions are finite*](https://arxiv.org/abs/2610.13940),
 > arXiv:2610.13940.
 
-All 17 numbered statements of the paper are stated and proved in Lean, the main theorem among
-them, with no `sorry` and only the standard axioms. The results of other works that the proofs use
-are proved in Lean as well, and the library declares no axiom. So Theorem 1.1 holds in Lean with
-no hypothesis at all.
+In the abelian sandpile on the plane lattice `ℤ²`, a site with four or more grains topples, and one
+added grain can start an avalanche of topplings. Athreya and Járai asked whether such an avalanche
+is almost surely finite. The paper shows that it is, and that the avalanche has a radius with a
+logarithmic tail.
+
+All 17 numbered statements of the paper are proved in Lean, the main theorem among them. Every
+result of other works that the proofs use is proved in Lean as well. So Theorem 1.1 holds in Lean
+with no hypothesis at all.
 
 ## The paper
 
@@ -30,8 +34,10 @@ on the *radius* `ρ` of the avalanche, the largest distance from the origin of a
 finitely many topplings. There are universal constants `a > 0` and `C < ∞` such that
 `μ(ρ > M) ≤ C (log(M + 2))^(−a)` for every `M ≥ 0`.
 
-The other sixteen numbered statements are the steps of the proof. They concern the uniform
-spanning tree of `ℤ²`, the waves of topplings of an avalanche, and electrical networks.
+The other sixteen numbered statements are the steps of the proof. The proof splits an avalanche
+into *waves*, one for each toppling of the origin. It bounds the probability of a large avalanche by
+the expected inverse of `𝓛_N`, a count of edges in a uniform spanning tree of the box `[−N, N]²`.
+It then shows, with electrical network estimates at many scales, that `𝓛_N` is usually large.
 
 ## The main theorem in Lean
 
@@ -64,9 +70,9 @@ How to read the statement:
 | Theorem 1.1 | `FiniteAvalanchesCurrent.RegisteredPast.Main.finite_avalanches_origin` | Avalanches are finite, and the radius has a logarithmic tail. |
 | Lemma 2.1 | `FiniteAvalanchesCurrent.HeldBurning.held_burning` | Burning with held vertices, and the pasts in the uniform spanning tree. |
 | Lemma 2.2 | `FiniteAvalanches.Paper.CurrentSource.global_monotonicity` | Monotonicity of the forest laws `ν_{A,Γ}` with two root sets. |
-| Proposition 3.1 | `FiniteAvalanches.Paper.RegisteredPast.FullInteger.reciprocal_reduction_limsup` | Reduction of the avalanche radius to `E[𝓛_N⁻¹]`. |
-| Proposition 3.2 | `FiniteAvalanches.Paper.CurrentSource.forest_reciprocal_cofinite` | The logarithmic bound on `E[𝓛(K)⁻¹]`. |
-| Lemma 3.3 | `FiniteAvalanches.Paper.Current.finite_conditional_extended_contact_law` | The conditional law of `𝓛_N` given the minimal subtree. |
+| Proposition 3.1 | `FiniteAvalanches.Paper.RegisteredPast.FullInteger.reciprocal_reduction_limsup` | A bound on the avalanche radius by `E[𝓛_N⁻¹]`. |
+| Proposition 3.2 | `FiniteAvalanches.Paper.CurrentSource.forest_reciprocal_cofinite` | A negative power of the logarithm bounds `E[𝓛⁻¹]`. |
+| Lemma 3.3 | `FiniteAvalanches.Paper.Current.finite_conditional_extended_contact_law` | The conditional law of `𝓛_N` given the subtree spanned by the marked vertices. |
 | Lemma 4.1 | `FiniteAvalanchesCurrent.Punctured.inverse_waves` | The vertices that topple in a wave. |
 | Lemma 4.2 | `FiniteAvalanchesCurrent.Punctured.outflow` | The outflow count of waves. |
 | Lemma 4.3 | `FiniteAvalanches.Paper.Revision4498.past_outside_origin_box_bound` | The tail of the past of a vertex. |
@@ -83,13 +89,12 @@ Proposition 5.1 and Lemma 6.2 are proved as one declaration, so that they share 
 as in the paper. [`CORRESPONDENCE.md`](CORRESPONDENCE.md) links each declaration to its file and to
 the lines of the paper it states.
 
-The results of other works that the proofs use, 24 in all, are stated in
-[`FiniteAvalanches/External/`](FiniteAvalanches/External/) and proved in Lean. Among them are the
-existence of the law `μ` (Athreya and Járai), the one-ended uniform spanning tree of `ℤ²`, Wilson's
-algorithm and the Beurling estimate. [`audit/trusted-inputs.json`](audit/trusted-inputs.json)
-records each with its source and the module that proves it, and
-[`CORRESPONDENCE.md`](CORRESPONDENCE.md) records where a proof takes a different route from the
-source.
+The proofs also use 24 results of other works. Among them are the existence of the law `μ`
+(Athreya and Járai), the one-ended uniform spanning tree of `ℤ²`, Wilson's algorithm and the
+Beurling estimate. All are proved in Lean, in [`FiniteAvalanches/External/`](FiniteAvalanches/External/).
+[`audit/trusted-inputs.json`](audit/trusted-inputs.json) records each with its source and the
+module that proves it. [`CORRESPONDENCE.md`](CORRESPONDENCE.md) notes where a proof takes a
+different route from the source.
 
 ## Scope
 
@@ -107,7 +112,7 @@ source.
 
 ## Checking the proofs
 
-- **No `sorry`.** The library has none, and it declares no axiom. The comparator challenge
+- **No `sorry`.** This is Lean's marker for an unproved step. The library has none, and it declares no axiom. The comparator challenge
   [`FiniteAvalanchesAudit/MainOrigin/Challenge.lean`](FiniteAvalanchesAudit/MainOrigin/Challenge.lean)
   contains one intentional `sorry`, which the solution proves.
 - **Standard axioms only.** [`PublicVerification/Axioms.lean`](PublicVerification/Axioms.lean)
@@ -119,20 +124,20 @@ source.
   and rebuilds Theorem 1.1 and the definitions it uses from captured kernel data.
   [leanprover/comparator](https://github.com/leanprover/comparator) checks the pair with the Lean
   kernel and the nanoda kernel, and permits exactly the three standard axioms.
-- **Pinned statements.** [`audit/current-statements.json`](audit/current-statements.json) records,
+- **Fixed statements.** [`audit/current-statements.json`](audit/current-statements.json) records,
   for each numbered statement, the line range and SHA-256 of its source in the paper and the hash
   of its Lean declaration. [`audit/source-inventory.json`](audit/source-inventory.json) records the
-  hash of every production file.
+  hash of every source file of the library.
 - **Continuous integration.** The **CI** workflow builds every module with warnings treated as
-  errors and checks the axiom reports and the registry of external inputs. The **Comparator audit**
+  errors and checks the axiom reports and the list of results of other works. The **Comparator audit**
   workflow runs the comparator on the pair. Both run on every push to `main`.
 
 [`docs/verification.md`](docs/verification.md) describes the checks in more detail. The library has
-about 252,600 lines of Lean in 1,548 files, built on mathlib and Lattice-Probability.
+about 252,900 lines of Lean in 1,549 files, built on mathlib and Lattice-Probability.
 
 ## Building
 
-Install [elan](https://github.com/leanprover/elan); the toolchain is pinned in
+Install [elan](https://github.com/leanprover/elan); the toolchain is named in
 [`lean-toolchain`](lean-toolchain). From a fresh clone:
 
 ```bash
@@ -140,7 +145,7 @@ lake exe cache get        # prebuilt mathlib
 bash scripts/ci_build.sh  # the build and the axiom checks run by the continuous integration
 ```
 
-`scripts/ci_build.sh` checks the registry of external inputs
+`scripts/ci_build.sh` checks the list of results of other works
 (`scripts/check_public_inputs.py`), builds every module with warnings as errors, prints the 68
 axiom reports of `PublicVerification/Axioms.lean`, and checks them
 (`scripts/check_public_axioms.py`). `lake build` alone builds the library. Further notes are in
@@ -152,7 +157,7 @@ The toolchain is Lean `v4.32.0`, with mathlib at `81a5d257c8e410db227a6665ed08f6
 
 ## Running the comparator
 
-The comparator tools are pinned in
+The comparator tools are fixed at the revisions in
 [`audit/comparator-tool-pins.json`](audit/comparator-tool-pins.json). On Linux, from a fresh
 clone:
 
@@ -161,9 +166,8 @@ bash scripts/build_comparator_tools.sh <tools-dir>
 COMPARATOR_TOOLS=<tools-dir> bash scripts/run_comparators.sh
 ```
 
-The first command builds `leanprover/comparator`, `lean4export`, nanoda and landrun at the pinned
-revisions; the second checks the pair and expects `Your solution is okay!`. The comparator run
-requires a current review of the source inventory. The workflow
+The first command builds `leanprover/comparator`, `lean4export`, nanoda and landrun at those
+revisions; the second checks the pair and expects `Your solution is okay!`. The workflow
 [`comparator.yml`](.github/workflows/comparator.yml) runs the same steps.
 
 ## Repository layout
@@ -185,7 +189,7 @@ Checks/ and the top-level modules
                                assembly of Theorem 1.1
 FiniteAvalanchesAudit/         the comparator challenge, solution and configuration
 PublicVerification/Axioms.lean the axiom reports
-audit/                         the registry of external inputs, the statement map, the source
+audit/                         the list of results of other works, the statement map, the source
                                inventory and the comparator tool pins
 docs/                          verification.md and electrical-voltage.md
 scripts/                       the build, axiom, input and comparator checks
@@ -194,7 +198,7 @@ scripts/                       the build, axiom, input and comparator checks
 ## How this was built
 
 The Lean code was written with AI assistance, using models from Anthropic (Claude), under the
-direction of the author. The mathematics of the paper was developed with OpenAI models, as the
+direction of Ahmed Bou-Rabee. The mathematics of the paper was developed with OpenAI models, as the
 paper's statement on the use of artificial intelligence describes. Every proof is checked by the
 Lean kernel. The models and tooling are disclosed in [`formalization.yaml`](formalization.yaml),
 following the [mathlib-initiative](https://github.com/mathlib-initiative/formalization.yaml)
