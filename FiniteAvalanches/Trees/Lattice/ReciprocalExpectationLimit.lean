@@ -27,10 +27,10 @@ theorem actual_reciprocal_expectation_limit (S : Finset (Site 2)) (hS : S.Nonemp
   have hFinMeas (N : ℕ) : Measurable (finiteZN N S hS) := measurable_of_countable _
   let νN : ℕ → ProbabilityMeasure ℝ := fun N =>
     ⟨(WiredTrees.law N).map (finiteZN N S hS),
-      Measure.isProbabilityMeasure_map (hFinMeas N).aemeasurable⟩
+      inferInstance⟩
   let ν : ProbabilityMeasure ℝ :=
     ⟨endedUST.map (infiniteReciprocal S hS),
-      Measure.isProbabilityMeasure_map (measurable_infiniteReciprocal S hS).aemeasurable⟩
+      inferInstance⟩
   have hweak : Tendsto νN atTop (nhds ν) := by
     apply tendsto_of_forall_isOpen_le_liminf_nat'
     intro U hU

@@ -26,7 +26,7 @@ def colors (σ : ColorField) : ColorField := fun x => !(σ x)
   exact Bool.not_not _
 
 theorem measurable_colors : Measurable colors :=
-  measurable_pi_lambda _ (fun x => (measurable_of_finite Bool.not).comp (measurable_pi_apply x))
+  Measurable.of_eval (fun x => (measurable_of_finite Bool.not).comp (measurable_pi_apply x))
 
 /-- Unknown partial colors remain unknown; actual edges and histories are retained. -/
 def state (st : SamplerState) : SamplerState where

@@ -144,7 +144,7 @@ theorem wiredLimit_ae_reaches_origin (ν : ProbabilityMeasure EdgeField)
       (Set.to_countable _).measurableSet
     have heq := congrArg (fun μ : Measure (E → Bool) => μ (originConnectionPattern x E)) hmap
     have hre : Measurable (E.restrict : EdgeField → E → Bool) :=
-      measurable_pi_lambda _ (fun e => measurable_pi_apply e.val)
+      Measurable.of_eval (fun e => measurable_pi_apply e.val)
     rw [Measure.map_apply hre hm, Measure.map_apply (measurable_originSamplerEdgeObservation _ _) hm] at heq
     change wilsonRows (originSamplerEdgeObservation ((List.range m).map q) E ⁻¹'
       originConnectionPattern x E) ≤ _

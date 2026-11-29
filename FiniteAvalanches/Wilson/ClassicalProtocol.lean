@@ -55,7 +55,7 @@ theorem measurable_classicalExplore (s : State (V := V) (E := E) (I := I)) (orde
         | some t => exact ih t
       simp only [classicalExplore, if_neg hx]
       exact hb.comp (((measurable_query G ι s x).comp (measurable_pi_apply 0)).prodMk
-          (measurable_pi_lambda _ (fun i => measurable_pi_apply (i + 1))))
+          (Measurable.of_eval (fun i => measurable_pi_apply (i + 1))))
 
 variable (μ : Measure (Letter G)) [IsProbabilityMeasure μ]
 
@@ -66,7 +66,7 @@ theorem query_tail_joint_law (s : State (V := V) (E := E) (I := I)) (x : V) :
     (rowsBefore_indep_tail G μ 1).comp
       (measurable_pi_apply (⟨0, Nat.zero_lt_succ 0⟩ : Fin 1)) measurable_id
   have hq := hi.comp (measurable_query G ι s x) measurable_id
-  have ht : Measurable (rowsAfter G 1) := measurable_pi_lambda _ (fun i => measurable_pi_apply (1 + i))
+  have ht : Measurable (rowsAfter G 1) := Measurable.of_eval (fun i => measurable_pi_apply (1 + i))
   have hh := hq.map_prod_eq_prod_map_map
     ((measurable_query G ι s x).comp (measurable_pi_apply 0)).aemeasurable ht.aemeasurable
   simp only [Function.comp_apply] at hh
@@ -125,7 +125,7 @@ theorem explorationLaw_eq_classical (s : State (V := V) (E := E) (I := I)) (orde
         funext i
         exact congrArg ω (Nat.add_comm i 1)
       rw [explorationLaw, he, ← Measure.map_map (measurable_explore G ι s xs)
-        (measurable_pi_lambda _ (fun i => measurable_pi_apply (1 + i))), rowsAfter_law]
+        (Measurable.of_eval (fun i => measurable_pi_apply (1 + i))), rowsAfter_law]
       simpa only [explorationLaw, classicalExplore, if_pos hx] using ih s
     · let b := fun p : Option (State (V := V) (E := E) (I := I)) × (ℕ → Driver G) =>
           p.1.bind (fun t => explore G ι t xs p.2)
@@ -143,7 +143,7 @@ theorem explorationLaw_eq_classical (s : State (V := V) (E := E) (I := I)) (orde
         | some t => exact measurable_classicalExplore G ι t xs
       have hq : Measurable (fun ω : ℕ → Driver G => (query G ι s x (ω 0), rowsAfter G 1 ω)) :=
         ((measurable_query G ι s x).comp (measurable_pi_apply 0)).prodMk
-          (measurable_pi_lambda _ (fun i => measurable_pi_apply (1 + i)))
+          (Measurable.of_eval (fun i => measurable_pi_apply (1 + i)))
       have he : explore G ι s (x :: xs) = b ∘ (fun ω => (query G ι s x (ω 0), rowsAfter G 1 ω)) := by
         funext ω
         simp only [explore, b, Function.comp_apply]
@@ -177,7 +177,7 @@ theorem explorationLaw_eq_of_incident_marginals
       | some t => exact measurable_explore G ι t xs
     have hq : Measurable (fun ω : ℕ → Driver G => (query G ι s x (ω 0), rowsAfter G 1 ω)) :=
       ((measurable_query G ι s x).comp (measurable_pi_apply 0)).prodMk
-        (measurable_pi_lambda _ (fun i => measurable_pi_apply (1 + i)))
+        (Measurable.of_eval (fun i => measurable_pi_apply (1 + i)))
     have he : explore G ι s (x :: xs) = b ∘ (fun ω => (query G ι s x (ω 0), rowsAfter G 1 ω)) := by
       funext ω
       simp only [explore, b, Function.comp_apply]

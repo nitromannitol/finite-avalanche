@@ -33,7 +33,7 @@ theorem measurable_seed_tree (o : Site 2) :
 def rayLaw (o : Site 2) : Measure SimpleRay := endedUST.map (seed o)
 
 instance rayLaw_probability (o : Site 2) : IsProbabilityMeasure (rayLaw o) :=
-  Measure.isProbabilityMeasure_map (measurable_seed o).aemeasurable
+  inferInstance
 
 /-- A genuine ray admits both existing root colors, without any finite-root claim.
 The color split is bookkeeping; every seed vertex is a separate absorbing root. -/

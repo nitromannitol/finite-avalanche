@@ -24,7 +24,7 @@ def roots (R : RootPair) (z : Site 2) : RootPair where
 def colors (z : Site 2) (σ : ColorField) : ColorField := fun x => σ (x - z)
 
 theorem measurable_colors (z : Site 2) : Measurable (colors z) :=
-  measurable_pi_lambda _ (fun x => measurable_pi_apply (x - z))
+  Measurable.of_eval (fun x => measurable_pi_apply (x - z))
 
 theorem position_add (x z : Site 2) (w : WalkDriver) (n : ℕ) :
     position (x + z) w n = position x w n + z := by

@@ -119,7 +119,7 @@ theorem measurable_readingLetter (head : V → FiniteWired.Direction → V)
 theorem measurable_readingDriver (head : V → FiniteWired.Direction → V)
     (x : V) (k : Cursor V) :
     Measurable (fun σ : V × ℕ → FiniteWired.Direction => readingLetter head x k σ) :=
-  measurable_pi_lambda _ (fun n => measurable_readingLetter V head x k n)
+  Measurable.of_eval (fun n => measurable_readingLetter V head x k n)
 
 
 /-- The ordinary independent direction driver has the same finite-prefix mass. -/
@@ -161,7 +161,7 @@ theorem directionStackLaw_map_readingDriver (head : V → FiniteWired.Direction 
     (directionStackLaw V).map (fun σ => readingLetter head x k σ) = walkLaw := by
   have hm := measurable_readingDriver V head x k
   haveI : IsProbabilityMeasure ((directionStackLaw V).map (fun σ => readingLetter head x k σ)) :=
-    (directionStackLaw V).isProbabilityMeasure_map hm.aemeasurable
+    inferInstance
   apply measure_eq_of_prefix_patterns
   intro n w
   have hprefix : MeasurableSet {ξ : WalkDriver | ∀ i < n, ξ i = w i} := by

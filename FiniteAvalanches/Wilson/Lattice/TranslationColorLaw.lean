@@ -86,7 +86,7 @@ theorem measure_eq_of_patterns (μ ν : Measure ColorField) [IsFiniteMeasure μ]
     apply Measure.ext_of_singleton
     intro p
     have hf : Measurable (F.restrict : ColorField → F → Bool) :=
-      measurable_pi_lambda _ (fun x => measurable_pi_apply x.val)
+      Measurable.of_eval (fun x => measurable_pi_apply x.val)
     obtain ⟨q, hq⟩ := (Subtype.val_injective : Function.Injective
       (Subtype.val : F → Site 2)).surjective_comp_right p
     have he : {σ : ColorField | F.restrict σ = p} = {σ | ∀ x ∈ F, σ x = q x} := by
@@ -109,7 +109,7 @@ theorem measure_eq_of_patterns (μ ν : Measure ColorField) [IsFiniteMeasure μ]
   intro S hS
   obtain ⟨F, A, hA, rfl⟩ := (mem_measurableCylinders S).mp hS
   have hf : Measurable (F.restrict : ColorField → F → Bool) :=
-    measurable_pi_lambda _ (fun x => measurable_pi_apply x.val)
+    Measurable.of_eval (fun x => measurable_pi_apply x.val)
   simpa only [Measure.map_apply hf hA, cylinder] using congrArg (fun m => m A) (hm F)
 
                                                                                 

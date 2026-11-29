@@ -175,7 +175,7 @@ theorem tendsto_pathTail (o : Site 2) (L : List (Site 2)) (E : Finset LatticeEdg
 
 theorem measurable_rayPrefix_seed (o : Site 2) (k : ℕ) :
     Measurable (fun T : EndedTree => rayPrefix k (seed o T)) :=
-  measurable_pi_lambda _ fun i => measurable_rayVertex o i
+  Measurable.of_eval fun i => measurable_rayVertex o i
 
 /-- Ray-prefix and finite edge pattern probabilities of the uniform spanning tree are those
 of Wilson's algorithm rooted at the ray from `o`. -/

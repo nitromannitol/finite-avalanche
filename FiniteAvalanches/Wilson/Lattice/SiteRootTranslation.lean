@@ -68,7 +68,7 @@ theorem continuous_shiftField (z : Site 2) : Continuous (shiftField z) :=
   continuous_pi fun _ => continuous_apply _
 
 theorem measurable_shiftField (z : Site 2) : Measurable (shiftField z) :=
-  measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  Measurable.of_eval fun _ => measurable_pi_apply _
 
 /-- The translate of a set of sites. -/
 def shiftSet (z : Site 2) (Γ : Set (Site 2)) : Set (Site 2) := {x | x - z ∈ Γ}

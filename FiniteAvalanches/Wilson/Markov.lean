@@ -20,7 +20,7 @@ def letterKernel : Kernel V V where
   measurable' := measurable_of_countable _
 
 instance letterKernel_markov : IsMarkovKernel (letterKernel G μ) where
-  isProbabilityMeasure _ := Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable
+  isProbabilityMeasure _ := inferInstance
 
 abbrev pastSpace (n : ℕ) : MeasurableSpace (Driver G) :=
   ⨆ k ∈ {k : ℕ | k < n}, (inferInstance : MeasurableSpace (Letter G)).comap (fun ω => ω k)

@@ -125,7 +125,7 @@ theorem squareLatticeUST_edgeEvent_eq_rootSampler (z : Site 2) (q : ℕ → Site
   have h0 := wiredLimit_map_restrict squareLatticeUST squareLatticeUST_tendsto q' n E' hE'
   let pr : E' → Bool := fun e => p' e.val
   have hm : Measurable (E'.restrict : EdgeField → E' → Bool) :=
-    measurable_pi_lambda _ (fun x => measurable_pi_apply x.val)
+    Measurable.of_eval (fun x => measurable_pi_apply x.val)
   have h1 : ((squareLatticeUST : Measure EdgeField).map E'.restrict) {pr} =
       (wilsonRows.map (originSamplerEdgeObservation L' E')) {pr} := by rw [h0]
   rw [Measure.map_apply hm (measurableSet_singleton pr),

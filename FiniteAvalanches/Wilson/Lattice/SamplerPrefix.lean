@@ -239,7 +239,7 @@ theorem wilsonRows_head_tail (A : Set WalkDriver) (C : Set (ℕ → WalkDriver))
       intro i
       rw [MeasurableSpace.comap_comp]
       exact le_iSup₂_of_le (i + 1) (Nat.le_add_left 1 i) le_rfl
-  have ht : Measurable tail := measurable_pi_lambda _ (fun i => measurable_pi_apply (i + 1))
+  have ht : Measurable tail := Measurable.of_eval (fun i => measurable_pi_apply (i + 1))
   have hlaw : wilsonRows.map tail = wilsonRows :=
     Measure.map_infinitePi_infinitePi_of_inj (P := fun _ : ℕ => walkLaw)
       (fun _ _ h => Nat.succ_injective h)

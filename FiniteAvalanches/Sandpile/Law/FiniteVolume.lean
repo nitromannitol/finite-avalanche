@@ -53,7 +53,7 @@ def finiteFieldLawOn (Λ : Finset Site2) : Measure StableField :=
 
 instance finiteFieldLawOn_probability (Λ : Finset Site2) :
     IsProbabilityMeasure (finiteFieldLawOn Λ) :=
-  Measure.isProbabilityMeasure_map measurable_subtype_coe.aemeasurable
+  inferInstance
 
 def finiteFieldProbabilityOn (Λ : Finset Site2) : ProbabilityMeasure StableField :=
   ⟨finiteFieldLawOn Λ, inferInstance⟩

@@ -51,7 +51,7 @@ theorem measurable_attachAt (s : State (V := V) (E := E) (I := I)) (x : V) (n : 
     Measurable (fun ω : Driver G => attachAt G ι s x ω n) := by
   have hm : Measurable (fun ω : Driver G => attachAt G ι s x (extendPrefix G n (fun i => ω i)) n) :=
     (measurable_of_countable (fun f : Fin n → Letter G => attachAt G ι s x (extendPrefix G n f) n)).comp
-      (measurable_pi_lambda _ (fun i => measurable_pi_apply i.val))
+      (Measurable.of_eval (fun i => measurable_pi_apply i.val))
   have he : (fun ω : Driver G => attachAt G ι s x ω n) =
       (fun ω => attachAt G ι s x (extendPrefix G n (fun i => ω i)) n) := by
     funext ω
@@ -110,7 +110,7 @@ theorem measurable_explore (s : State (V := V) (E := E) (I := I)) (order : List 
       | none => exact measurable_const
       | some t => exact ih t
     exact hb.comp (((measurable_query G ι s x).comp (measurable_pi_apply 0)).prodMk
-      (measurable_pi_lambda _ (fun i => measurable_pi_apply (i + 1))))
+      (Measurable.of_eval (fun i => measurable_pi_apply (i + 1))))
 
 /-- This is the actual algorithm's push-forward, with nontermination retained as `none`. -/
 def explorationLaw (μ : Measure (Letter G)) (s : State (V := V) (E := E) (I := I)) (order : List V) :
@@ -119,7 +119,7 @@ def explorationLaw (μ : Measure (Letter G)) (s : State (V := V) (E := E) (I := 
 instance explorationLaw_probability (μ : Measure (Letter G)) [IsProbabilityMeasure μ]
     (s : State (V := V) (E := E) (I := I)) (order : List V) : IsProbabilityMeasure (explorationLaw G ι μ s order) := by
   letI : IsProbabilityMeasure (driversLaw G μ) := by unfold driversLaw; infer_instance
-  exact Measure.isProbabilityMeasure_map (measurable_explore G ι s order).aemeasurable
+  exact inferInstance
 
 end
 end FiniteAvalanches.Wilson.CopiedNetwork

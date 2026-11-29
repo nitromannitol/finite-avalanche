@@ -52,7 +52,7 @@ theorem directionStackLaw_lattice_walk (x : Site 2) (k : Cursor (Site 2)) :
       (fun w n => position x w n) ∘ (fun σ => readingLetter latticeDirectionHead x k σ) := by
     funext σ n
     exact lattice_instructionTrace_position x k σ n
-  rw [he, ← Measure.map_map (measurable_pi_lambda _ (fun n => measurable_position x n))
+  rw [he, ← Measure.map_map (Measurable.of_eval (fun n => measurable_position x n))
     (measurable_readingDriver (Site 2) latticeDirectionHead x k),
     directionStackLaw_map_readingDriver]
 

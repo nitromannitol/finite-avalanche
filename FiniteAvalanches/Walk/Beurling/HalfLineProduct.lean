@@ -169,7 +169,7 @@ theorem measurePreserving_revNeg (j : ℕ) :
       (Function.LeftInverse.injective (revIdx_revIdx j)) fun _ => rfl
   have h2 : MeasurePreserving (fun (ω : ℕ → Dir 2) (i : ℕ) => negDir (ω i))
       (pathLaw 2) (pathLaw 2) := by
-    refine ⟨measurable_pi_lambda _ fun i =>
+    refine ⟨Measurable.of_eval fun i =>
       (measurable_of_countable negDir).comp (measurable_pi_apply i), ?_⟩
     rw [pathLaw, Measure.infinitePi_map_pi _ (fun _ => measurable_of_countable negDir)]
     simp only [map_negDir]

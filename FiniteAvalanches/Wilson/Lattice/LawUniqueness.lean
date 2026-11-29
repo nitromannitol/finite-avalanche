@@ -21,7 +21,7 @@ private theorem measure_eq_of_bool_patterns {ι : Type*} (μ ν : Measure (ι �
     apply Measure.ext_of_singleton
     intro p
     have hf : Measurable (F.restrict : (ι → Bool) → F → Bool) :=
-      measurable_pi_lambda _ (fun x => measurable_pi_apply x.val)
+      Measurable.of_eval (fun x => measurable_pi_apply x.val)
     rw [Measure.map_apply hf (measurableSet_singleton p),
       Measure.map_apply hf (measurableSet_singleton p)]
     exact h F p
@@ -32,7 +32,7 @@ private theorem measure_eq_of_bool_patterns {ι : Type*} (μ ν : Measure (ι �
   intro S hS
   obtain ⟨F, A, hA, rfl⟩ := (mem_measurableCylinders S).mp hS
   have hf : Measurable (F.restrict : (ι → Bool) → F → Bool) :=
-    measurable_pi_lambda _ (fun x => measurable_pi_apply x.val)
+    Measurable.of_eval (fun x => measurable_pi_apply x.val)
   simpa only [Measure.map_apply hf hA, MeasureTheory.cylinder] using congrArg (fun m => m A) (hm F)
 
 /-- Probability measures on edge and color fields are determined by their joint patterns. -/
@@ -46,7 +46,7 @@ theorem probabilityMeasure_eq_of_jointEvent (μ ν : ProbabilityMeasure ForestFi
   intro F p
   let q : LatticeEdge ⊕ Site 2 → Bool := fun i => if hi : i ∈ F then p ⟨i, hi⟩ else false
   have hm : MeasurableSet {η : (LatticeEdge ⊕ Site 2) → Bool | F.restrict η = p} := by
-    exact (measurable_pi_lambda _ (fun x => measurable_pi_apply x.val)) (measurableSet_singleton p)
+    exact (Measurable.of_eval (fun x => measurable_pi_apply x.val)) (measurableSet_singleton p)
   rw [Measure.map_apply e.measurable hm, Measure.map_apply e.measurable hm]
   have he : e ⁻¹' {η | F.restrict η = p} =
       jointEvent F.toLeft F.toRight (fun x => q (Sum.inl x)) (fun x => q (Sum.inr x)) := by

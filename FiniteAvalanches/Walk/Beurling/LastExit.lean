@@ -88,7 +88,7 @@ private theorem measurableSet_lastPath (r : ℝ) (B : Set (Site 2)) (w : Site 2)
 
 private theorem measurable_walkPath (x : Site 2) :
     Measurable fun ω : ℕ → Dir 2 => walkPos x ω :=
-  measurable_pi_lambda _ fun t => measurable_walkPos x t
+  Measurable.of_eval fun t => measurable_walkPos x t
 
 /-- An event of the path of the walk has the same probability under `pathLaw` and under the
 law `siteWalkLaw` of the path. -/

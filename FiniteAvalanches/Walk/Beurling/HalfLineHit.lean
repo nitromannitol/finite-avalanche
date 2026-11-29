@@ -132,7 +132,7 @@ private theorem map_of_involutive {f : Dir 2 → Dir 2} (hf : ∀ a, f (f a) = a
 private theorem measurePreserving_pointwise (f : ℕ → Dir 2 → Dir 2)
     (hf : ∀ i, (stepLaw 2).map (f i) = stepLaw 2) :
     MeasurePreserving (fun (ω : ℕ → Dir 2) (i : ℕ) => f i (ω i)) (pathLaw 2) (pathLaw 2) := by
-  refine ⟨measurable_pi_lambda _ fun i =>
+  refine ⟨Measurable.of_eval fun i =>
     (measurable_of_countable (f i)).comp (measurable_pi_apply i), ?_⟩
   rw [pathLaw, Measure.infinitePi_map_pi _ (fun i => measurable_of_countable (f i))]
   simp only [hf]

@@ -201,7 +201,7 @@ private theorem measurable_past_member (x y : Site 2) :
 /-- The actual common-ancestor past's complement field is measurable. -/
 theorem measurable_sourcePastComplement (S : Finset (Site 2)) (hS : S.Nonempty) :
     Measurable (fun T : EndedTree => sourcePastComplement T.val T.property.1 T.property.2 S hS) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro y
   have hc := measurable_earliestCommonAncestor S hS
   have hp : Measurable (fun T : EndedTree =>

@@ -11,7 +11,7 @@ noncomputable section
 def translate (z : Site2) (η : StableField) : StableField := fun x => η (x + z)
 
 theorem measurable_translate (z : Site2) : Measurable (translate z) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro x
   exact measurable_pi_apply (x + z)
 

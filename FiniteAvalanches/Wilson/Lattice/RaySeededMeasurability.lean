@@ -148,7 +148,7 @@ theorem measurable_rayVertex' (i : ℕ) : Measurable (fun γ : SimpleRay => γ.v
   (measurable_pi_apply i).comp (comap_measurable (fun γ : SimpleRay => γ.vertex))
 
 theorem measurable_rayIndicator : Measurable rayIndicator := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro v
   apply measurable_to_bool
   have he : (fun γ : SimpleRay => rayIndicator γ v) ⁻¹' {true} =

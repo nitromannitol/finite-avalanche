@@ -69,7 +69,7 @@ theorem dualField_baseEdge (ω : EdgeField) (p : Site 2 × Fin 2) :
   rfl
 
 theorem measurable_dualField : Measurable dualField :=
-  measurable_pi_lambda _ fun _ => (measurable_of_finite Bool.not).comp (measurable_pi_apply _)
+  Measurable.of_eval fun _ => (measurable_of_finite Bool.not).comp (measurable_pi_apply _)
 
 /-- Sanity: the dual of the dual is the original field translated by `(1,1)`. -/
 theorem dualField_dualField (ω : EdgeField) (p : Site 2 × Fin 2) :

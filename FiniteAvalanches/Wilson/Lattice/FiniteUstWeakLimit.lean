@@ -23,7 +23,7 @@ theorem probabilityMeasure_edgeField_eq_of_cylinder (μ ν : ProbabilityMeasure 
     apply Measure.ext_of_singleton
     intro p
     have hf : Measurable (E.restrict : EdgeField → E → Bool) :=
-      measurable_pi_lambda _ (fun e => measurable_pi_apply e.val)
+      Measurable.of_eval (fun e => measurable_pi_apply e.val)
     rw [Measure.map_apply hf (measurableSet_singleton p),
       Measure.map_apply hf (measurableSet_singleton p)]
     exact h E p
@@ -34,7 +34,7 @@ theorem probabilityMeasure_edgeField_eq_of_cylinder (μ ν : ProbabilityMeasure 
   intro S hS
   obtain ⟨E, A, hA, rfl⟩ := (mem_measurableCylinders S).mp hS
   have hf : Measurable (E.restrict : EdgeField → E → Bool) :=
-    measurable_pi_lambda _ (fun e => measurable_pi_apply e.val)
+    Measurable.of_eval (fun e => measurable_pi_apply e.val)
   simpa only [Measure.map_apply hf hA, MeasureTheory.cylinder] using congrArg (fun m => m A) (hm E)
 
 /-- Every weak cluster point has the limiting finite-cylinder probabilities. -/

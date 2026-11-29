@@ -187,7 +187,7 @@ theorem measurableSet_walkErase_eq (x : Site 2) (T : ℕ) (l : List (Site 2)) :
     MeasurableSet {w : WalkDriver | walkErase x w T = l} := by
   let ps : WalkDriver → Fin (T + 1) → Site 2 := fun w n => position x w n
   have hps : Measurable ps :=
-    measurable_pi_lambda _ fun n => (continuous_position x n).measurable
+    Measurable.of_eval fun n => (continuous_position x n).measurable
   let g : (Fin (T + 1) → Site 2) → List (Site 2) := fun a =>
     ((List.finRange (T + 1)).map a).foldl eraseStep []
   have he : {w : WalkDriver | walkErase x w T = l} = ps ⁻¹' {a | g a = l} := by

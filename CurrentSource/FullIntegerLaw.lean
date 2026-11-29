@@ -81,7 +81,7 @@ def boxLaw (N : ℕ) : Measure Field :=
   (RawInteger.integerRecurrentLaw N).map (boxEmbedding N)
 
 instance boxLaw_probability (N : ℕ) : IsProbabilityMeasure (boxLaw N) :=
-  (RawInteger.integerRecurrentLaw N).isProbabilityMeasure_map (measurable_of_finite _).aemeasurable
+  inferInstance
 
 def boxProbability (N : ℕ) : ProbabilityMeasure Field := ⟨boxLaw N, inferInstance⟩
 
@@ -176,7 +176,7 @@ theorem sourceLaw_translationInvariant (z : Site2) :
   change ((infiniteVolumeLaw : Measure Sandpile.StableField).map nnEmbedding).map (translate z) =
     (infiniteVolumeLaw : Measure Sandpile.StableField).map nnEmbedding
   have ht : Measurable (_root_.translate z : Sandpile.StableField → Sandpile.StableField) :=
-    measurable_pi_lambda _ fun x => measurable_pi_apply (x - z)
+    Measurable.of_eval fun x => measurable_pi_apply (x - z)
   rw [Measure.map_map (continuous_translate z).measurable measurable_nnEmbedding]
   have hcomp : (translate z ∘ nnEmbedding) = (nnEmbedding ∘ _root_.translate z) := rfl
   rw [hcomp, ← Measure.map_map measurable_nnEmbedding ht,

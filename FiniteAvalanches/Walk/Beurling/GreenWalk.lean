@@ -106,7 +106,7 @@ private theorem pathLaw_stay_eq (B : Set (Site 2)) (w z : Site 2) (t : ℕ) :
     pathLaw 2 {ω | (∀ s ≤ t, walkPos w ω s ∈ B) ∧ walkPos w ω t = z}
       = ENNReal.ofReal (Graph.killedHeat (lattice 2) B t w z) := by
   have hmeas : Measurable fun ω : ℕ → Dir 2 => walkPos w ω :=
-    measurable_pi_lambda _ fun t => measurable_walkPos w t
+    Measurable.of_eval fun t => measurable_walkPos w t
   have hmap : (pathLaw 2).map (fun ω => walkPos w ω) = siteWalkLaw 2 w :=
     pathLaw_map_sitePath 2 w
   have hpre : {ω | (∀ s ≤ t, walkPos w ω s ∈ B) ∧ walkPos w ω t = z}
@@ -126,7 +126,7 @@ theorem ofReal_killedGreenReal_eq (B : Finset (Site 2)) (w z : Site 2) :
     fun t => Network.killedHeat_nonneg _ t w z
   have hsum := Network.summable_killedHeat (Graph.Zd.latticeConnected 2) B hq w z
   have hW : Measurable fun ω : ℕ → Dir 2 => walkPos w ω :=
-    measurable_pi_lambda _ fun t => measurable_walkPos w t
+    Measurable.of_eval fun t => measurable_walkPos w t
   have hmeas : ∀ t, MeasurableSet
       {ω : ℕ → Dir 2 | (∀ s ≤ t, walkPos w ω s ∈ B) ∧ walkPos w ω t = z} := fun t =>
     (measurableSet_stayAt (B : Set (Site 2)) z t).preimage hW

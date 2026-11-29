@@ -77,7 +77,7 @@ def finiteLaw (N : ℕ) : Measure EdgeField :=
   Measure.map (@wiredField N) (WiredTrees.law N)
 
 instance finiteLaw_probability (N : ℕ) : IsProbabilityMeasure (finiteLaw N) :=
-  (WiredTrees.law N).isProbabilityMeasure_map (wiredField_measurable N).aemeasurable
+  inferInstance
 
 theorem finiteLaw_mass_one (N : ℕ) : finiteLaw N Set.univ = 1 := measure_univ
 

@@ -22,7 +22,7 @@ theorem measurableSet_pop_run (R : Set V) (head : (v : V) → A v → V)
     (hm : ∀ v i, Measurable (X v i)) :
     MeasurableSet {ω | Relation.ReflTransGen (pop_step R head (fun v i => X v i ω)) k l} := by
   let f : Ω → ((p : prefixIndices l) → A p.val.1) := fun ω p => X p.val.1 p.val.2 ω
-  have hf : Measurable f := measurable_pi_lambda _ (fun p => hm p.val.1 p.val.2)
+  have hf : Measurable f := Measurable.of_eval (fun p => hm p.val.1 p.val.2)
   have hs : MeasurableSet (prefixRunEvent R head k l) :=
     (Set.toFinite (prefixRunEvent R head k l)).measurableSet
   have he : f ⁻¹' prefixRunEvent R head k l =

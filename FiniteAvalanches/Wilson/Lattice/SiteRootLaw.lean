@@ -62,7 +62,7 @@ def forestLaw (Γ : Set (Site 2)) (N : ℕ) : Measure EdgeField :=
     (FiniteAvalanches.uniformMeasure (Forest Γ N))
 
 instance forestLaw_probability (Γ : Set (Site 2)) (N : ℕ) : IsProbabilityMeasure (forestLaw Γ N) :=
-  Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable
+  inferInstance
 
 theorem forestLaw_apply (Γ : Set (Site 2)) (N : ℕ) (A : Set EdgeField) (hA : MeasurableSet A) :
     forestLaw Γ N A =

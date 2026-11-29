@@ -43,7 +43,7 @@ theorem measurable_prefixExplore (s : State (V := V) (E := E) (I := I)) (order :
       | none => exact measurable_const
       | some t => exact ih t
     exact hb.comp (((measurable_query G ι s x).comp (measurable_pi_apply (⟨0, Nat.zero_lt_succ _⟩ : Fin (x :: xs).length))).prodMk
-      (measurable_pi_lambda _ (fun i : Fin xs.length => measurable_pi_apply (⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩ : Fin (x :: xs).length))))
+      (Measurable.of_eval (fun i : Fin xs.length => measurable_pi_apply (⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩ : Fin (x :: xs).length))))
 
 variable (μ : Measure (Letter G)) [IsProbabilityMeasure μ]
 
@@ -92,7 +92,7 @@ theorem explore_tail_joint_law (s : State (V := V) (E := E) (I := I)) (order : L
     (driversLaw G μ).map (fun ω => (explore G ι s order ω, rowsAfter G order.length ω)) =
       ((driversLaw G μ).map (explore G ι s order)).prod (driversLaw G μ) := by
   have hm : Measurable (rowsAfter G order.length) :=
-    measurable_pi_lambda _ (fun i => measurable_pi_apply (order.length + i))
+    Measurable.of_eval (fun i => measurable_pi_apply (order.length + i))
   rw [(explore_indep_tail G ι μ s order).map_prod_eq_prod_map_map
     (measurable_explore G ι s order).aemeasurable hm.aemeasurable, rowsAfter_law]
 

@@ -217,7 +217,7 @@ def finiteFieldLaw (N : ℕ) : Measure (Site 2 → Fin 4) :=
   Measure.map (zeroExtend N) (law N)
 
 instance finiteFieldLawProbability (N : ℕ) : IsProbabilityMeasure (finiteFieldLaw N) :=
-  Measure.isProbabilityMeasure_map (zeroExtend_measurable N).aemeasurable
+  inferInstance
 
 
 

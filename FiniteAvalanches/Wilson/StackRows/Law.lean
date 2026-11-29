@@ -107,7 +107,7 @@ theorem stackRun_law (L : List V) : ∀ (s : State (V := V) (E := E) (I := I)) (
       have hDm : ∀ L, MeasurableSet (D L) := fun L =>
         measurable_classicalExplore G ι (wordAttach G ι s x L) xs trivial
       have hshift : Measurable (fun ω : ℕ → Driver G => fun i => ω (i + 1)) :=
-        measurable_pi_lambda _ (fun i => measurable_pi_apply (i + 1))
+        Measurable.of_eval (fun i => measurable_pi_apply (i + 1))
       have hS : {σ : CopyStacks G | stackRun G ι σ s k (x :: xs) ∈ B} =
           (⋃ L, A L ∩ C L) ∪ ((⋃ L, A L)ᶜ ∩ {_σ | none ∈ B}) := by
         ext σ

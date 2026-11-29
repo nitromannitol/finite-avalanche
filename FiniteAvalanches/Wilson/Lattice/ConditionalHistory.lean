@@ -74,7 +74,7 @@ theorem measurable_historyAtom_consumed (R : RootPair) (L : List (Site 2))
     have hp : @Measurable Rows (Fin L.length → WalkDriver) (consumedRows L.length)
         inferInstance (fun ξ i => ξ i.val) := by
       letI : MeasurableSpace Rows := consumedRows L.length
-      apply measurable_pi_lambda
+      apply Measurable.of_eval
       intro i
       apply Measurable.of_comap_le
       exact le_iSup_of_le i.val (le_iSup_of_le i.isLt le_rfl)
@@ -195,7 +195,7 @@ theorem freshRows_indep_fullHistory (R : RootPair) (L : List (Site 2)) :
 theorem measurable_tail_fresh (n : ℕ) :
     @Measurable Rows Rows (freshRows n) inferInstance (fun ξ i => ξ (i + n)) := by
   letI : MeasurableSpace Rows := freshRows n
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   apply Measurable.of_comap_le
   exact le_iSup_of_le (i + n) (le_iSup_of_le (Nat.le_add_left n i) le_rfl)

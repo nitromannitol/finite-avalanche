@@ -30,7 +30,7 @@ theorem finiteForestProbability_tendsto (R : RootPair) :
 def wilsonColorLaw (R : RootPair) : Measure ColorField :=
   (wilsonLaw R : Measure ForestField).map Prod.snd
 instance wilsonColorLaw_probability (R : RootPair) : IsProbabilityMeasure (wilsonColorLaw R) :=
-  (wilsonLaw R : Measure ForestField).isProbabilityMeasure_map measurable_snd.aemeasurable
+  inferInstance
 
 /-- Genuine downstream finite-pattern law; unknown colors never satisfy a pattern. -/
 theorem wilsonColorLaw_apply_sampler (R : RootPair) (L : List (Site 2)) (D : Finset (Site 2))

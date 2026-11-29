@@ -63,7 +63,7 @@ theorem Perfect.exists_diffuse_probability_in_open
     infer_instance
   have hfmeas : Measurable f := hfc.measurable
   haveI : IsProbabilityMeasure (cantorCoinMeasure.map f) :=
-    Measure.isProbabilityMeasure_map hfmeas.aemeasurable
+    inferInstance
   refine ⟨cantorCoinMeasure.map f, inferInstance, ?_, ?_⟩
   · intro x
     rw [Measure.map_apply hfmeas (measurableSet_singleton x)]

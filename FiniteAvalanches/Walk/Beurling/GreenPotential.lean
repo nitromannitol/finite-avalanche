@@ -197,7 +197,7 @@ private theorem exitVal_walkPos {y : Site 2} (hy : y ∈ nbhd B) (ω : ℕ → D
 private theorem integral_siteWalkLaw (y : Site 2) {Φ : (ℕ → Site 2) → ℝ} (hΦ : Measurable Φ) :
     ∫ X, Φ X ∂siteWalkLaw 2 y = ∫ ω, Φ (walkPos y ω) ∂pathLaw 2 := by
   have hm : Measurable fun ξ : ℕ → Dir 2 => fun n => y + ∑ j ∈ Finset.range n, dirVec (ξ j) :=
-    measurable_pi_lambda _ fun n => measurable_walkPos y n
+    Measurable.of_eval fun n => measurable_walkPos y n
   rw [← pathLaw_map_sitePath 2 y, integral_map hm.aemeasurable hΦ.aestronglyMeasurable]
   rfl
 

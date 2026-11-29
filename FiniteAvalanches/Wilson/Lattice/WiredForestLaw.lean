@@ -115,7 +115,7 @@ def finiteForestLaw (R : RootPair) (N : ℕ) : Measure ForestField :=
 
 instance finiteForestLaw_probability (R : RootPair) (N : ℕ) :
     IsProbabilityMeasure (finiteForestLaw R N) :=
-  (finiteUniformLaw R N).isProbabilityMeasure_map (finiteForestField_measurable R N).aemeasurable
+  inferInstance
 
 def finiteForestProbability (R : RootPair) (N : ℕ) : ProbabilityMeasure ForestField :=
   ⟨finiteForestLaw R N, inferInstance⟩

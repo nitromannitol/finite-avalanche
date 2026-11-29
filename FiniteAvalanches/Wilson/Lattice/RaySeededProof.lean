@@ -69,7 +69,7 @@ theorem measurableSet_edgePresent (order : ℕ → Site 2) (e : LatticeEdge) :
     (MeasurableSet.iUnion fun n => measurableSet_rayRun ((List.range n).map order) (fun s => e.val ∈ s))
 
 theorem measurable_completion (order : ℕ → Site 2) : Measurable (completion order) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro e
   apply measurable_to_bool
   have he : (fun q : SimpleRay × Rows => completion order q e) ⁻¹' {true} =
@@ -197,7 +197,7 @@ def cylinders : Set (Set (SimpleRay × EdgeField)) :=
   {S | ∃ k R E pE, S = cyl k R E pE}
 
 theorem measurable_rayPrefix (k : ℕ) : Measurable (rayPrefix k) :=
-  measurable_pi_lambda _ fun i => measurable_rayVertex' i
+  Measurable.of_eval fun i => measurable_rayVertex' i
 
 theorem measurableSet_cyl (k : ℕ) (R : Set (Fin (k + 1) → Site 2)) (E : Finset LatticeEdge)
     (pE : LatticeEdge → Bool) : MeasurableSet (cyl k R E pE) :=
@@ -274,7 +274,7 @@ theorem square_lattice_ray_seeded_wilson_proof :
   let μ : Measure (SimpleRay × Rows) := (rayLaw o).prod wilsonRows
   let g : SimpleRay × Rows → (SimpleRay × Rows) × EdgeField := fun p => (p, completion order p)
   have hg : Measurable g := measurable_id.prodMk (measurable_completion order)
-  haveI : IsProbabilityMeasure (μ.map g) := Measure.isProbabilityMeasure_map hg.aemeasurable
+  haveI : IsProbabilityMeasure (μ.map g) := inferInstance
   refine ⟨⟨μ.map g, inferInstance⟩, ?_, ?_, ?_⟩
   · change (μ.map g).map Prod.fst = μ
     rw [Measure.map_map measurable_fst hg]
@@ -305,10 +305,9 @@ theorem square_lattice_ray_seeded_wilson_proof :
     rw [Measure.map_map (measurable_fst.fst.prodMk measurable_snd) hg]
     have hseed := measurable_seed_tree o
     haveI : IsProbabilityMeasure (endedUST.map (fun T => (seed o T, T.val))) :=
-      Measure.isProbabilityMeasure_map hseed.aemeasurable
+      inferInstance
     haveI : IsProbabilityMeasure (μ.map ((fun p : (SimpleRay × Rows) × EdgeField => (p.1.1, p.2)) ∘ g)) :=
-      Measure.isProbabilityMeasure_map
-        ((measurable_fst.fst.prodMk measurable_snd).comp hg).aemeasurable
+      inferInstance
     apply ext_of_generate_finite cylinders generateFrom_cylinders isPiSystem_cylinders
     · rintro S ⟨k, R, E, pE, rfl⟩
       obtain ⟨m, hm⟩ := exists_cover order hsurj E

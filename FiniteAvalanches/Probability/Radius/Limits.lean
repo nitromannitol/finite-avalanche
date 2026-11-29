@@ -21,7 +21,7 @@ theorem measure_finite_coordinate_event (μ : Measure StableField) (F : Finset S
     (hE : ∀ η η' : StableField, (∀ x ∈ F, η' x = η x) → (η' ∈ E ↔ η ∈ E)) :
     μ E = ∑ p ∈ (F.restrict '' E).toFinite.toFinset, μ {η | F.restrict η = p} := by
   have hf : Measurable (F.restrict : StableField → F → Fin 4) :=
-    measurable_pi_lambda _ (fun x => measurable_pi_apply x.val)
+    Measurable.of_eval (fun x => measurable_pi_apply x.val)
   have hs := sum_measure_preimage_singleton (μ := μ) (F.restrict '' E).toFinite.toFinset
     (fun p _ => (measurableSet_singleton p).preimage hf)
   have hp (p : F → Fin 4) : (F.restrict : StableField → F → Fin 4) ⁻¹' {p} =

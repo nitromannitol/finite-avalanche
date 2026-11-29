@@ -16,7 +16,7 @@ theorem measure_eq_of_finite_patterns (μ ν : Measure StableField) [IsFiniteMea
   have hm (F : Finset Site2) : Measure.map F.restrict μ = Measure.map F.restrict ν := by
     apply Measure.ext_of_singleton
     intro p
-    have hf : Measurable (F.restrict : StableField → F → Fin 4) := measurable_pi_lambda _ (fun x => measurable_pi_apply x.val)
+    have hf : Measurable (F.restrict : StableField → F → Fin 4) := Measurable.of_eval (fun x => measurable_pi_apply x.val)
     rw [Measure.map_apply hf (measurableSet_singleton p),
       Measure.map_apply hf (measurableSet_singleton p)]
     exact h F p
@@ -26,7 +26,7 @@ theorem measure_eq_of_finite_patterns (μ ν : Measure StableField) [IsFiniteMea
     (Set.iUnion_const _) (fun _ => univ_mem_measurableCylinders _) (fun _ => measure_ne_top μ _)
   intro S hS
   obtain ⟨F, A, hA, rfl⟩ := (mem_measurableCylinders S).mp hS
-  have hf : Measurable (F.restrict : StableField → F → Fin 4) := measurable_pi_lambda _ (fun x => measurable_pi_apply x.val)
+  have hf : Measurable (F.restrict : StableField → F → Fin 4) := Measurable.of_eval (fun x => measurable_pi_apply x.val)
   simpa only [Measure.map_apply hf hA, cylinder] using congrArg (fun m => m A) (hm F)
 
 /-- The manuscript's full-field form of a finite pattern determines the same measure. -/

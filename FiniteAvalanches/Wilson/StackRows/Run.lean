@@ -361,7 +361,7 @@ theorem driversLaw_head_tail (μ : Measure (Letter G)) [IsProbabilityMeasure μ]
     (rowsBefore_indep_tail G μ 1).comp
       (measurable_pi_apply (⟨0, Nat.zero_lt_succ 0⟩ : Fin 1)) measurable_id
   have ht : Measurable (rowsAfter G 1) :=
-    measurable_pi_lambda _ (fun i => measurable_pi_apply (1 + i))
+    Measurable.of_eval (fun i => measurable_pi_apply (1 + i))
   have hshift : {ω : ℕ → Driver G | (fun i => ω (i + 1)) ∈ C} = rowsAfter G 1 ⁻¹' C := by
     ext ω
     change (fun i => ω (i + 1)) ∈ C ↔ (fun i => ω (1 + i)) ∈ C

@@ -36,7 +36,7 @@ def wiredDualFaceLaw (B : ℕ) : Measure EdgeField :=
   Measure.map (@wiredDualFaceField B) (wiredDualFaceGraph B).treeLaw
 
 instance wiredDualFaceLaw_probability (B : ℕ) : IsProbabilityMeasure (wiredDualFaceLaw B) :=
-  ((wiredDualFaceGraph B).treeLaw).isProbabilityMeasure_map (measurable_of_finite _).aemeasurable
+  inferInstance
 
 /-- The dual face tree law as a probability measure. -/
 def wiredDualFaceProbability (B : ℕ) : ProbabilityMeasure EdgeField :=

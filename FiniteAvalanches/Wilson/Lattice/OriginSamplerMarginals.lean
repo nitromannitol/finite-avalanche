@@ -54,7 +54,7 @@ theorem wiredLimit_map_restrict (ν : ProbabilityMeasure EdgeField)
   apply Measure.ext_of_singleton
   intro p
   have hm : Measurable (E.restrict : EdgeField → E → Bool) :=
-    measurable_pi_lambda _ (fun x => measurable_pi_apply x.val)
+    Measurable.of_eval (fun x => measurable_pi_apply x.val)
   rw [Measure.map_apply hm (measurableSet_singleton p),
     Measure.map_apply (measurable_originSamplerEdgeObservation L E) (measurableSet_singleton p)]
   let pe : LatticeEdge → Bool := fun e => if he : e ∈ E then p ⟨e, he⟩ else false
