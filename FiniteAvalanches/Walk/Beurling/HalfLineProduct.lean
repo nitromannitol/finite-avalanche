@@ -1,6 +1,6 @@
 import FiniteAvalanches.Walk.Beurling.Defs
 import FiniteAvalanches.Walk.IidBlocks
-import LatticeProb.Prob.ZeroOne
+import LatticeProb.Prob.ErgodicTheorems.ZeroOne
 
 /-!
 # The product formula for the strip exit of the Beurling estimate

@@ -1,4 +1,4 @@
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 /-!
 Finite wired square boxes, with individual exit edge copies and forbidden-subset

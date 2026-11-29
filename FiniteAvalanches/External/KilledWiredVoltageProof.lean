@@ -1,7 +1,7 @@
 import FiniteAvalanches.Wilson.Lattice.SimpleWalk
 import FiniteAvalanches.Needle.Conductance
 import FiniteAvalanches.Sandpile.Components.Incident
-import LatticeProb.Walk.HitBeforeFirstStep
+import LatticeProb.Walk.GreenAndPotential.HitBeforeFirstStep
 
 namespace FiniteAvalanches.Wilson.Lattice
 open LatticeProb FiniteAvalanches.Sandpile.FiniteWired MeasureTheory

@@ -1,4 +1,4 @@
-import LatticeProb.Walk.RecurrenceHitting
+import LatticeProb.Walk.SimpleRandomWalkKernels.RecurrenceHitting
 import FiniteAvalanches.Wilson.Lattice.BeurlingGeometry
 
                                                                               

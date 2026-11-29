@@ -1,4 +1,4 @@
-import LatticeProb.Topology.PolygonalArc
+import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalArc
 
 /-!
 # Simple loops from two arcs

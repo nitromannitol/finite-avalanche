@@ -7,7 +7,7 @@ in it `LatticeProb.lattice`, `LatticeProb.unit` and `LatticeProb.Site` are short
 `unit` and `Site`.
 -/
 import Mathlib
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 /-!
 Translation invariance of the nearest-neighbour adjacency of `ℤ^d`: adding one

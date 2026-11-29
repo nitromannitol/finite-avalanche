@@ -1,7 +1,7 @@
 import FiniteAvalanches.Walk.Beurling.Defs
-import LatticeProb.Walk.RecurrenceHitting
+import LatticeProb.Walk.SimpleRandomWalkKernels.RecurrenceHitting
 import LatticeProb.Walk.Harnack.Basics
-import LatticeProb.Walk.Markov
+import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
 
 /-!
 # The killed Green function of a finite set through the potential kernel

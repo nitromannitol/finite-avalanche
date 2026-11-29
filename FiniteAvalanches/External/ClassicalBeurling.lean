@@ -1,5 +1,5 @@
 import FiniteAvalanches.Wilson.Lattice.SimpleWalk
-import LatticeProb.Walk.Ball
+import LatticeProb.Walk.GreenAndPotential.Ball
 import LatticeProb.Walk.Infinite
 import FiniteAvalanches.Walk.Beurling.Position
 

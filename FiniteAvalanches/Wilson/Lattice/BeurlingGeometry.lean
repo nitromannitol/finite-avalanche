@@ -1,5 +1,5 @@
 import FiniteAvalanches.Wilson.Lattice.HittingTimes
-import LatticeProb.Walk.Ball
+import LatticeProb.Walk.GreenAndPotential.Ball
 import LatticeProb.Walk.Infinite
 
 set_option autoImplicit false

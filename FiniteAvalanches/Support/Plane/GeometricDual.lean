@@ -1,7 +1,7 @@
 import FiniteAvalanches.Support.Plane.IntervalNormalization
 import FiniteAvalanches.Support.Plane.PuncturedTransport
 import FiniteAvalanches.Support.Plane.LocalFaceIncidence
-import LatticeProb.Topology.DiskArcPair
+import LatticeProb.Topology.PolygonalChainsAndDisks.DiskArcPair
 import FiniteAvalanches.Support.Plane.TopoSep
 import Mathlib.Topology.LocallyConstant.Basic
 

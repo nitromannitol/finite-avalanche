@@ -1,10 +1,10 @@
 import LatticeProb.Walk.Harnack.Basics
-import LatticeProb.Walk.Lazy
-import LatticeProb.Walk.Ball
+import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
+import LatticeProb.Walk.GreenAndPotential.Ball
 import LatticeProb.Network.MaximumPrinciple
 import LatticeProb.Network.KilledGreen
 import FiniteAvalanches.Walk.EuclidNormCoord
-import LatticeProb.Walk.PotentialKernel
+import LatticeProb.Walk.GreenAndPotential.PotentialKernel
 import LatticeProb.Walk.Infinite
 
 /-!

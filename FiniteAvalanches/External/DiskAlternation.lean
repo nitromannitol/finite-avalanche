@@ -1,4 +1,4 @@
-import LatticeProb.Topology.DiskAlternation
+import LatticeProb.Topology.PolygonalChainsAndDisks.DiskAlternation
 import FiniteAvalanches.Electrical.Geometry.DiskDrawing
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 

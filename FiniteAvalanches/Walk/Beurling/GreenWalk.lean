@@ -1,5 +1,5 @@
 import FiniteAvalanches.Walk.Beurling.Defs
-import LatticeProb.Walk.RecurrenceHitting
+import LatticeProb.Walk.SimpleRandomWalkKernels.RecurrenceHitting
 import LatticeProb.Graph.ExitDecomp
 
 /-!

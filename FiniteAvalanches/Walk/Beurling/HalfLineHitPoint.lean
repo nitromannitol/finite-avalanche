@@ -1,6 +1,6 @@
 import FiniteAvalanches.Walk.Beurling.ReturnAxis
-import LatticeProb.Walk.ExteriorDirichlet
-import LatticeProb.Walk.PotentialKernelFourier
+import LatticeProb.Walk.SimpleRandomWalkKernels.ExteriorDirichlet
+import LatticeProb.Walk.GreenAndPotential.PotentialKernelFourier
 
 /-!
 # Entering the real axis at a prescribed point

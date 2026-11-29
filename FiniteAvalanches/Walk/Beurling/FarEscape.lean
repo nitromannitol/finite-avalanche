@@ -1,6 +1,6 @@
 import FiniteAvalanches.Walk.Beurling.HitDense
 import FiniteAvalanches.Walk.Beurling.StripExit
-import LatticeProb.Walk.ExteriorDirichlet
+import LatticeProb.Walk.SimpleRandomWalkKernels.ExteriorDirichlet
 
 /-!
 # Escape of the walk to a far circle

@@ -14,7 +14,7 @@ package finiteAvalanches where
 
 require «lattice-probability» from git
   "https://github.com/nitromannitol/Lattice-Probability" @
-  "68722ce2d464119e90b373829d2761624b1f6a75"
+  "4813e841be22ce80bb1ad2d24ba606a63eb98b8a"
 
 @[default_target]
 lean_lib FiniteAvalanches where

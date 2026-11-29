@@ -5,7 +5,7 @@ Changes: only the lemma `abs_coord_le_euclidNorm` is copied, the rest of the mod
 the imports are reduced to `LatticeProb.Walk.Ball`; namespace `LatticeProb` renamed to
 `FiniteAvalanches.Walk`, with `open LatticeProb` added; the module docstring is replaced.
 -/
-import LatticeProb.Walk.Ball
+import LatticeProb.Walk.GreenAndPotential.Ball
 
 /-!
 # Coordinates and the Euclidean norm of a planar site

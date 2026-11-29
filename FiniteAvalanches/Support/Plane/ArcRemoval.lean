@@ -1,5 +1,5 @@
 import FiniteAvalanches.Support.Plane.PlanarCore
-import LatticeProb.Topology.PolygonalArc
+import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalArc
 
 /-!
 # Removing an arc from an open plane region
