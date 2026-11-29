@@ -42,7 +42,7 @@ theorem sum_copyBoundary {V E : Type*} [Fintype V] [Fintype E]
     (a b : E → V) (j : E → ℝ) : (∑ x, copyBoundary a b j x) = 0 := by
   unfold copyBoundary
   rw [Finset.sum_comm]
-  simp only [Finset.sum_sub_distrib,Finset.sum_ite_eq,Finset.mem_univ,if_true,
+  simp only [Finset.sum_sub_distrib,Finset.sum_ite_eq,Finset.mem_univ,ite_true,
     sub_self,Finset.sum_const_zero]
 
 /-- Omitting the root loses no zero-divergence equation, since total divergence is zero. -/
@@ -61,7 +61,7 @@ theorem anchoredBoundary_eq_zero_iff {V E : Type*} [Fintype V] [Fintype E]
         · simp [hy]
         · simp [hy,hz y hy]
       rw [Finset.sum_congr rfl (fun y _ => ht y)] at hs
-      simp only [Finset.sum_ite_eq',Finset.mem_univ,if_true] at hs
+      simp only [Finset.sum_ite_eq',Finset.mem_univ,ite_true] at hs
       exact hs
     · exact hz x hx
   · intro h

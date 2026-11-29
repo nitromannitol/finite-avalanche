@@ -36,15 +36,15 @@ theorem killedGreenReal_mono {A B : Finset (Site 2)} (h : A ⊆ B) (w z : Site 2
     | zero =>
       intro x
       by_cases hx : x ∈ A
-      · rw [Network.killedHeat_zero, Network.killedHeat_zero, if_pos (Finset.mem_coe.2 hx),
-          if_pos (Finset.mem_coe.2 (h hx))]
+      · rw [Network.killedHeat_zero, Network.killedHeat_zero, ite_eq_left (Finset.mem_coe.2 hx),
+          ite_eq_left (Finset.mem_coe.2 (h hx))]
       · rw [Network.killedHeat_of_source_not_mem fun hx' => hx (Finset.mem_coe.1 hx')]
         exact Network.killedHeat_nonneg _ _ x z
     | succ k ih =>
       intro x
       by_cases hx : x ∈ A
-      · rw [Network.killedHeat_succ, Network.killedHeat_succ, if_pos (Finset.mem_coe.2 hx),
-          if_pos (Finset.mem_coe.2 (h hx))]
+      · rw [Network.killedHeat_succ, Network.killedHeat_succ, ite_eq_left (Finset.mem_coe.2 hx),
+          ite_eq_left (Finset.mem_coe.2 (h hx))]
         gcongr with y _
         exact ih y
       · rw [Network.killedHeat_of_source_not_mem fun hx' => hx (Finset.mem_coe.1 hx')]

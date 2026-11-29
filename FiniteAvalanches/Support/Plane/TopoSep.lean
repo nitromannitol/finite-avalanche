@@ -31,7 +31,7 @@ theorem isPreconnected_setOf_lt_norm (R : ℝ) : IsPreconnected {z : ℂ | R < �
     · intro hz
       exact ⟨(‖z‖, Complex.arg z), ⟨hz, trivial⟩, Complex.norm_mul_exp_arg_mul_I z⟩
     · rintro ⟨⟨r, θ⟩, ⟨hr, -⟩, rfl⟩
-      simp only [mem_setOf_eq, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one,
+      simp only [mem_ofPred_eq, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one,
         Complex.norm_real, Real.norm_eq_abs]
       exact lt_of_lt_of_le hr (le_abs_self r)
   rw [h]

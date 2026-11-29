@@ -37,8 +37,8 @@ def assemble (B A : Finset (InducedVertex U))
     ⟨(a ⟨x, hx⟩).val, by
       have hi := (a ⟨x, hx⟩).isLt
       by_cases hb : x ∈ B
-      · simpa only [if_pos hb] using hi
-      · simp only [if_neg hb] at hi
+      · simpa only [ite_eq_left hb] using hi
+      · simp only [ite_eq_right hb] at hi
         exact lt_of_lt_of_le hi (degree_into_le_degree G (A.image Subtype.val) x.val)⟩
   else
     ⟨(d ⟨x, hx⟩).val + activeDegree G U A x, by
@@ -63,8 +63,8 @@ def splitField (B A : Finset (InducedVertex U)) (hBA : B ⊆ A)
   have hc := (held_field_iff G U h.val B A hBA).mp h.property
   let a : InnerField G U B A := fun x => ⟨(h.val x.val).val, by
     by_cases hb : x.val ∈ B
-    · simpa only [if_pos hb] using (h.val x.val).isLt
-    · simpa only [if_neg hb] using hc.1 x.val x.property hb⟩
+    · simpa only [ite_eq_left hb] using (h.val x.val).isLt
+    · simpa only [ite_eq_right hb] using hc.1 x.val x.property hb⟩
   let d : OuterField G U A := fun x => ⟨(h.val x.val).val - activeDegree G U A x.val, by
     have hl := hc.2.2.1 x.val x.property
     have hh := (h.val x.val).isLt
@@ -80,7 +80,7 @@ theorem assemble_mem (B A : Finset (InducedVertex U)) (hBA : B ⊆ A)
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro x hx hb
     rw [assemble_inside G U B A a.val d.val x hx]
-    simpa only [if_neg hb] using (a.val ⟨x, hx⟩).isLt
+    simpa only [ite_eq_right hb] using (a.val ⟨x, hx⟩).isLt
   · intro H hHA hf
     apply a.property H hHA
     refine ⟨hf.1, ?_⟩

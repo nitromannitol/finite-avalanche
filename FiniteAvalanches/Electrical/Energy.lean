@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.SplitIfs
 
@@ -54,7 +54,7 @@ theorem incidence_sum (a b : E → V) (h w : V → ℝ) :
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun e _ => ?_
   simp only [mul_add, Finset.sum_add_distrib, mul_ite, mul_zero]
-  simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   ring
 
 theorem ground_identity (a b : E → V) (h g : V → ℝ) :
@@ -82,16 +82,16 @@ theorem energy_eq_two_terminal_flux (a b : E → V) (h : V → ℝ)
       (if x = a1 then laplacian a b h a1 else 0) := by
     by_cases hx0 : x = a0
     · subst x
-      simp only [hh0, one_mul, ite_true, if_neg ha, add_zero]
+      simp only [hh0, one_mul, ite_true, ite_eq_right ha, add_zero]
     by_cases hx1 : x = a1
     · subst x
-      simp only [hh1, one_mul, if_neg hx0, ite_true, zero_add]
+      simp only [hh1, one_mul, ite_eq_right hx0, ite_true, zero_add]
     by_cases hxb : x = beta
     · subst x
-      simp only [hhb, zero_mul, if_neg hx0, if_neg hx1, add_zero]
-    · simp only [hharm x hx0 hx1 hxb, mul_zero, if_neg hx0, if_neg hx1, add_zero]
+      simp only [hhb, zero_mul, ite_eq_right hx0, ite_eq_right hx1, add_zero]
+    · simp only [hharm x hx0 hx1 hxb, mul_zero, ite_eq_right hx0, ite_eq_right hx1, add_zero]
   rw [Finset.sum_congr rfl (fun x _ => hpoint x), Finset.sum_add_distrib]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 omit [Fintype V] in
 theorem energy_add_const (a b : E → V) (f : V → ℝ) (c : ℝ) :
@@ -128,7 +128,7 @@ theorem ordered_incidence_energy (a b : E → V) (f : V → ℝ) :
   calc
     _ = ∑ e, 2 * (f (a e) - f (b e)) ^ 2 := by
       refine Finset.sum_congr rfl fun e _ => ?_
-      simp only [Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      simp only [Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
       ring
     _ = 2 * energy a b f := by rw [energy, Finset.mul_sum]
 
@@ -148,18 +148,18 @@ theorem ground_trial_energy (a b : E → V) (h f : V → ℝ)
       (if x = a1 then laplacian a b h a1 / 4 else 0) := by
     by_cases hx0 : x = a0
     · subst x
-      simp only [hh0, hf0, ite_true, if_neg ha]
+      simp only [hh0, hf0, ite_true, ite_eq_right ha]
       ring
     by_cases hx1 : x = a1
     · subst x
-      simp only [hh1, hf1, if_neg hx0, ite_true]
+      simp only [hh1, hf1, ite_eq_right hx0, ite_true]
       ring
     by_cases hxb : x = beta
     · subst x
-      simp only [hhb, zero_mul, if_neg hx0, if_neg hx1, add_zero]
-    · simp only [hharm x hx0 hx1 hxb, mul_zero, if_neg hx0, if_neg hx1, add_zero]
+      simp only [hhb, zero_mul, ite_eq_right hx0, ite_eq_right hx1, add_zero]
+    · simp only [hharm x hx0 hx1 hxb, mul_zero, ite_eq_right hx0, ite_eq_right hx1, add_zero]
   rw [Finset.sum_congr rfl (fun x _ => hpoint x), Finset.sum_add_distrib]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   ring
 
 /-- Background-energy form of the trial identity, without any response coefficients. -/

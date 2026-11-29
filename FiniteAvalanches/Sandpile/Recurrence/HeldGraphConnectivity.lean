@@ -29,11 +29,11 @@ theorem held_projection_step (s : V) (A : Finset V) (hs : s ∉ A) {x y : V}
     rcases he with ⟨hl, hr⟩ | ⟨hr, hl⟩
     · have hx : x ∉ A := fun hx => hne.1 (hl.symm ▸ hx)
       have hy : y ∉ A := fun hy => hne.2 (hr.symm ▸ hy)
-      simp only [projectVertex, dif_neg hx, dif_neg hy]
+      simp only [projectVertex, dite_eq_right hx, dite_eq_right hy]
       exact Relation.ReflTransGen.refl
     · have hx : x ∉ A := fun hx => hne.2 (hr.symm ▸ hx)
       have hy : y ∉ A := fun hy => hne.1 (hl.symm ▸ hy)
-      simp only [projectVertex, dif_neg hx, dif_neg hy]
+      simp only [projectVertex, dite_eq_right hx, dite_eq_right hy]
       exact Relation.ReflTransGen.refl
 
 theorem held_projection_reach (s : V) (A : Finset V) (hs : s ∉ A) {x y : V}

@@ -86,7 +86,7 @@ theorem measure_terminal_top_eq (μ : Measure Ω) (R : Set V)
       Relation.ReflTransGen (pop_step R head (fun v i => X v i ω)) k l ∧
       ∀ v, X v (l v) ω = a v} = ⋃ l, E l := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, E]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, E]
   rw [he, measure_iUnion hd hmeas, ← ENNReal.tsum_mul_right]
   apply tsum_congr
   intro l

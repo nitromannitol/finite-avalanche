@@ -3,7 +3,7 @@ module
 public import Mathlib.Logic.Relation
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.BigOperators.Field
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Tactic
 
@@ -147,29 +147,29 @@ theorem reaches_retract {C : Set V} {s t : Finset E} {e f : E}
   rcases Finset.mem_insert.mp (Finset.mem_erase.mp ha).2 with rfl | ha
   · rcases hxy with hxy | hxy
     · rw [← hxy.1, ← hxy.2]
-      simp only [Function.onFun, retract, if_pos hl, if_neg hr]
+      simp only [Function.onFun, retract, ite_eq_left hl, ite_eq_right hr]
       exact .refl
     · rw [← hxy.1, ← hxy.2]
-      simp only [Function.onFun, retract, if_pos hl, if_neg hr]
+      simp only [Function.onFun, retract, ite_eq_left hl, ite_eq_right hr]
       exact .refl
   · rcases Finset.mem_union.mp ha with ha | ha
     · have hc := hs a ha
       rcases hxy with hxy | hxy
       · rw [← hxy.1, ← hxy.2]
-        simp only [Function.onFun, retract, if_pos hc.1, if_pos hc.2]
+        simp only [Function.onFun, retract, ite_eq_left hc.1, ite_eq_left hc.2]
         exact Relation.ReflTransGen.single
           ⟨a, Finset.mem_erase.mpr ⟨haf, ha⟩, Or.inl ⟨rfl, rfl⟩⟩
       · rw [← hxy.1, ← hxy.2]
-        simp only [Function.onFun, retract, if_pos hc.1, if_pos hc.2]
+        simp only [Function.onFun, retract, ite_eq_left hc.1, ite_eq_left hc.2]
         exact Relation.ReflTransGen.single
           ⟨a, Finset.mem_erase.mpr ⟨haf, ha⟩, Or.inr ⟨rfl, rfl⟩⟩
     · have hc := ht a ha
       rcases hxy with hxy | hxy
       · rw [← hxy.1, ← hxy.2]
-        simp only [Function.onFun, retract, if_neg hc.1, if_neg hc.2]
+        simp only [Function.onFun, retract, ite_eq_right hc.1, ite_eq_right hc.2]
         exact .refl
       · rw [← hxy.1, ← hxy.2]
-        simp only [Function.onFun, retract, if_neg hc.1, if_neg hc.2]
+        simp only [Function.onFun, retract, ite_eq_right hc.1, ite_eq_right hc.2]
         exact .refl
 
 /-- Joining two component trees with a crossing copy gives an ordinary spanning tree. -/
@@ -543,7 +543,7 @@ theorem reciprocal_fixedCutTree (C K : Set V) (t : G.ComponentTree C) (hK : K �
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, G.card_fixedCutTree C K t hK,
     Nat.cast_mul]
   by_cases h : (G.admissibleEdges C K).Nonempty
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hc : ((G.admissibleEdges C K).card : ℝ) ≠ 0 := by
       exact_mod_cast Finset.card_ne_zero.mpr h
     field_simp

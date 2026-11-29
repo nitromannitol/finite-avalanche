@@ -17,7 +17,7 @@ theorem uniform_measure_map_equiv {α β : Type*} [Fintype α] [Fintype β]
     uniformMeasure_apply, uniformMeasure_apply, Nat.card_congr e]
   have he : e ⁻¹' ({b} : Set β) = {e.symm b} := by
     ext a
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Equiv.apply_eq_iff_eq_symm_apply]
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Equiv.eq_symm_apply]
   rw [he, Nat.card_unique (α := ({e.symm b} : Set α)),
     Nat.card_unique (α := ({b} : Set β))]
 

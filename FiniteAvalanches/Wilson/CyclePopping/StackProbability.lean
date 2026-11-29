@@ -115,7 +115,7 @@ theorem measure_top_eq_prod (l : Cursor V) (X : (v : V) → ℕ → Ω → A v)
   have h := hind.measure_inter_preimage_eq_mul Finset.univ
     (sets := fun v => {a v}) (fun v _ => measurableSet_singleton (a v))
   simpa only [Finset.mem_univ, Set.iInter_true, Set.preimage, Set.mem_singleton_iff,
-    Set.setOf_forall] using h
+    Set.ofPred_forall] using h
 
 end
 end FiniteAvalanches.Wilson.CyclePopping

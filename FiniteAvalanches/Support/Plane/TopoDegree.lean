@@ -222,16 +222,16 @@ theorem hasLogOn_of_arc {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Icc 0 1)) (hi
     refine hg.comp_continuous (continuous_subtype_val.comp φ.continuous) (fun t => (φ t).2)⟩
   obtain ⟨L, hL⟩ := exists_lift_exp G (fun t => hg0 _ (φ t).2)
   refine ⟨fun z => if hz : z ∈ A then L (φ.symm ⟨z, hz⟩) else 0, ?_, fun z hz => ?_⟩
-  · rw [continuousOn_iff_continuous_restrict]
-    have heq : A.restrict (fun z => if hz : z ∈ A then L (φ.symm ⟨z, hz⟩) else 0) =
+  · rw [continuousOn_iff_continuous_domRestrict]
+    have heq : A.domRestrict (fun z => if hz : z ∈ A then L (φ.symm ⟨z, hz⟩) else 0) =
         fun z => L (φ.symm z) := by
       funext z
       change (if hz : z.val ∈ A then L (φ.symm ⟨z.val, hz⟩) else 0) = _
-      rw [dif_pos z.property]
+      rw [dite_eq_left z.property]
     rw [heq]
     exact L.continuous.comp φ.symm.continuous
   · dsimp only
-    rw [dif_pos hz, hL]
+    rw [dite_eq_left hz, hL]
     simp [G]
 
 end QuantumZipper.CA.Topo

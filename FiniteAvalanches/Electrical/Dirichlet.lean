@@ -94,13 +94,13 @@ theorem dirichletMap_injective (a b : E → V) (B : Finset V)
   have hf : zeroExtend B u - zeroExtend B w = 0 := by
     apply eq_zero_of_harmonic a b B hB
     · intro x hx
-      simp only [Pi.sub_apply, zeroExtend, dif_pos hx, sub_self]
+      simp only [Pi.sub_apply, zeroExtend, dite_eq_left hx, sub_self]
     · intro x hx
       rw [laplacian_sub]
       exact sub_eq_zero.mpr (congrFun huw ⟨x, hx⟩)
   funext x
   have hx := congrFun hf x.val
-  simpa only [Pi.sub_apply, zeroExtend, dif_neg x.property, Pi.zero_apply,
+  simpa only [Pi.sub_apply, zeroExtend, dite_eq_right x.property, Pi.zero_apply,
     sub_eq_zero] using hx
 
 /-- Existence and uniqueness are proved before any harmonic extension is selected. -/
@@ -113,7 +113,7 @@ theorem existsUnique_harmonic_extension (a b : E → V) (B : Finset V)
     (dirichletMap_injective a b B hB) (fun x => -laplacian a b v x)
   refine ⟨v + zeroExtend B u, ⟨?_, ?_⟩, ?_⟩
   · intro x hx
-    simp only [Pi.add_apply, v, if_pos hx, zeroExtend, dif_pos hx, add_zero]
+    simp only [Pi.add_apply, v, ite_eq_left hx, zeroExtend, dite_eq_left hx, add_zero]
   · intro x hx
     rw [laplacian_add]
     have hux := congrFun hu ⟨x, hx⟩
@@ -123,8 +123,8 @@ theorem existsUnique_harmonic_extension (a b : E → V) (B : Finset V)
     have hz : f - (v + zeroExtend B u) = 0 := by
       apply eq_zero_of_harmonic a b B hB
       · intro x hx
-        simp only [Pi.sub_apply, hf.1 x hx, Pi.add_apply, v, if_pos hx,
-          zeroExtend, dif_pos hx, add_zero, sub_self]
+        simp only [Pi.sub_apply, hf.1 x hx, Pi.add_apply, v, ite_eq_left hx,
+          zeroExtend, dite_eq_left hx, add_zero, sub_self]
       · intro x hx
         rw [laplacian_sub, hf.2 x hx, laplacian_add]
         have hux := congrFun hu ⟨x, hx⟩

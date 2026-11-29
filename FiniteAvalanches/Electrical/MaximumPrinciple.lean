@@ -21,9 +21,9 @@ theorem eq_of_laplacian_eq_zero_of_max (a b : E → V) (f : V → ℝ) (x : V)
   obtain ⟨_, e, he⟩ := hxy
   have hez := hz e (Finset.mem_univ e)
   rcases he with ⟨ha, hb⟩ | ⟨hb, ha⟩
-  · rw [if_pos ha] at hez
+  · rw [ite_eq_left ha] at hez
     split_ifs at hez <;> rw [hb] at hez <;> linarith only [hez, hm (a e), hm y]
-  · rw [if_pos hb] at hez
+  · rw [ite_eq_left hb] at hez
     split_ifs at hez <;> rw [ha] at hez <;> linarith only [hez, hm (b e), hm y]
 
 theorem le_of_harmonic (a b : E → V) (B : Finset V)

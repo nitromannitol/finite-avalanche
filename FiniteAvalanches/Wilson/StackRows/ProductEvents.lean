@@ -45,7 +45,7 @@ theorem measurableSet_iSup_of_depends (S : Set ι) (ω₀ : (i : ι) → X i)
     simp only [Set.mem_preimage]
     apply hA
     intro i hi
-    simp only [e, hi, if_true]
+    simp only [e, hi, ite_true]
   rw [← hpre]
   exact hle _ ⟨A, hAm, rfl⟩
 
@@ -80,8 +80,8 @@ theorem measure_firstStep {Ω κ : Type*} [MeasurableSpace Ω] [Countable κ] (P
   have hU : MeasurableSet (⋃ i, A i) := MeasurableSet.iUnion hA
   have hb : MeasurableSet {_ω : Ω | b} := by
     by_cases h : b
-    · simp only [h, Set.setOf_true, MeasurableSet.univ]
-    · simp only [h, Set.setOf_false, MeasurableSet.empty]
+    · simp only [h, Set.ofPred_true, MeasurableSet.univ]
+    · simp only [h, Set.ofPred_false, MeasurableSet.empty]
   have hAC : MeasurableSet (⋃ i, A i ∩ C i) := MeasurableSet.iUnion (fun i => (hA i).inter (hC i))
   refine ⟨hS ▸ hAC.union (hU.compl.inter hb), ?_⟩
   have hdis : Disjoint (⋃ i, A i ∩ C i) ((⋃ i, A i)ᶜ ∩ {_ω | b}) := by
@@ -95,8 +95,8 @@ theorem measure_firstStep {Ω κ : Type*} [MeasurableSpace Ω] [Countable κ] (P
   rw [hS, measure_union hdis (hU.compl.inter hb), measure_iUnion hdAC (fun i => (hA i).inter (hC i))]
   congr 1
   by_cases h : b
-  · simp only [h, Set.setOf_true, Set.inter_univ, if_true]
+  · simp only [h, Set.ofPred_true, Set.inter_univ, ite_true]
     rw [prob_compl_eq_one_sub hU, measure_iUnion hd hA]
-  · simp only [h, Set.setOf_false, Set.inter_empty, measure_empty, if_false]
+  · simp only [h, Set.ofPred_false, Set.inter_empty, measure_empty, ite_false]
 
 end FiniteAvalanches.Wilson.CopiedNetwork

@@ -19,29 +19,29 @@ theorem geometric_forcing_bound_finite (b : ℕ) (hb : 6 ≤ b) (q D : ℝ)
   refine ⟨C, hC, ?_⟩
   intro u n hn h1 hrec
   let v : ℕ → ℝ := fun i => if i ≤ n then u i else q ^ (i - n) * u n
-  have hv1 : v 1 ≤ 1 := by simpa only [v, if_pos hn] using h1
+  have hv1 : v 1 ≤ 1 := by simpa only [v, ite_eq_left hn] using h1
   have hvrec : ∀ i : ℕ, 2 ≤ i → v i ≤ q * v (i - 1) + D / (b : ℝ) ^ i := by
     intro i hi
     by_cases hin : i ≤ n
-    · simpa only [v, if_pos hin, if_pos (by omega : i - 1 ≤ n)] using hrec i hi hin
+    · simpa only [v, ite_eq_left hin, ite_eq_left (by omega : i - 1 ≤ n)] using hrec i hi hin
     · have hvstep : v i = q * v (i - 1) := by
         by_cases hprev : i - 1 ≤ n
         · have hip : i = n + 1 := by omega
           subst i
           have hvi : v (n + 1) = q * u n := by
             dsimp only [v]
-            rw [if_neg (by omega : ¬n + 1 ≤ n), show n + 1 - n = 1 by omega, pow_one]
+            rw [ite_eq_right (by omega : ¬n + 1 ≤ n), show n + 1 - n = 1 by omega, pow_one]
           have hvprev : v (n + 1 - 1) = u n := by
             rw [show n + 1 - 1 = n by omega]
-            exact if_pos (le_refl n)
+            exact ite_eq_left (le_refl n)
           rw [hvi, hvprev]
-        · simp only [v, if_neg hin, if_neg hprev]
+        · simp only [v, ite_eq_right hin, ite_eq_right hprev]
           rw [show i - n = (i - 1 - n) + 1 by omega, pow_succ]
           ring
       rw [hvstep]
       exact le_add_of_nonneg_right (div_nonneg hD (pow_nonneg (Nat.cast_nonneg _) _))
   have hv := hbound v hv1 hvrec n hn
-  simpa only [v, if_pos (le_refl n)] using hv
+  simpa only [v, ite_eq_left (le_refl n)] using hv
 
 end
 end FiniteAvalanches.Probability.CurrentRecurrence

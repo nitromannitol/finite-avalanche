@@ -71,7 +71,7 @@ omit [Fintype V] in
 theorem project_vertex_eq_some_iff (A : Finset V) (v : V) (a : InducedVertex A) :
     projectVertex A v = some a ↔ v = a.val := by
   by_cases hv : v ∈ A
-  · simp only [projectVertex, dif_pos hv, Option.some.injEq, Subtype.ext_iff]
+  · simp only [projectVertex, dite_eq_left hv, Option.some.injEq, Subtype.ext_iff]
   · have hn : v ≠ a.val := fun he => hv (he ▸ a.property)
     simp [projectVertex, hv, hn]
 
@@ -81,14 +81,14 @@ def heldGraph (s : V) (A B : Finset V) (_hs : s ∉ A) (_hBA : B ⊆ A) :
   right e := projectVertex A (G.right e.val)
   loopless e h := by
     rcases e.property with ⟨hl, hr⟩ | ⟨hl, _, hr⟩ | ⟨hr, _, hl⟩
-    · simp only [projectVertex, dif_pos hl, dif_pos hr] at h
+    · simp only [projectVertex, dite_eq_left hl, dite_eq_left hr] at h
       exact G.loopless e.val (congrArg Subtype.val (Option.some.inj h))
-    · simp only [projectVertex, dif_pos hl, dif_neg hr, Option.some_ne_none] at h
+    · simp only [projectVertex, dite_eq_left hl, dite_eq_right hr, Option.some_ne_none] at h
     · simp [projectVertex, hl, hr] at h
 
 omit [Fintype V] in
 theorem held_graph_sink (s : V) (A : Finset V) (hs : s ∉ A) :
-    projectVertex A s = none := by simp only [projectVertex, dif_neg hs]
+    projectVertex A s = none := by simp only [projectVertex, dite_eq_right hs]
 
 theorem retained_incident_iff (A B : Finset V) (_hBA : B ⊆ A)
     (v : InducedVertex A) (e : E) :
@@ -97,7 +97,7 @@ theorem retained_incident_iff (A B : Finset V) (_hBA : B ⊆ A)
       else (G.left e = v.val ∧ G.right e ∈ A) ∨
         (G.right e = v.val ∧ G.left e ∈ A) := by
   by_cases hvB : v.val ∈ B
-  · simp only [if_pos hvB]
+  · simp only [ite_eq_left hvB]
     constructor
     · exact And.right
     · intro h
@@ -108,7 +108,7 @@ theorem retained_incident_iff (A B : Finset V) (_hBA : B ⊆ A)
       · by_cases hlA : G.left e ∈ A
         · exact ⟨Or.inl ⟨hlA, hr ▸ v.property⟩, Or.inr hr⟩
         · exact ⟨Or.inr (Or.inr ⟨hr ▸ v.property, hr ▸ hvB, hlA⟩), Or.inr hr⟩
-  · simp only [if_neg hvB]
+  · simp only [ite_eq_right hvB]
     constructor
     · rintro ⟨hret, hl | hr⟩
       · rcases hret with ⟨_, hrA⟩ | ⟨_, hlB, _⟩ | ⟨_, _, hlA⟩
@@ -130,7 +130,7 @@ theorem degree_held_graph (s : V) (A B : Finset V) (hs : s ∉ A)
   unfold degree degreeInto incidentInto
   simp only [Finset.mem_univ, and_true, heldGraph, project_vertex_eq_some_iff]
   by_cases hvB : v.val ∈ B
-  all_goals simp only [hvB, if_true, if_false]
+  all_goals simp only [hvB, ite_true, ite_false]
   all_goals apply Finset.card_bij (fun e _ => e.val)
   all_goals try (intro a _ b _ h; exact Subtype.ext h)
   · intro e he
@@ -138,14 +138,14 @@ theorem degree_held_graph (s : V) (A B : Finset V) (hs : s ∉ A)
     exact he
   · intro e he
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at he
-    have hr := (retained_incident_iff G A B hBA v e).mpr (by simpa only [if_pos hvB] using he)
+    have hr := (retained_incident_iff G A B hBA v e).mpr (by simpa only [ite_eq_left hvB] using he)
     exact ⟨⟨e, hr.1⟩, by simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using hr.2, rfl⟩
   · intro e he
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at he ⊢
-    simpa only [if_neg hvB] using (retained_incident_iff G A B hBA v e.val).mp ⟨e.property, he⟩
+    simpa only [ite_eq_right hvB] using (retained_incident_iff G A B hBA v e.val).mp ⟨e.property, he⟩
   · intro e he
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at he
-    have hr := (retained_incident_iff G A B hBA v e).mpr (by simpa only [if_neg hvB] using he)
+    have hr := (retained_incident_iff G A B hBA v e).mpr (by simpa only [ite_eq_right hvB] using he)
     exact ⟨⟨e, hr.1⟩, by simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using hr.2, rfl⟩
 
 end

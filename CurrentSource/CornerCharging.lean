@@ -46,9 +46,9 @@ theorem le_otherIncidentCharge {V E : Type} [Fintype E] (a b : E → V)
     (Finset.mem_erase.mpr ⟨hqe, Finset.mem_univ q⟩)
   apply le_trans ?_ hsingle
   rcases hqx with hq | hq
-  · simp only [hq, if_true, if_pos hx]
+  · simp only [hq, ite_true, ite_eq_left hx]
     split_ifs <;> linarith only [hB q]
-  · simp only [hq, if_true, if_pos hx]
+  · simp only [hq, ite_true, ite_eq_left hx]
     split_ifs <;> linarith only [hB q]
 
 /-- The whole incident budget equals the sum of its original endpoint contributions. -/
@@ -61,7 +61,7 @@ theorem sum_incidentCharge {V E : Type} [Fintype V] [Fintype E]
   apply Finset.sum_congr rfl
   intro e _
   rw [Finset.sum_add_distrib]
-  simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- Excluding the edge itself leaves three possible charges at each degree-four endpoint. -/
 theorem sum_otherIncidentCharge_le_six {V E : Type} [Fintype V] [Fintype E]
@@ -79,10 +79,10 @@ theorem sum_otherIncidentCharge_le_six {V E : Type} [Fintype V] [Fintype E]
       (fun q => (if a q = x then if regular x then B q else 0 else 0) +
         (if b q = x then if regular x then B q else 0 else 0)) (Finset.mem_univ e)
     rcases hx with rfl | rfl
-    · simpa only [incidentCharge, otherIncidentCharge, if_true,
-        if_neg (Ne.symm (hloopless e)), add_zero] using hs
-    · simpa only [incidentCharge, otherIncidentCharge, if_true,
-        if_neg (hloopless e), zero_add] using hs
+    · simpa only [incidentCharge, otherIncidentCharge, ite_true,
+        ite_eq_right (Ne.symm (hloopless e)), add_zero] using hs
+    · simpa only [incidentCharge, otherIncidentCharge, ite_true,
+        ite_eq_right (hloopless e), zero_add] using hs
   have htotal : (∑ e, (otherIncidentCharge a b regular B (a e) e +
       otherIncidentCharge a b regular B (b e) e)) + T =
       ∑ e, (incidentCharge a b regular B (a e) + incidentCharge a b regular B (b e)) := by
@@ -103,7 +103,7 @@ theorem sum_otherIncidentCharge_le_six {V E : Type} [Fintype V] [Fintype E]
         by_cases hx : regular x
         · exact mul_le_mul_of_nonneg_right (hdegree x hx)
             (incidentCharge_nonneg a b regular B hB x)
-        · simp only [incidentCharge, if_neg hx, ite_self, add_zero, Finset.sum_const_zero,
+        · simp only [incidentCharge, ite_eq_right hx, ite_self, add_zero, Finset.sum_const_zero,
             mul_zero, le_refl]
       _ = _ := by rw [← Finset.mul_sum, sum_incidentCharge]
   have hT : T ≤ 2 * ∑ e, B e := by

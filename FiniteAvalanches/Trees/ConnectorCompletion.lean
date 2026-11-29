@@ -145,12 +145,12 @@ theorem rootedForest_iff_connector_union_tree (R : Set V) (H F : Finset E)
               exact .refl
         have hπleft : π (G.left e) = G.left e := by
           dsimp only [π]
-          exact if_pos rfl
+          exact ite_eq_left rfl
         have hρright : ρ (G.right e) = r :=
           (hρeq (.single ⟨e, heF, Or.inl ⟨rfl, rfl⟩⟩)).symm
         have hπright : π (G.right e) = G.right e := by
           dsimp only [π]
-          exact if_pos hρright
+          exact ite_eq_left hρright
         apply hF.1 e heF
         simpa only [hπleft, hπright] using connector_reaches_map G π hstep halt
   · intro hT

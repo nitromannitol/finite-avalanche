@@ -19,7 +19,7 @@ theorem is_forest_insert_leaf {F : Finset E} (hF : G.is_forest F) (e : E) (v : V
     · exact (hv e he).2 h
   let φ : V → V := fun x => if x = v then other G v ⟨e, hev⟩ else x
   have hfix (f : E) (hf : f ∈ F) : φ (G.left f) = G.left f ∧ φ (G.right f) = G.right f := by
-    simp only [φ, if_neg (hv f hf).1, if_neg (hv f hf).2, and_self]
+    simp only [φ, ite_eq_right (hv f hf).1, ite_eq_right (hv f hf).2, and_self]
   have hcollapse : φ (G.left e) = φ (G.right e) := by
     rcases hev with hl | hr
     · have hn : G.right e ≠ v := fun h => G.loopless e (hl.trans h.symm)
@@ -110,7 +110,7 @@ theorem is_tree_attach_path {a b : ULift.{0} V}
   | nil =>
     have he : S ∪ {v | ULift.up v ∈ (Path.nil : Path a a).vertices} = S := by
       ext v; simp only [Path.vertices, List.mem_singleton, ULift.ext_iff, Set.mem_union,
-        Set.mem_setOf_eq]; exact ⟨fun h => h.elim id (fun h => h ▸ hb), Or.inl⟩
+        Set.mem_ofPred_eq]; exact ⟨fun h => h.elim id (fun h => h ▸ hb), Or.inl⟩
     simpa only [he, pathCopies, Finset.union_empty] using hF
   | @cons b c p e ih =>
     have hpair : c ∉ p.vertices ∧ p.vertices.Nodup := (List.nodup_concat _ _).mp hp
@@ -130,7 +130,7 @@ theorem is_tree_attach_path {a b : ULift.{0} V}
         S ∪ {v | ULift.up v ∈ (p.cons e).vertices} := by
       ext v
       have hbm : ULift.up b.down ∈ p.vertices := by simp
-      simp only [Set.mem_union, Set.mem_insert_iff, Set.mem_setOf_eq, Path.mem_vertices_cons]
+      simp only [Set.mem_union, Set.mem_insert_iff, Set.mem_ofPred_eq, Path.mem_vertices_cons]
       constructor
       · rintro ((h | h) | h)
         · subst v; exact Or.inr (Or.inl hbm)

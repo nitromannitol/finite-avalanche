@@ -26,7 +26,7 @@ theorem empty_singleton_observables (η : StableField) (o : Site2)
 
 theorem measurableSet_every_source :
     MeasurableSet {η : StableField | ∀ o, FiniteStabilizable η o} := by
-  simp only [Set.setOf_forall]
+  simp only [Set.ofPred_forall]
   exact MeasurableSet.iInter measurableSet_finiteStabilizable
 
 theorem radius_fiber (o : Site2) (n : ℕ) :
@@ -34,7 +34,7 @@ theorem radius_fiber (o : Site2) (n : ℕ) :
       ⋃ w : List Site2, {η | Stabilizes η (oneGrain o) w ∧
         countsRadius o (listCounts w) = n} := by
   ext η
-  simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_ofPred_eq]
   constructor
   · intro h
     have hf : FiniteStabilizable η o := by
@@ -52,7 +52,7 @@ theorem totalTopplings_fiber (o : Site2) (n : ℕ) :
     (fun η : StableField => totalTopplings η o) ⁻¹' {(n : WithTop ℕ)} =
       ⋃ w : List Site2, {η | Stabilizes η (oneGrain o) w ∧ w.length = n} := by
   ext η
-  simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_ofPred_eq]
   constructor
   · intro h
     have hf : FiniteStabilizable η o := by

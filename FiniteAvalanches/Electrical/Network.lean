@@ -38,7 +38,7 @@ theorem conductance_symm (a b : E → V) (x y : V) :
     conductance a b x y = conductance a b y x := by
   by_cases hxy : x = y
   · subst y; rfl
-  simp only [conductance, if_neg hxy, if_neg (Ne.symm hxy)]
+  simp only [conductance, ite_eq_right hxy, ite_eq_right (Ne.symm hxy)]
   refine Finset.sum_congr rfl fun e _ => ?_
   simp only [and_comm]
   ring
@@ -49,24 +49,24 @@ theorem isCond_conductance (a b : E → V) :
   refine ⟨conductance_symm a b, ?_, ?_⟩
   · intro x y hxy
     obtain ⟨hne, e, he⟩ := hxy
-    rw [conductance, if_neg hne]
+    rw [conductance, ite_eq_right hne]
     apply Finset.sum_pos'
     · intro e _
       exact add_nonneg (by positivity) (by positivity)
     · refine ⟨e, Finset.mem_univ e, ?_⟩
       rcases he with he | he
-      · rw [if_pos he]
+      · rw [ite_eq_left he]
         positivity
-      · rw [if_pos he]
+      · rw [ite_eq_left he]
         positivity
   · intro x y hxy
     by_cases hne : x = y
-    · simp only [conductance, if_pos hne]
-    · rw [conductance, if_neg hne]
+    · simp only [conductance, ite_eq_left hne]
+    · rw [conductance, ite_eq_right hne]
       refine Finset.sum_eq_zero fun e _ => ?_
       have h1 : ¬ (a e = x ∧ b e = y) := fun he => hxy ⟨hne, e, Or.inl he⟩
       have h2 : ¬ (b e = x ∧ a e = y) := fun he => hxy ⟨hne, e, Or.inr he⟩
-      simp only [if_neg h1, if_neg h2, add_zero]
+      simp only [ite_eq_right h1, ite_eq_right h2, add_zero]
 
 omit [Fintype V] in
 theorem conductance_mul (a b : E → V) (x y : V) (f : V → ℝ) (hf : f x = 0) :
@@ -77,7 +77,7 @@ theorem conductance_mul (a b : E → V) (x y : V) (f : V → ℝ) (hf : f x = 0)
   · subst y
     simp only [conductance, hf, mul_zero, ite_self, add_zero,
       Finset.sum_const_zero]
-  · rw [conductance, if_neg hxy, Finset.sum_mul]
+  · rw [conductance, ite_eq_right hxy, Finset.sum_mul]
     refine Finset.sum_congr rfl fun e _ => ?_
     simp only [add_mul, ite_mul, one_mul, zero_mul]
 

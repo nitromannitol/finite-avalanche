@@ -33,7 +33,7 @@ theorem site_activeOfSite (N : ℕ) (x : Site 2) (h : inBox N x) :
 
 theorem inBox_iff (N : ℕ) (x : Site 2) :
     inBox N x ↔ x ∈ box 2 N := by
-  simp only [inBox, box, Set.mem_setOf_eq, abs_le]
+  simp only [inBox, box, Set.mem_ofPred_eq, abs_le]
 
 abbrev Direction := Fin 2 × Bool
 
@@ -202,12 +202,12 @@ def zeroExtend (N : ℕ) (η : Recurrent N) : Site 2 → Fin 4 :=
 theorem zeroExtend_site (N : ℕ) (η : Recurrent N) (x : Active N) :
     zeroExtend N η (site x) = η.val x := by
   have h : inBox N (site x) := fun i => (x i).property
-  rw [zeroExtend, dif_pos h]
+  rw [zeroExtend, dite_eq_left h]
   congr 1
 
 theorem zeroExtend_outside (N : ℕ) (η : Recurrent N) (x : Site 2)
     (h : ¬inBox N x) : zeroExtend N η x = 0 := by
-  simp only [zeroExtend, dif_neg h]
+  simp only [zeroExtend, dite_eq_right h]
 
 theorem zeroExtend_measurable (N : ℕ) : Measurable (zeroExtend N) :=
   measurable_of_countable _

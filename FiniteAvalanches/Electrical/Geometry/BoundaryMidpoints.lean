@@ -49,7 +49,7 @@ theorem boundaryHeight_mono {m : ℕ} (s : Fin m → ℝ) (hs : ∀ i, 0 ≤ s i
   intro k _
   by_cases hk : k.val < i
   · simp [hk, Nat.lt_of_lt_of_le hk hij]
-  · simp only [if_neg hk]
+  · simp only [ite_eq_right hk]
     split <;> simp_all
 
 theorem boundaryHeight_succ {m : ℕ} (s : Fin m → ℝ) (i : Fin m) :

@@ -22,7 +22,7 @@ def boundarySide (a b : E → V) (alpha : V) {m : ℕ}
 theorem boundarySide_copy (a b : E → V) (alpha : V) {m : ℕ}
     (copies : Fin m ≃ {e : E // a e = alpha ∨ b e = alpha}) (i : ℕ) (k : Fin m) :
     boundarySide a b alpha copies i (copies k).val = decide (i ≤ k.val) := by
-  rw [boundarySide, dif_pos (copies k).property]
+  rw [boundarySide, dite_eq_left (copies k).property]
   change decide (i ≤ (copies.symm (copies k)).val) = decide (i ≤ k.val)
   rw [Equiv.symm_apply_apply]
 
@@ -79,15 +79,15 @@ theorem split_inflow_eq_boundary_suffix (a b : E → V) (alpha : V) {m : ℕ}
   have hz (e : E) (he : ¬p e) : g e = 0 := by
     change (if boundarySide a b alpha copies i e = true then copyInflow a b alpha phi e else 0) = 0
     have hn : ¬(a e = alpha ∨ b e = alpha) := he
-    rw [boundarySide, dif_neg hn, if_neg (by decide)]
+    rw [boundarySide, dite_eq_right hn, ite_eq_right (by decide)]
   have hsum : (∑ e, g e) = ∑ e : {e : E // p e}, g e.val := by
     calc
       _ = ∑ e, if p e then g e else 0 := by
         apply Finset.sum_congr rfl
         intro e _
         by_cases he : p e
-        · rw [if_pos he]
-        · rw [if_neg he, hz e he]
+        · rw [ite_eq_left he]
+        · rw [ite_eq_right he, hz e he]
       _ = ∑ e ∈ Finset.univ.filter p, g e := (Finset.sum_filter p g).symm
       _ = _ := Finset.sum_subtype (p := p) (Finset.univ.filter p) (by simp) g
   change (∑ e, g e) = _

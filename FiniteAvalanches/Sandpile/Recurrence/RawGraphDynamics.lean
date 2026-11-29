@@ -82,7 +82,7 @@ theorem step_preserves_no_fsc {η ζ : Field s} (hn : NoFSC G s η)
       · obtain ⟨x, hx, hη⟩ := (no_fsc_iff G s η).mp hn (A.erase o) he
         have hxo := (Finset.mem_erase.mp hx).1
         refine ⟨x, (Finset.mem_erase.mp hx).2, ?_⟩
-        rw [topple, if_neg hxo, active_degree_erase G s A o x ho, Nat.cast_add]
+        rw [topple, ite_eq_right hxo, active_degree_erase G s A o x ho, Nat.cast_add]
         omega
       · have hAs : A = {o} := by
           ext x
@@ -100,7 +100,7 @@ theorem step_preserves_no_fsc {η ζ : Field s} (hn : NoFSC G s η)
     · obtain ⟨x, hx, hη⟩ := (no_fsc_iff G s η).mp hn A hA
       have hxo : x ≠ o := fun he => ho (he ▸ hx)
       refine ⟨x, hx, ?_⟩
-      rw [topple, if_neg hxo]
+      rw [topple, ite_eq_right hxo]
       have hc : (0 : ℤ) ≤ copies G x.val o.val := Nat.cast_nonneg _
       omega
 

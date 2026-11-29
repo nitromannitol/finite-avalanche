@@ -87,12 +87,12 @@ private theorem exitIdx_of_notMem {y : Site 2} (hy : y ∉ B) (ω : ℕ → Dir 
 private theorem pathExitIdx_of_exists {X : ℕ → Site 2} (h : ∃ t, X t ∉ B) :
     pathExitIdx B X = Nat.find h := by
   unfold pathExitIdx
-  exact dif_pos h
+  exact dite_eq_left h
 
 private theorem pathExitIdx_of_not_exists {X : ℕ → Site 2} (h : ¬∃ t, X t ∉ B) :
     pathExitIdx B X = 0 := by
   unfold pathExitIdx
-  exact dif_neg h
+  exact dite_eq_right h
 
 private theorem mem_nbhd_of_mem {y : Site 2} (hy : y ∈ B) : y ∈ nbhd B :=
   Finset.mem_union_left _ hy
@@ -150,7 +150,7 @@ private theorem measurable_pathExitIdx : Measurable (pathExitIdx B) := by
   have he : pathExitIdx B ⁻¹' {n} =
       {X | (X n ∉ B ∧ ∀ k, k < n → X k ∈ B) ∨ (n = 0 ∧ ∀ t, X t ∈ B)} := by
     ext X
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_ofPred_eq]
     by_cases h : ∃ t, X t ∉ B
     · rw [pathExitIdx_of_exists B h, Nat.find_eq_iff]
       constructor
@@ -191,7 +191,7 @@ private theorem norm_exitVal_le (X : ℕ → Site 2) :
 
 private theorem exitVal_walkPos {y : Site 2} (hy : y ∈ nbhd B) (ω : ℕ → Dir 2) :
     exitVal B z (walkPos y ω) = potentialKernel (walkPos y ω (exitIdx B y ω) - z) := by
-  rw [exitVal, ← exitIdx_eq_pathExitIdx, cutKernel, if_pos (walkPos_exitIdx_mem B hy ω)]
+  rw [exitVal, ← exitIdx_eq_pathExitIdx, cutKernel, ite_eq_left (walkPos_exitIdx_mem B hy ω)]
 
 /-- The walk on position paths is the image of the path law of the increments. -/
 private theorem integral_siteWalkLaw (y : Site 2) {Φ : (ℕ → Site 2) → ℝ} (hΦ : Measurable Φ) :

@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Order.Field.GeomSum
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
 /-!

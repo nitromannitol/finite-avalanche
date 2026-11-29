@@ -272,12 +272,12 @@ theorem IsLoopCancellation.not_adjacent_of_maximal
   have hT : IsLoopCancellation p T := by
     constructor
     · intro k hk
-      simp only [T, mem_insert_iff, mem_setOf_eq] at hk
+      simp only [T, mem_insert_iff, mem_ofPred_eq] at hk
       rcases hk with rfl | ⟨hk, -, -⟩
       · exact ⟨hjlt, hjloop⟩
       · exact hS.1 k hk
     · intro k hk l hl hne
-      simp only [T, mem_insert_iff, mem_setOf_eq] at hk hl
+      simp only [T, mem_insert_iff, mem_ofPred_eq] at hk hl
       rcases hk with rfl | ⟨hk, hkv, hkw⟩ <;>
         rcases hl with rfl | ⟨hl, hlv, hlw⟩
       · exact (hne rfl).elim
@@ -355,12 +355,12 @@ theorem IsLoopCancellation.eq_off_interiors_of_maximal
   have hT : IsLoopCancellation p T := by
     constructor
     · intro v hv
-      simp only [T, mem_insert_iff, mem_setOf_eq] at hv
+      simp only [T, mem_insert_iff, mem_ofPred_eq] at hv
       rcases hv with rfl | ⟨hv, -⟩
       · exact ⟨hab, heq⟩
       · exact hS.1 v hv
     · intro v hv w hw hvw
-      simp only [T, mem_insert_iff, mem_setOf_eq] at hv hw
+      simp only [T, mem_insert_iff, mem_ofPred_eq] at hv hw
       rcases hv with rfl | ⟨hv, hdv⟩ <;> rcases hw with rfl | ⟨hw, hdw⟩
       · exact (hvw rfl).elim
       · exact hdw

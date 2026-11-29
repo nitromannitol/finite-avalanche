@@ -18,7 +18,7 @@ theorem existsUnique_component_path {C : Set V} (t : G.ComponentTree C) (x y : C
   obtain ⟨p, hp⟩ := hr.exists_isPath
   refine ⟨p, hp, ?_⟩
   intro q hq
-  exact Subtype.mk.inj ((G.toSimple_isAcyclic t.property.2.2.2).path_unique ⟨q, hq⟩ ⟨p, hp⟩)
+  exact Subtype.mk.inj ((G.toSimple_isAcyclic t.property.2.2.2).subsingleton_path ⟨q, hq⟩ ⟨p, hp⟩)
 
 /-- The unique path in the actual induced component, retaining original vertices. -/
 noncomputable def componentPath {C : Set V} (t : G.ComponentTree C) (x y : C) :
@@ -225,7 +225,7 @@ theorem reciprocal_ancestorPastTree {C S : Set V} (r : V) (hr : r ∉ C)
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
     G.card_ancestorPastTree r hr hS t hSC, Nat.cast_mul]
   by_cases h : (G.admissibleEdges C (G.componentSpan t S hSC)).Nonempty
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hc : ((G.admissibleEdges C (G.componentSpan t S hSC)).card : ℝ) ≠ 0 := by
       exact_mod_cast Finset.card_ne_zero.mpr h
     field_simp

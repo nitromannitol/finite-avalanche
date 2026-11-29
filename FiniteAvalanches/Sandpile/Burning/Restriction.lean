@@ -51,8 +51,8 @@ theorem inner_height_stable (h : Heights G U) (B : Finset (InducedVertex U))
     (x : InducedVertex U) (hx : x ∈ heldBurning G U h B) :
     (h x).val < if x ∈ B then degree G x.val else activeDegree G U (heldBurning G U h B) x := by
   by_cases hb : x ∈ B
-  · simpa only [if_pos hb] using (h x).isLt
-  · simpa only [if_neg hb] using (held_burning_largest G U h B).1.2 x hx hb
+  · simpa only [ite_eq_left hb] using (h x).isLt
+  · simpa only [ite_eq_right hb] using (held_burning_largest G U h B).1.2 x hx hb
 
 theorem outer_shift_stable (h : Heights G U) (B : Finset (InducedVertex U))
     (x : InducedVertex U) (hx : x ∉ heldBurning G U h B) :

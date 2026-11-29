@@ -80,14 +80,14 @@ theorem radius_of_stabilizes {η : StableField} {o : Site2} {w : List Site2}
     (hw : Stabilizes η (oneGrain o) w) :
     radius η o = (countsRadius o (listCounts w) : WithTop ℕ) := by
   have h : FiniteStabilizable η o := ⟨w, hw⟩
-  simp only [radius, dif_pos h]
+  simp only [radius, dite_eq_left h]
   rw [avalancheOdometer_eq_counts o ⟨η, h⟩ hw]
 
 theorem totalTopplings_of_stabilizes {η : StableField} {o : Site2} {w : List Site2}
     (hw : Stabilizes η (oneGrain o) w) :
     totalTopplings η o = (w.length : WithTop ℕ) := by
   have h : FiniteStabilizable η o := ⟨w, hw⟩
-  simp only [totalTopplings, dif_pos h]
+  simp only [totalTopplings, dite_eq_left h]
   rw [avalancheOdometer_eq_counts o ⟨η, h⟩ hw, listCounts_total]
 
 theorem radius_eq_top_iff (η : StableField) (o : Site2) :
@@ -97,9 +97,9 @@ theorem radius_eq_top_iff (η : StableField) (o : Site2) :
 theorem totalTopplings_eq_top_iff (η : StableField) (o : Site2) :
     totalTopplings η o = ⊤ ↔ ¬ FiniteStabilizable η o := by
   by_cases h : FiniteStabilizable η o
-  · rw [totalTopplings, dif_pos h]
+  · rw [totalTopplings, dite_eq_left h]
     exact iff_of_false WithTop.coe_ne_top (not_not.mpr h)
-  · rw [totalTopplings, dif_neg h]
+  · rw [totalTopplings, dite_eq_right h]
     exact iff_of_true rfl h
 
 theorem radius_of_empty {η : StableField} {o : Site2}
@@ -127,7 +127,7 @@ theorem stableField_borelSpace : BorelSpace StableField := inferInstance
 theorem measurableSet_stabilizes (ξ : Counts) (w : List Site2) :
     MeasurableSet {η : StableField | Stabilizes η ξ w} := by
   have hl : MeasurableSet {η : StableField | LegalList (initial η ξ) w} := by
-    simp only [LegalList, Set.setOf_forall]
+    simp only [LegalList, Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro k
     apply MeasurableSet.iInter
@@ -137,7 +137,7 @@ theorem measurableSet_stabilizes (ξ : Counts) (w : List Site2) :
   have hf : MeasurableSet {η : StableField | ∀ x,
       0 ≤ initial η ξ x + lap (fun y => (listCounts w y : ℤ)) x ∧
         initial η ξ x + lap (fun y => (listCounts w y : ℤ)) x < 4} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro x
     exact measurableSet_height_test x (fun a =>
@@ -147,7 +147,7 @@ theorem measurableSet_stabilizes (ξ : Counts) (w : List Site2) :
 
 theorem measurableSet_finiteStabilizable (o : Site2) :
     MeasurableSet {η : StableField | FiniteStabilizable η o} := by
-  simp only [FiniteStabilizable, Set.setOf_exists]
+  simp only [FiniteStabilizable, Set.ofPred_exists]
   exact MeasurableSet.iUnion (fun w => measurableSet_stabilizes (oneGrain o) w)
 
 

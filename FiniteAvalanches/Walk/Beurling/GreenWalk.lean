@@ -79,7 +79,7 @@ private theorem siteWalkLaw_real_stayAt (B : Set (Site 2)) (z : Site 2) :
         = (if w ∈ B then 1 else 0) * F (shiftPath 1 X) := by
       filter_upwards [hstart w] with X hX
       have hiff : X ∈ stayAt B z (t + 1) ↔ w ∈ B ∧ shiftPath 1 X ∈ stayAt B z t := by
-        simp only [stayAt, Set.mem_setOf_eq, shiftPath]
+        simp only [stayAt, Set.mem_ofPred_eq, shiftPath]
         constructor
         · rintro ⟨hB, hz⟩
           refine ⟨hX ▸ hB 0 (Nat.zero_le _), fun s hs => hB (1 + s) (by omega), ?_⟩

@@ -14,14 +14,14 @@ theorem sq_sum_eq_diagonal_add_pairs {m : ℕ} (f : Fin m → ℝ) :
       (if i.val < j.val then f i * f j else 0) +
       (if j.val < i.val then f i * f j else 0) := by
     rcases lt_trichotomy i.val j.val with h | h | h
-    · simp only [if_pos h, if_neg (not_lt_of_ge h.le)]
-      rw [if_neg (fun he => (ne_of_lt h) (congrArg Fin.val he))]
+    · simp only [ite_eq_left h, ite_eq_right (not_lt_of_ge h.le)]
+      rw [ite_eq_right (fun he => (ne_of_lt h) (congrArg Fin.val he))]
       ring
     · have he : i = j := Fin.ext h
       subst j
       simp only [↓reduceIte, lt_self_iff_false, add_zero, pow_two]
-    · rw [if_neg (fun he => (ne_of_lt h) (congrArg Fin.val he).symm),
-        if_neg (not_lt_of_ge h.le), if_pos h]
+    · rw [ite_eq_right (fun he => (ne_of_lt h) (congrArg Fin.val he).symm),
+        ite_eq_right (not_lt_of_ge h.le), ite_eq_left h]
       ring
   have hflip : (∑ i : Fin m, ∑ j : Fin m, if j.val < i.val then f i * f j else 0) =
       ∑ i : Fin m, ∑ j : Fin m, if i.val < j.val then f i * f j else 0 := by
@@ -42,7 +42,7 @@ theorem sq_sum_eq_diagonal_add_pairs {m : ℕ} (f : Fin m → ℝ) :
     intro i _
     exact Finset.sum_congr rfl (fun j _ => hsplit i j)
   rw [he]
-  simp only [Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   rw [hflip]
   simp only [← Finset.mul_sum]
   ring

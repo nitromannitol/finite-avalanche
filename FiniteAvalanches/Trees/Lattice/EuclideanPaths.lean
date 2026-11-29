@@ -43,7 +43,7 @@ theorem mem_treePathLeavesEuclidean_iff (ω : EdgeField) (hω : IsTree ω)
     (x y : Site 2) (r : ℝ) :
     ω ∈ treePathLeavesEuclidean x y r ↔
       ¬((treePath ω hω x y).support.toFinset : Set (Site 2)) ⊆ euclideanBall x r := by
-  simp only [treePathLeavesEuclidean, Set.mem_setOf_eq, Set.not_subset,
+  simp only [treePathLeavesEuclidean, Set.mem_ofPred_eq, Set.not_subset,
     Finset.mem_coe, List.mem_toFinset]
   constructor
   · rintro ⟨_, z, hz, hout⟩
@@ -74,7 +74,7 @@ private theorem measurableSet_walkPresent {x y : Site 2} (p : (lattice 2).Walk x
     exact forall_congr' fun e => forall_congr' fun he =>
       edge_mem_toGraph_iff ω ⟨e, p.edges_subset_edgeSet he⟩
   rw [hE]
-  simp only [Set.setOf_forall]
+  simp only [Set.ofPred_forall]
   exact MeasurableSet.iInter fun e => MeasurableSet.iInter fun he =>
     (measurableSet_singleton true).preimage (measurable_pi_apply _)
 
@@ -106,14 +106,14 @@ private theorem acyclic_iff_walkPresent (ω : EdgeField) :
 
 theorem measurableSet_isTree : MeasurableSet {ω : EdgeField | IsTree ω} := by
   have hc : MeasurableSet {ω : EdgeField | (toGraph ω).Connected} := by
-    simp_rw [connected_iff_walkPresent, Set.setOf_forall, Set.setOf_exists]
+    simp_rw [connected_iff_walkPresent, Set.ofPred_forall, Set.ofPred_exists]
     exact MeasurableSet.iInter fun x => MeasurableSet.iInter fun y =>
       MeasurableSet.iUnion fun p => measurableSet_walkPresent p
   have ha : MeasurableSet {ω : EdgeField | (toGraph ω).IsAcyclic} := by
     have hA : {ω : EdgeField | (toGraph ω).IsAcyclic} =
         ⋂ x : Site 2, ⋂ p : (lattice 2).Walk x x, {ω | p.IsCycle → ¬walkPresent p ω} := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter]
       exact acyclic_iff_walkPresent ω
     rw [hA]
     apply MeasurableSet.iInter
@@ -123,10 +123,10 @@ theorem measurableSet_isTree : MeasurableSet {ω : EdgeField | IsTree ω} := by
     by_cases hp : p.IsCycle
     · have hE : {ω | p.IsCycle → ¬walkPresent p ω} = {ω | walkPresent p ω}ᶜ := by
         ext ω
-        simp only [hp, true_implies, Set.mem_setOf_eq, Set.mem_compl_iff]
+        simp only [hp, true_implies, Set.mem_ofPred_eq, Set.mem_compl_iff]
       rw [hE]
       exact (measurableSet_walkPresent p).compl
-    · simp only [hp, false_implies, Set.setOf_true]
+    · simp only [hp, false_implies, Set.ofPred_true]
       exact MeasurableSet.univ
   have he : {ω : EdgeField | IsTree ω} =
       {ω | (toGraph ω).Connected} ∩ {ω | (toGraph ω).IsAcyclic} := by
@@ -159,15 +159,15 @@ theorem measurableSet_treePathLeavesEuclidean (x y : Site 2) (r : ℝ) :
     MeasurableSet (treePathLeavesEuclidean x y r) := by
   have hpaths : MeasurableSet {ω : EdgeField | ∃ p : (lattice 2).Walk x y,
       p.IsPath ∧ walkPresent p ω ∧ ∃ z ∈ p.support, z ∉ euclideanBall x r} := by
-    simp only [Set.setOf_exists]
+    simp only [Set.ofPred_exists]
     apply MeasurableSet.iUnion
     intro p
     by_cases hp : p.IsPath
     · by_cases hfar : ∃ z ∈ p.support, z ∉ euclideanBall x r
       · simpa only [hp, hfar, true_and, and_true] using measurableSet_walkPresent p
-      · simp only [hfar, and_false, Set.setOf_false]
+      · simp only [hfar, and_false, Set.ofPred_false]
         exact MeasurableSet.empty
-    · simp only [hp, false_and, Set.setOf_false]
+    · simp only [hp, false_and, Set.ofPred_false]
       exact MeasurableSet.empty
   have hE : treePathLeavesEuclidean x y r = {ω : EdgeField | IsTree ω} ∩
       {ω | ∃ p : (lattice 2).Walk x y,

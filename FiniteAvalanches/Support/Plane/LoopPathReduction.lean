@@ -29,7 +29,7 @@ theorem exists_injective_path_of_loop_collapse
   have hF : IsClosed F := by
     have heq : F = (⋃ v ∈ S, Ioo v.1 v.2)ᶜ := by
       ext t
-      simp only [F, mem_setOf_eq, mem_compl_iff, mem_iUnion, not_exists]
+      simp only [F, mem_ofPred_eq, mem_compl_iff, mem_iUnion, not_exists]
     rw [heq]
     exact (isOpen_iUnion fun v => isOpen_iUnion fun _ => isOpen_Ioo).isClosed_compl
   have h0 : (0 : unitInterval) ∈ F := by

@@ -53,10 +53,10 @@ theorem sum_reciprocalWeight (r : V) (S : Set V) (hS : S.Nonempty) (c : ℝ) :
     apply Finset.sum_congr_set {u : G.SpanningTree | G.ancestorOf u r S hS ≠ r}
     · intro u hu
       change G.ancestorOf u r S hS ≠ r at hu
-      rw [reciprocalWeight, if_pos hu]
+      rw [reciprocalWeight, ite_eq_left hu]
     · intro u hu
       change ¬G.ancestorOf u r S hS ≠ r at hu
-      rw [reciprocalWeight, if_neg hu]
+      rw [reciprocalWeight, ite_eq_right hu]
   rw [ha, ← Equiv.sum_comp (G.treeFiberEquiv r S hS)]
   rw [Fintype.sum_sigma]
   apply Finset.sum_congr rfl
@@ -94,11 +94,11 @@ theorem sum_reciprocalWeight_eq_componentLaw (r : V) (S : Set V)
       ∑ _t : G.insideContact C, c * Fintype.card (G.ComponentTree C.valᶜ) := by
     apply Finset.sum_congr_set (G.insideContact C)
     · intro t ht
-      simp only [insideContact, Set.mem_setOf_eq] at ht
-      rw [if_pos ht]
+      simp only [insideContact, Set.mem_ofPred_eq] at ht
+      rw [ite_eq_left ht]
     · intro t ht
-      simp only [insideContact, Set.mem_setOf_eq] at ht
-      rw [if_neg ht]
+      simp only [insideContact, Set.mem_ofPred_eq] at ht
+      rw [ite_eq_right ht]
   rw [hs, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
     ← Nat.card_eq_fintype_card, G.componentLaw_real_contact C]
   have hc : (Fintype.card (G.ComponentTree C.val) : ℝ) ≠ 0 := by

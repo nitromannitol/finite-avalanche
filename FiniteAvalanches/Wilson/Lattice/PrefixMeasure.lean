@@ -37,15 +37,15 @@ theorem measure_eq_of_prefix_patterns (μ ν : Measure (ℕ → D)) [IsFiniteMea
       have he : ((Finset.range n).restrict : (ℕ → D) → (Finset.range n → D)) ⁻¹' {p} =
           {ξ | ∀ i < n, ξ i = w i} := by
         ext ξ
-        simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq]
+        simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_ofPred_eq]
         constructor
         · intro hp i hi
           have he := congrFun hp ⟨i, Finset.mem_range.mpr hi⟩
-          simpa only [Finset.restrict_def, w, dif_pos hi] using he
+          simpa only [Finset.restrict_def, w, dite_eq_left hi] using he
         · intro hp
           funext i
           have hi := Finset.mem_range.mp i.property
-          simpa only [Finset.restrict_def, w, dif_pos hi] using hp i.val hi
+          simpa only [Finset.restrict_def, w, dite_eq_left hi] using hp i.val hi
       rw [he]
       exact h n w
     have hc := congrArg (Measure.map (Finset.restrict₂ (π := fun _ => D) hsub)) hbig

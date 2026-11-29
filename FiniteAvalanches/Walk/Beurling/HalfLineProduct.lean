@@ -197,7 +197,7 @@ theorem mem_stripExitsBefore_iff (n : ℕ) (B : Set (Site 2)) (ω : ℕ → Dir 
     ω ∈ stripExitsBefore (n : ℝ) B 0 ↔
       ∃ t, (n : ℤ) ≤ |walkPos 0 ω t 1| ∧ ∀ s, 1 ≤ s → s ≤ t → walkPos 0 ω s ∉ B := by
   unfold stripExitsBefore
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   refine exists_congr fun t => and_congr ?_ Iff.rfl
   rw [← Int.cast_abs]
   exact_mod_cast Iff.rfl
@@ -224,7 +224,7 @@ def firstNegHit (n j : ℕ) : Set (ℕ → Dir 2) :=
 theorem dependsOnFirst_splitBefore (n j : ℕ) : DependsOnFirst j (splitBefore n j) := by
   intro ω ω' h
   have hw : ∀ i, i ≤ j → walkPos 0 ω i = walkPos 0 ω' i := fun i hi => walkPos_congr h hi
-  simp (config := {contextual := true}) only [splitBefore, Set.mem_setOf_eq, hw, le_refl]
+  simp (config := {contextual := true}) only [splitBefore, Set.mem_ofPred_eq, hw, le_refl]
 
 /-- Whether the first visit to the negative axis is at time `j` is decided by the first `j`
 increments. -/
@@ -232,7 +232,7 @@ theorem dependsOnFirst_firstNegHit (n j : ℕ) : DependsOnFirst j (firstNegHit n
   intro ω ω' h
   have hw : ∀ i, i ≤ j → walkPos 0 ω i = walkPos 0 ω' i := fun i hi => walkPos_congr h hi
   have hw' : ∀ i, i < j → walkPos 0 ω i = walkPos 0 ω' i := fun i hi => hw i hi.le
-  simp (config := {contextual := true}) only [firstNegHit, Set.mem_setOf_eq, hw, hw', le_refl]
+  simp (config := {contextual := true}) only [firstNegHit, Set.mem_ofPred_eq, hw, hw', le_refl]
 
 /-- A walk split at time `j`, followed by a walk that leaves the strip before the non-positive
 axis, avoids the non-positive axis until it leaves the strip and meets the axis before. -/
@@ -251,7 +251,7 @@ theorem splitBefore_inter_subset (n j : ℕ) :
       by_cases hsj : s ≤ j
       · refine hav s hs1 hsj ⟨hmem.1, ?_⟩
         have := hmem.2
-        simp only [Set.mem_setOf_eq] at this ⊢
+        simp only [Set.mem_ofPred_eq] at this ⊢
         omega
       · obtain ⟨s', rfl⟩ : ∃ s', s = j + s' := ⟨s - j, by omega⟩
         refine hs s' (by omega) (by omega) ⟨?_, ?_⟩
@@ -259,7 +259,7 @@ theorem splitBefore_inter_subset (n j : ℕ) :
           rw [walkPos_add_apply, hj1] at this
           simpa using this
         · have := hmem.2
-          simp only [Set.mem_setOf_eq] at this ⊢
+          simp only [Set.mem_ofPred_eq] at this ⊢
           rw [walkPos_add_apply] at this
           omega
   · rw [mem_stripExitsBefore_iff]
@@ -327,13 +327,13 @@ theorem diff_subset_iUnion {n : ℕ} (hn : 1 ≤ n) :
   have hjpos : 1 ≤ walkPos 0 ω j 0 := by
     have := hno j hj1 hjρ
     by_contra hcon
-    exact this ⟨hjaxis, by simp only [Set.mem_setOf_eq]; omega⟩
+    exact this ⟨hjaxis, by simp only [Set.mem_ofPred_eq]; omega⟩
   refine Set.mem_iUnion.2 ⟨j, ⟨⟨hj1, hjaxis, hjpos, ?_, ?_⟩, ?_⟩⟩
   · intro i hi1 hij hmem
     have hiP : i ∈ P := (hmemP i).2 ⟨hi1, by omega, hmem.1⟩
     have h1 := hjmin i hiP
     have h2 := hmem.2
-    simp only [Set.mem_setOf_eq] at h2
+    simp only [Set.mem_ofPred_eq] at h2
     omega
   · intro i hi
     exact hρmin i (by omega)
@@ -348,7 +348,7 @@ theorem diff_subset_iUnion {n : ℕ} (hn : 1 ≤ n) :
       have h0 := walkPos_add_apply ω j s 0
       have hm1 := hmem.1
       have hm2 := hmem.2
-      simp only [Set.mem_setOf_eq] at hm2
+      simp only [Set.mem_ofPred_eq] at hm2
       have hjsP : j + s ∈ P := (hmemP _).2 ⟨by omega, by omega, by rw [h1, hjaxis, hm1]; simp⟩
       have := hjmin (j + s) hjsP
       have := hlast (j + s) (by omega) (by omega) (by rw [h1, hjaxis, hm1]; simp) (by omega)
@@ -377,9 +377,9 @@ theorem disjoint_pieces {n j j' : ℕ} (hjj : j < j') :
   refine hs (j' - j) (by omega) (by omega) ⟨?_, ?_⟩
   · rw [hj1', hj1] at h1
     omega
-  · simp only [Set.mem_setOf_eq]
+  · simp only [Set.mem_ofPred_eq]
     by_contra hcon
-    exact hnot ⟨hj1, by simp only [Set.mem_setOf_eq]; omega⟩
+    exact hnot ⟨hj1, by simp only [Set.mem_ofPred_eq]; omega⟩
 
 /-- Coordinatewise form of `walkPos_revNeg`. -/
 theorem walkPos_revNeg_apply (ω : ℕ → Dir 2) (j : ℕ) {k : ℕ} (hk : k ≤ j) (c : Fin 2) :
@@ -397,7 +397,7 @@ theorem revNeg_preimage_firstNegHit (n j : ℕ) :
   have hT := fun k (hk : k ≤ j) c => walkPos_revNeg_apply ω j hk c
   have hTj : ∀ c, walkPos 0 (revNeg j ω) j c = - walkPos 0 ω j c := fun c => by
     rw [hT j le_rfl c, Nat.sub_self, walkPos_zero_zero]; simp
-  simp only [Set.mem_preimage, firstNegHit, splitBefore, Set.mem_setOf_eq, axisSet]
+  simp only [Set.mem_preimage, firstNegHit, splitBefore, Set.mem_ofPred_eq, axisSet]
   constructor
   · rintro ⟨hj, ⟨h1, h2⟩, h3, h4⟩
     rw [hTj] at h1 h2

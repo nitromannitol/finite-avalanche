@@ -139,7 +139,7 @@ theorem oneVertices_sdiff_connector_eq_descendants (t : G.SpanningTree) (R : Set
         exact ancestor_trans hT haz hzv
     exact hzd
   ext v
-  simp only [oneVertices, Set.mem_setOf_eq, Set.mem_inter_iff]
+  simp only [oneVertices, Set.mem_ofPred_eq, Set.mem_inter_iff]
   obtain ⟨z0, hz0R, hvz0, huniq⟩ := hroot v
   have hkey := key v z0 hz0R hvz0
   constructor

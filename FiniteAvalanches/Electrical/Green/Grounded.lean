@@ -66,7 +66,7 @@ theorem groundedGreen_ground_source (a b : E → V) (v : V)
   apply (groundedPoisson_eq a b v hc _ 0 ?_).symm
   refine ⟨rfl,?_⟩
   intro x hx
-  rw [if_neg hx]
+  rw [ite_eq_right hx]
   change laplacian a b (fun _ => 0) x = 0
   exact laplacian_const a b 0 x
 

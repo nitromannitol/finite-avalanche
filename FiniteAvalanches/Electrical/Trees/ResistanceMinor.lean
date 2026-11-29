@@ -1,5 +1,5 @@
 import LatticeProb.LinearAlgebra.DeterminantCoefficient
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-! The linear coefficient of the resistance determinant is a Green-function minor. -/
 

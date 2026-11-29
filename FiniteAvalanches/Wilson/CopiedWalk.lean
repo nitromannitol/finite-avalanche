@@ -118,7 +118,7 @@ theorem explore_all_roots (ι : E ↪ I) (s : State (V := V) (E := E) (I := I)) 
   | nil => rfl
   | cons x xs ih =>
     have hx : x ∈ s.roots := hs ▸ Set.mem_univ x
-    simp only [explore, query, if_pos hx, Option.bind_some]
+    simp only [explore, query, ite_eq_left hx, Option.bind_some]
     exact ih _
 
 theorem incident_nonempty [Nontrivial V]

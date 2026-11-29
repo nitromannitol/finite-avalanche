@@ -33,7 +33,7 @@ theorem past_union_meets_iff_span (t : G.SpanningTree) (r : V)
     (S : Set V) (hr : r ∈ S) (B : Set {v : V // v ≠ r}) :
     (∃ x ∈ S, ∃ b ∈ B, x ∈ G.past t r b.val b.property) ↔
       ∃ b ∈ B, b.val ∈ G.span t S := by
-  simp only [past_eq_descendants, descendants, Set.mem_setOf_eq]
+  simp only [past_eq_descendants, descendants, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨x, hx, b, hb, ha⟩
     exact ⟨b, hb, (mem_connectingSubtree_iff_ancestor

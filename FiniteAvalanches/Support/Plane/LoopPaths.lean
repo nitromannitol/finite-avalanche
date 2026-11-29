@@ -98,21 +98,21 @@ theorem path_trans_symm_mem_sides {X : Type*} [TopologicalSpace X]
     (p.trans q.symm) ⟨1 / 2, by norm_num⟩ = b := by
   refine ⟨?_, ?_, ?_⟩
   · intro t ht
-    rw [Path.trans_apply, dif_pos (le_of_lt ht)]
+    rw [Path.trans_apply, dite_eq_left (le_of_lt ht)]
     apply hp
     intro he
     have hv := congrArg Subtype.val he
     dsimp at hv
     linarith
   · intro t ht
-    rw [Path.trans_apply, dif_neg (not_le_of_gt ht)]
+    rw [Path.trans_apply, dite_eq_right (not_le_of_gt ht)]
     change q (unitInterval.symm _) ∈ V
     apply hq
     intro he
     have hv := congrArg Subtype.val he
     dsimp [unitInterval.symm] at hv
     linarith
-  · rw [Path.trans_apply, dif_pos (by norm_num)]
+  · rw [Path.trans_apply, dite_eq_left (by norm_num)]
     convert p.target using 1
     congr 1
     apply Subtype.ext
@@ -293,7 +293,7 @@ theorem path_trans_terminal_chart {X : Type*} [TopologicalSpace X]
       apply ht'
       linarith
   · intro t ht
-    rw [Path.trans_apply, dif_neg (not_le_of_gt (by linarith))]
+    rw [Path.trans_apply, dite_eq_right (not_le_of_gt (by linarith))]
     rw [hchart _ (by dsimp; linarith)]
     congr 1
     dsimp

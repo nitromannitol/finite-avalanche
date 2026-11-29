@@ -46,7 +46,7 @@ theorem reciprocalWeight_one_nonneg_le_one (r : V) (S : Set V) (hS : S.Nonempty)
     (u : G.SpanningTree) :
     0 ≤ G.reciprocalWeight r S hS 1 u ∧ G.reciprocalWeight r S hS 1 u ≤ 1 := by
   by_cases h : G.ancestorOf u r S hS ≠ r
-  · rw [reciprocalWeight, if_pos h]
+  · rw [reciprocalWeight, ite_eq_left h]
     have hc : (1 : ℝ) ≤
         (G.admissibleEdges (G.descendants u r (G.ancestorOf u r S hS)) (G.span u S)).card := by
       exact_mod_cast Finset.one_le_card.mpr (G.admissibleEdges_nonempty_of_ancestor_ne_root r S hS u h)

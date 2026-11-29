@@ -19,7 +19,7 @@ def replaceTop (σ : Stacks A) (k : Cursor V) (a : (v : V) → A v) : Stacks A :
 /-- A replacement at the cursor does not change the popped prefix. -/
 theorem replaceTop_below (σ : Stacks A) (k : Cursor V) (a : (v : V) → A v)
     (v : V) (i : ℕ) (hi : i < k v) : replaceTop σ k a v i = σ v i := by
-  simp only [replaceTop, if_neg (Nat.ne_of_lt hi)]
+  simp only [replaceTop, ite_eq_right (Nat.ne_of_lt hi)]
 
 /-- The new top entries are exactly the specified instructions. -/
 theorem top_replaceTop (σ : Stacks A) (k : Cursor V) (a : (v : V) → A v) :

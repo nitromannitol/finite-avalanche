@@ -162,9 +162,9 @@ theorem dirichlet_charging_le {V E : Type*} [Fintype V] [Fintype E]
     · have hdiff : (f (a e)-f (b e))^2 ≤ 1 := by
         have h := hf e heBad
         nlinarith [h.1,h.2.1,h.2.2.1,h.2.2.2]
-      simp only [if_pos heBad]
+      simp only [ite_eq_left heBad]
       linarith only [henergy, hdiff, hn]
-    · simp only [if_neg heBad, zero_add]
+    · simp only [ite_eq_right heBad, zero_add]
       by_cases hzero : weight (a e)*weight (b e) = 0
       · simpa only [hzero, zero_mul] using hn
       · exact henergy.trans (angular_comparison_sq_le Q q epsilon y0 lambda he hl f p
