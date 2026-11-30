@@ -40,7 +40,7 @@ theorem measurableSet_freeIncidentStackEdgeEvent (B : ℕ) (R : Set (FiniteWired
         terminalOutputEvent R (incidentCopyHead (freeBoxGraph (B + 1))) k
           (fun v i σ => σ (v, i)) a.val := by
     ext σ
-    simp only [freeIncidentStackEdgeEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [freeIncidentStackEdgeEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · rintro ⟨a, ha, hσ⟩
       exact ⟨⟨a, ha⟩, hσ⟩

@@ -25,7 +25,7 @@ theorem dualFaceCornerSite_in_box (B : ℕ) (x : FiniteWired.Active B) (a b : Bo
   change -(B : ℤ) ≤ FiniteWired.site x 1 ∧ FiniteWired.site x 1 ≤ B at h1
   cases a <;> cases b <;>
     simp only [inDualFaceBox, Fin.forall_fin_two, dualFaceCornerSite, Pi.sub_apply,
-      Pi.zero_apply, Bool.false_eq_true, if_false, if_true, unit, Pi.single_apply] <;>
+      Pi.zero_apply, Bool.false_eq_true, ite_false, ite_true, unit, Pi.single_apply] <;>
     norm_num at * <;> omega
 
 /-- The actual face-square vertex at a specified corner of an active vertex. -/
@@ -52,7 +52,9 @@ theorem wiredDualFaceGraph_direction_zero_true (B : ℕ) (x : FiniteWired.Active
       s(wiredDualFaceCorner B x false true, wiredDualFaceCorner B x false false) := by
   apply Sym2.map.injective (wiredDualFaceSite_injective B)
   rw [Sym2.map_mk, wiredDualFaceGraph_directionEdge, Sym2.map_mk]
-  apply congrArg₂ (fun (a b : Site 2) => s(a, b)) <;> simp [wiredDualFaceCorner, wiredDualFaceSite_ofSite, dualFaceCornerSite, crossingStepBase, signedStepBase]
+  apply congrArg₂ (fun (a b : Site 2) => s(a, b)) <;>
+    simp only [wiredDualFaceCorner, wiredDualFaceSite_ofSite] <;>
+    simp [dualFaceCornerSite, crossingStepBase, signedStepBase]
 
 /-- The two dual faces crossing a negative horizontal step. -/
 theorem wiredDualFaceGraph_direction_zero_false (B : ℕ) (x : FiniteWired.Active B) :
@@ -61,7 +63,9 @@ theorem wiredDualFaceGraph_direction_zero_false (B : ℕ) (x : FiniteWired.Activ
       s(wiredDualFaceCorner B x true true, wiredDualFaceCorner B x true false) := by
   apply Sym2.map.injective (wiredDualFaceSite_injective B)
   rw [Sym2.map_mk, wiredDualFaceGraph_directionEdge, Sym2.map_mk]
-  apply congrArg₂ (fun (a b : Site 2) => s(a, b)) <;> simp [wiredDualFaceCorner, wiredDualFaceSite_ofSite, dualFaceCornerSite, crossingStepBase, signedStepBase]
+  apply congrArg₂ (fun (a b : Site 2) => s(a, b)) <;>
+    simp only [wiredDualFaceCorner, wiredDualFaceSite_ofSite] <;>
+    simp [dualFaceCornerSite, crossingStepBase, signedStepBase]
 
 /-- The two dual faces crossing a positive vertical step. -/
 theorem wiredDualFaceGraph_direction_one_true (B : ℕ) (x : FiniteWired.Active B) :
@@ -70,7 +74,9 @@ theorem wiredDualFaceGraph_direction_one_true (B : ℕ) (x : FiniteWired.Active 
       s(wiredDualFaceCorner B x true false, wiredDualFaceCorner B x false false) := by
   apply Sym2.map.injective (wiredDualFaceSite_injective B)
   rw [Sym2.map_mk, wiredDualFaceGraph_directionEdge, Sym2.map_mk]
-  apply congrArg₂ (fun (a b : Site 2) => s(a, b)) <;> simp [wiredDualFaceCorner, wiredDualFaceSite_ofSite, dualFaceCornerSite, crossingStepBase, signedStepBase]
+  apply congrArg₂ (fun (a b : Site 2) => s(a, b)) <;>
+    simp only [wiredDualFaceCorner, wiredDualFaceSite_ofSite] <;>
+    simp [dualFaceCornerSite, crossingStepBase, signedStepBase]
 
 /-- The two dual faces crossing a negative vertical step. -/
 theorem wiredDualFaceGraph_direction_one_false (B : ℕ) (x : FiniteWired.Active B) :
@@ -79,7 +85,9 @@ theorem wiredDualFaceGraph_direction_one_false (B : ℕ) (x : FiniteWired.Active
       s(wiredDualFaceCorner B x true true, wiredDualFaceCorner B x false true) := by
   apply Sym2.map.injective (wiredDualFaceSite_injective B)
   rw [Sym2.map_mk, wiredDualFaceGraph_directionEdge, Sym2.map_mk]
-  apply congrArg₂ (fun (a b : Site 2) => s(a, b)) <;> simp [wiredDualFaceCorner, wiredDualFaceSite_ofSite, dualFaceCornerSite, crossingStepBase, signedStepBase]
+  apply congrArg₂ (fun (a b : Site 2) => s(a, b)) <;>
+    simp only [wiredDualFaceCorner, wiredDualFaceSite_ofSite] <;>
+    simp [dualFaceCornerSite, crossingStepBase, signedStepBase]
   abel
 
 end

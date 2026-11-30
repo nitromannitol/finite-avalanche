@@ -96,7 +96,7 @@ theorem wiredDualFaceGraph_connected (B : ℕ) (v w : WiredDualFace B) :
 /-- The finite dual face graph has a spanning tree. -/
 instance wiredDualFaceGraph_spanningTree_nonempty (B : ℕ) :
     Nonempty (wiredDualFaceGraph B).SpanningTree := by
-  letI : Nonempty (WiredDualFace B) :=
+  let : Nonempty (WiredDualFace B) :=
     ⟨wiredDualFaceOfSite B 0 (by intro i; simp)⟩
   exact (wiredDualFaceGraph B).nonempty_spanning_tree (wiredDualFaceGraph_connected B)
 

@@ -31,7 +31,7 @@ theorem variableStackLaw_freeOriginEdgeEvent_eq_freeBoxLaw (B : ℕ)
   rw [← variableStackLaw_freeBoxField_event_eq B k (cylinder E p) (measurableSet_cylinder E p)]
   congr 1
   ext σ
-  simp only [freeIncidentStackEdgeEvent, Set.mem_setOf_eq]
+  simp only [freeIncidentStackEdgeEvent, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨a, ha, hσ⟩
     refine ⟨a, ?_, hσ⟩
@@ -40,16 +40,14 @@ theorem variableStackLaw_freeOriginEdgeEvent_eq_freeBoxLaw (B : ℕ)
     funext e
     rw [← freeIncidentArrowEdgeField_eq_freeBoxField]
     change freeIncidentArrowEdgeField B (freeOriginRoot B) a e.val = p e
-    simpa only [dif_pos e.property] using ha e.val e.property
+    simpa only [dite_eq_left e.property] using ha e.val e.property
   · rintro ⟨a, ha, hσ⟩
     refine ⟨a, ?_, hσ⟩
     intro e he
     have heq := congrFun ha ⟨e, he⟩
-    change freeBoxField (singletonRootedForestEquiv (freeBoxGraph (B + 1))
-      (wiredOrigin (B + 1)) (incidentArrowForest (freeBoxGraph (B + 1)) (freeOriginRoot B) a)) e =
-        p ⟨e, he⟩ at heq
-    rw [← freeIncidentArrowEdgeField_eq_freeBoxField] at heq
-    simpa only [dif_pos he] using heq
+    simp only [Finset.restrict] at heq
+    rw [dite_eq_left he]
+    exact heq
 
 end
 end FiniteAvalanches.Wilson.Lattice

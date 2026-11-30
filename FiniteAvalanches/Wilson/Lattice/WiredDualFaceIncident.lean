@@ -39,9 +39,9 @@ theorem inBox_succ_of_adjacent (B : ℕ) (x y : Site 2) (hx : FiniteWired.inBox 
     (hxy : (lattice 2).Adj x y) : FiniteWired.inBox (B + 1) y := by
   obtain ⟨i, hi | hi⟩ := hxy
   · rw [hi]
-    simpa only [FiniteWired.step, if_true] using inBox_succ_of_step B x hx (i, true)
+    simpa only [FiniteWired.step, ite_true] using inBox_succ_of_step B x hx (i, true)
   · have hy : y = x + FiniteWired.step (i, false) := by
-      simp only [FiniteWired.step, Bool.false_eq_true, if_false]
+      simp only [FiniteWired.step, Bool.false_eq_true, ite_false]
       rw [hi]
       abel
     rw [hy]

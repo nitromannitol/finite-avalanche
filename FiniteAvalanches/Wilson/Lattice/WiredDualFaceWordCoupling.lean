@@ -27,8 +27,9 @@ theorem wiredDualFaceDirectionHead_inner (B : ℕ) (x : FiniteWired.Active (B + 
   have hn := inBox_succ_of_step B (FiniteWired.site x) hx d
   have hd := inDualFaceBox_of_inBox (B + 1) _ hn
   apply wiredDualFaceSite_injective (B + 1)
-  simp only [wiredDualFaceDirectionHead, wiredDualFaceSite_innerVertex, dif_pos hd,
-    wiredDualFaceSite_ofSite, freeDirectionHead, dif_pos hn, FiniteWired.site_activeOfSite]
+  simp only [wiredDualFaceDirectionHead, wiredDualFaceSite_innerVertex, hd, ↓reduceDIte,
+    freeDirectionHead, hn, FiniteWired.site_activeOfSite]
+  exact wiredDualFaceSite_ofSite _ _ _
 
 /-- In the centered interior the direction step is the actual face incident-copy step. -/
 theorem wiredDualFaceDirectionHead_eq_incident (B : ℕ) (x : FiniteWired.Active (B + 1))

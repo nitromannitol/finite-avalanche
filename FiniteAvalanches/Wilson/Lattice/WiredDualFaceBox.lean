@@ -33,7 +33,7 @@ theorem crossingStepBase_faces_inDualFaceBox (B : ℕ) (z : Site 2)
   rcases d with ⟨i, b⟩
   fin_cases i <;> cases b <;>
     simp only [inDualFaceBox, crossingStepBase, signedStepBase, Bool.false_eq_true,
-      if_false, if_true, Fin.forall_fin_two, Pi.add_apply, Pi.sub_apply, unit, Pi.single_apply] <;>
+      ite_false, ite_true, Fin.forall_fin_two, Pi.add_apply, Pi.sub_apply, unit, Pi.single_apply] <;>
     norm_num <;> omega
 
 /-- The dual of a signed lattice step is the edge between its two adjacent face labels. -/
@@ -45,7 +45,7 @@ theorem crossingEdgeEquiv_symm_direction_step (z : Site 2) (d : FiniteWired.Dire
   · have he : (⟨s(z, z + FiniteWired.step (i, false)),
           lattice_adj_direction_step z (i, false)⟩ : LatticeEdge) = baseEdge (z - unit i, i) := by
       apply Subtype.ext
-      simp only [FiniteWired.step, Bool.false_eq_true, if_false, ← sub_eq_add_neg, baseEdge]
+      simp only [FiniteWired.step, Bool.false_eq_true, ite_false, ← sub_eq_add_neg, baseEdge]
       rw [sub_add_cancel]
       exact Sym2.eq_swap
     rw [he, crossingEdgeEquiv_symm_baseEdge]
@@ -83,7 +83,7 @@ theorem wiredCopyDualEdge_endpoints_inDualFaceBox (B : ℕ) (e : FiniteWired.Edg
       apply Subtype.ext
       change s(FiniteWired.site e.val.1, FiniteWired.site e.val.2) =
         s(FiniteWired.site e.val.1, FiniteWired.site e.val.1 + FiniteWired.step (i, true))
-      simp only [FiniteWired.step, if_true]
+      simp only [FiniteWired.step, ite_true]
       rw [hi]
     change ∀ z ∈ (crossingEdgeEquiv.symm (wiredCopyLatticeEdge (.inl e))).val, inDualFaceBox B z
     rw [he]
