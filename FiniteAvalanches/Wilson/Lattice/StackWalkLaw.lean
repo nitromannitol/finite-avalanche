@@ -35,7 +35,7 @@ theorem lattice_instructionTrace_position (x : Site 2) (k : Cursor (Site 2))
     letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
     ∀ n, (instructionTrace latticeDirectionHead (fun v i => σ (v, i)) k x n).1 =
       position x (readingLetter latticeDirectionHead x k σ) n := by
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   intro n
   exact (instructionTrace_eq_read_driver latticeDirectionHead x k σ n).1.trans
     (wordState_lattice_position x k (readingLetter latticeDirectionHead x k σ) n)
@@ -46,7 +46,7 @@ theorem directionStackLaw_lattice_walk (x : Site 2) (k : Cursor (Site 2)) :
     (directionStackLaw (Site 2)).map
       (fun σ n => (instructionTrace latticeDirectionHead (fun v i => σ (v, i)) k x n).1) =
       walkLaw.map (fun w n => position x w n) := by
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   have he : (fun (σ : Site 2 × ℕ → FiniteWired.Direction) n =>
       (instructionTrace latticeDirectionHead (fun v i => σ (v, i)) k x n).1) =
       (fun w n => position x w n) ∘ (fun σ => readingLetter latticeDirectionHead x k σ) := by

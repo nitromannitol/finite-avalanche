@@ -150,7 +150,7 @@ theorem prob_reaches_far_le_one_sub : ∃ c : ℝ, 0 < c ∧ ∃ k₀ : ℕ, ∀
     · exact hs t' htt (S.shellPart_padded_subset ht')
     · have := hs' t (by omega)
       push_cast at this
-      simp only [Set.mem_setOf_eq] at ht
+      simp only [Set.mem_ofPred_eq] at ht
       linarith
   have hsum : prob (reaches {y | 2 * (S.k : ℝ) ≤ euclidNorm y} S.α w) +
       prob (hitsBefore (shellPart S.padded (((2 * S.k : ℕ) : ℝ) / 4) (((2 * S.k : ℕ) : ℝ) / 2))
@@ -260,7 +260,7 @@ theorem prob_reaches_disk_le : ∃ c : ℝ, 0 < c ∧ ∃ k₀ : ℕ, ∀ S : Re
   have hM0 : 0 ≤ M := prob_nonneg _
   have hdisk : ∀ y, euclidNorm y < 2 * k → g y ≤ M * Ψ y := by
     intro y hy
-    exact reaches_le_mul_exit (fun y hy => by simp only [Set.mem_setOf_eq, not_le]; linarith)
+    exact reaches_le_mul_exit (fun y hy => by simp only [Set.mem_ofPred_eq, not_le]; linarith)
       (fun y h1 h2 => hmax y (mem_layer.2 ⟨h1, h2⟩)) hy
   have hle_M : ∀ y, euclidNorm y < 2 * k + 1 → g y ≤ M := by
     intro y hy
@@ -281,7 +281,7 @@ theorem prob_reaches_disk_le : ∃ c : ℝ, 0 < c ∧ ∃ k₀ : ℕ, ∀ S : Re
       (fun y hy => ?_) (fun y hy a ha => ?_) ys
       (mem_annulusFinset.2 ⟨by linarith, by linarith⟩)
     · obtain ⟨h1, h2⟩ := mem_annulusFinset.1 hy
-      refine prob_reaches_step (by simp only [Set.mem_setOf_eq, not_le]; exact h2) fun hα => ?_
+      refine prob_reaches_step (by simp only [Set.mem_ofPred_eq, not_le]; exact h2) fun hα => ?_
       have := S.norm_lt_succ hα
       linarith
     · rw [prob_crosses_step hy, Finset.sum_add_distrib]
@@ -350,7 +350,7 @@ theorem prob_reaches_layer_ge : ∃ k₀ : ℕ, ∀ S : ReentryData, k₀ ≤ S.
   have hρ₂ : 2 * k + 1 < S.ρ₂ := by nlinarith [S.ρ₁_le]
   have hsub : crosses (k + 1) S.ρ₂ y ⊆ reaches S.K S.α y :=
     reaches_mono (fun w hw => S.mem_K w hw) (fun a ha => by
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       exact (S.norm_lt_succ ha).le) y
   have hL := hlow (k + 1) S.ρ₂ (by linarith) y (by linarith) (by linarith)
   have hlogpos : 0 < Real.log ((S.ρ₂ + 1) / (k + 1)) :=

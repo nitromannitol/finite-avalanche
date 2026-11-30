@@ -33,7 +33,7 @@ theorem exists_wave_at_height {N : ℕ} {o : FiniteWired.Active N} (h : Puncture
     by_cases hxo : x = FiniteWired.site o
     · subst x
       rw [wired_height_site, active_height_source, lap_counts_eq_degree (wave_counts_le_one h.val)]
-      simp only [source_mem_wave h.val, if_true, mul_one]
+      simp only [source_mem_wave h.val, ite_true, mul_one]
       rw [wave_support_eq_core_output h.property, wired_height_site, active_height_source]
       change 4 + ((degree (core (forward h).val) (FiniteWired.site o) : ℤ) - 4) = _
       omega
@@ -134,7 +134,7 @@ def lowestExtension {N : ℕ} {o : FiniteWired.Active N} (h : TerminalState N o)
 theorem wired_stable_site {N : ℕ} {o : FiniteWired.Active N} (h : OffField N o)
     (x : FiniteWired.Active N) : wiredStable h (FiniteWired.site x) = sourceExtension 3 h x := by
   have hx : FiniteWired.inBox N (FiniteWired.site x) := fun i => (x i).property
-  simp only [wiredStable, dif_pos hx]
+  simp only [wiredStable, dite_eq_left hx]
   congr 1
 
 theorem excursion_predecessor_height {N : ℕ} {o : FiniteWired.Active N}

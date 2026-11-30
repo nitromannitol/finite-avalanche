@@ -20,8 +20,8 @@ theorem uniformRootedForestMass_avoidance_det (R : Finset V) (hR : R.Nonempty)
       (((1 : Matrix E E ℝ) - G.rootProjection R hR
           (G.supportGraph_preconnected_of_reaches hconn)).submatrix
         (Subtype.val : A → E) Subtype.val).det := by
-  rw [G.sum_uniformRootedForestMass_event]
-  simp only [Set.mem_setOf_eq]
+  erw [G.sum_uniformRootedForestMass_event]
+  simp only [Set.mem_ofPred_eq]
   have he : {F : G.RootedForest (R : Set V) // Disjoint A F.val} ≃
       {F : G.RootedForest (R : Set V) // F.val ⊆ Aᶜ} :=
     Equiv.subtypeEquivRight (fun _ => Finset.subset_compl_iff_disjoint_left.symm)

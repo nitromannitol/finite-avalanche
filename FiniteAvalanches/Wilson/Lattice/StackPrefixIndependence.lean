@@ -46,7 +46,7 @@ theorem directionStackLaw_prefix_inter_reading (head : V → FiniteWired.Directi
       ⟨i.val, Finset.mem_range.mpr i.isLt, rfl⟩⟩ = w i.val}
   have hA : f ⁻¹' A = {σ | ∀ v i, i < k v → σ (v, i) = τ (v, i)} := by
     ext σ
-    simp only [Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq]
     constructor
     · intro h v i hi
       exact congrFun h ⟨(v, i), (mem_prefixIndices k v i).mpr hi⟩
@@ -56,7 +56,7 @@ theorem directionStackLaw_prefix_inter_reading (head : V → FiniteWired.Directi
       exact h v i ((mem_prefixIndices k v i).mp hq)
   have hB : g ⁻¹' B = {σ | ∀ i < n, readingLetter head x k σ i = w i} := by
     ext σ
-    simp only [Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq]
     rw [reading_prefix_iff]
     constructor
     · intro h i hi
@@ -85,7 +85,7 @@ theorem directionStackLaw_restrict_prefix_map (head : V → FiniteWired.Directio
   let H : Set (V × ℕ → FiniteWired.Direction) :=
     {σ | ∀ v i, i < k v → σ (v, i) = τ (v, i)}
   have hm := measurable_readingDriver V head x k
-  haveI : IsFiniteMeasure (((directionStackLaw V).restrict H).map
+  have : IsFiniteMeasure (((directionStackLaw V).restrict H).map
       (fun σ => readingLetter head x k σ)) :=
     ((directionStackLaw V).restrict H).isFiniteMeasure_map _
   apply measure_eq_of_prefix_patterns
@@ -94,7 +94,7 @@ theorem directionStackLaw_restrict_prefix_map (head : V → FiniteWired.Directio
     have he : {ξ : WalkDriver | ∀ i < n, ξ i = w i} =
         ⋂ i : Fin n, {ξ | ξ i.val = w i.val} := by
       ext ξ
-      simp only [Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter]
       constructor
       · intro h i
         exact h i.val i.isLt
@@ -111,7 +111,7 @@ theorem directionStackLaw_restrict_prefix_map (head : V → FiniteWired.Directio
       {σ | (∀ v i, i < k v → σ (v, i) = τ (v, i)) ∧
         ∀ i < n, readingLetter head x k σ i = w i} := by
     ext σ
-    simp only [H, Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq, and_comm]
+    simp only [H, Set.mem_inter_iff, Set.mem_preimage, Set.mem_ofPred_eq, and_comm]
   rw [heq]
   exact directionStackLaw_prefix_inter_reading V head x k τ w n
 
@@ -136,7 +136,7 @@ theorem directionStackLaw_prefix_indep_event (head : V → FiniteWired.Direction
   have he : {σ | (∀ v i, i < k v → σ (v, i) = τ (v, i)) ∧
       readingLetter head x k σ ∈ A} = f ⁻¹' A ∩ H := by
     ext σ
-    simp only [H, f, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_inter_iff, and_comm]
+    simp only [H, f, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_inter_iff, and_comm]
   rw [he]
   exact h
 

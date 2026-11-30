@@ -59,7 +59,7 @@ theorem trace_reaches_terminal {N : ℕ} {o : FiniteWired.Active N} {s : Site2 �
         (degree (core (forward h).val) (FiniteWired.site o) : ℤ) := by
       rw [heightAfter, he _ (site_mem_box o), wired_height_site, active_height_source, hc,
         lap_counts_eq_degree (wave_counts_le_one h.val)]
-      simp only [source_mem_wave h.val, if_true, mul_one]
+      simp only [source_mem_wave h.val, ite_true, mul_one]
       rw [wave_support_eq_core_output h.property]
       change 4 + ((degree (core (forward h).val) (FiniteWired.site o) : ℤ) - 4) = _
       omega

@@ -82,7 +82,7 @@ private theorem euclidNorm_add_dirVec_le (y : Site 2) (a : Dir 2) :
 
 private theorem measurableSet_exitsAvoiding (r : ℝ) (B : Set (Site 2)) (y : Site 2) :
     MeasurableSet (exitsAvoiding r B y) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     (measurable_walkPos_pred y (fun z => r ≤ euclidNorm z) t).and <| Measurable.forall fun s =>
       measurable_walkPos_pred y (fun z => s ≤ t → z ∉ B) s
 
@@ -90,7 +90,7 @@ private theorem exitsAvoiding_eq_empty {r : ℝ} {B : Set (Site 2)} {y : Site 2}
     exitsAvoiding r B y = ∅ := by
   ext ω
   refine ⟨fun hω => absurd hω ?_, fun hω => absurd hω (Set.notMem_empty ω)⟩
-  simp only [exitsAvoiding, Set.mem_setOf_eq, not_exists,
+  simp only [exitsAvoiding, Set.mem_ofPred_eq, not_exists,
     not_and, not_forall]
   intro t _
   exact ⟨0, Nat.zero_le _, by simpa [walkPos] using not_not.2 hy⟩
@@ -98,7 +98,7 @@ private theorem exitsAvoiding_eq_empty {r : ℝ} {B : Set (Site 2)} {y : Site 2}
 private theorem exitsAvoiding_eq_univ {r : ℝ} {B : Set (Site 2)} {y : Site 2} (hy : y ∉ B)
     (hr : r ≤ euclidNorm y) : exitsAvoiding r B y = Set.univ := by
   ext ω
-  simp only [exitsAvoiding, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+  simp only [exitsAvoiding, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
   refine ⟨0, by simpa [walkPos] using hr, fun s hs => ?_⟩
   obtain rfl : s = 0 := by omega
   simpa [walkPos] using hy
@@ -111,7 +111,7 @@ private theorem exitsAvoiding_eq_firstStep {r : ℝ} {B : Set (Site 2)} {y : Sit
     (hyr : euclidNorm y < r) :
     exitsAvoiding r B y = {ω | shiftBy 1 ω ∈ exitsAvoiding r B (y + dirVec (ω 0))} := by
   ext ω
-  simp only [exitsAvoiding, Set.mem_setOf_eq]
+  simp only [exitsAvoiding, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨t, ht, hs⟩
     rcases Nat.eq_zero_or_pos t with rfl | hpos
@@ -184,7 +184,7 @@ private theorem exitsBefore_eq_firstStep {r : ℝ} {B : Set (Site 2)} {y : Site 
     (hyr : euclidNorm y < r) :
     exitsBefore r B y = {ω | shiftBy 1 ω ∈ exitsAvoiding r B (y + dirVec (ω 0))} := by
   ext ω
-  simp only [exitsBefore, exitsAvoiding, Set.mem_setOf_eq]
+  simp only [exitsBefore, exitsAvoiding, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨t, ht, hs⟩
     rcases Nat.eq_zero_or_pos t with rfl | hpos
@@ -297,7 +297,7 @@ private theorem prob_exitsBefore_neg (r : ℝ) (H : Set (Site 2)) :
   have hpre : (fun (ω : ℕ → Dir 2) (i : ℕ) => negDir (ω i)) ⁻¹' exitsBefore r H 0 =
       exitsBefore r {z | -z ∈ H} 0 := by
     ext ω
-    simp only [Set.mem_preimage, exitsBefore, Set.mem_setOf_eq, walkPos_negDir, euclidNorm_neg']
+    simp only [Set.mem_preimage, exitsBefore, Set.mem_ofPred_eq, walkPos_negDir, euclidNorm_neg']
   rw [← hpre, prob, prob, measurePreserving_negDir.measure_preimage
     (measurableSet_exitsBefore r H 0).nullMeasurableSet]
 
@@ -335,7 +335,7 @@ private theorem prob_exitsBefore_halfLine_le {Cd Ce : ℝ}
     subst hd1
     have hsub : axisSet {i | ((1 : ℕ) : ℤ) ≤ i} ⊆ axisSet {i | -((0 : ℕ) : ℤ) ≤ i} := by
       intro z hz
-      simp only [axisSet, Set.mem_setOf_eq] at hz ⊢
+      simp only [axisSet, Set.mem_ofPred_eq] at hz ⊢
       exact ⟨hz.1, by omega⟩
     calc prob (exitsBefore r (axisSet {i | -((0 : ℕ) : ℤ) ≤ i}) 0)
         ≤ prob (exitsBefore r (axisSet {i | ((1 : ℕ) : ℤ) ≤ i}) 0) :=
@@ -360,7 +360,7 @@ private theorem prob_exitsBefore_halfLine_le {Cd Ce : ℝ}
     · -- `d > r`: the half-line starting at `-r` is smaller
       have hsub : axisSet {i | -(r : ℤ) ≤ i} ⊆ axisSet {i | -(d : ℤ) ≤ i} := by
         intro z hz
-        simp only [axisSet, Set.mem_setOf_eq] at hz ⊢
+        simp only [axisSet, Set.mem_ofPred_eq] at hz ⊢
         exact ⟨hz.1, by omega⟩
       calc prob (exitsBefore r (axisSet {i | -(d : ℤ) ≤ i}) 0)
           ≤ prob (exitsBefore r (axisSet {i | -(r : ℤ) ≤ i}) 0) :=
@@ -405,7 +405,7 @@ private theorem prob_exitsBefore_two_mul_le_of_halfLine {Cd Ce : ℝ}
   generalize hB : axisSet (Set.Ico (k : ℤ) n) = B
   have hBmem : ∀ z, z ∈ B ↔ z 1 = 0 ∧ (k : ℤ) ≤ z 0 ∧ z 0 < n := fun z => by
     rw [← hB]
-    simp only [axisSet, Set.mem_setOf_eq, Set.mem_Ico]
+    simp only [axisSet, Set.mem_ofPred_eq, Set.mem_Ico]
   have hjnorm : euclidNorm (axisPt (j : ℤ)) = j := by
     rw [euclidNorm_axisPt]
     simp
@@ -435,7 +435,7 @@ private theorem prob_exitsBefore_two_mul_le_of_halfLine {Cd Ce : ℝ}
     have hsub : exitsBefore (2 * (n : ℝ)) B (axisPt j) ⊆
         exitsBefore r (axisSet {i | -(d : ℤ) ≤ i}) 0 := by
       refine exitsBefore_subset_of_local (by rw [hjnorm]; exact hrn') fun z hz hzr => ?_
-      simp only [axisSet, Set.mem_setOf_eq] at hz
+      simp only [axisSet, Set.mem_ofPred_eq] at hz
       obtain ⟨hz1, hz0⟩ := hz
       obtain ⟨hl, hu⟩ := bounds_of_euclidNorm_lt hz1 hzr
       refine (hBmem _).2 ⟨?_, ?_, ?_⟩
@@ -467,7 +467,7 @@ private theorem prob_exitsBefore_two_mul_le_of_halfLine {Cd Ce : ℝ}
     have hsub : exitsBefore (2 * (n : ℝ)) B (axisPt j) ⊆
         exitsBefore r {z | -z ∈ axisSet {i | -(d : ℤ) ≤ i}} 0 := by
       refine exitsBefore_subset_of_local (by rw [hjnorm]; exact hrn') fun z hz hzr => ?_
-      simp only [axisSet, Set.mem_setOf_eq, Pi.neg_apply, neg_eq_zero, neg_le_neg_iff] at hz
+      simp only [axisSet, Set.mem_ofPred_eq, Pi.neg_apply, neg_eq_zero, neg_le_neg_iff] at hz
       obtain ⟨hz1, hz0⟩ := hz
       obtain ⟨hl, hu⟩ := bounds_of_euclidNorm_lt hz1 hzr
       refine (hBmem _).2 ⟨?_, ?_, ?_⟩
@@ -533,7 +533,7 @@ theorem prob_exitsBefore_segment_le_of_halfLine
   generalize hB : axisSet (Set.Ico (k : ℤ) n) = B
   have hBmem : ∀ z, z ∈ B ↔ z 1 = 0 ∧ (k : ℤ) ≤ z 0 ∧ z 0 < n := fun z => by
     rw [← hB]
-    simp only [axisSet, Set.mem_setOf_eq, Set.mem_Ico]
+    simp only [axisSet, Set.mem_ofPred_eq, Set.mem_Ico]
   have hBsub : ∀ z, z ∈ B → euclidNorm z < n := fun z hz => by
     obtain ⟨h1, h2, h3⟩ := (hBmem z).1 hz
     rw [euclidNorm_of_eq_zero h1, abs_lt]
@@ -588,13 +588,13 @@ theorem prob_exitsBefore_segment_le_of_halfLine
     simp only [hu]
     exact prob_exitsAvoiding_step (by simpa using hy1) hym
   have huM : ∀ y, m ≤ euclidNorm y → u y = 1 := fun y hy => by
-    rw [hu, exitsAvoiding_eq_univ (by simp only [Set.mem_setOf_eq, not_lt]; linarith) hy,
+    rw [hu, exitsAvoiding_eq_univ (by simp only [Set.mem_ofPred_eq, not_lt]; linarith) hy,
       prob_univ]
   -- Lemma 7 for the positive half-axis, whose part in `n / 2 ≤ |z| < n` lies in `B`
   have hshell : shellPart (axisSet {i | 0 ≤ i}) ((n : ℝ) / 2) n ⊆ B := by
     intro z hz
     obtain ⟨hzA, hz1, hz2⟩ := hz
-    simp only [axisSet, Set.mem_setOf_eq] at hzA
+    simp only [axisSet, Set.mem_ofPred_eq] at hzA
     obtain ⟨hzA1, hzA0⟩ := hzA
     have h0 : (0 : ℝ) ≤ ((z 0 : ℤ) : ℝ) := by exact_mod_cast hzA0
     rw [euclidNorm_of_eq_zero hzA1, abs_of_nonneg h0] at hz1 hz2
@@ -699,7 +699,7 @@ theorem prob_exitsBefore_segment_le_of_halfLine
     have hset : exitsAvoiding m {z | euclidNorm z < n} y =
         {ω | ∃ t, m ≤ euclidNorm (walkPos y ω t) ∧ ∀ s ≤ t, n ≤ euclidNorm (walkPos y ω s)} := by
       ext ω
-      simp only [exitsAvoiding, Set.mem_setOf_eq, not_lt]
+      simp only [exitsAvoiding, Set.mem_ofPred_eq, not_lt]
     rw [hu, hset]
     exact h
   have hz₀n := mem_diskFinset_iff'.1 hz₀

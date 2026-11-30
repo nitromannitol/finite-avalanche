@@ -63,20 +63,18 @@ theorem burning_degree_into_induced {N : ℕ} (V : Set (FiniteWired.Vertex N))
   simp only [hm]
   apply Finset.card_bij (fun e _ => e.val)
   · intro e he
-    simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using he
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp he).2⟩
   · intro a _ b _ he
     exact Subtype.ext he
   · intro e he
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at he
+    have he := (Finset.mem_filter.mp he).2
     rcases he with ⟨hl, hr⟩ | ⟨hr, hl⟩
     · obtain ⟨w, hw, hew⟩ := Finset.mem_image.mp hr
       refine ⟨⟨e, hl ▸ v.property, hew ▸ w.property⟩, ?_, rfl⟩
-      simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using
-        (Or.inl ⟨hl, Finset.mem_image.mpr ⟨w, hw, hew⟩⟩)
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inl ⟨hl, Finset.mem_image.mpr ⟨w, hw, hew⟩⟩⟩
     · obtain ⟨w, hw, hew⟩ := Finset.mem_image.mp hl
       refine ⟨⟨e, hew ▸ w.property, hr ▸ v.property⟩, ?_, rfl⟩
-      simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using
-        (Or.inr ⟨hr, Finset.mem_image.mpr ⟨w, hw, hew⟩⟩)
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inr ⟨hr, Finset.mem_image.mpr ⟨w, hw, hew⟩⟩⟩
 
 end
 end FiniteAvalanches.Sandpile.Components

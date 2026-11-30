@@ -23,8 +23,8 @@ theorem allowedFields_finite (Λ : Finset Site2) : (allowedFields Λ).Finite := 
   refine ⟨fun x => η x.val, ?_⟩
   funext x
   by_cases h : x ∈ Λ
-  · simp only [dif_pos h]
-  · simp only [dif_neg h]
+  · simp only [dite_eq_left h]
+  · simp only [dite_eq_right h]
     exact (hη.1 x h).symm
 
 theorem allowedFields_nonempty (Λ : Finset Site2) : (allowedFields Λ).Nonempty := by
@@ -36,12 +36,12 @@ theorem allowedFields_nonempty (Λ : Finset Site2) : (allowedFields Λ).Nonempty
     (Waves.recurrent_iff_allowed η0.val _
       (fun x => by simp only [FiniteWired.zeroExtend_site])).mp η0.property
   refine ⟨fun x => if x ∈ Λ then FiniteWired.zeroExtend N η0 x else 0,
-    fun x hx => if_neg hx, ?_⟩
+    fun x hx => ite_eq_right hx, ?_⟩
   intro A hA hf
   apply hbox A (hA.trans hN)
   refine ⟨hf.1, fun x hx => ?_⟩
   have h1 := hf.2 x hx
-  simp only [if_pos (hA hx)] at h1
+  simp only [ite_eq_left (hA hx)] at h1
   exact h1
 
 instance (Λ : Finset Site2) : Fintype (allowedFields Λ) := (allowedFields_finite Λ).fintype
@@ -52,8 +52,9 @@ def finiteFieldLawOn (Λ : Finset Site2) : Measure StableField :=
   Measure.map (Subtype.val : allowedFields Λ → StableField) (uniformMeasure (allowedFields Λ))
 
 instance finiteFieldLawOn_probability (Λ : Finset Site2) :
-    IsProbabilityMeasure (finiteFieldLawOn Λ) :=
-  inferInstance
+    IsProbabilityMeasure (finiteFieldLawOn Λ) := by
+  unfold finiteFieldLawOn
+  infer_instance
 
 def finiteFieldProbabilityOn (Λ : Finset Site2) : ProbabilityMeasure StableField :=
   ⟨finiteFieldLawOn Λ, inferInstance⟩
@@ -85,11 +86,11 @@ def boxRecurrentEquiv (N : ℕ) : FiniteWired.Recurrent N ≃ allowedFields (box
       by_cases hx : FiniteWired.inBox N x
       · change (if h : FiniteWired.inBox N x then
           ζ.val (FiniteWired.site (FiniteWired.activeOfSite N x h)) else 0) = ζ.val x
-        rw [dif_pos hx]
+        rw [dite_eq_left hx]
         rfl
       · change (if h : FiniteWired.inBox N x then
           ζ.val (FiniteWired.site (FiniteWired.activeOfSite N x h)) else 0) = ζ.val x
-        rw [dif_neg hx]
+        rw [dite_eq_right hx]
         exact (ζ.property.1 x (fun h => hx ((mem_box_sites N x).mp h))).symm⟩
 
 /-- On boxes this is the repo's actual forbidden-subset finite law. -/

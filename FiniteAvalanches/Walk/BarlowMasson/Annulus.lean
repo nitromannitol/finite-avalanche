@@ -86,14 +86,14 @@ theorem prob_crosses_of_le {ρ m : ℝ} {y : Site 2} (hy : euclidNorm y ≤ ρ) 
 theorem prob_crosses_of_ge {ρ m : ℝ} {y : Site 2} (hρm : ρ < m) (hy : m ≤ euclidNorm y) :
     prob (crosses ρ m y) = 1 := by
   rw [crosses, reaches_eq_univ (show y ∈ {z : Site 2 | m ≤ euclidNorm z} from hy)
-    (show y ∉ {z : Site 2 | euclidNorm z ≤ ρ} by simp only [Set.mem_setOf_eq, not_le]; linarith),
+    (show y ∉ {z : Site 2 | euclidNorm z ≤ ρ} by simp only [Set.mem_ofPred_eq, not_le]; linarith),
     prob_univ]
 
 theorem prob_crosses_step {ρ m : ℝ} {y : Site 2} (hy : y ∈ annulusFinset ρ m) :
     prob (crosses ρ m y) = (∑ a : Dir 2, prob (crosses ρ m (y + dirVec a))) / 4 := by
   obtain ⟨h1, h2⟩ := mem_annulusFinset.1 hy
-  exact prob_reaches_step (by simp only [Set.mem_setOf_eq, not_le]; exact h2)
-    (by simp only [Set.mem_setOf_eq, not_le]; exact h1)
+  exact prob_reaches_step (by simp only [Set.mem_ofPred_eq, not_le]; exact h2)
+    (by simp only [Set.mem_ofPred_eq, not_le]; exact h1)
 
 /-- Comparison of the crossing probability with an affine function of the potential kernel. -/
 theorem crosses_le_affine {ρ m lo hi : ℝ} (hρ : 0 ≤ ρ) (hlohi : lo < hi)

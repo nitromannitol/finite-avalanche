@@ -31,7 +31,7 @@ def escapesFrom (r : ℝ) (A : Set (Site 2)) (y : Site 2) : Set (ℕ → Dir 2) 
 
 theorem measurableSet_escapesFrom (r : ℝ) (A : Set (Site 2)) (y : Site 2) :
     MeasurableSet (escapesFrom r A y) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     (measurable_walkPos_pred y (fun z => r ≤ euclidNorm (z - y)) t).and <|
       Measurable.forall fun s =>
         measurable_walkPos_pred y (fun z => 1 ≤ s → s ≤ t → z ∉ A) s

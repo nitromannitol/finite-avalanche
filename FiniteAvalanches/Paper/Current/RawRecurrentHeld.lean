@@ -65,9 +65,9 @@ theorem source_recurrent_allowed_law (hconn : ∀ x y : V, G.reaches Finset.univ
     letI : Nonempty (RawGraph.AllowedState G s) := Nonempty.map (sourceAllowedEquiv G s hconn) inferInstance
     Measure.map (sourceAllowedEquiv G s hconn) (sourceRecurrentLaw G s hconn) =
       FiniteAvalanches.uniformMeasure (RawGraph.AllowedState G s) := by
-  letI := RawGraph.recurrentFintype G s ((connected_iff_reaches G).mpr hconn)
-  letI := RawGraph.recurrentNonempty G s ((connected_iff_reaches G).mpr hconn)
-  letI : Nonempty (RawGraph.AllowedState G s) := Nonempty.map (sourceAllowedEquiv G s hconn) inferInstance
+  let := RawGraph.recurrentFintype G s ((connected_iff_reaches G).mpr hconn)
+  let := RawGraph.recurrentNonempty G s ((connected_iff_reaches G).mpr hconn)
+  let : Nonempty (RawGraph.AllowedState G s) := Nonempty.map (sourceAllowedEquiv G s hconn) inferInstance
   exact FiniteAvalanches.uniform_measure_map_equiv (sourceAllowedEquiv G s hconn)
 
 /-- Whole signed source field, with accessibility recurrence and no order input. -/
@@ -82,12 +82,12 @@ theorem source_recurrent_signed_field_law
         Burning.noForbidden G (Finset.univ.erase s) h} => fun x => ((h.val x).val : ℤ))
         (FiniteAvalanches.uniformMeasure {h : Burning.SourceHeights G s //
           Burning.noForbidden G (Finset.univ.erase s) h}) := by
-  letI : LinearOrder E := RawGraph.chosenEdgeOrder (E := E)
-  letI := RawGraph.recurrentFintype G s ((connected_iff_reaches G).mpr hconn)
-  letI := RawGraph.recurrentNonempty G s ((connected_iff_reaches G).mpr hconn)
-  letI : Nonempty {h : Burning.SourceHeights G s // Burning.noForbidden G (Finset.univ.erase s) h} :=
+  let : LinearOrder E := RawGraph.chosenEdgeOrder (E := E)
+  let := RawGraph.recurrentFintype G s ((connected_iff_reaches G).mpr hconn)
+  let := RawGraph.recurrentNonempty G s ((connected_iff_reaches G).mpr hconn)
+  let : Nonempty {h : Burning.SourceHeights G s // Burning.noForbidden G (Finset.univ.erase s) h} :=
     Nonempty.map (RawGraph.recurrentFieldEquiv G s ((connected_iff_reaches G).mpr hconn)) inferInstance
-  letI : Nonempty (RawGraph.AllowedState G s) := Nonempty.map (sourceAllowedEquiv G s hconn) inferInstance
+  let : Nonempty (RawGraph.AllowedState G s) := Nonempty.map (sourceAllowedEquiv G s hconn) inferInstance
   have he : (fun η : RawGraph.RecurrentState G s => η.val.val) =
       (fun η : RawGraph.AllowedState G s => η.val.val) ∘ sourceAllowedEquiv G s hconn := rfl
   rw [he, ← Measure.map_map (measurable_of_finite _) (measurable_of_finite _),

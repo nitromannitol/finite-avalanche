@@ -18,7 +18,7 @@ private theorem direction_sup_le_one (a : FiniteAvalanches.Sandpile.FiniteWired.
 theorem prefix_avoidance_iff (R : Set (Site 2)) (p : ℕ → Site 2) (t : ℕ) :
     (∀ s < t, p s ∉ R) ↔ (t : WithTop ℕ) ≤ firstHit R p := by
   by_cases hex : ∃ n, p n ∈ R
-  · rw [firstHit, dif_pos hex]
+  · rw [firstHit, dite_eq_left hex]
     constructor
     · intro hav
       have ht : t ≤ Nat.find hex := by
@@ -28,7 +28,7 @@ theorem prefix_avoidance_iff (R : Set (Site 2)) (p : ℕ → Site 2) (t : ℕ) :
     · intro ht s hs
       have ht' : t ≤ Nat.find hex := by exact_mod_cast ht
       exact Nat.find_min hex (hs.trans_le ht')
-  · rw [firstHit, dif_neg hex]
+  · rw [firstHit, dite_eq_right hex]
     constructor
     · intro _; exact le_top
     · intro _ s _ hs; exact hex ⟨s, hs⟩

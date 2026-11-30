@@ -32,7 +32,7 @@ def finiteWaveNumber {N : ℕ} (o : FiniteWired.Active N) (η : FiniteWired.Recu
 
 theorem finite_wave_number_source_three {N : ℕ} {o : FiniteWired.Active N}
     (η : SourceThree N o) : finiteWaveNumber o η.val = returnTime (inputExcursion η) := by
-  simp only [finiteWaveNumber, dif_pos η.property]
+  simp only [finiteWaveNumber, dite_eq_left η.property]
 
 /-- Every legal wired stabilization has exactly this many source topplings. -/
 theorem finite_wave_number_eq_source_count {N : ℕ} {o : FiniteWired.Active N}
@@ -94,7 +94,7 @@ theorem sum_finite_wave_number {N : ℕ} (o : FiniteWired.Active N) :
         finiteWaveNumber o η.val) = 0 := by
       apply Finset.sum_eq_zero
       intro η _
-      simp only [finiteWaveNumber, dif_neg η.property]
+      simp only [finiteWaveNumber, dite_eq_right η.property]
     rw [hz, add_zero]
     apply Finset.sum_congr rfl
     intro η _

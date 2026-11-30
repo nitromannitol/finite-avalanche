@@ -41,7 +41,7 @@ theorem lawler_limic_beurling_position :
         position 0 ω s ∉ {z | z ∈ A ∧ (k : ℝ) ≤ euclidNorm z ∧ euclidNorm z < n}} =
       exitsBefore (2 * n) (shellPart A k n) 0 := by
     ext ω
-    simp only [exitsBefore, shellPart, position_eq_walkPos, Set.mem_setOf_eq]
+    simp only [exitsBefore, shellPart, position_eq_walkPos, Set.mem_ofPred_eq]
   rw [hset]
   exact h A hA k n hk hkn
 

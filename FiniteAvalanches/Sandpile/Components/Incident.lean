@@ -33,7 +33,7 @@ theorem exists_direction_of_incident {N : ℕ} (x : FiniteWired.Active N)
         rw [← hx, ← hi]
         exact fun j => (e.val.2 j).property
       refine ⟨(i, true), ?_⟩
-      simp only [FiniteWired.directionEdge, dif_pos hb]
+      simp only [FiniteWired.directionEdge, dite_eq_left hb]
       apply congrArg Sum.inl
       apply Subtype.ext
       apply Prod.ext
@@ -48,7 +48,7 @@ theorem exists_direction_of_incident {N : ℕ} (x : FiniteWired.Active N)
         rw [hs]
         exact fun j => (e.val.1 j).property
       refine ⟨(i, false), ?_⟩
-      simp only [FiniteWired.directionEdge, dif_pos hb]
+      simp only [FiniteWired.directionEdge, dite_eq_left hb]
       apply congrArg Sum.inl
       apply Subtype.ext
       apply Prod.ext
@@ -90,8 +90,8 @@ theorem inner_direction_endpoints_iff {N : ℕ} {o : FiniteWired.Active N}
     all_goals split_ifs at he
     all_goals simp only [FiniteWired.endpoints, insideVertex, FiniteWired.site_activeOfSite] at he
     all_goals first
-      | simpa only [FiniteWired.step, Bool.false_eq_true, if_false, ← sub_eq_add_neg] using he.1
-      | simpa only [FiniteWired.step, if_true] using he.2
+      | simpa only [FiniteWired.step, Bool.false_eq_true, ite_false, ← sub_eq_add_neg] using he.1
+      | simpa only [FiniteWired.step, ite_true] using he.2
   · exact inner_direction_edge_endpoints C.property.1 x.property d
 
 /-- Retention in the sink component is exactly the neighbor-outside-C test. -/
@@ -109,12 +109,12 @@ theorem outer_direction_endpoints_iff {N : ℕ} {o : FiniteWired.Active N}
     all_goals split_ifs at he
     all_goals simp only [FiniteWired.endpoints, outsideVertex, FiniteWired.site_activeOfSite] at he
     all_goals first
-      | simpa only [FiniteWired.step, Bool.false_eq_true, if_false, ← sub_eq_add_neg] using he.1
-      | simpa only [FiniteWired.step, if_true] using he.2
+      | simpa only [FiniteWired.step, Bool.false_eq_true, ite_false, ← sub_eq_add_neg] using he.1
+      | simpa only [FiniteWired.step, ite_true] using he.2
       | rename_i hb
         intro hm
         apply hb
-        simpa only [FiniteWired.step, Bool.false_eq_true, if_false, if_true,
+        simpa only [FiniteWired.step, Bool.false_eq_true, ite_false, ite_true,
           ← sub_eq_add_neg] using (mem_box_sites N _).mp (C.property.1 hm)
   · exact outer_direction_edge_endpoints x.property d
 
@@ -129,7 +129,7 @@ theorem inner_incident_copies_eq {N : ℕ} {o : FiniteWired.Active N}
     innerIncidentCopies C x = inducedIncidentCopies {v | insideVertex C.val v} x.val := by
   ext e
   simp only [innerIncidentCopies, inducedIncidentCopies, Finset.mem_image,
-    Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq]
+    Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨d, hd, rfl⟩
     exact ⟨direction_edge_incident x.val d,
@@ -145,7 +145,7 @@ theorem outer_incident_copies_eq {N : ℕ} {o : FiniteWired.Active N}
     outerIncidentCopies C x = inducedIncidentCopies {v | outsideVertex C.val v} x.val := by
   ext e
   simp only [outerIncidentCopies, inducedIncidentCopies, Finset.mem_image,
-    Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq]
+    Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨d, hd, rfl⟩
     exact ⟨direction_edge_incident x.val d,

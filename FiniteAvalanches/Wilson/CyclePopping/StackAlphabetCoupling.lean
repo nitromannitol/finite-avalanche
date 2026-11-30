@@ -36,7 +36,7 @@ theorem stackStep_eq_of_matching_successors
         (Nat.find hB) hstack (fun i hi => hav i (lt_trans hi hlt))).1
       exact hav (Nat.find hB) hlt (hp.symm ▸ Nat.find_spec hB)
     have herase := instructionTrace_erasure_agree_until_roots headA headB σ τ R k x t hstack hav
-    simp only [stackStep, dif_pos hA, dif_pos hB]
+    simp only [stackStep, dite_eq_left hA, dite_eq_left hB]
     change some (R ∪ {v | v ∈ instructionTraceErasedVertices headA σ k x t},
       instructionTraceErasedCursor headA σ k x t) =
       some (R ∪ {v | v ∈ instructionTraceErasedVertices headB τ k x (Nat.find hB)},
@@ -49,7 +49,7 @@ theorem stackStep_eq_of_matching_successors
         fun i hi hr => hA ⟨i, hr⟩
       have ht := instructionTrace_agree_until_roots headA headB σ τ R k x t hstack hav
       exact hA ⟨t, ht.1.symm ▸ Nat.find_spec h⟩
-    simp only [stackStep, dif_neg hA, dif_neg hB]
+    simp only [stackStep, dite_eq_right hA, dite_eq_right hB]
 
 /-- Matching successor stacks produce the same finite ordered Wilson
 exploration when the roots may only grow. -/

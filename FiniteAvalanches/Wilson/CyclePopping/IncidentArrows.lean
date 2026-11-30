@@ -34,8 +34,8 @@ theorem incidentCopy_endpoints (G : Multigraph V E) (v : V) (e : IncidentCopy G 
     (G.left e.val = v ∧ G.right e.val = incidentCopyHead G v e) ∨
       (G.right e.val = v ∧ G.left e.val = incidentCopyHead G v e) := by
   by_cases h : G.left e.val = v
-  · exact Or.inl ⟨h, by simp only [incidentCopyHead, if_pos h]⟩
-  · exact Or.inr ⟨e.property.resolve_left h, by simp only [incidentCopyHead, if_neg h]⟩
+  · exact Or.inl ⟨h, by simp only [incidentCopyHead, ite_eq_left h]⟩
+  · exact Or.inr ⟨e.property.resolve_left h, by simp only [incidentCopyHead, ite_eq_right h]⟩
 
 /-- Cycle-free incident-copy assignments, retaining the unused arrows at roots. -/
 abbrev GoodIncidentArrows (G : Multigraph V E) (R : Set V) :=

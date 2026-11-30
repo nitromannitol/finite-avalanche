@@ -101,10 +101,10 @@ private theorem entersAt_axis_origin_eq (k : ℕ) :
   have hmem : ∀ p : Site 2, axisPt ((2 : ℕ) : ℤ) + p ∈ axisSet Set.univ ↔
       p ∈ axisSet Set.univ := by
     intro p
-    simp only [axisSet, Set.mem_setOf_eq, Set.mem_univ, and_true, Pi.add_apply, axisPt_apply_one,
+    simp only [axisSet, Set.mem_ofPred_eq, Set.mem_univ, and_true, Pi.add_apply, axisPt_apply_one,
       zero_add]
   ext ω
-  simp only [entersAt, Set.mem_setOf_eq, walkPos_eq_add' (axisPt ((2 : ℕ) : ℤ)), hpt, hmem]
+  simp only [entersAt, Set.mem_ofPred_eq, walkPos_eq_add' (axisPt ((2 : ℕ) : ℤ)), hpt, hmem]
 
 /-- From the origin, the first positive-time visit to the real axis is a visit to `-k` with
 probability `O(1 / k²)`. -/

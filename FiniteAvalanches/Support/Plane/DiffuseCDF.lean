@@ -42,7 +42,7 @@ theorem unitIntervalCDF_continuous_monotone (μ : Measure unitInterval) [IsProba
     (hμ : ∀ t : unitInterval, μ {t} = 0) :
     Continuous (unitIntervalCDF μ) ∧ Monotone (unitIntervalCDF μ) := by
   let ν : Measure ℝ := μ.map Subtype.val
-  haveI : IsProbabilityMeasure ν := inferInstance
+  have : IsProbabilityMeasure ν := inferInstance
   have hν : ∀ x : ℝ, ν {x} = 0 := by
     intro x
     rw [show ν = μ.map Subtype.val from rfl,
@@ -84,7 +84,7 @@ theorem unitIntervalCDF_eq_iff_measure_Ioc_eq_zero
     (μ : Measure unitInterval) [IsProbabilityMeasure μ] {s t : unitInterval} (hst : s ≤ t) :
     unitIntervalCDF μ s = unitIntervalCDF μ t ↔ μ (Ioc s t) = 0 := by
   let ν : Measure ℝ := μ.map Subtype.val
-  haveI : IsProbabilityMeasure ν := inferInstance
+  have : IsProbabilityMeasure ν := inferInstance
   have hmeasure : μ (Ioc s t) = ENNReal.ofReal (cdf ν t.val - cdf ν s.val) := by
     have h := (cdf ν).measure_Ioc s.val t.val
     rw [measure_cdf] at h

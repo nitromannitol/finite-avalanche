@@ -35,13 +35,13 @@ theorem raw_no_fsc_field_law [LinearOrder E]
     Measure.map (allowedFieldEquiv G s) (FiniteAvalanches.uniformMeasure (AllowedState G s)) =
       FiniteAvalanches.uniformMeasure {h : Burning.SourceHeights G s //
         Burning.noForbidden G (Finset.univ.erase s) h} := by
-  letI : Nonempty V := ⟨s⟩
-  letI : Nonempty G.SpanningTree := G.nonempty_spanning_tree hconn
-  letI : Nonempty {h : Burning.SourceHeights G s //
+  let : Nonempty V := ⟨s⟩
+  let : Nonempty G.SpanningTree := G.nonempty_spanning_tree hconn
+  let : Nonempty {h : Burning.SourceHeights G s //
     Burning.noForbidden G (Finset.univ.erase s) h} :=
     Nonempty.map (Burning.burningEquiv (Burning.originalGraph G) s).symm
       (by change Nonempty G.SpanningTree; infer_instance)
-  letI : Nonempty (AllowedState G s) := Nonempty.map (allowedFieldEquiv G s).symm inferInstance
+  let : Nonempty (AllowedState G s) := Nonempty.map (allowedFieldEquiv G s).symm inferInstance
   exact FiniteAvalanches.uniform_measure_map_equiv (allowedFieldEquiv G s)
 
 /-- The pushforward is the actual signed source field, coordinate for coordinate. -/
@@ -60,13 +60,13 @@ theorem raw_no_fsc_source_field_law [LinearOrder E]
         Burning.noForbidden G (Finset.univ.erase s) h} => fun x => ((h.val x).val : ℤ))
         (FiniteAvalanches.uniformMeasure {h : Burning.SourceHeights G s //
           Burning.noForbidden G (Finset.univ.erase s) h}) := by
-  letI : Nonempty V := ⟨s⟩
-  letI : Nonempty G.SpanningTree := G.nonempty_spanning_tree hconn
-  letI : Nonempty {h : Burning.SourceHeights G s //
+  let : Nonempty V := ⟨s⟩
+  let : Nonempty G.SpanningTree := G.nonempty_spanning_tree hconn
+  let : Nonempty {h : Burning.SourceHeights G s //
     Burning.noForbidden G (Finset.univ.erase s) h} :=
     Nonempty.map (Burning.burningEquiv (Burning.originalGraph G) s).symm
       (by change Nonempty G.SpanningTree; infer_instance)
-  letI : Nonempty (AllowedState G s) := Nonempty.map (allowedFieldEquiv G s).symm inferInstance
+  let : Nonempty (AllowedState G s) := Nonempty.map (allowedFieldEquiv G s).symm inferInstance
   have he : (fun η : AllowedState G s => η.val.val) =
       (fun h : {h : Burning.SourceHeights G s //
         Burning.noForbidden G (Finset.univ.erase s) h} => fun x => ((h.val x).val : ℤ)) ∘
@@ -91,13 +91,13 @@ theorem raw_no_fsc_held_past_law [LinearOrder E]
     Measure.map (fun η : AllowedState G s => (sourceHeldBurning G s η.val B).image Subtype.val)
       (FiniteAvalanches.uniformMeasure (AllowedState G s)) =
       Measure.map (fun t : G.SpanningTree => Burning.canonicalPastUnion G s t B) G.treeLaw := by
-  letI : Nonempty V := ⟨s⟩
-  letI : Nonempty G.SpanningTree := G.nonempty_spanning_tree hconn
-  letI : Nonempty {h : Burning.SourceHeights G s //
+  let : Nonempty V := ⟨s⟩
+  let : Nonempty G.SpanningTree := G.nonempty_spanning_tree hconn
+  let : Nonempty {h : Burning.SourceHeights G s //
     Burning.noForbidden G (Finset.univ.erase s) h} :=
     Nonempty.map (Burning.burningEquiv (Burning.originalGraph G) s).symm
       (by change Nonempty G.SpanningTree; infer_instance)
-  letI : Nonempty (AllowedState G s) := Nonempty.map (allowedFieldEquiv G s).symm inferInstance
+  let : Nonempty (AllowedState G s) := Nonempty.map (allowedFieldEquiv G s).symm inferInstance
   let observable (h : {h : Burning.SourceHeights G s //
       Burning.noForbidden G (Finset.univ.erase s) h}) :=
     (Burning.heldParallelRemainder G s h.val B

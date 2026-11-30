@@ -80,13 +80,13 @@ theorem exists_box_separation_of_dual_walk (ω : EdgeField) {a b : Site 2}
   refine ⟨{x | rayParity D x = 1}, ?_, ?_, ?_⟩
   · intro x hx
     refine rayParity_support_bounded D hlatD hevenD M hboundD x ?_
-    simp only [Set.mem_setOf_eq] at hx
+    simp only [Set.mem_ofPred_eq] at hx
     rw [hx]
     decide
   · have h := rayParity_add_of_adj D hlatD hevenD hlat
     have hin : (dualEdgeOf ⟨s(a, b), hlat⟩).val ∈ D := (hmemD _).mpr (Or.inl huv)
-    rw [if_pos hin] at h
-    simp only [Set.mem_setOf_eq]
+    rw [ite_eq_left hin] at h
+    simp only [Set.mem_ofPred_eq]
     generalize rayParity D a = p at h ⊢
     generalize rayParity D b = p' at h ⊢
     revert p p'
@@ -105,8 +105,8 @@ theorem exists_box_separation_of_dual_walk (ω : EdgeField) {a b : Site 2}
             dualEdgeOf ⟨s(x, y), hxy⟩ := rfl
         rw [this, hdf] at htrue
         exact Bool.false_ne_true htrue
-    rw [if_neg hout] at h
-    simp only [Set.mem_setOf_eq]
+    rw [ite_eq_right hout] at h
+    simp only [Set.mem_ofPred_eq]
     generalize rayParity D x = p at h ⊢
     generalize rayParity D y = p' at h ⊢
     revert p p'

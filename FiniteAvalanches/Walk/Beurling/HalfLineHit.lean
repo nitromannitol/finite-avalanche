@@ -211,7 +211,7 @@ private theorem walkPos_reflectOn_le {a t s : ℕ} (ω : ℕ → Dir 2) (hs : s 
   | succ s ih =>
     rw [walkPos_zero_succ, walkPos_zero_succ, ih (by omega)]
     have : ¬(a ≤ s ∧ s < t) := fun h => by omega
-    rw [show reflectOn a t ω s = ω s from if_neg this]
+    rw [show reflectOn a t ω s = ω s from ite_eq_right this]
 
 private theorem walkPos_reflectOn_zero {a t s : ℕ} (ω : ℕ → Dir 2) (h1 : a ≤ s) (h2 : s ≤ t) :
     walkPos 0 (reflectOn a t ω) s 0 = 2 * walkPos 0 ω a 0 - walkPos 0 ω s 0 := by
@@ -220,7 +220,7 @@ private theorem walkPos_reflectOn_zero {a t s : ℕ} (ω : ℕ → Dir 2) (h1 : 
   | succ s hs ih =>
     rw [walkPos_zero_succ, walkPos_zero_succ, Pi.add_apply, Pi.add_apply, ih (by omega)]
     have : a ≤ s ∧ s < t := ⟨hs, by omega⟩
-    rw [show reflectOn a t ω s = hflip (ω s) from if_pos this, dirVec_hflip_zero]
+    rw [show reflectOn a t ω s = hflip (ω s) from ite_eq_left this, dirVec_hflip_zero]
     ring
 
 /-! ### Leaving the disk -/
@@ -317,7 +317,7 @@ private theorem one_le_two_mul_exitCoord (n : ℕ) : 1 ≤ 2 * pathLaw 2 (exitCo
     have he : (fun (ω : ℕ → Dir 2) (j : ℕ) => swapDir (ω j)) ⁻¹' exitCoord n 1 =
         exitCoord n 0 := by
       ext ω
-      simp only [exitCoord, Set.mem_preimage, Set.mem_iUnion, Set.mem_setOf_eq, nrm_swap,
+      simp only [exitCoord, Set.mem_preimage, Set.mem_iUnion, Set.mem_ofPred_eq, nrm_swap,
         walkPos_swap, rev_one']
     rw [← he, (measurePreserving_pointwise (fun _ => swapDir)
       fun _ => map_of_involutive swapDir_swapDir).measure_preimage
@@ -586,7 +586,7 @@ private theorem prob_strip_pos_eq_neg (n : ℕ) :
       stripExitsBefore n (axisSet {j | j < 0}) 0 := by
     ext ω
     simp only [Set.mem_preimage, mem_stripExitsBefore_iff, walkPos_revNeg_zero,
-      Pi.neg_apply, abs_neg, axisSet, Set.mem_setOf_eq]
+      Pi.neg_apply, abs_neg, axisSet, Set.mem_ofPred_eq]
     simp only [neg_eq_zero, Left.neg_pos_iff]
   unfold prob
   rw [← he, (measurePreserving_revNeg 0).measure_preimage
@@ -678,7 +678,7 @@ private theorem markov_sup (x : Site 2) {S : ℕ → Set (ℕ → Dir 2)}
   have hSm : ∀ t, MeasurableSet (S t) := fun t => (hS t).measurableSet
   have hpiece : ∀ t (w : Site 2), DependsOnFirst t (S t ∩ {ω | walkPos x ω t = w}) :=
     fun t w ω ω' h => and_congr (hS t ω ω' h)
-      (by simp only [Set.mem_setOf_eq, walkPos_congr' x h le_rfl])
+      (by simp only [Set.mem_ofPred_eq, walkPos_congr' x h le_rfl])
   have hsub : ⋃ t, S t ∩ {ω | shiftBy t ω ∈ C (walkPos x ω t)} ⊆
       ⋃ t, ⋃ w : Site 2, (S t ∩ {ω | walkPos x ω t = w}) ∩ shiftBy t ⁻¹' C w := by
     intro ω hω

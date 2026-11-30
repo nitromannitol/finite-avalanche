@@ -31,10 +31,10 @@ theorem rawStackStep_of_stackStep (head : V → D → V) (σ : V × ℕ → D)
     (hstep : stackStep head (fun v i => σ (v, i)) R k x = some (S, j)) :
     ∃ m, rawStackStep head σ R l x = some (S, m) ∧
       ∀ v, v ∉ S → j v = m v := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   have hk : ∃ n, (instructionTrace head (fun v i => σ (v, i)) k x n).1 ∈ R := by
     by_contra hn
-    simp only [stackStep, dif_neg hn] at hstep
+    simp only [stackStep, dite_eq_right hn] at hstep
     cases hstep
   let n := Nat.find hk
   have hfirst : ∀ i < n, (instructionTrace head (fun v j => σ (v, j)) k x i).1 ∉ R :=
@@ -54,10 +54,10 @@ theorem rawStackStep_of_stackStep (head : V → D → V) (σ : V × ℕ → D)
   let p := (instructionTrace head (fun v i => σ (v, i)) k x n).2
   let T := R ∪ {v | v ∈ (loopErase p).vertices}
   have hs : S = T ∧ j = erasedCursor k p := by
-    simpa only [stackStep, dif_pos hk, Option.some.injEq, Prod.mk.injEq, n, p, T] using hstep.symm
+    simpa only [stackStep, dite_eq_left hk, Option.some.injEq, Prod.mk.injEq, n, p, T] using hstep.symm
   obtain ⟨rfl, rfl⟩ := hs
   refine ⟨consume l p, ?_, ?_⟩
-  · simp only [rawStackStep, dif_pos hl]
+  · simp only [rawStackStep, dite_eq_left hl]
     rw [hln, ← heq]
   · intro v hv
     have hvR : v ∉ R := fun h => hv (Or.inl h)

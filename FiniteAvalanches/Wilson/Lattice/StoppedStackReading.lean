@@ -39,8 +39,9 @@ theorem historyCursor_stoppedDirectionHistory {V : Type*} [DecidableEq V]
   let p := stoppedDirectionHistory t w
   have hp : ∀ i < p.1, readingLetter head x k σ i = p.extend i := by
     intro i hi
-    have hi' : i < t (readingLetter head x k σ) := hi
-    simp only [p, stoppedDirectionHistory, DirectionHistory.extend, w, dif_pos hi']
+    show readingLetter head x k σ i = if hi : i < p.1 then p.2 ⟨i, hi⟩ else (0, false)
+    rw [dite_eq_left hi]
+    rfl
   have h := readingState_eq_wordState head x k σ p.extend p.1
     ((reading_prefix_iff head x k σ p.extend p.1).mp hp)
   exact (congrArg Prod.snd h).symm

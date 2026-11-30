@@ -36,7 +36,7 @@ noncomputable def indicatorWire (N : ℕ) (S : Finset (Active N)) : Vertex N →
 
 lemma indicator_exterior (N : ℕ) (S : Finset (Active N)) (y : Point)
     (hy : ¬inBox N y) : indicator N S y = 1 := by
-  rw [indicator, if_neg]
+  rw [indicator, ite_eq_right]
   rintro hh
   obtain ⟨x, _, he⟩ := Finset.mem_image.mp hh
   exact hy (he ▸ site_inBox N x)
@@ -66,10 +66,10 @@ lemma indicator_edge_le (N : ℕ) (S : Finset (Active N)) (e : Edge N) :
       if key N e ∈ rootWindow N S then 1 else 0 := by
   rw [indicator_edge_square]
   by_cases he : key N e ∈ rootWindow N S
-  · rw [if_pos he]
+  · rw [ite_eq_left he]
     unfold indicator
     split <;> split <;> norm_num
-  · rw [if_neg he]
+  · rw [ite_eq_right he]
     have hleft : (key N e).1 ∉ S.image site := by
       rintro hx
       obtain ⟨x, hx, hh⟩ := Finset.mem_image.mp hx
@@ -86,14 +86,14 @@ lemma indicator_edge_le (N : ℕ) (S : Finset (Active N)) (e : Edge N) :
           (Finset.mem_singleton.mpr (by
             refine Prod.ext ?_ rfl
             rw [hh, add_sub_cancel_right])))⟩⟩
-    rw [indicator, if_neg hleft, indicator, if_neg hright, sub_self, zero_pow (by decide)]
+    rw [indicator, ite_eq_right hleft, indicator, ite_eq_right hright, sub_self, zero_pow (by decide)]
 
 /-- The elementary four-copy budget, used for the source's four shallow vertices. -/
 theorem wiredConductance_le_four_card (N : ℕ) (S : Finset (Active N)) :
     wiredConductance N S ≤ 4*(S.card : ℝ) := by
   refine (wiredConductance_le_trial N S (indicatorWire N S) rfl ?_).trans ?_
   · intro x hx
-    exact if_pos (Finset.mem_image_of_mem site hx)
+    exact ite_eq_left (Finset.mem_image_of_mem site hx)
   · have he := Needle107WindowEnergy.energy_le_card_window
       (fun e : Edge N => (endpoints e).1) (fun e => (endpoints e).2)
       (indicatorWire N S) (key N) (key_injective N) (rootWindow N S) 1

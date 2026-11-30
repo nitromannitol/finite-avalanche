@@ -31,7 +31,7 @@ theorem incidentStackForestEvent_eq_iUnion (R : Set V) (k : Cursor V) (F : G.Roo
       terminalOutputEvent R (incidentCopyHead G) k (fun v i σ => σ (v, i))
         (forestIncidentArrowsWithRoots G R F d) := by
   ext σ
-  simp only [incidentStackForestEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+  simp only [incidentStackForestEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
   constructor
   · rintro ⟨a, ha, hσ⟩
     refine ⟨fun r => a.val r.val, ?_⟩
@@ -83,7 +83,7 @@ theorem variableStackLaw_incidentForest_uniform (R : Set V) (k : Cursor V)
       Fintype.card (G.RootedForest R) * Fintype.card (IncidentRootCopies G R) := by
     rw [Fintype.card_congr (incidentArrowForestEquiv G R), Fintype.card_prod]
   rw [hcard, Nat.cast_mul]
-  letI : Nonempty (IncidentRootCopies G R) := ⟨fun v => Classical.choice (inferInstance :
+  let : Nonempty (IncidentRootCopies G R) := ⟨fun v => Classical.choice (inferInstance :
     Nonempty (IncidentCopy G v.val))⟩
   have hne : (Fintype.card (IncidentRootCopies G R) : ℝ≥0∞) ≠ 0 := by
     exact_mod_cast Fintype.card_ne_zero
@@ -138,7 +138,7 @@ theorem variableStackLaw_incidentForestEvent_eq (R : Set V) (k : Cursor V)
         σ ∈ terminalOutputEvent R (incidentCopyHead G) k (fun v i σ => σ (v, i)) a} =
       ⋃ F : S, incidentStackForestEvent G R k F.val := by
     ext σ
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, incidentStackForestEvent]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, incidentStackForestEvent]
     constructor
     · rintro ⟨a, ha, hσ⟩
       exact ⟨⟨incidentArrowForest G R a, ha⟩, a, rfl, hσ⟩

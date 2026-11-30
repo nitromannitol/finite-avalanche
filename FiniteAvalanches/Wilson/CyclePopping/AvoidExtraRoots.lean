@@ -39,7 +39,7 @@ theorem nestedRootSafe_of_avoidsRoots (head : (v : V) → A v → V) (σ : Stack
     have hfirst : (instructionTrace head σ k x (Nat.find hS)).1 ∈ R :=
       (hSD (Nat.find_spec hS)).resolve_right hnot
     refine ⟨hS, hfirst, ?_⟩
-    letI : Quiver V := instructionQuiver head
+    let : Quiver V := instructionQuiver head
     let p := loopErase (instructionTrace head σ k x (Nat.find hS)).2
     let U : Set V := {v | v ∈ p.vertices}
     let l := erasedCursor k (instructionTrace head σ k x (Nat.find hS)).2

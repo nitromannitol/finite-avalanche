@@ -62,7 +62,7 @@ theorem directionStackLaw_stopping_history_inter_reading
   have hU : (⋃ p : I, {σ : V × ℕ → FiniteWired.Direction |
       ∀ v i, i < c p v → σ (v, i) = witness p (v, i)}) = {σ | P (state σ)} := by
     ext σ
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨p, hp⟩
       rw [hstate p σ hp]
@@ -77,7 +77,7 @@ theorem directionStackLaw_stopping_history_inter_reading
       readingLetter head (start p) (c p) σ ∈ A}) =
       {σ | P (state σ) ∧ readingLetter head (x (state σ)) (k (state σ)) σ ∈ A} := by
     ext σ
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨p, hp, hA'⟩
       have hs := hstate p σ hp

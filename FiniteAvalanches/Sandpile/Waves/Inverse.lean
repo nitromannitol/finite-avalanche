@@ -29,7 +29,7 @@ theorem wave_set_forbidden {N : ℕ} {o : FiniteWired.Active N} (h : OffField N 
     omega
   · rw [wired_output_height h (wave_counts_support_subset h hx) hxo, waveHeight,
       lap_counts_eq_degree (wave_counts_le_one h)]
-    simp only [hx, if_true, mul_one]
+    simp only [hx, ite_true, mul_one]
     have hh := wired_height_le_three h (wave_counts_support_subset h hx) hxo
     omega
 
@@ -52,7 +52,7 @@ theorem forbidden_output_subset_wave {N : ℕ} {o : FiniteWired.Active N}
   have hh := hf.2 x hxH
   rw [wired_output_height h (hH hxH) hxo, waveHeight,
     lap_counts_eq_degree (wave_counts_le_one h)] at hh
-  simp only [hxW, if_false, mul_zero, sub_zero] at hh
+  simp only [hxW, ite_false, mul_zero, sub_zero] at hh
   have hd : (degree H x : ℤ) ≤ (degree (H \ (waveCounts h).support) x : ℤ) +
       (degree (waveCounts h).support x : ℤ) := by
     exact_mod_cast degree_le_sdiff_add H (waveCounts h).support x

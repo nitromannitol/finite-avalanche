@@ -84,7 +84,7 @@ private theorem le_euclidNorm_add_dirVec (y : Site 2) (a : Dir 2) :
 
 private theorem measurableSet_exitsAvoiding (r : ℝ) (B : Set (Site 2)) (y : Site 2) :
     MeasurableSet (exitsAvoiding r B y) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     (measurable_walkPos_pred y (fun z => r ≤ euclidNorm z) t).and <| Measurable.forall fun s =>
       measurable_walkPos_pred y (fun z => s ≤ t → z ∉ B) s
 
@@ -96,7 +96,7 @@ private theorem exitsAvoiding_eq_empty {r : ℝ} {B : Set (Site 2)} {y : Site 2}
 private theorem exitsAvoiding_eq_univ {r : ℝ} {B : Set (Site 2)} {y : Site 2} (hy : y ∉ B)
     (hr : r ≤ euclidNorm y) : exitsAvoiding r B y = Set.univ := by
   ext ω
-  simp only [exitsAvoiding, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+  simp only [exitsAvoiding, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
   refine ⟨0, by simpa [walkPos] using hr, fun s hs => ?_⟩
   obtain rfl : s = 0 := by omega
   simpa [walkPos] using hy
@@ -113,7 +113,7 @@ private theorem exitsAvoiding_eq_firstStep {r : ℝ} {B : Set (Site 2)} {y : Sit
     (hyr : euclidNorm y < r) :
     exitsAvoiding r B y = {ω | shiftBy 1 ω ∈ exitsAvoiding r B (y + dirVec (ω 0))} := by
   ext ω
-  simp only [exitsAvoiding, Set.mem_setOf_eq]
+  simp only [exitsAvoiding, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨t, ht, hs⟩
     rcases Nat.eq_zero_or_pos t with rfl | hpos
@@ -296,7 +296,7 @@ private theorem affine_le_exitsAvoiding {ρ m lo hi : ℝ} (hρ : 0 ≤ ρ) (hlo
       have := mul_nonneg (sub_nonneg.2 (hlo _ h1 h2)) hspos.le
       nlinarith
     · have hB : z + dirVec a ∉ {z : Site 2 | euclidNorm z ≤ ρ} := by
-        simp only [Set.mem_setOf_eq, not_le]
+        simp only [Set.mem_ofPred_eq, not_le]
         linarith
       rw [exitsAvoiding_eq_univ hB h1, prob_univ]
       have := mul_le_mul_of_nonneg_right (sub_le_sub_right (hhi _ h1 h2) lo) hspos.le
@@ -306,7 +306,7 @@ private theorem exitsBefore_eq_firstStep {r : ℝ} {B : Set (Site 2)} {y : Site 
     (hyr : euclidNorm y < r) :
     exitsBefore r B y = {ω | shiftBy 1 ω ∈ exitsAvoiding r B (y + dirVec (ω 0))} := by
   ext ω
-  simp only [exitsBefore, exitsAvoiding, Set.mem_setOf_eq]
+  simp only [exitsBefore, exitsAvoiding, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨t, ht, hs⟩
     rcases Nat.eq_zero_or_pos t with rfl | hpos

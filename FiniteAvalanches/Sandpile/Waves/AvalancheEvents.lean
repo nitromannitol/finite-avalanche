@@ -79,7 +79,7 @@ theorem not_finite_avalanche_leaves_of_source_lt {N : ℕ} {o : FiniteWired.Acti
     ¬finiteAvalancheLeaves o B η := by
   rintro ⟨w, hw, hb⟩
   have hz := finite_wave_number_eq_source_count η hw
-  simp only [finiteWaveNumber, dif_neg hη] at hz
+  simp only [finiteWaveNumber, dite_eq_right hη] at hz
   have hnil : w = [] := by
     by_contra hn
     obtain ⟨x, xs, rfl⟩ := List.exists_cons_of_ne_nil hn
@@ -120,7 +120,7 @@ theorem sum_finite_avalanche_leaves {N : ℕ} (o : FiniteWired.Active N) (B : Fi
           (if finiteAvalancheLeaves o B η.val then 1 else 0 : ℝ)) = 0 := by
         apply Finset.sum_eq_zero
         intro η _
-        exact if_neg (not_finite_avalanche_leaves_of_source_lt B η.val η.property)
+        exact ite_eq_right (not_finite_avalanche_leaves_of_source_lt B η.val η.property)
       change ((∑ η : SourceThree N o, (if finiteAvalancheLeaves o B η.val then 1 else 0 : ℝ)) +
         ∑ η : {η : FiniteWired.Recurrent N // ¬η.val o = 3},
           (if finiteAvalancheLeaves o B η.val then 1 else 0 : ℝ)) = _
@@ -162,7 +162,7 @@ theorem integral_finite_avalanche_leaves {N : ℕ} (o : FiniteWired.Active N) (B
     (∫ η, (if finiteAvalancheLeaves o B η then 1 else 0 : ℝ) ∂FiniteWired.law N) =
       (FiniteWired.law N).real {η | finiteAvalancheLeaves o B η} := by
   have hm : MeasurableSet {η | finiteAvalancheLeaves o B η} := trivial
-  simpa only [Set.indicator, Set.mem_setOf_eq, Pi.one_apply] using
+  simpa only [Set.indicator, Set.mem_ofPred_eq, Pi.one_apply] using
     (integral_indicator_one (μ := FiniteWired.law N) hm)
 
 /-- The finite-volume excursion bound, with the original probability normalization. -/

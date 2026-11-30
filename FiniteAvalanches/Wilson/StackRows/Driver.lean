@@ -96,7 +96,7 @@ theorem stackDriver_mem_rowCyl_iff (σ : CopyStacks G) (R : Set V) (k : Cursor V
     (L : List E) :
     stackDriver G σ k x ∈ rowCyl G R x L ↔ ValidWord G R x L ∧
       ∀ i < L.length, L[i]? = some (σ (wordAddr G x k L i)).val := by
-  rw [rowCyl_eq, Set.mem_setOf_eq]
+  rw [rowCyl_eq, Set.mem_ofPred_eq]
   apply and_congr_right
   intro _
   suffices H : ∀ n, (∀ i < n, L[i]? = some (stackDriver G σ k x i (wordPos G x L i)).val) ↔
@@ -154,13 +154,13 @@ theorem measurableSet_stackCyl (R : Set V) (k : Cursor V) (x : V) (L : List E) :
           (fun σ : CopyStacks G => σ (wordAddr G x k L i)) ⁻¹'
             {c | L[i]? = some c.val} := by
     ext σ
-    simp only [Set.mem_setOf_eq, stackDriver_mem_rowCyl_iff, Set.mem_inter_iff, Set.mem_iInter,
+    simp only [Set.mem_ofPred_eq, stackDriver_mem_rowCyl_iff, Set.mem_inter_iff, Set.mem_iInter,
       Finset.mem_range, Set.mem_preimage]
   rw [he]
   refine MeasurableSet.inter ?_ ?_
   · by_cases hv : ValidWord G R x L
-    · simp only [hv, Set.setOf_true, MeasurableSet.univ]
-    · simp only [hv, Set.setOf_false, MeasurableSet.empty]
+    · simp only [hv, Set.ofPred_true, MeasurableSet.univ]
+    · simp only [hv, Set.ofPred_false, MeasurableSet.empty]
   · refine Finset.measurableSet_biInter _ (fun i _ => ?_)
     exact measurable_pi_apply _ (Set.toFinite _).measurableSet
 
@@ -181,7 +181,7 @@ theorem variableStackLaw_stackCyl (R : Set V) (k : Cursor V) (x : V) (L : List E
         ∀ i < L.length, L[i]? = some (σ (wordAddr G x k L i)).val} =
         Set.pi ((Finset.range L.length).image (wordAddr G x k L) : Set (V × ℕ)) t := by
       ext σ
-      simp only [Set.mem_setOf_eq, Set.mem_pi, Finset.coe_image, Finset.coe_range,
+      simp only [Set.mem_ofPred_eq, Set.mem_pi, Finset.coe_image, Finset.coe_range,
         Set.mem_image, Set.mem_Iio, hv, true_and, t]
       constructor
       · rintro h p ⟨i, hi, rfl⟩ j hj hji
@@ -201,7 +201,7 @@ theorem variableStackLaw_stackCyl (R : Set V) (k : Cursor V) (x : V) (L : List E
         exact hv.1 i hi' e he
       have ht : t (wordAddr G x k L i) = {⟨e, hinc⟩} := by
         ext c
-        simp only [t, Set.mem_setOf_eq, Set.mem_singleton_iff]
+        simp only [t, Set.mem_ofPred_eq]
         constructor
         · intro hc
           apply Subtype.ext
@@ -210,14 +210,16 @@ theorem variableStackLaw_stackCyl (R : Set V) (k : Cursor V) (x : V) (L : List E
           exact h'.symm
         · rintro rfl j hj hji
           rw [hinj hji, he]
-      rw [ht, FiniteAvalanches.uniformMeasure_apply, Nat.card_unique, Nat.cast_one, one_div, hpos]
+      rw [ht, FiniteAvalanches.uniformMeasure_apply, Nat.card_coe_set_eq]
+      erw [Set.ncard_singleton]
+      rw [Nat.cast_one, one_div, hpos]
       rfl
     · intro p _
       exact (Set.toFinite _).measurableSet
   · have hs : {σ : CopyStacks G | ValidWord G R x L ∧
         ∀ i < L.length, L[i]? = some (σ (wordAddr G x k L i)).val} = ∅ := by
       ext σ
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       exact fun h => absurd h hv
     rw [hs, measure_empty]
 

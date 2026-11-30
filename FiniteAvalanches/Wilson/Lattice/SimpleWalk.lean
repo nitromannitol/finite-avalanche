@@ -63,7 +63,7 @@ theorem measurableSet_hitBefore (A C : Set (Site 2)) (x : Site 2) :
     (measurable_position x n) (Set.to_countable C).measurableSet
   have hA (n : ℕ) : MeasurableSet {d : WalkDriver | position x d n ∉ A} :=
     ((measurable_position x n) (Set.to_countable A).measurableSet).compl
-  simp only [hitBefore, Set.setOf_exists, Set.setOf_and, Set.setOf_forall]
+  simp only [hitBefore, Set.ofPred_exists, Set.ofPred_and, Set.ofPred_forall]
   exact MeasurableSet.iUnion (fun n => (hC n).inter
     (MeasurableSet.iInter (fun m => MeasurableSet.iInter (fun _ => hA m))))
 

@@ -32,12 +32,12 @@ theorem source_tree_law_transport (hconn : ∀ x y : V, G.reaches Finset.univ x 
     Measure.map (sourceTreeEquiv G)
       (RawGraph.copiedTreeLaw G s ((connected_iff_reaches G).mpr hconn)) =
       sourceTreeLaw G s hconn := by
-  letI : LinearOrder E := RawGraph.chosenEdgeOrder (E := E)
+  let : LinearOrder E := RawGraph.chosenEdgeOrder (E := E)
   let hc := (connected_iff_reaches G).mpr hconn
-  letI := RawGraph.treeNonempty G s hc
-  letI := RawGraph.originalTreeNonempty G s hc
-  letI := sourceTreePopulation G s hconn
-  letI : Nonempty (@Multigraph.SpanningTree V E _ _ dE (Burning.copiedTreeGraph G)) :=
+  let := RawGraph.treeNonempty G s hc
+  let := RawGraph.originalTreeNonempty G s hc
+  let := sourceTreePopulation G s hconn
+  let : Nonempty (@Multigraph.SpanningTree V E _ _ dE (Burning.copiedTreeGraph G)) :=
     sourceTreePopulation G s hconn
   let e2 := (Burning.copiedTreeGraph G).spanningTreeDecidableEquiv
     (@LinearOrder.toDecidableEq E (RawGraph.chosenEdgeOrder (E := E))) dE
@@ -74,12 +74,12 @@ theorem source_past_characterization (t : G.SpanningTree)
 theorem source_past_transport (B : Finset (Burning.SourceVertex s)) (t : RawGraph.SourceTree G) :
     sourcePastUnion G s (sourceTreeEquiv G t) B =
       @Burning.treePastUnion V E _ _ _ (RawGraph.chosenEdgeOrder (E := E)) G s t B := by
-  letI : LinearOrder E := RawGraph.chosenEdgeOrder (E := E)
+  let : LinearOrder E := RawGraph.chosenEdgeOrder (E := E)
   have he : sourcePastUnion G s (sourceTreeEquiv G t) B =
       Burning.treePastUnion G s (RawGraph.originalTreeEquiv G t) B := by
     ext x
     rw [source_past_mem, Burning.mem_tree_past_union]
-    simp only [Multigraph.past_eq_descendants, Multigraph.descendants, Set.mem_setOf_eq]
+    simp only [Multigraph.past_eq_descendants, Multigraph.descendants, Set.mem_ofPred_eq]
     rfl
   exact he.trans (RawGraph.original_tree_past_transport G s B t)
 
@@ -97,7 +97,7 @@ theorem source_recurrent_held_past_law
       (RawGraph.sourceHeldBurning G s η.val B).image Subtype.val)
       (sourceRecurrentLaw G s hconn) =
       Measure.map (fun t : G.SpanningTree => sourcePastUnion G s t B) (sourceTreeLaw G s hconn) := by
-  letI : LinearOrder E := RawGraph.chosenEdgeOrder (E := E)
+  let : LinearOrder E := RawGraph.chosenEdgeOrder (E := E)
   let hc := (connected_iff_reaches G).mpr hconn
   have he : (fun η : RawGraph.RecurrentState G s =>
       (RawGraph.sourceHeldBurning G s η.val B).image Subtype.val) =

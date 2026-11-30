@@ -54,7 +54,7 @@ theorem measurableSet_reachesThen (A₁ B₁ A₂ B₂ : Set (Site 2)) (y : Site
     simp [reachesThen]
   rw [h]
   refine MeasurableSet.iUnion fun t₁ => MeasurableSet.iUnion fun t₂ => ?_
-  refine measurableSet_setOf.2 ((measurable_const (a := t₁ ≤ t₂)).and
+  refine measurableSet_setOfPred.2 ((measurable_const (a := t₁ ≤ t₂)).and
     ((measurable_walkPos_pred y (· ∈ A₁) t₁).and ((Measurable.forall fun s =>
       measurable_walkPos_pred y (fun z => s ≤ t₁ → z ∉ B₁) s).and
       ((measurable_walkPos_pred y (· ∈ A₂) t₂).and (Measurable.forall fun s =>
@@ -82,7 +82,7 @@ theorem prob_reachesThen_step {A₁ B₁ A₂ B₂ : Set (Site 2)} {y : Site 2} 
   have hset : reachesThen A₁ B₁ A₂ B₂ y =
       {ω | shiftBy 1 ω ∈ reachesThen A₁ B₁ A₂ B₂ (y + dirVec (ω 0))} := by
     ext ω
-    simp only [reachesThen, Set.mem_setOf_eq]
+    simp only [reachesThen, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨t₁, t₂, h12, hA₁, hB₁, hA₂, hB₂⟩
       rcases Nat.eq_zero_or_pos t₁ with h0 | hpos
@@ -239,7 +239,7 @@ theorem cone_exit_lower : ∃ c : ℝ, 0 < c ∧ ∃ k₀ : ℕ, ∀ S : Reentry
     linarith
   have hsub : crosses (k + 1) (2 * k) y ⊆ reaches {w | 2 * k ≤ euclidNorm w} S.α y :=
     reaches_mono subset_rfl (fun a ha => by
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       exact (S.norm_lt_succ ha).le) y
   have hL := hlow (k + 1) (2 * k) (by linarith) y (by linarith) hyup
   have hnum : 1 / 14 ≤ Real.log (euclidNorm y / (k + 1)) - D / (k + 1 - 1) := by
@@ -294,7 +294,7 @@ theorem prob_reaches_far_from_disk_le : ∃ C : ℝ, 0 ≤ C ∧ ∀ S : Reentry
     rintro ω ⟨t, ht, hs⟩
     refine ⟨t, ?_, fun s _ hs2 => hs s hs2⟩
     have h := euclidNorm_sub_le (walkPos u ω t) u
-    simp only [Set.mem_setOf_eq] at ht
+    simp only [Set.mem_ofPred_eq] at ht
     linarith
   have hcross : ∀ j : ℕ, r + 1 ≤ j → j < j₁ → ∃ a ∈ S.α,
       (j : ℝ) ≤ euclidNorm (a - u) ∧ euclidNorm (a - u) < j + 1 := by

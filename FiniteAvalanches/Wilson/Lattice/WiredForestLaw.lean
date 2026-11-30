@@ -97,7 +97,7 @@ theorem finiteForestField_measurable (R : RootPair) (N : ℕ) :
 theorem finiteForestField_outside (R : RootPair) (N : ℕ) (F : FiniteForest R N)
     {x : Site 2} (hx : ¬FiniteWired.inBox N x) : (finiteForestField R N F).2 x = true := by
   change finiteColors R N F (wiredSite N x) = true
-  rw [wiredSite, dif_neg hx]
+  rw [wiredSite, dite_eq_right hx]
   exact finiteColors_one R N F trivial
 
 theorem finiteForestField_internal (R : RootPair) (N : ℕ) (F : FiniteForest R N)
@@ -114,8 +114,9 @@ def finiteForestLaw (R : RootPair) (N : ℕ) : Measure ForestField :=
   (finiteUniformLaw R N).map (finiteForestField R N)
 
 instance finiteForestLaw_probability (R : RootPair) (N : ℕ) :
-    IsProbabilityMeasure (finiteForestLaw R N) :=
-  inferInstance
+    IsProbabilityMeasure (finiteForestLaw R N) := by
+  unfold finiteForestLaw
+  infer_instance
 
 def finiteForestProbability (R : RootPair) (N : ℕ) : ProbabilityMeasure ForestField :=
   ⟨finiteForestLaw R N, inferInstance⟩

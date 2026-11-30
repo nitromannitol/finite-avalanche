@@ -210,7 +210,7 @@ private theorem prob_hitsBefore_self (r : ℝ) (B : Set (Site 2)) {x : Site 2} (
 
 private theorem measurableSet_exitsAvoiding (r : ℝ) (B : Set (Site 2)) (y : Site 2) :
     MeasurableSet (exitsAvoiding r B y) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     (measurable_walkPos_pred y (fun z => r ≤ euclidNorm z) t).and <| Measurable.forall fun s =>
       measurable_walkPos_pred y (fun z => s ≤ t → z ∉ B) s
 
@@ -223,7 +223,7 @@ private theorem exitsAvoiding_eq_empty {r : ℝ} {B : Set (Site 2)} {y : Site 2}
 private theorem exitsAvoiding_eq_univ {r : ℝ} {B : Set (Site 2)} {y : Site 2} (hy : y ∉ B)
     (hr : r ≤ euclidNorm y) : exitsAvoiding r B y = Set.univ := by
   ext ω
-  simp only [exitsAvoiding, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+  simp only [exitsAvoiding, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
   refine ⟨0, by simpa [walkPos] using hr, fun s hs => ?_⟩
   obtain rfl : s = 0 := by omega
   simpa [walkPos] using hy
@@ -231,7 +231,7 @@ private theorem exitsAvoiding_eq_univ {r : ℝ} {B : Set (Site 2)} {y : Site 2} 
 private theorem exitsAvoiding_eq_exitsBefore {r : ℝ} {B : Set (Site 2)} {y : Site 2}
     (hy : y ∉ B) : exitsAvoiding r B y = exitsBefore r B y := by
   ext ω
-  simp only [exitsAvoiding, exitsBefore, Set.mem_setOf_eq]
+  simp only [exitsAvoiding, exitsBefore, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨t, ht, hs⟩
     exact ⟨t, ht, fun s _ hst => hs s hst⟩
@@ -249,7 +249,7 @@ private theorem exitsAvoiding_eq_firstStep {r : ℝ} {B : Set (Site 2)} {y : Sit
     (hyr : euclidNorm y < r) :
     exitsAvoiding r B y = {ω | shiftBy 1 ω ∈ exitsAvoiding r B (y + dirVec (ω 0))} := by
   ext ω
-  simp only [exitsAvoiding, Set.mem_setOf_eq]
+  simp only [exitsAvoiding, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨t, ht, hs⟩
     rcases Nat.eq_zero_or_pos t with rfl | hpos
@@ -365,7 +365,7 @@ private theorem exitsBefore_axisSegment_le : ∃ c : ℝ, ∃ N : ℕ, ∀ n k :
       _ ≤ (n : ℝ) / 2 := Nat.cast_div_le
   set B : Set (Site 2) := axisSet (Set.Ico (k : ℤ) n) with hB
   have hBmem : ∀ z, z ∈ B ↔ z 1 = 0 ∧ (k : ℤ) ≤ z 0 ∧ z 0 < n := fun z => by
-    simp only [hB, axisSet, Set.mem_setOf_eq, Set.mem_Ico]
+    simp only [hB, axisSet, Set.mem_ofPred_eq, Set.mem_Ico]
   have hBnorm : ∀ z ∈ B, euclidNorm z < n := fun z hz => by
     obtain ⟨h1, h2, h3⟩ := (hBmem z).1 hz
     rw [euclidNorm_of_eq_zero h1, abs_of_nonneg (by exact_mod_cast (by omega : (0 : ℤ) ≤ z 0))]
@@ -414,9 +414,9 @@ private theorem exitsBefore_axisSegment_le : ∃ c : ℝ, ∃ N : ℕ, ∀ n k :
       have e2 : ψ x = (∑ a : Dir 2, ψ (x + dirVec a)) / 4 := prob_exitsAvoiding_step hxB hx
       have hsum : ∑ a : Dir 2, g (x + dirVec a) =
           ∑ a : Dir 2, (φ (x + dirVec a) - Q * ψ (x + dirVec a)) :=
-        Finset.sum_congr rfl fun a _ => by simp only [hg, if_pos (hnb a)]
+        Finset.sum_congr rfl fun a _ => by simp only [hg, ite_eq_left (hnb a)]
       have hgx : g x = φ x - Q * ψ x := by
-        simp only [hg, if_pos (by linarith : euclidNorm x < 2 * n + 1)]
+        simp only [hg, ite_eq_left (by linarith : euclidNorm x < 2 * n + 1)]
       rw [walkOp_eq_sum, hsum, hgx, Finset.sum_sub_distrib, ← Finset.mul_sum, e1, e2]
       ring)
     (fun x hxC => by
@@ -427,10 +427,10 @@ private theorem exitsBefore_axisSegment_le : ∃ c : ℝ, ∃ N : ℕ, ∀ n k :
           simp only [hψdef]
           rw [exitsAvoiding_eq_univ hxB hx, prob_univ]
         have := hφ x (by linarith)
-        simp only [hg, if_pos hx1]
+        simp only [hg, ite_eq_left hx1]
         rw [hψ1]
         linarith
-      · simp only [hg, if_neg hx1, le_refl])
+      · simp only [hg, ite_eq_right hx1, le_refl])
     (fun x hxB => by
       have h1 : φ x = 0 := by
         simp only [hφdef]
@@ -445,7 +445,7 @@ private theorem exitsBefore_axisSegment_le : ∃ c : ℝ, ∃ N : ℕ, ∀ n k :
   have h0 := key 0
   have hn2 : 2 ≤ n := by omega
   have hnorm0 : euclidNorm (0 : Site 2) = 0 := by simp [euclidNorm]
-  simp only [hg, hnorm0, if_pos (by linarith : (0 : ℝ) < 2 * n + 1)] at h0
+  simp only [hg, hnorm0, ite_eq_left (by linarith : (0 : ℝ) < 2 * n + 1)] at h0
   have hφ0 : φ 0 = prob (exitsBefore m B 0) := by
     simp only [hφdef]
     rw [exitsAvoiding_eq_exitsBefore h0B]
@@ -628,7 +628,7 @@ private theorem green_diag_diff_le : ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 2 ≤
   have hpm : euclidNorm (axisPt (ℓ : ℤ)) < (n : ℝ) ^ 4 := by rw [hnorm_p]; linarith
   have e1 := green_eq_mean_add ((n : ℝ) ^ 4) hqm hqm
   have e2 := green_eq_mean_add ((n : ℝ) ^ 4) hpm hpm
-  rw [if_pos rfl] at e1 e2
+  rw [ite_eq_left rfl] at e1 e2
   have hstep : ∀ a : Dir 2, green ((n : ℝ) ^ 4) (w ℓ) (w ℓ + dirVec a) -
       green ((n : ℝ) ^ 4) (axisPt ℓ) (axisPt ℓ + dirVec a) ≤ 2 + 4 * C := by
     intro a
@@ -990,7 +990,7 @@ theorem far_escape_minimal_of_shiftedHalfLine
   have hBaxset : (Bax : Set (Site 2)) = axisSet (Set.Ico (k : ℤ) n) := by
     ext z
     simp only [hBax, Finset.coe_image, Set.mem_image, Finset.mem_coe, Finset.mem_Ico, axisSet,
-      Set.mem_setOf_eq, Set.mem_Ico]
+      Set.mem_ofPred_eq, Set.mem_Ico]
     constructor
     · rintro ⟨j, ⟨hj1, hj2⟩, rfl⟩
       rw [axisPt_apply_one, axisPt_apply_zero]
@@ -1003,7 +1003,7 @@ theorem far_escape_minimal_of_shiftedHalfLine
   have hBwset : (Bw : Set (Site 2)) = shellPart (Set.range w) k n := by
     ext z
     simp only [hBw, Finset.coe_image, Set.mem_image, Finset.mem_coe, Finset.mem_Ico, shellPart,
-      Set.mem_setOf_eq, Set.mem_range]
+      Set.mem_ofPred_eq, Set.mem_range]
     constructor
     · rintro ⟨j, ⟨hj1, hj2⟩, rfl⟩
       have h1 : (k : ℝ) ≤ j := by exact_mod_cast hj1
@@ -1133,7 +1133,7 @@ theorem far_escape_minimal_of_shiftedHalfLine
           (∑ a' : Dir 2, green ((n : ℝ) ^ 4) (w j) (x + dirVec a')) / 4 := fun j hj => by
         have hxne : x ≠ w j := fun h => hxB (h ▸ hmem j hj)
         have h := green_eq_mean_add ((n : ℝ) ^ 4) (hwnorm j hj) hx
-        rwa [if_neg hxne, add_zero] at h
+        rwa [ite_eq_right hxne, add_zero] at h
       calc walkOp f x = (∑ a' : Dir 2, f (x + dirVec a')) / 4 := walkOp_eq_sum f x
         _ = (∑ a' : Dir 2, ∑ j ∈ Finset.Ico k n,
               green ((n : ℝ) ^ 4) (w j) (x + dirVec a') * (a j - b j)) / 4 := by

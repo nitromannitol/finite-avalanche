@@ -129,7 +129,7 @@ private theorem disjoint_hitAtTime {B : Set (Site 2)} {x w : Site 2} (hw : w ∈
 private theorem iUnion_hitAtTime (B : Set (Site 2)) (x w : Site 2) :
     ⋃ t, hitAtTime B x w t = entersAt B w x := by
   ext ω
-  simp only [Set.mem_iUnion, hitAtTime, entersAt, Set.mem_setOf_eq]
+  simp only [Set.mem_iUnion, hitAtTime, entersAt, Set.mem_ofPred_eq]
 
 /-- **The Markov property at the first visit to a set.**  If the walk first visits `B` at `w`
 and then continues with an event `C`, the probability is the product of the two probabilities. -/
@@ -165,12 +165,12 @@ private theorem axisPt_mem_halfAxisFrom (l : ℕ) : axisPt (l : ℤ) ∈ halfAxi
 
 private theorem halfAxisFrom_one : halfAxisFrom 1 = axisSet {i : ℤ | 0 < i} := by
   ext z
-  simp only [halfAxisFrom, axisSet, Set.mem_setOf_eq, Nat.cast_one]
+  simp only [halfAxisFrom, axisSet, Set.mem_ofPred_eq, Nat.cast_one]
   omega
 
 private theorem measurableSet_exitsWeakBefore' (r : ℝ) (B : Set (Site 2)) (x : Site 2) :
     MeasurableSet (exitsWeakBefore r B x) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     (measurable_walkPos_pred x (fun z => r ≤ euclidNorm z) t).and <| Measurable.forall fun s =>
       measurable_walkPos_pred x (fun z => 1 ≤ s → s < t → z ∉ B) s
 
@@ -201,10 +201,10 @@ private theorem entersAt_halfAxisFrom (l : ℕ) :
   have hm : ∀ p : Site 2, axisPt (-(l : ℤ)) + p ∈ axisSet {j : ℤ | 0 ≤ j} ↔
       p ∈ halfAxisFrom l := by
     intro p
-    simp only [halfAxisFrom, axisSet, Set.mem_setOf_eq, Pi.add_apply, axisPt]
+    simp only [halfAxisFrom, axisSet, Set.mem_ofPred_eq, Pi.add_apply, axisPt]
     simp
   ext ω
-  simp only [entersAt, Set.mem_setOf_eq, walkPos_eq_add (axisPt (-(l : ℤ))), h0, hm]
+  simp only [entersAt, Set.mem_ofPred_eq, walkPos_eq_add (axisPt (-(l : ℤ))), h0, hm]
 
 /-- A visit to `l` before the half-axis `{i ≥ l + 1}`, preceded by no visit to `{i ≥ l}` and
 followed by an exit of the disk, restarts the walk at `l`. -/
@@ -594,7 +594,7 @@ private theorem dirVec_cases (a : Dir 2) :
 
 private theorem measurableSet_entersAt (B : Set (Site 2)) (z x : Site 2) :
     MeasurableSet (entersAt B z x) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     (measurable_const (a := 1 ≤ t)).and <| (measurable_walkPos_pred x (· = z) t).and <|
       Measurable.forall fun s =>
         measurable_walkPos_pred x (fun y => 1 ≤ s → s < t → y ∉ B) s

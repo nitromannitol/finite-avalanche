@@ -36,14 +36,14 @@ theorem stackStep_eq_of_nested_roots (head : (v : V) → A v → V)
     let l := erasedCursor k (instructionTrace head σ k x (Nat.find hS)).2
     stackStep head σ R k x = some (R ∪ U, l) ∧
       stackStep head σ S k x = some (S ∪ U, l) := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   obtain ⟨hR, he⟩ := firstHit_eq_of_nested_roots head σ k x R S hRS hS hfirst
   constructor
-  · simp only [stackStep, dif_pos hR]
+  · simp only [stackStep, dite_eq_left hR]
     change some (R ∪ {v | v ∈ (loopErase (instructionTrace head σ k x (Nat.find hR)).2).vertices},
       erasedCursor k (instructionTrace head σ k x (Nat.find hR)).2) = _
     rw [he]
-  · simp only [stackStep, dif_pos hS]
+  · simp only [stackStep, dite_eq_left hS]
 
 /-- A nested-root exploration is safe when every branch stopped at the larger
 root set first hits a vertex already attached to the smaller root set. -/
@@ -72,7 +72,7 @@ theorem stackExplore_eq_of_nestedRootSafe (head : (v : V) → A v → V)
     simp only [stackExplore, Set.union_eq_left.mpr hRS]
   | cons x xs ih =>
     obtain ⟨hS, hfirst, htail⟩ := hsafe
-    letI : Quiver V := instructionQuiver head
+    let : Quiver V := instructionQuiver head
     let p := loopErase (instructionTrace head σ k x (Nat.find hS)).2
     let U : Set V := {v | v ∈ p.vertices}
     let j := erasedCursor k (instructionTrace head σ k x (Nat.find hS)).2

@@ -20,13 +20,13 @@ theorem wordTrace_vertices (head : V → D → V) (x : V) (w : ℕ → D) :
     letI : Quiver V := instructionQuiver head
     ∀ n, (wordTrace head x w n).2.vertices =
       (List.range (n + 1)).map (fun i => (wordTrace head x w i).1) := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   intro n
   induction n with
   | zero => rfl
   | succ n ih =>
     change ((wordTrace head x w n).2.cons _).vertices = _
-    rw [Path.vertices_cons, List.concat_eq_append, ih]
+    erw [Path.vertices_cons, List.concat_eq_append, ih]
     rw [show List.range (n + 1 + 1) = List.range (n + 1) ++ [n + 1] from List.range_succ,
       List.map_append]
     rfl
@@ -37,7 +37,7 @@ theorem wordTrace_fst_eq_wordState (head : V → D → V) (x : V)
     (k : Cursor V) (w : ℕ → D) :
     letI : Quiver V := instructionQuiver head
     ∀ n, (wordTrace head x w n).1 = (wordState head x k w n).1 := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   intro n
   induction n with
   | zero => rfl
@@ -53,8 +53,8 @@ theorem wordTrace_loopErase_map_eq (head : V → D → V) (head' : W → D → W
     letI : Quiver W := instructionQuiver head'
     (loopErase (wordTrace head x w n).2).vertices.map f =
       (loopErase (wordTrace head' y w n).2).vertices := by
-  letI : Quiver V := instructionQuiver head
-  letI : Quiver W := instructionQuiver head'
+  let : Quiver V := instructionQuiver head
+  let : Quiver W := instructionQuiver head'
   apply loopErase_vertices_map_eq f hf
   rw [wordTrace_vertices, wordTrace_vertices, List.map_map]
   apply List.map_congr_left

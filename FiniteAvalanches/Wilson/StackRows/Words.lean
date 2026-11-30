@@ -207,13 +207,13 @@ theorem query_of_mem_rowCyl (s : State (V := V) (E := E) (I := I)) (x : V)
   have hh : hits G s.roots x ω := ⟨L.length, hω.2.1⟩
   have hf : Nat.find hh = L.length :=
     (Nat.find_eq_iff hh).mpr ⟨hω.2.1, fun n hn => hω.2.2 n hn⟩
-  rw [query, if_neg hx, dif_pos hh, hf]
+  rw [query, ite_eq_right hx, dite_eq_left hh, hf]
 
 /-- Without a hit the query fails. -/
 theorem query_of_not_hits (s : State (V := V) (E := E) (I := I)) (x : V)
     (hx : x ∉ s.roots) (ω : Driver G) (hω : ¬ hits G s.roots x ω) :
     query G ι s x ω = none := by
-  rw [query, if_neg hx, dif_neg hω]
+  rw [query, ite_eq_right hx, dite_eq_right hω]
 
 /-- The state attached by a walk realizing the word `L`. -/
 def wordAttach (s : State (V := V) (E := E) (I := I)) (x : V) (L : List E) :
@@ -225,7 +225,7 @@ theorem query_eq_wordAttach (s : State (V := V) (E := E) (I := I)) (x : V)
     (hx : x ∉ s.roots) (L : List E) (ω : Driver G) (hω : ω ∈ rowCyl G s.roots x L) :
     query G ι s x ω = some (wordAttach G ι s x L) := by
   have hne : (rowCyl G s.roots x L).Nonempty := ⟨ω, hω⟩
-  rw [query_of_mem_rowCyl G ι s x hx L ω hω, wordAttach, dif_pos hne]
+  rw [query_of_mem_rowCyl G ι s x hx L ω hω, wordAttach, dite_eq_left hne]
   congr 1
   exact attachAt_eq_of_used G ι s x ω hne.some L.length
     (used_eq_of_mem_rowCyl hω hne.some_mem)
@@ -235,8 +235,8 @@ variable [Nontrivial V] (hconn : ∀ x y, G.reaches Finset.univ x y)
 /-- A single incident copy has the inverse-degree mass under uniform letters. -/
 theorem uniformLetterLaw_copy (v : V) (e : E) (he : G.left e = v ∨ G.right e = v) :
     uniformLetterLaw G hconn {a | (a v).val = e} = (Nat.card (Incident G v) : ℝ≥0∞)⁻¹ := by
-  letI : ∀ w : V, MeasurableSpace (Incident G w) := fun _ => ⊤
-  letI : ∀ w : V, MeasurableSingletonClass (Incident G w) := fun _ => ⟨fun _ => trivial⟩
+  let : ∀ w : V, MeasurableSpace (Incident G w) := fun _ => ⊤
+  let : ∀ w : V, MeasurableSingletonClass (Incident G w) := fun _ => ⟨fun _ => trivial⟩
   have hs : {a : Letter G | (a v).val = e} = (fun a => a v) ⁻¹' {⟨e, he⟩} := by
     ext a
     simp [Subtype.ext_iff]
@@ -257,7 +257,7 @@ theorem driverLaw_rowCyl (R : Set V) (x : V) (L : List E) :
         Set.pi (Finset.range L.length : Set ℕ)
           (fun i => {a : Letter G | L[i]? = some (a (wordPos G x L i)).val}) := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_pi, Finset.coe_range, Set.mem_Iio, hv, true_and]
+      simp only [Set.mem_ofPred_eq, Set.mem_pi, Finset.coe_range, Set.mem_Iio, hv, true_and]
     rw [hs, driverLaw, Measure.infinitePi_pi]
     · apply Finset.prod_congr rfl
       intro i hi
@@ -266,7 +266,7 @@ theorem driverLaw_rowCyl (R : Set V) (x : V) (L : List E) :
       have hset : {a : Letter G | L[i]? = some (a (wordPos G x L i)).val} =
           {a | (a (wordPos G x L i)).val = e} := by
         ext a
-        simp only [Set.mem_setOf_eq, he, Option.some.injEq]
+        simp only [Set.mem_ofPred_eq, he, Option.some.injEq]
         exact eq_comm
       rw [hset, uniformLetterLaw_copy G hconn _ e (hv.1 i hi' e he)]
     · intro i _
@@ -274,7 +274,7 @@ theorem driverLaw_rowCyl (R : Set V) (x : V) (L : List E) :
   · have hs : {ω : Driver G | ValidWord G R x L ∧
         ∀ i < L.length, L[i]? = some (ω i (wordPos G x L i)).val} = ∅ := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       exact fun h => absurd h hv
     rw [hs, measure_empty]
 

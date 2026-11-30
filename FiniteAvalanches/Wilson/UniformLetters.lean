@@ -20,7 +20,7 @@ instance uniformLetterLaw_probability : IsProbabilityMeasure (uniformLetterLaw G
 
 theorem uniformLetterLaw_eval (v : V) :
     (uniformLetterLaw G hconn).map (fun a => a v) = (unitCopyPMF G hconn v).toMeasure := by
-  letI (w : V) : Nonempty (Incident G w) := incident_nonempty G hconn w
+  let (w : V) : Nonempty (Incident G w) := incident_nonempty G hconn w
   apply Measure.ext_of_singleton
   intro e
   rw [Measure.map_apply (measurable_of_countable _) (measurableSet_singleton e)]
@@ -65,7 +65,7 @@ theorem explorationLaw_eq_uniform_classical
     (s : State (V := V) (E := E) (I := I)) (order : List V) :
     explorationLaw G ι μ s order =
       (driversLaw G (uniformLetterLaw G hconn)).map (classicalExplore G ι s order) := by
-  letI : Nonempty (Letter G) := ⟨fun v => @Classical.ofNonempty _ (incident_nonempty G hconn v)⟩
+  let : Nonempty (Letter G) := ⟨fun v => @Classical.ofNonempty _ (incident_nonempty G hconn v)⟩
   rw [explorationLaw_eq_of_incident_marginals G ι μ (uniformLetterLaw G hconn)
     (fun v => (hμ v).trans (uniformLetterLaw_eval G hconn v).symm)]
   exact explorationLaw_eq_classical G ι (uniformLetterLaw G hconn) s order

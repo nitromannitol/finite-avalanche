@@ -37,19 +37,19 @@ theorem stackStep_of_some (R : Set V) (head : (v : V) → A v → V)
     (σ : Stacks A) (k : Cursor V) (x : V) (S : Set V) (l : Cursor V)
     (hs : stackStep head σ R k x = some (S, l)) :
     R ⊆ S ∧ x ∈ S ∧ Relation.ReflTransGen (pop_step R head σ) k l := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   by_cases hh : ∃ n, (instructionTrace head σ k x n).1 ∈ R
   · let n := Nat.find hh
     let p := loopErase (instructionTrace head σ k x n).2
     let j := erasedCursor k (instructionTrace head σ k x n).2
     have he : (S, l) = (R ∪ {v | v ∈ p.vertices}, j) := by
-      simpa only [stackStep, dif_pos hh, Option.some.injEq, p, j, n] using hs.symm
+      simpa only [stackStep, dite_eq_left hh, Option.some.injEq, p, j, n] using hs.symm
     obtain ⟨hS, hl⟩ := Prod.mk.inj he
     rw [hS, hl]
     refine ⟨Set.subset_union_left, Or.inr p.start_mem_vertices, ?_⟩
     apply (instructionTrace_erasure R head σ k x n ?_).1
     exact instructionTrace_departures_avoid R head σ k x n (fun i hi => Nat.find_min hh hi)
-  · simp only [stackStep, dif_neg hh] at hs
+  · simp only [stackStep, dite_eq_right hh] at hs
     cases hs
 
 omit [Fintype V] in
@@ -87,7 +87,7 @@ theorem stackStep_of_terminal (R : Set V) (head : (v : V) → A v → V)
     ∃ S l, stackStep head σ R k x = some (S, l) ∧ R ⊆ S ∧ x ∈ S ∧
       Relation.ReflTransGen (pop_step R head σ) k l ∧
       Relation.ReflTransGen (pop_step S head σ) l t ∧ terminal S head σ t := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   have hh := instructionTrace_hits_of_terminal R head σ k t hrun ht x
   obtain ⟨n, hn, hfirst, _, hpop, hcontinue, hterminal⟩ :=
     terminal_after_firstHit_branch R head σ k t hrun ht x
@@ -102,7 +102,7 @@ theorem stackStep_of_terminal (R : Set V) (head : (v : V) → A v → V)
   let S : Set V := R ∪ {v | v ∈ p.vertices}
   refine ⟨S, l, ?_, Set.subset_union_left, Or.inr p.start_mem_vertices, hpop,
     hcontinue, hterminal⟩
-  simp only [stackStep, dif_pos hh, S, p, l]
+  simp only [stackStep, dite_eq_left hh, S, p, l]
 
 /-- Every finite ordered stack exploration terminates, covers all queried sites,
 and leaves a legal continuation to the same terminal cursor. -/

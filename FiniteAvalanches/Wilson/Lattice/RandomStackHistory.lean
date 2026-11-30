@@ -36,7 +36,7 @@ theorem directionStackLaw_iUnion_prefix_inter_reading
     have he : H j = ⋂ v, ⋂ i : Fin (k j v),
         {σ | σ (v, i.val) = τ j (v, i.val)} := by
       ext σ
-      simp only [H, Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [H, Set.mem_ofPred_eq, Set.mem_iInter]
       constructor
       · intro h v i
         exact h v i.val i.isLt

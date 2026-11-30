@@ -33,8 +33,8 @@ def originalTreeLaw (hc : Connected G) : Measure (Burning.copiedTreeGraph G).Spa
 
 theorem original_tree_law_transport (hc : Connected G) :
     Measure.map (originalTreeEquiv G) (copiedTreeLaw G s hc) = originalTreeLaw G s hc := by
-  letI := treeNonempty G s hc
-  letI := originalTreeNonempty G s hc
+  let := treeNonempty G s hc
+  let := originalTreeNonempty G s hc
   exact FiniteAvalanches.uniform_measure_map_equiv (originalTreeEquiv G)
 
 /-- Past membership does not depend on equality certificates or auxiliary edge sorting. -/

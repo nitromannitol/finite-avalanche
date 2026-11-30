@@ -40,7 +40,7 @@ private theorem key_has_active_endpoint (N : ℕ) (e : Edge N) :
     rcases e with ⟨⟨x, i, b⟩, he⟩
     cases b
     · exact Or.inr (by simpa only [Needle107Edges.key, Bool.false_eq_true,
-        if_false, sub_add_cancel] using radius_le_of_active N x)
+        ite_false, sub_add_cancel] using radius_le_of_active N x)
     · exact Or.inl (radius_le_of_active N x)
 
 theorem needle_edge_radius_bounds (h : ℕ) (w : Point) (hw : radius w = 2 * h)
@@ -87,11 +87,11 @@ theorem needle_wired_edge_square (h : ℕ) (w : Point) (e : Edge (2 * h)) :
         (fun hm => Needle107Edges.exit_base_outside (2 * h) x i he
           ((inBox_iff (2 * h) _).mpr hm))
       simp only [endpoints, needleWiredTest, Needle107Edges.key, Bool.false_eq_true,
-        if_false, sub_add_cancel, hz, sub_zero, zero_sub, neg_sq]
+        ite_false, sub_add_cancel, hz, sub_zero, zero_sub, neg_sq]
     · have hz := needle_test_function_eq_zero_of_outside h w (site x + unit i)
         (fun hm => Needle107Edges.exit_top_outside (2 * h) x i he
           ((inBox_iff (2 * h) _).mpr hm))
-      simp only [endpoints, needleWiredTest, Needle107Edges.key, if_true, hz]
+      simp only [endpoints, needleWiredTest, Needle107Edges.key, ite_true, hz]
 
 theorem needle_wired_edge_bound (h : ℕ) (w : Point) (hw : radius w = 2 * h)
     (e : Edge (2 * h)) :

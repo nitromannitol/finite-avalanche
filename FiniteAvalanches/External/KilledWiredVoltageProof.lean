@@ -17,7 +17,7 @@ theorem driven_position (x : Site 2) (ω : WalkDriver) (n : ℕ) :
 theorem driven_hitBefore (A C : Set (Site 2)) (x : Site 2) :
     DrivenWalk.hitBefore (fun y d => y + step d) A C x = hitBefore A C x := by
   ext ω
-  simp only [DrivenWalk.hitBefore, hitBefore, Set.mem_setOf_eq, driven_position]
+  simp only [DrivenWalk.hitBefore, hitBefore, Set.mem_ofPred_eq, driven_position]
 
 theorem hitBefore_first_step (A C : Set (Site 2)) (x : Site 2)
     (hxA : x ∉ A) (hxC : x ∉ C) :
@@ -56,16 +56,16 @@ private theorem other_direction (N : ℕ) (x : Active N) (d : Direction) :
     other N x (directionEdge x d) = wiredVertex N (site x + step d) := by
   rcases d with ⟨i,b⟩
   cases b
-  · simp only [step, Bool.false_eq_true, if_false, ← sub_eq_add_neg]
+  · simp only [step, Bool.false_eq_true, ite_false, ← sub_eq_add_neg]
     by_cases hb : inBox N (site x - unit i)
     · have hn := endpoints_ne (directionEdge x (i,false))
-      simp only [directionEdge, dif_pos hb, endpoints] at hn
-      simp only [other, directionEdge, endpoints, wiredVertex, dif_pos hb, if_neg hn]
-    · simp only [other, directionEdge, endpoints, wiredVertex, dif_neg hb, if_true]
-  · simp only [step, if_true]
+      simp only [directionEdge, dite_eq_left hb, endpoints] at hn
+      simp only [other, directionEdge, endpoints, wiredVertex, dite_eq_left hb, ite_eq_right hn]
+    · simp only [other, directionEdge, endpoints, wiredVertex, dite_eq_right hb, ite_true]
+  · simp only [step, ite_true]
     by_cases hb : inBox N (site x + unit i)
-    · simp only [other, directionEdge, endpoints, wiredVertex, dif_pos hb, if_true]
-    · simp only [other, directionEdge, endpoints, wiredVertex, dif_neg hb, if_true]
+    · simp only [other, directionEdge, endpoints, wiredVertex, dite_eq_left hb, ite_true]
+    · simp only [other, directionEdge, endpoints, wiredVertex, dite_eq_right hb, ite_true]
 
 /-- Positive copied-edge Laplacian, reindexed by every original direction once. -/
 theorem laplacian_directions (N : ℕ) (f : Vertex N → ℝ) (x : Active N) :
@@ -85,14 +85,14 @@ theorem laplacian_directions (N : ℕ) (f : Vertex N → ℝ) (x : Active N) :
   have hz (e : Edge N) (he : e ∉ I) : g e = 0 := by
     have h : ¬Sandpile.Components.incident x e := by simpa [I] using he
     simp only [Sandpile.Components.incident, not_or] at h
-    simp only [g, if_neg h.1, if_neg h.2, add_zero]
+    simp only [g, ite_eq_right h.1, ite_eq_right h.2, add_zero]
   have hp (e : Edge N) (he : e ∈ I) : g e = f (some x)-f (other N x e) := by
     have h : Sandpile.Components.incident x e := (Finset.mem_filter.mp he).2
     rcases h with h | h
     · have hn : (endpoints e).2 ≠ some x := fun hh => endpoints_ne e (h.trans hh.symm)
-      simp only [g, other, h, if_true, if_neg hn, add_zero]
+      simp only [g, other, h, ite_true, ite_eq_right hn, add_zero]
     · have hn : (endpoints e).1 ≠ some x := fun hh => endpoints_ne e (hh.trans h.symm)
-      simp only [g, other, h, if_true, if_neg hn, zero_add]
+      simp only [g, other, h, ite_true, ite_eq_right hn, zero_add]
   have heq : laplacian (fun e : Edge N => (endpoints e).1)
       (fun e => (endpoints e).2) f (some x) = ∑ e : Edge N, g e := by
     unfold laplacian
@@ -130,9 +130,9 @@ private theorem hittingVoltage_wiredVertex (N : ℕ) (S : Finset (Active N)) (x 
     hittingVoltage N S (wiredVertex N x) =
       (walkLaw (hitBefore (↑(S.image site)) (box 2 N)ᶜ x)).toReal := by
   by_cases hx : inBox N x
-  · rw [wiredVertex, dif_pos hx]
+  · rw [wiredVertex, dite_eq_left hx]
     rfl
-  · rw [wiredVertex, dif_neg hx, hittingVoltage,
+  · rw [wiredVertex, dite_eq_right hx, hittingVoltage,
       hitBefore_exterior N S x (fun h => hx ((inBox_iff N x).mpr h)), measure_univ]
     exact ENNReal.toReal_one.symm
 

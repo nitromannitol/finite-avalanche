@@ -68,7 +68,7 @@ def padded (K : Set (Site 2)) (k n : ℕ) : Set (Site 2) :=
  theorem annulus_padded (K : Set (Site 2)) (k n : ℕ) :
     annulus (padded K k n) k n = annulus K k n := by
   ext z
-  simp only [annulus, padded, Set.mem_setOf_eq, Set.mem_union]
+  simp only [annulus, padded, Set.mem_ofPred_eq, Set.mem_union]
   constructor
   · rintro ⟨hK | (hl | hu), hk, hn⟩
     · exact ⟨hK, hk, hn⟩

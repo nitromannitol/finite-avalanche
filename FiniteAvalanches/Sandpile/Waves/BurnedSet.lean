@@ -47,7 +47,7 @@ theorem held_interior_subset_wave {N : ℕ} {o : FiniteWired.Active N}
     have hheight : waveHeight h x = wiredHeight 4 h x + (degree W x : ℤ) := by
       have hn : x ∉ (waveCounts h).support := hxW
       simp only [waveHeight, lap_counts_eq_degree (wave_counts_le_one h),
-        if_neg hn, mul_zero, sub_zero]
+        ite_eq_right hn, mul_zero, sub_zero]
       rfl
     have hdegree : (4 : ℤ) ≤ (degree D x : ℤ) + (degree W x : ℤ) := by
       have h1 := degree_le_sdiff_add C.val W x
@@ -114,11 +114,11 @@ theorem sum_inverse_transitions_le_held_interior {N : ℕ} (o : FiniteWired.Acti
   apply Finset.sum_le_sum
   intro g _
   by_cases hg : S ⊆ core g.val ∧ ¬S ⊆ core (forward g).val
-  · rw [if_pos hg]
+  · rw [ite_eq_left hg]
     have hh : S ⊆ core g.val ∧ ¬S ⊆ heldInterior g.val (coreShape g.val) :=
       ⟨hg.1, fun h => hg.2 (h.trans (held_interior_subset_core_forward g _))⟩
-    rw [if_pos hh]
-  · rw [if_neg hg]
+    rw [ite_eq_left hh]
+  · rw [ite_eq_right hg]
     positivity
 
 end

@@ -34,7 +34,7 @@ theorem wired_height_site {N : ℕ} {o : FiniteWired.Active N}
     (a : ℤ) (h : OffField N o) (x : FiniteWired.Active N) :
     wiredHeight a h (FiniteWired.site x) = activeHeight a h x := by
   have hx : FiniteWired.inBox N (FiniteWired.site x) := fun i => (x i).property
-  simp only [wiredHeight, dif_pos hx]
+  simp only [wiredHeight, dite_eq_left hx]
   congr 1
 
 theorem site_mem_box {N : ℕ} (x : FiniteWired.Active N) : FiniteWired.site x ∈ boxSites N := by
@@ -51,7 +51,7 @@ theorem wired_height_off {N : ℕ} {o : FiniteWired.Active N}
       intro he
       apply hx
       exact congrArg FiniteWired.site he
-    simp only [activeHeight, dif_neg hne]
+    simp only [activeHeight, dite_eq_right hne]
   · rfl
 
 /-- Stable fields with no forbidden subset avoiding the held source. -/
@@ -88,7 +88,7 @@ theorem exists_unique_wave_counts {N : ℕ} {o : FiniteWired.Active N} (h : OffF
     have hne : FiniteWired.activeOfSite N x hb ≠ o := by
       intro he
       exact hxo (congrArg FiniteWired.site he)
-    simp only [wiredHeight, dif_pos hb, activeHeight, dif_neg hne]
+    simp only [wiredHeight, dite_eq_left hb, activeHeight, dite_eq_right hne]
     have hh := (h ⟨FiniteWired.activeOfSite N x hb, hne⟩).isLt
     omega
   obtain ⟨v, hv, hl, _, _, ht⟩ := exists_legal_wave (wiredHeight 4 h) N (boxSites N)
@@ -161,7 +161,7 @@ theorem wired_height_le_three {N : ℕ} {o : FiniteWired.Active N} (h : OffField
     wiredHeight 4 h x ≤ 3 := by
   have hb : FiniteWired.inBox N x := (mem_box_sites N x).mp hx
   have hne : FiniteWired.activeOfSite N x hb ≠ o := fun he => hxo (congrArg FiniteWired.site he)
-  simp only [wiredHeight, dif_pos hb, activeHeight, dif_neg hne]
+  simp only [wiredHeight, dite_eq_left hb, activeHeight, dite_eq_right hne]
   have hh := (h ⟨FiniteWired.activeOfSite N x hb, hne⟩).isLt
   omega
 

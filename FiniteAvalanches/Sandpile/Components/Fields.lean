@@ -81,7 +81,7 @@ theorem join_field_height_inner {N : ℕ} {o : FiniteWired.Active N} {C : Compon
   change wiredHeight (-1) (joinField rC rD) (FiniteWired.site y.val) = _
   rw [wired_height_off_vertex]
   have hy : FiniteWired.site y.val = x.val := rfl
-  simp only [joinField, hy, dif_pos (Finset.mem_erase.mp x.property).2]
+  simp only [joinField, hy, dite_eq_left (Finset.mem_erase.mp x.property).2]
   rfl
 
 theorem join_field_height_outer {N : ℕ} {o : FiniteWired.Active N} {C : ComponentShape o}
@@ -95,7 +95,7 @@ theorem join_field_height_outer {N : ℕ} {o : FiniteWired.Active N} {C : Compon
   change wiredHeight (-1) (joinField rC rD) (FiniteWired.site y.val) = _
   rw [wired_height_off_vertex]
   have hy : FiniteWired.site y.val = x.val := rfl
-  simp only [joinField, hy, dif_neg (Finset.mem_sdiff.mp x.property).2, Nat.cast_add]
+  simp only [joinField, hy, dite_eq_right (Finset.mem_sdiff.mp x.property).2, Nat.cast_add]
   rfl
 
 /-- Every pair reconstructs an allowed punctured field with exactly core C.val. -/

@@ -21,14 +21,14 @@ theorem classicalExplore_filter (p : V → Bool) (s : State (V := V) (E := E) (I
     cases hx : p x with
     | false =>
       have hr := hp x hx
-      simp only [List.filter_cons, hx, Bool.false_eq_true, ↓reduceIte, classicalExplore, if_pos hr]
+      simp only [List.filter_cons, hx, Bool.false_eq_true, ↓reduceIte, classicalExplore, ite_eq_left hr]
       exact ih s hp ω
     | true =>
       simp only [List.filter_cons, hx, ↓reduceIte]
       by_cases hr : x ∈ s.roots
-      · simp only [classicalExplore, if_pos hr]
+      · simp only [classicalExplore, ite_eq_left hr]
         exact ih s hp ω
-      · simp only [classicalExplore, if_neg hr]
+      · simp only [classicalExplore, ite_eq_right hr]
         cases he : query G ι s x (ω 0) with
         | none => rfl
         | some t =>
@@ -57,13 +57,13 @@ theorem classicalExplore_eraseDups (s : State (V := V) (E := E) (I := I))
         rw [List.eraseDups_cons]
         change classicalExplore G ι s (x :: (xs.filter p).eraseDups) ω = _
         by_cases hx : x ∈ s.roots
-        · simp only [classicalExplore, if_pos hx]
+        · simp only [classicalExplore, ite_eq_left hx]
           rw [ih _ hl _ rfl]
           apply classicalExplore_filter
           intro v hv
           have he : v = x := by simpa [p, bne] using hv
           exact he ▸ hx
-        · simp only [classicalExplore, if_neg hx]
+        · simp only [classicalExplore, ite_eq_right hx]
           cases he : query G ι s x (ω 0) with
           | none => rfl
           | some t =>

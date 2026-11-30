@@ -69,7 +69,7 @@ theorem ae_exists_walkPos_not_mem (D : Finset (Site 2)) (w : Site 2) :
   obtain ⟨q, hq⟩ := exists_not_mem_finset (by norm_num : 1 ≤ 2) D
   have hm : MeasurableSet
       {ξ : ℕ → Dir 2 | ∃ n : ℕ, w + ∑ j ∈ Finset.range n, dirVec (ξ j) = q} :=
-    measurableSet_setOf.2 (Measurable.exists fun n => measurable_walkPos_pred w (· = q) n)
+    measurableSet_setOfPred.2 (Measurable.exists fun n => measurable_walkPos_pred w (· = q) n)
   have h : ∀ᵐ ξ ∂pathLaw 2, ∃ n : ℕ, w + ∑ j ∈ Finset.range n, dirVec (ξ j) = q :=
     (mem_ae_iff_prob_eq_one hm).2 (pathLaw_two_dim_hit_site w q)
   filter_upwards [h] with ξ hξ
@@ -82,7 +82,7 @@ theorem exitIdx_spec {D : Finset (Site 2)} {w : Site 2} {ω : ℕ → Dir 2}
   classical
   have he : exitIdx D w ω = Nat.find h := by
     unfold exitIdx
-    rw [dif_pos h]
+    rw [dite_eq_left h]
   rw [he]
   exact ⟨Nat.find_spec h, fun s hs => not_not.1 (Nat.find_min h hs)⟩
 
@@ -272,7 +272,7 @@ theorem exitsBefore_eq_reachesAfter {r : ℝ} {B : Set (Site 2)} {u : Site 2}
     (hu : euclidNorm u < r) :
     exitsBefore r B u = reachesAfter {y | r ≤ euclidNorm y} B u := by
   ext ω
-  simp only [exitsBefore, reachesAfter, reaches, Set.mem_setOf_eq]
+  simp only [exitsBefore, reachesAfter, reaches, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨t, ht, hs⟩
     rcases Nat.eq_zero_or_pos t with rfl | hpos
@@ -305,7 +305,7 @@ theorem sum_escape_le : ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ r : ℕ, 1 ≤ r
   have hsum := hitsBefore_eq_sum_green_mul (2 * (r : ℝ)) (diskFinset r) hB' 0
   have hset : ((diskFinset (r : ℝ) : Finset (Site 2)) : Set (Site 2)) = {y | euclidNorm y < r} := by
     ext y
-    simp only [Finset.mem_coe, Set.mem_setOf_eq]
+    simp only [Finset.mem_coe, Set.mem_ofPred_eq]
     exact mem_diskFinset
   have hterm : ∀ u ∈ diskFinset (r : ℝ), c * prob (reachesAfter {y | 2 * (r : ℝ) ≤ euclidNorm y}
       {y | euclidNorm y < r} u) ≤ Beurling.green (2 * (r : ℝ)) 0 u *
@@ -353,7 +353,7 @@ theorem prob_reaches_quarter_le : ∃ C : ℝ, 0 ≤ C ∧ ∀ S : ReentryData, 
     rintro ω ⟨t, ht, hs⟩
     refine ⟨t, ?_, fun s _ hs2 => hs s hs2⟩
     have h := euclidNorm_sub_le (walkPos w ω t) w
-    simp only [Set.mem_setOf_eq] at ht
+    simp only [Set.mem_ofPred_eq] at ht
     linarith
   have hcross : ∀ j : ℕ, 2 * r + 2 ≤ j → j < j₁ → ∃ a ∈ S.α,
       (j : ℝ) ≤ euclidNorm (a - w) ∧ euclidNorm (a - w) < j + 1 := by
@@ -395,8 +395,8 @@ theorem sum_indicator_translate_le (D : Finset (Site 2)) (r : ℝ) (f : Site 2 �
     rw [Finset.sum_filter]
     refine Finset.sum_congr rfl fun y _ => ?_
     by_cases h : euclidNorm (y + e) < r
-    · rw [Set.indicator_of_mem (show y + e ∈ {u : Site 2 | euclidNorm u < r} from h), if_pos h]
-    · rw [Set.indicator_of_notMem (show y + e ∉ {u : Site 2 | euclidNorm u < r} from h), if_neg h]
+    · rw [Set.indicator_of_mem (show y + e ∈ {u : Site 2 | euclidNorm u < r} from h), ite_eq_left h]
+    · rw [Set.indicator_of_notMem (show y + e ∉ {u : Site 2 | euclidNorm u < r} from h), ite_eq_right h]
   rw [h1]
   have h2 : ∑ y ∈ D.filter (fun y => euclidNorm (y + e) < r), f (y + e) =
       ∑ u ∈ (D.filter (fun y => euclidNorm (y + e) < r)).map (addRightEmbedding e), f u := by
@@ -437,7 +437,7 @@ theorem prob_reaches_disk_inward_le : ∃ C : ℝ, 0 ≤ C ∧ ∃ k₀ r₀ : �
   have hsq0 : 0 ≤ sq := Real.sqrt_nonneg _
   have hρ₁ : k ^ 2 ≤ S.ρ₁ := S.sq_le_ρ₁
   have hvA : v ∉ A := by
-    simp only [hA, Set.mem_setOf_eq, not_lt]
+    simp only [hA, Set.mem_ofPred_eq, not_lt]
     linarith
   by_cases hvD : v ∉ D
   · have hvB : v ∈ B := by
@@ -470,7 +470,7 @@ theorem prob_reaches_disk_inward_le : ∃ C : ℝ, 0 ≤ C ∧ ∃ k₀ r₀ : �
         intro h
         rw [h] at hyk'
         linarith
-      rw [visits_mean hyD v, if_neg hyv, add_zero]
+      rw [visits_mean hyD v, ite_eq_right hyv, add_zero]
     · obtain ⟨hyD, hyk'⟩ := Finset.mem_filter.1 hy'
       have hyB : y ∉ B ∪ A := fun h => h.elim (hDB y hyD) (hDA y hyD)
       rw [prob_reaches_step (by simpa using hyk') hyB, mul_div_assoc', Finset.mul_sum]
@@ -504,7 +504,7 @@ theorem prob_reaches_disk_inward_le : ∃ C : ℝ, 0 ≤ C ∧ ∃ k₀ r₀ : �
       (fun y hy' => ?_) (fun y hy' => ?_) (fun y hy' a ha => ?_) y
       (mem_diskMinus.2 ⟨hy, hyBA⟩)
     · obtain ⟨h1, h2⟩ := mem_diskMinus.1 hy'
-      exact prob_reaches_step (by simp only [Set.mem_setOf_eq, not_le]; linarith) h2
+      exact prob_reaches_step (by simp only [Set.mem_ofPred_eq, not_le]; linarith) h2
     · obtain ⟨h1, h2⟩ := mem_diskMinus.1 hy'
       rw [prob_reaches_step (by simpa using h1) (fun h => h2 (Or.inr h)), mul_div_assoc',
         Finset.mul_sum]

@@ -17,12 +17,12 @@ lemma site_inBox (N : ℕ) (x : Active N) : inBox N (site x) :=
 lemma exit_base_outside (N : ℕ) (x : Active N) (i : Fin 2)
     (he : ¬inBox N (site x + step (i, false))) :
     ¬inBox N (site x - unit i) := by
-  simpa only [step, Bool.false_eq_true, if_false, sub_eq_add_neg] using he
+  simpa only [step, Bool.false_eq_true, ite_false, sub_eq_add_neg] using he
 
 lemma exit_top_outside (N : ℕ) (x : Active N) (i : Fin 2)
     (he : ¬inBox N (site x + step (i, true))) :
     ¬inBox N (site x + unit i) := by
-  simpa only [step, if_true] using he
+  simpa only [step, ite_true] using he
 
 lemma interior_key_ne_exit (N : ℕ) (e : InteriorEdge N) (f : ExitEdge N) :
     key N (.inl e) ≠ key N (.inr f) := by

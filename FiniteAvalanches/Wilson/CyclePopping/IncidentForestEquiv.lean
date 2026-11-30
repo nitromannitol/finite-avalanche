@@ -48,7 +48,7 @@ theorem forestIncidentCopy_spec (R : Set V) (F : G.RootedForest R) (v : V) (hv :
     (forestIncidentCopy G R F v).val ∈ F.val ∧
       forestRootRank G R F (incidentCopyHead G v (forestIncidentCopy G R F v)) <
         forestRootRank G R F v := by
-  simp only [forestIncidentCopy, dif_pos hv]
+  simp only [forestIncidentCopy, dite_eq_left hv]
   exact Classical.choose_spec (exists_forest_rootward_copy G R F v hv)
 
 /-- Forest copies oriented toward the roots contain no directed root-avoiding cycle. -/
@@ -81,7 +81,7 @@ def forestIncidentArrowsWithRoots (R : Set V) (F : G.RootedForest R)
   apply hc.congr
   intro v hv
   have hnot := hc.avoids_roots v hv
-  simp only [a, dif_neg hnot, forestIncidentArrows]
+  simp only [a, dite_eq_right hnot, forestIncidentArrows]
 
 /-- Root instructions do not alter the forest recovered from its orientation. -/
 theorem incidentArrowForest_forestIncidentArrowsWithRoots (R : Set V) (F : G.RootedForest R)
@@ -91,7 +91,7 @@ theorem incidentArrowForest_forestIncidentArrowsWithRoots (R : Set V) (F : G.Roo
       incidentArrowForest G R (forestIncidentArrows G R F) := by
     apply incidentArrowForest_eq_of_nonroot_eq G R
     intro v hv
-    simp only [forestIncidentArrowsWithRoots, dif_neg hv, forestIncidentArrows]
+    simp only [forestIncidentArrowsWithRoots, dite_eq_right hv, forestIncidentArrows]
   exact he.trans (incidentArrowForest_forestIncidentArrows G R F)
 
 /-- Cycle-free incident assignments correspond to rooted forests together
@@ -104,16 +104,16 @@ def incidentArrowForestEquiv (R : Set V) :
     apply Subtype.ext
     funext v
     by_cases hv : v ∈ R
-    · simp only [forestIncidentArrowsWithRoots, dif_pos hv]
+    · simp only [forestIncidentArrowsWithRoots, dite_eq_left hv]
     · have he := incidentArrowForest_eq_imp_nonroot_eq G R
         (forestIncidentArrows G R (incidentArrowForest G R a)) a
         (incidentArrowForest_forestIncidentArrows G R (incidentArrowForest G R a)) hv
-      simpa only [forestIncidentArrowsWithRoots, dif_neg hv, forestIncidentArrows] using he
+      simpa only [forestIncidentArrowsWithRoots, dite_eq_right hv, forestIncidentArrows] using he
   right_inv p := by
     apply Prod.ext
     · exact incidentArrowForest_forestIncidentArrowsWithRoots G R p.1 p.2
     · funext r
-      simp only [forestIncidentArrowsWithRoots, dif_pos r.property]
+      simp only [forestIncidentArrowsWithRoots, dite_eq_left r.property]
 
 end
 end FiniteAvalanches.Wilson.CyclePopping

@@ -50,7 +50,7 @@ theorem radius_tail_measure_eq_origin (μ : Measure StableField)
   have he : (translate o) ⁻¹' {η | ENNReal.ofReal R < extendedCount (radius η 0)} =
       {η | ENNReal.ofReal R < extendedCount (radius η o)} := by
     ext η
-    simp only [Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq]
     have h := radius_translate η o o
     simpa using congrArg (fun n => ENNReal.ofReal R < extendedCount n) h
   rw [← he]
@@ -228,7 +228,7 @@ theorem internal_ae_count_ne_top_of_log_tail {Ω : Type*} [MeasurableSpace Ω]
   filter_upwards [eventually_ge_atTop (0 : ℝ)] with R hR
   apply (measure_mono _).trans (hB R hR)
   intro ω hω
-  simp only [Set.mem_setOf_eq, not_not] at hω
+  simp only [Set.mem_ofPred_eq, not_not] at hω
   change ENNReal.ofReal R < extendedCount (X ω)
   rw [hω, extendedCount_top]
   exact ENNReal.ofReal_lt_top

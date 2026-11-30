@@ -22,9 +22,9 @@ theorem held_burning {V E : Type*} [Fintype V] [Fintype E]
       (FiniteAvalanches.uniformMeasure {h : Burning.SourceHeights G s //
         Burning.noForbidden G (Finset.univ.erase s) h}) =
     Measure.map (fun t : G.SpanningTree => Burning.canonicalPastUnion G s t B) G.treeLaw := by
-  letI : Nonempty V := ⟨s⟩
-  letI : Nonempty G.SpanningTree := G.nonempty_spanning_tree hconn
-  letI : Nonempty {h : Burning.SourceHeights G s //
+  let : Nonempty V := ⟨s⟩
+  let : Nonempty G.SpanningTree := G.nonempty_spanning_tree hconn
+  let : Nonempty {h : Burning.SourceHeights G s //
     Burning.noForbidden G (Finset.univ.erase s) h} :=
       Nonempty.map (Burning.burningEquiv (Burning.originalGraph G) s).symm
         (by change Nonempty G.SpanningTree; infer_instance)

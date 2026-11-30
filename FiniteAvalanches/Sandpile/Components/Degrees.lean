@@ -116,7 +116,7 @@ theorem outer_direction_edge_endpoints {N : ℕ} {o : FiniteWired.Active N}
       outsideVertex C.val (FiniteWired.endpoints (FiniteWired.directionEdge x d)).2 := by
   rcases d with ⟨i, b⟩
   cases b
-  all_goals simp only [FiniteWired.step, Bool.false_eq_true, if_false, if_true,
+  all_goals simp only [FiniteWired.step, Bool.false_eq_true, ite_false, ite_true,
     ← sub_eq_add_neg] at hd
   all_goals simp only [FiniteWired.directionEdge]
   all_goals split_ifs
@@ -133,9 +133,9 @@ theorem inner_direction_edge_endpoints {N : ℕ} {C : Finset Site2}
       (FiniteWired.site x + FiniteWired.step d) := (mem_box_sites N _).mp (hC hd)
   rcases d with ⟨i, b⟩
   cases b
-  all_goals simp only [FiniteWired.step, Bool.false_eq_true, if_false, if_true,
+  all_goals simp only [FiniteWired.step, Bool.false_eq_true, ite_false, ite_true,
     ← sub_eq_add_neg] at hd hb
-  all_goals simp only [FiniteWired.directionEdge, dif_pos hb, FiniteWired.endpoints, insideVertex]
+  all_goals simp only [FiniteWired.directionEdge, dite_eq_left hb, FiniteWired.endpoints, insideVertex]
   all_goals first | exact ⟨hd, hx⟩ | exact ⟨hx, hd⟩
 
 end

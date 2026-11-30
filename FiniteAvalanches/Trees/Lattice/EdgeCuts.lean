@@ -25,7 +25,7 @@ private theorem finite_complement_of_unique_infinite (ω : EdgeField)
     (C : (toGraph ω).ComponentCompl (K : Set (Site 2)))
     (hC : ∀ D : (toGraph ω).ComponentCompl (K : Set (Site 2)),
       D ≠ C → D.supp.Finite) : C.suppᶜ.Finite := by
-  letI : Fact (toGraph ω).Preconnected := ⟨hT.connected.preconnected⟩
+  let : Fact (toGraph ω).Preconnected := ⟨hT.connected.preconnected⟩
   have hfin : (⋃ D : {D : (toGraph ω).ComponentCompl (K : Set (Site 2)) // D ≠ C},
       D.val.supp).Finite := Set.finite_iUnion (fun D => hC D.val D.property)
   apply (K.finite_toSet.union hfin).subset

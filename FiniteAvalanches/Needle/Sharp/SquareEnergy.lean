@@ -65,7 +65,7 @@ lemma edge_wire_le_window (N r : ℕ) (hr : 1 ≤ r) (c : Point)
       if key N e ∈ window r c then (1/(r : ℝ))^2 else 0 := by
   rw [edge_wire_square N r hr c hc e]
   by_cases he : key N e ∈ window r c
-  · rw [if_pos he]
+  · rw [ite_eq_left he]
     have hb := tent_lipschitz r hr _ _
       (radius_neighbor _ _ c (key_adj N e))
     have hp : 0 ≤ 1/(r : ℝ) := by positivity
@@ -74,7 +74,7 @@ lemma edge_wire_le_window (N r : ℕ) (hr : 1 ≤ r) (c : Point)
       mul_nonneg (abs_nonneg (tent r (radius ((key N e).1-c))-
         tent r (radius ((key N e).1+unit (key N e).2-c)))) (sub_nonneg.mpr hb),
       mul_nonneg hp (sub_nonneg.mpr hb)]
-  · rw [if_neg he]
+  · rw [ite_eq_right he]
     have hh : tent r (radius ((key N e).1-c)) =
         tent r (radius ((key N e).1+unit (key N e).2-c)) := by
       by_contra hne

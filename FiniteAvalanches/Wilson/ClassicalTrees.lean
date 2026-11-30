@@ -18,9 +18,9 @@ theorem classicalExplore_is_tree (s t : State (V := V) (E := E) (I := I))
   | nil => cases h; exact hs
   | cons x xs ih =>
     by_cases hx : x ∈ s.roots
-    · simp only [classicalExplore, if_pos hx] at h
+    · simp only [classicalExplore, ite_eq_left hx] at h
       exact ih s hs ω h
-    · simp only [classicalExplore, if_neg hx] at h
+    · simp only [classicalExplore, ite_eq_right hx] at h
       cases he : query G ι s x (ω 0) with
       | none => simp only [he, Option.bind_none] at h; cases h
       | some u =>
@@ -34,14 +34,14 @@ theorem classicalExplore_covers (s t : State (V := V) (E := E) (I := I))
   | nil => cases h; exact ⟨Set.Subset.refl _, by simp⟩
   | cons x xs ih =>
     by_cases hx : x ∈ s.roots
-    · simp only [classicalExplore, if_pos hx] at h
+    · simp only [classicalExplore, ite_eq_left hx] at h
       obtain ⟨hm, hc⟩ := ih s ω h
       refine ⟨hm, ?_⟩
       intro v hv
       rcases List.mem_cons.mp hv with rfl | hv
       · exact hm hx
       · exact hc v hv
-    · simp only [classicalExplore, if_neg hx] at h
+    · simp only [classicalExplore, ite_eq_right hx] at h
       cases he : query G ι s x (ω 0) with
       | none => simp only [he, Option.bind_none] at h; cases h
       | some u =>

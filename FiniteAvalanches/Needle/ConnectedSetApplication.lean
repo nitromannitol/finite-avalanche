@@ -19,7 +19,7 @@ theorem steps_reachable_in_induced (Z : Finset Point) {x y : Point} (hx : x ∈ 
 theorem induced_connected_of_lattice_connected (Z : Finset Point) (hne : Z.Nonempty)
     (hZ : LatticeConnectedSet Z) : ((lattice 2).induce (Z : Set Point)).Connected := by
   obtain ⟨w, hw⟩ := hne
-  letI : Nonempty (Z : Set Point) := ⟨⟨w, hw⟩⟩
+  let : Nonempty (Z : Set Point) := ⟨⟨w, hw⟩⟩
   refine SimpleGraph.Connected.mk ?_
   intro x y
   exact steps_reachable_in_induced Z x.property

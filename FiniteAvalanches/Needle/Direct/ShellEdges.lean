@@ -103,8 +103,8 @@ private def positiveEdgeOfCharge (q : Point × Direction) : Point × Fin 2 :=
 private theorem positiveEdgeOfCharge_radial (w : Point) (q : Point × Fin 2) :
     positiveEdgeOfCharge (needleRadialCharge w q) = q := by
   unfold needleRadialCharge
-  split <;> simp only [positiveEdgeOfCharge, Bool.false_eq_true, if_false,
-    if_true, add_sub_cancel_right, Prod.eta]
+  split <;> simp only [positiveEdgeOfCharge, Bool.false_eq_true, ite_false,
+    ite_true, add_sub_cancel_right, Prod.eta]
 
 theorem needleRadialCharge_injective (w : Point) :
     Function.Injective (needleRadialCharge w) :=

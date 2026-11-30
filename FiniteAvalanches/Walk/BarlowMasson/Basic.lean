@@ -84,21 +84,21 @@ def reachesAfter (A B : Set (Site 2)) (y : Site 2) : Set (ℕ → Dir 2) :=
 
 theorem measurableSet_reaches (A B : Set (Site 2)) (y : Site 2) :
     MeasurableSet (reaches A B y) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     (measurable_walkPos_pred y (· ∈ A) t).and <| Measurable.forall fun s =>
       measurable_walkPos_pred y (fun z => s ≤ t → z ∉ B) s
 
 theorem reaches_eq_empty {A B : Set (Site 2)} {y : Site 2} (hy : y ∈ B) :
     reaches A B y = ∅ := by
   ext ω
-  simp only [reaches, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_exists, not_and,
+  simp only [reaches, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_exists, not_and,
     not_forall, not_not]
   exact fun t _ => ⟨0, Nat.zero_le _, by rwa [walkPos_zero']⟩
 
 theorem reaches_eq_univ {A B : Set (Site 2)} {y : Site 2} (hyA : y ∈ A) (hyB : y ∉ B) :
     reaches A B y = Set.univ := by
   ext ω
-  simp only [reaches, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+  simp only [reaches, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
   refine ⟨0, by rwa [walkPos_zero'], fun s hs => ?_⟩
   obtain rfl : s = 0 := by omega
   rwa [walkPos_zero']
@@ -110,7 +110,7 @@ theorem reaches_mono {A A' B B' : Set (Site 2)} (hA : A ⊆ A') (hB : B' ⊆ B) 
 theorem reaches_eq_firstStep {A B : Set (Site 2)} {y : Site 2} (hyA : y ∉ A) (hyB : y ∉ B) :
     reaches A B y = reachesAfter A B y := by
   ext ω
-  simp only [reaches, reachesAfter, Set.mem_setOf_eq]
+  simp only [reaches, reachesAfter, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨t, ht, hs⟩
     rcases Nat.eq_zero_or_pos t with rfl | hpos
@@ -143,7 +143,7 @@ theorem prob_reaches_step {A B : Set (Site 2)} {y : Site 2} (hyA : y ∉ A) (hyB
 theorem reaches_translate (A B : Set (Site 2)) (c y : Site 2) :
     reaches A B (c + y) = reaches {z | c + z ∈ A} {z | c + z ∈ B} y := by
   ext ω
-  simp only [reaches, Set.mem_setOf_eq, walkPos_add_left]
+  simp only [reaches, Set.mem_ofPred_eq, walkPos_add_left]
 
 /-! ### The maximum principle -/
 

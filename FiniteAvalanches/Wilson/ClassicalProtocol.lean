@@ -24,7 +24,7 @@ theorem classicalExplore_skip_prefix (s : State (V := V) (E := E) (I := I))
   induction skips with
   | nil => rfl
   | cons x xs ih =>
-    simp only [List.cons_append, classicalExplore, if_pos (hs x (by simp))]
+    simp only [List.cons_append, classicalExplore, ite_eq_left (hs x (by simp))]
     exact ih (fun v hv => hs v (by simp [hv]))
 
 theorem classicalExplore_all_roots (s : State (V := V) (E := E) (I := I))
@@ -34,7 +34,7 @@ theorem classicalExplore_all_roots (s : State (V := V) (E := E) (I := I))
   | nil => rfl
   | cons x xs ih =>
     have hx : x ∈ s.roots := hs ▸ Set.mem_univ x
-    simp only [classicalExplore, if_pos hx]
+    simp only [classicalExplore, ite_eq_left hx]
     exact ih
 
 variable [Countable I] [Nonempty (Letter G)]
@@ -45,7 +45,7 @@ theorem measurable_classicalExplore (s : State (V := V) (E := E) (I := I)) (orde
   | nil => exact measurable_const
   | cons x xs ih =>
     by_cases hx : x ∈ s.roots
-    · simpa only [classicalExplore, if_pos hx] using ih s
+    · simpa only [classicalExplore, ite_eq_left hx] using ih s
     · have hb : Measurable (fun p : Option (State (V := V) (E := E) (I := I)) × (ℕ → Driver G) =>
           p.1.bind (fun t => classicalExplore G ι t xs p.2)) := by
         apply measurable_from_prod_countable_right
@@ -53,7 +53,7 @@ theorem measurable_classicalExplore (s : State (V := V) (E := E) (I := I)) (orde
         cases o with
         | none => exact measurable_const
         | some t => exact ih t
-      simp only [classicalExplore, if_neg hx]
+      simp only [classicalExplore, ite_eq_right hx]
       exact hb.comp (((measurable_query G ι s x).comp (measurable_pi_apply 0)).prodMk
           (Measurable.of_eval (fun i => measurable_pi_apply (i + 1))))
 
@@ -120,13 +120,13 @@ theorem explorationLaw_eq_classical (s : State (V := V) (E := E) (I := I)) (orde
     by_cases hx : x ∈ s.roots
     · have he : explore G ι s (x :: xs) = explore G ι s xs ∘ rowsAfter G 1 := by
         funext ω
-        simp only [explore, query, if_pos hx, Option.bind_some, Function.comp_apply]
+        simp only [explore, query, ite_eq_left hx, Option.bind_some, Function.comp_apply]
         congr 1
         funext i
         exact congrArg ω (Nat.add_comm i 1)
       rw [explorationLaw, he, ← Measure.map_map (measurable_explore G ι s xs)
         (Measurable.of_eval (fun i => measurable_pi_apply (1 + i))), rowsAfter_law]
-      simpa only [explorationLaw, classicalExplore, if_pos hx] using ih s
+      simpa only [explorationLaw, classicalExplore, ite_eq_left hx] using ih s
     · let b := fun p : Option (State (V := V) (E := E) (I := I)) × (ℕ → Driver G) =>
           p.1.bind (fun t => explore G ι t xs p.2)
       let c := fun p : Option (State (V := V) (E := E) (I := I)) × (ℕ → Driver G) =>
@@ -151,7 +151,7 @@ theorem explorationLaw_eq_classical (s : State (V := V) (E := E) (I := I)) (orde
           funext (fun i => congrArg ω (Nat.add_comm i 1))]
       have he' : classicalExplore G ι s (x :: xs) = c ∘ (fun ω => (query G ι s x (ω 0), rowsAfter G 1 ω)) := by
         funext ω
-        simp only [classicalExplore, if_neg hx, c, Function.comp_apply]
+        simp only [classicalExplore, ite_eq_right hx, c, Function.comp_apply]
         rw [show (fun i => ω (i + 1)) = rowsAfter G 1 ω from
           funext (fun i => congrArg ω (Nat.add_comm i 1))]
       rw [explorationLaw, he, he', ← Measure.map_map hb hq, ← Measure.map_map hc hq, query_tail_joint_law]

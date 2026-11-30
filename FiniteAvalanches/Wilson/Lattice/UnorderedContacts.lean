@@ -36,7 +36,7 @@ theorem measurableSet_unorderedContactEdge (V : Set (Site 2)) (e : LatticeEdge) 
           (measurableSet_singleton true)))))
   convert h using 1
   ext σ
-  simp only [unorderedContactEdges, Set.mem_setOf_eq, Set.mem_iUnion]
+  simp only [unorderedContactEdges, Set.mem_ofPred_eq, Set.mem_iUnion]
   aesop
 
 /-- Arbitrary vertex sets and infinite contact counts retain a measurable count. -/
@@ -58,8 +58,8 @@ theorem unorderedContacts_mono (V : Set (Site 2)) {σ τ : ColorField}
   apply ENNReal.tsum_le_tsum
   intro e
   by_cases he : e ∈ unorderedContactEdges V σ
-  · rw [if_pos he, if_pos (unorderedContactEdges_mono V h he)]
-  · rw [if_neg he]
+  · rw [ite_eq_left he, ite_eq_left (unorderedContactEdges_mono V h he)]
+  · rw [ite_eq_right he]
     exact bot_le
 
 /-- One finite directed incidence, retaining both genuine neighboring endpoints. -/

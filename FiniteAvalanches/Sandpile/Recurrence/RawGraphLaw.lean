@@ -75,9 +75,9 @@ theorem recurrent_law_encoding (hc : Connected G) :
     Measure.map (recurrentFieldEquiv G s hc) (recurrentLaw G s hc) =
       letI := treeNonempty G s hc
       FiniteAvalanches.uniformMeasure (Burning.AllowedField G s) := by
-  letI := recurrentFintype G s hc
-  letI := recurrentNonempty G s hc
-  letI := treeNonempty G s hc
+  let := recurrentFintype G s hc
+  let := recurrentNonempty G s hc
+  let := treeNonempty G s hc
   exact FiniteAvalanches.uniform_measure_map_equiv (recurrentFieldEquiv G s hc)
 
 /-- Operational held burning after the unique, value-preserving Fin(degree) encoding. -/
@@ -97,8 +97,8 @@ theorem recurrent_held_past_law (hc : Connected G) (B : Finset (Burning.SourceVe
       (recurrentLaw G s hc) =
       Measure.map (fun t : (Burning.copiedTreeGraph G).SpanningTree =>
         Burning.treePastUnion G s t B) (copiedTreeLaw G s hc) := by
-  letI := recurrentFintype G s hc
-  letI := treeNonempty G s hc
+  let := recurrentFintype G s hc
+  let := treeNonempty G s hc
   have hm := congrArg (Measure.map (fun h : Burning.AllowedField G s =>
     (Burning.heldBurning G (Finset.univ.erase s) h.val B).image Subtype.val))
       (recurrent_law_encoding G s hc)

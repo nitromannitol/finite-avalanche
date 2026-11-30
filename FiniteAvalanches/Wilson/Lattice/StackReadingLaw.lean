@@ -25,7 +25,7 @@ theorem directionStackLaw_reading_prefix (head : V → FiniteWired.Direction →
       ∀ i < n, readingLetter head x k σ i = w i} =
       ⋂ i : Fin n, {σ | σ (wordAddress head x k w i.val) = w i.val} := by
     ext σ
-    simp only [Set.mem_setOf_eq, Set.mem_iInter]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     rw [reading_prefix_iff]
     constructor
     · intro h i
@@ -66,7 +66,7 @@ theorem measurableSet_reading_prefix (head : V → FiniteWired.Direction → V)
       ∀ i < n, readingLetter head x k σ i = w i} =
       ⋂ i : Fin n, {σ | σ (wordAddress head x k w i.val) = w i.val} := by
     ext σ
-    simp only [Set.mem_setOf_eq, Set.mem_iInter]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     rw [reading_prefix_iff]
     constructor
     · intro h i
@@ -99,13 +99,13 @@ theorem measurable_readingLetter (head : V → FiniteWired.Direction → V)
       let p : Fin (n + 1) → FiniteWired.Direction := fun i => readingLetter head x k σ i.val
       refine ⟨p, ?_⟩
       have hp : p ⟨n, Nat.lt_succ_self n⟩ = d := hn
-      simp only [hp, if_true, Set.mem_setOf_eq]
+      simp only [hp, ite_true, Set.mem_ofPred_eq]
       intro i hi
-      simp only [extend, dif_pos hi, p]
+      simp only [extend, dite_eq_left hi, p]
     · rintro ⟨p, hp⟩
       split_ifs at hp with hpd
       · have hn := hp n (Nat.lt_succ_self n)
-        simp only [extend, dif_pos (Nat.lt_succ_self n)] at hn
+        simp only [extend, dite_eq_left (Nat.lt_succ_self n)] at hn
         exact hn.trans hpd
       · exact hp.elim
   rw [he]
@@ -135,7 +135,7 @@ theorem walkLaw_prefix (w : WalkDriver) (n : ℕ) :
   have he : {ξ : WalkDriver | ∀ i < n, ξ i = w i} =
       ⋂ i : Fin n, {ξ | ξ i.val = w i.val} := by
     ext ξ
-    simp only [Set.mem_setOf_eq, Set.mem_iInter]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     constructor
     · intro h i
       exact h i.val i.isLt
@@ -160,7 +160,7 @@ theorem directionStackLaw_map_readingDriver (head : V → FiniteWired.Direction 
     (x : V) (k : Cursor V) :
     (directionStackLaw V).map (fun σ => readingLetter head x k σ) = walkLaw := by
   have hm := measurable_readingDriver V head x k
-  haveI : IsProbabilityMeasure ((directionStackLaw V).map (fun σ => readingLetter head x k σ)) :=
+  have : IsProbabilityMeasure ((directionStackLaw V).map (fun σ => readingLetter head x k σ)) :=
     inferInstance
   apply measure_eq_of_prefix_patterns
   intro n w
@@ -168,7 +168,7 @@ theorem directionStackLaw_map_readingDriver (head : V → FiniteWired.Direction 
     have he : {ξ : WalkDriver | ∀ i < n, ξ i = w i} =
         ⋂ i : Fin n, {ξ | ξ i.val = w i.val} := by
       ext ξ
-      simp only [Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter]
       constructor
       · intro h i
         exact h i.val i.isLt

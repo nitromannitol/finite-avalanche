@@ -17,7 +17,7 @@ theorem nonempty_rootedForest (R : Set V) (hR : R.Nonempty)
     (hconn : ∀ x y : V, G.reaches Finset.univ x y) : Nonempty (G.RootedForest R) := by
   let roots : Roots (V := V) := ⟨R, hR⟩
   have hquot := FiniteAvalanches.Wilson.CopiedNetwork.NonemptyQuotient.graph_connected G roots hconn
-  haveI : Nonempty ((graph G roots).SpanningTree) :=
+  have : Nonempty ((graph G roots).SpanningTree) :=
     (graph G roots).nonempty_spanning_tree hquot
   obtain ⟨t⟩ := (inferInstance : Nonempty ((graph G roots).SpanningTree))
   exact ⟨⟨liftCopies G roots t.val, rooted_forest_of_tree G roots t.property⟩⟩
@@ -59,7 +59,7 @@ theorem sum_uniformRootedForestMass_event (R : Set V) (hR : R.Nonempty)
 theorem rootedForest_count_pos (R : Set V) (hR : R.Nonempty)
     (hconn : ∀ x y : V, G.reaches Finset.univ x y) :
     0 < Nat.card (G.RootedForest R) := by
-  haveI := G.nonempty_rootedForest R hR hconn
+  have := G.nonempty_rootedForest R hR hconn
   rw [Nat.card_eq_fintype_card]
   exact Fintype.card_pos
 

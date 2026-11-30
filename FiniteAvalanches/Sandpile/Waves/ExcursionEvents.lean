@@ -40,14 +40,14 @@ theorem large_visit_indicator_le {X : Type*} (f : ℕ → X) (P B : X → Prop)
           (if ¬P (f j.val) ∧ B (f j.val) then 1 else 0 : ℝ))
         (fun _ _ => by positivity) (Finset.mem_univ i)
       have he : ¬P (f i.val) ∧ P (f (i.val + 1)) := ⟨hj0, hj1⟩
-      rw [if_pos he] at hs
+      rw [ite_eq_left he] at hs
       have hz : (0 : ℝ) ≤ (if ¬P (f i.val) ∧ B (f i.val) then 1 else 0 : ℝ) := by positivity
       linarith
     · have hs := Finset.single_le_sum (f := fun j : Fin n =>
         (if ¬P (f j.val) ∧ P (f (j.val + 1)) then 1 else 0 : ℝ) +
           (if ¬P (f j.val) ∧ B (f j.val) then 1 else 0 : ℝ))
         (fun _ _ => by positivity) (Finset.mem_univ k)
-      have hb : (if ¬P (f k.val) ∧ B (f k.val) then 1 else 0 : ℝ) = 1 := if_pos ⟨hp, hk⟩
+      have hb : (if ¬P (f k.val) ∧ B (f k.val) then 1 else 0 : ℝ) = 1 := ite_eq_left ⟨hp, hk⟩
       rw [hb] at hs
       have hz : (0 : ℝ) ≤ (if ¬P (f k.val) ∧ P (f (k.val + 1)) then 1 else 0 : ℝ) := by positivity
       linarith

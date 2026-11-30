@@ -218,7 +218,7 @@ theorem escape_le_cone_escape {z : Site 2} {u₁ u₂ R : ℝ} (hu : u₁ ^ 2 + 
   have hΛ_le : ∀ w ∈ Λ, φ w ≤ 0 := by
     refine le_of_mean Λ φ 0 (fun w hw => ?_) (fun w hw a ha => ?_)
     · obtain ⟨hwR, hwα⟩ := (hmemΛ w).1 hw
-      have hwOut : w ∉ Out := by simp only [hOut, Set.mem_setOf_eq, not_le]; exact hwR
+      have hwOut : w ∉ Out := by simp only [hOut, Set.mem_ofPred_eq, not_le]; exact hwR
       have hwCone : w ∉ Cone := fun hc => hwOut hc.1
       have hwB : w ∉ α ∪ Non := by
         rintro (h' | h')

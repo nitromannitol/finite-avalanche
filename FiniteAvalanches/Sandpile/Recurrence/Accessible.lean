@@ -15,7 +15,7 @@ def extendHeights (N : ℕ) (η : Heights N) : StableField :=
 theorem extend_heights_site (N : ℕ) (η : Heights N) (x : Active N) :
     extendHeights N η (site x) = η x := by
   have h : inBox N (site x) := fun i => (x i).property
-  rw [extendHeights, dif_pos h]
+  rw [extendHeights, dite_eq_left h]
   congr 1
 
 /-- A grain is added at an actual active source and legally stabilized in the wired box. -/
