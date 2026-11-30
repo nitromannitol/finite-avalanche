@@ -81,7 +81,7 @@ def firstHitOutput (B : Set V) (x : V) (f : Driver G → ℕ → O) (ω : Driver
 omit [∀ v : V, MeasurableSpace (Incident G v)] [∀ v : V, MeasurableSingletonClass (Incident G v)] [MeasurableSingletonClass (Option O)] in
 theorem measurable_firstHitOutput (B : Set V) (x : V) (f : Driver G → ℕ → O)
     (hf : ∀ n, Measurable (fun ω => f ω n)) : Measurable (firstHitOutput G B x f) := by
-  letI : MeasurableSpace V := ⊤
+  let : MeasurableSpace V := ⊤
   have hs : Measurable (fun ω : {ω : Driver G // hits G B x ω} => f ω.val (Nat.find ω.property)) :=
     Measurable.find (fun n => (hf n).comp measurable_subtype_coe)
       (fun n => ((measurable_position G x n) (show MeasurableSet B from trivial)).preimage measurable_subtype_coe)
@@ -139,11 +139,11 @@ theorem query_law_eq
     (s : State (V := V) (E := E) (I := I)) (x : V) :
     (driverLaw G μ).map (query G ι s x) = (driverLaw G ν).map (query G ι s x) := by
   by_cases hx : x ∈ s.roots
-  · have he : query G ι s x = fun _ => some s := by funext ω; simp only [query, if_pos hx]
+  · have he : query G ι s x = fun _ => some s := by funext ω; simp only [query, ite_eq_left hx]
     rw [he]
     simp
   · have he : query G ι s x = firstHitOutput G s.roots x (fun ω n => attachAt G ι s x ω n) := by
-      funext ω; simp only [query, if_neg hx, firstHitOutput]
+      funext ω; simp only [query, ite_eq_right hx, firstHitOutput]
     rw [he]
     exact firstHitOutput_law_eq G μ ν h s.roots x _ (measurable_attachAt G ι s x)
       (fun n ω η hh => attachAt_eq_of_walkPrefix_eq G ι s x ω η n hh)

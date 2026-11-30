@@ -26,7 +26,7 @@ theorem mem_tree_past_union (t : (copiedTreeGraph G).SpanningTree)
       ancestor ((copiedTreeGraph G).toSimple_isTree t.property) s b.val x := by
   simp only [treePastUnion, Finset.mem_filter, Finset.mem_univ, true_and,
     FiniteAvalanches.Trees.Multigraph.past_eq_descendants,
-    FiniteAvalanches.Trees.Multigraph.descendants, Set.mem_setOf_eq]
+    FiniteAvalanches.Trees.Multigraph.descendants, Set.mem_ofPred_eq]
 
 theorem tree_past_union_avoids_sink (t : (copiedTreeGraph G).SpanningTree)
     (B : Finset (SourceVertex s)) : s ∉ treePastUnion G s t B := by

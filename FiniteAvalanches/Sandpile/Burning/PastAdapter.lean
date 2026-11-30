@@ -67,7 +67,7 @@ theorem canonical_uniform_held_past_law [Nonempty G.SpanningTree]
       (FiniteAvalanches.uniformMeasure {h : Burning.SourceHeights G s //
         Burning.noForbidden G (Finset.univ.erase s) h}) =
       Measure.map (fun t : G.SpanningTree => canonicalPastUnion G s t B) G.treeLaw := by
-  letI : Nonempty (copiedTreeGraph (originalGraph G)).SpanningTree := by
+  let : Nonempty (copiedTreeGraph (originalGraph G)).SpanningTree := by
     change Nonempty G.SpanningTree
     infer_instance
   have h := uniform_held_past_vertex_law (originalGraph G) s B
@@ -76,7 +76,7 @@ theorem canonical_uniform_held_past_law [Nonempty G.SpanningTree]
       (fun h : AllowedField (originalGraph G) s =>
         (Burning.heldBurning G (Finset.univ.erase s) h.val B).image Subtype.val) by
           funext h
-          rw [canonical_held_burning_body]] at h
+          exact congrArg (Finset.image Subtype.val) (canonical_held_burning_body G s h.val B)] at h
   convert h using 1 <;> rfl
 
 end

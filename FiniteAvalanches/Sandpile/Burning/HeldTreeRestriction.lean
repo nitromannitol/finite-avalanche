@@ -75,14 +75,14 @@ theorem original_reaches_project (t : Finset E)
       rcases hc e he with hd | hret
       · have hy : y ∉ A := h.1 ▸ hd.1
         have hz : z ∉ A := h.2 ▸ hd.2
-        simpa only [projectVertex, dif_neg hy, dif_neg hz] using ih
+        simpa only [projectVertex, dite_eq_right hy, dite_eq_right hz] using ih
       · exact ih.tail ⟨⟨e, hret⟩, (mem_restrict_held_copies G A B t _).mpr he,
           Or.inl ⟨congrArg (projectVertex A) h.1, congrArg (projectVertex A) h.2⟩⟩
     · change G.right e = y ∧ G.left e = z at h
       rcases hc e he with hd | hret
       · have hy : y ∉ A := h.1 ▸ hd.2
         have hz : z ∉ A := h.2 ▸ hd.1
-        simpa only [projectVertex, dif_neg hy, dif_neg hz] using ih
+        simpa only [projectVertex, dite_eq_right hy, dite_eq_right hz] using ih
       · exact ih.tail ⟨⟨e, hret⟩, (mem_restrict_held_copies G A B t _).mpr he,
           Or.inr ⟨congrArg (projectVertex A) h.1, congrArg (projectVertex A) h.2⟩⟩
 

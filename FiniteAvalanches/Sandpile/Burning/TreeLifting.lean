@@ -40,9 +40,9 @@ theorem lift_fiber_connected
   by_cases hx : x ∈ A
   · have hy : y ∈ A := by
       by_contra hy
-      simp only [projectVertex, dif_pos hx, dif_neg hy, Option.some_ne_none] at hxy
+      simp only [projectVertex, dite_eq_left hx, dite_eq_right hy, Option.some_ne_none] at hxy
     have he : x = y := by
-      simpa only [projectVertex, dif_pos hx, dif_pos hy, Option.some.injEq, Subtype.ext_iff] using hxy
+      simpa only [projectVertex, dite_eq_left hx, dite_eq_left hy, Option.some.injEq, Subtype.ext_iff] using hxy
     subst y
     exact .refl
   · have hy : y ∉ A := by

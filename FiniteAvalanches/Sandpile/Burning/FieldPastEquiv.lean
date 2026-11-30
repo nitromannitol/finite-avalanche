@@ -88,9 +88,9 @@ theorem card_held_stop_eq_past (B A : Finset (SourceVertex s)) :
       Nat.card {t : (copiedTreeGraph G).SpanningTree // sourcePastUnion G s t B = A} := by
   by_cases hBA : B ⊆ A
   · exact Nat.card_congr (heldFieldPastEquiv G s B A hBA)
-  · letI : IsEmpty {h : AllowedField G s // heldBurning G (Finset.univ.erase s) h.val B = A} :=
+  · let : IsEmpty {h : AllowedField G s // heldBurning G (Finset.univ.erase s) h.val B = A} :=
       ⟨fun h => hBA (h.property ▸ (held_burning_largest G (Finset.univ.erase s) h.val.val B).1.1)⟩
-    letI : IsEmpty {t : (copiedTreeGraph G).SpanningTree // sourcePastUnion G s t B = A} :=
+    let : IsEmpty {t : (copiedTreeGraph G).SpanningTree // sourcePastUnion G s t B = A} :=
       ⟨fun t => hBA (t.property ▸ source_past_union_contains_held G s t.val B)⟩
     simp [Nat.card_eq_fintype_card]
 

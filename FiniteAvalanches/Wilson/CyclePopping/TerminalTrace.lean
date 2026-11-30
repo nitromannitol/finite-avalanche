@@ -25,7 +25,7 @@ theorem terminal_selects_firstHit_erasure (R : Set V) (head : (v : V) → A v �
       (∀ i < n, (instructionTrace head σ k x i).1 ∉ R) ∧
       selected (instructionArrowStacks head σ) t
         (loopErase (instructionTrace head σ k x n).2) := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   have hhit := instructionTrace_hits_of_terminal R head σ k t hrun ht x
   obtain ⟨n, hn, hfirst, hpop, hselected, _⟩ :=
     instructionTrace_firstHit_erasure R head σ k x hhit
@@ -52,7 +52,7 @@ theorem terminal_after_firstHit_branch (R : Set V) (head : (v : V) → A v → V
       Relation.ReflTransGen (pop_step R head σ) k l ∧
       Relation.ReflTransGen (pop_step (R ∪ {v | v ∈ p.vertices}) head σ) l t ∧
       terminal (R ∪ {v | v ∈ p.vertices}) head σ t := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   have hhit := instructionTrace_hits_of_terminal R head σ k t hrun ht x
   obtain ⟨n, hn, hfirst, hpop, hselected, _⟩ :=
     instructionTrace_firstHit_erasure R head σ k x hhit
