@@ -46,8 +46,9 @@ theorem subset_site_degree {N : ℕ} {D : Finset Site2} (hD : D ⊆ boxSites N)
       ((S.image f).image Subtype.val) (some a) =
         inducedIncidentCopies {v | insideVertex A v} a := by
     ext e
-    simp only [Burning.incidentInto, inducedIncidentCopies, incident,
-      Finset.mem_filter, Finset.mem_univ, true_and, WiredTrees.graph,
+    simp only [Burning.incidentInto, inducedIncidentCopies]
+    rw [Finset.mem_filter, Finset.mem_filter]
+    simp only [incident, Finset.mem_univ, true_and, WiredTrees.graph,
       FiniteAvalanches.Trees.Multigraph.ofEndpoints, Set.mem_ofPred_eq, hm]
     constructor
     · rintro (⟨hl, hr⟩ | ⟨hr, hl⟩)

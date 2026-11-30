@@ -43,7 +43,7 @@ theorem addition_step_reach {N : ℕ} {η ζ : FiniteWired.Heights N}
     funext x
     rw [add_grain_value]
     simp only [s, initial, FiniteWired.extendHeights,
-      dif_pos ((mem_box_sites N x.val).mp x.property), oneGrain, Finsupp.single_apply, dirac,
+      dite_eq_left ((mem_box_sites N x.val).mp x.property), oneGrain, Finsupp.single_apply, dirac,
       boxField, boxVertex, Nat.cast_ite, Nat.cast_one, Nat.cast_zero, eq_comm]
     rfl
   have ht : (fun x : boxSites N => heightAfter s w x.val) = boxField ζ := by
@@ -70,7 +70,7 @@ theorem exists_stable_nonnegative_reachable {Γ : Finset Site2} (θ : Field Γ) 
   let K := (Finset.univ : Finset Γ).sup (fun x => (σ x).toNat)
   have hbound : ∀ x ∈ Γ, extend σ x < 4 + 2 * K := by
     intro x hx
-    simp only [extend, dif_pos hx]
+    simp only [extend, dite_eq_left hx]
     have hb : (σ ⟨x, hx⟩).toNat ≤ K :=
       Finset.le_sup (f := fun x : Γ => (σ x).toNat) (Finset.mem_univ _)
     have hn := hσ ⟨x, hx⟩
@@ -132,7 +132,7 @@ theorem box_topple_four_directions {N : ℕ} (η : Field (boxSites N))
     by_cases hy : y = FiniteWired.site o
     · subst y
       simp only [oneGrain, Finsupp.single_eq_same, dirac_self, Nat.cast_one]
-    · simp only [oneGrain, Finsupp.single_eq_of_ne hy, dirac, if_neg hy, Nat.cast_zero]
+    · simp only [oneGrain, Finsupp.single_eq_of_ne hy, dirac, ite_eq_right hy, Nat.cast_zero]
   rw [he]
   rfl
 

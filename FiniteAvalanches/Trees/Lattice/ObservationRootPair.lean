@@ -12,7 +12,7 @@ noncomputable section
 theorem wiredSite_active (N : ℕ) (x : FiniteWired.Active N) :
     wiredSite N (FiniteWired.site x) = some x := by
   have hx : FiniteWired.inBox N (FiniteWired.site x) := fun i => (x i).property
-  rw [wiredSite, dif_pos hx]
+  rw [wiredSite, dite_eq_left hx]
   congr 1
 
 theorem sink_not_mem_observed_span (N : ℕ) (S : Set (FiniteWired.Vertex N))
@@ -50,7 +50,7 @@ def observationRootPair (N : ℕ) (S : Set (FiniteWired.Vertex N)) (hS : S.Nonem
       omega
     refine ⟨x, ?_⟩
     change wiredSite N x ∈ (graph N).connectorRootSupport t none S hS \ (graph N).span t S
-    rw [wiredSite, dif_neg hx]
+    rw [wiredSite, dite_eq_right hx]
     exact ⟨Or.inr (SimpleGraph.Walk.end_mem_support _),
       sink_not_mem_observed_span N S hS t hne⟩
 
@@ -61,7 +61,7 @@ theorem observationRootPair_zero_inBox (N : ℕ) (S : Set (FiniteWired.Vertex N)
     (hx : x ∈ (observationRootPair N S hS t hne).zero) : FiniteWired.inBox N x := by
   by_contra ho
   change wiredSite N x ∈ (graph N).span t S at hx
-  rw [wiredSite, dif_neg ho] at hx
+  rw [wiredSite, dite_eq_right ho] at hx
   exact sink_not_mem_observed_span N S hS t hne hx
 
 /-- Every exterior site is a one root, without selecting a finite exterior subset. -/
@@ -70,7 +70,7 @@ theorem observationRootPair_exterior_one (N : ℕ) (S : Set (FiniteWired.Vertex 
     (hne : (graph N).ancestorOf t none S hS ≠ none) {x : Site 2}
     (hx : ¬FiniteWired.inBox N x) : x ∈ (observationRootPair N S hS t hne).one := by
   change wiredSite N x ∈ (graph N).connectorRootSupport t none S hS \ (graph N).span t S
-  rw [wiredSite, dif_neg hx]
+  rw [wiredSite, dite_eq_right hx]
   exact ⟨Or.inr (SimpleGraph.Walk.end_mem_support _), sink_not_mem_observed_span N S hS t hne⟩
 
 /-- The one-root set is exactly the whole exterior and the strict tail inside. -/
@@ -84,9 +84,9 @@ theorem observationRootPair_one_eq_exterior_union_tail (N : ℕ)
   change (wiredSite N x ∈ (graph N).connectorRootSupport t none S hS \ (graph N).span t S) ↔ _
   rw [(graph N).connectorRootSupport_sdiff_span_eq_tail]
   by_cases hx : FiniteWired.inBox N x
-  · simp only [Set.mem_setOf_eq, Set.mem_union, hx, not_true_eq_false, false_or, true_and]
-  · simp only [Set.mem_setOf_eq, Set.mem_union, hx, not_false_eq_true, true_or]
-    rw [wiredSite, dif_neg hx]
+  · simp only [Set.mem_ofPred_eq, Set.mem_union, hx, not_true_eq_false, false_or, true_and]
+  · simp only [Set.mem_ofPred_eq, Set.mem_union, hx, not_false_eq_true, true_or]
+    rw [wiredSite, dite_eq_right hx]
     exact iff_true_intro ((graph N).root_mem_orderedAncestorTail t none S hS hne)
 
 theorem observationRootPair_wiredZero (N : ℕ) (S : Set (FiniteWired.Vertex N))

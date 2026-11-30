@@ -51,7 +51,7 @@ theorem probabilityMeasure_eq_of_jointEvent (μ ν : ProbabilityMeasure ForestFi
   have he : e ⁻¹' {η | F.restrict η = p} =
       jointEvent F.toLeft F.toRight (fun x => q (Sum.inl x)) (fun x => q (Sum.inr x)) := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, jointEvent, Finset.mem_toLeft,
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, jointEvent, Finset.mem_toLeft,
       Finset.mem_toRight]
     constructor
     · intro hω

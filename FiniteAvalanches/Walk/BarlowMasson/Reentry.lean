@@ -169,7 +169,7 @@ def reentryTail (K : Set (Site 2)) {k : ℕ} (r : ℕ) (i : ReentryIndex k) : Se
 theorem dependsOnFirst_reentryHead (K : Set (Site 2)) {k : ℕ} (i : ReentryIndex k) :
     DependsOnFirst i.2 (reentryHead K i) := by
   intro ω ω' h
-  simp only [reentryHead, Set.mem_setOf_eq]
+  simp only [reentryHead, Set.mem_ofPred_eq]
   rw [walkErase_congr h i.2 le_rfl]
   constructor
   · rintro ⟨h1, h2⟩

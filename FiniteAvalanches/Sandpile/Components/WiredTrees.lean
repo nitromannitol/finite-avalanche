@@ -64,8 +64,9 @@ theorem wired_subset_degree {N : ℕ} (S : Finset (FiniteWired.Active N))
   have hi : Burning.incidentInto (WiredTrees.graph N) (S.image some) (some x) =
       inducedIncidentCopies {v | insideVertex A v} x := by
     ext e
-    simp only [Burning.incidentInto, inducedIncidentCopies, incident,
-      Finset.mem_filter, Finset.mem_univ, true_and, WiredTrees.graph,
+    simp only [Burning.incidentInto, inducedIncidentCopies]
+    rw [Finset.mem_filter, Finset.mem_filter]
+    simp only [incident, Finset.mem_univ, true_and, WiredTrees.graph,
       FiniteAvalanches.Trees.Multigraph.ofEndpoints, Set.mem_ofPred_eq, hm]
     constructor
     · rintro (⟨hl, hr⟩ | ⟨hr, hl⟩)
