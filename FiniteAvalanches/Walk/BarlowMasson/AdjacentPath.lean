@@ -177,7 +177,7 @@ theorem measurableSet_firstHitErase (K : Set (Site 2)) (p : ℕ × List (Site 2)
   apply DependsOnFirst.measurableSet (j := p.1)
   intro ω ω' h
   have hw : ∀ s ≤ p.1, walkPos 0 ω s = walkPos 0 ω' s := fun s hs => walkPos_congr_of_le 0 h hs
-  simp only [firstHitErase, firstHit, Set.mem_inter_iff, Set.mem_setOf_eq,
+  simp only [firstHitErase, firstHit, Set.mem_inter_iff, Set.mem_ofPred_eq,
     walkErase_congr h p.1 le_rfl, hw p.1 le_rfl]
   constructor
   · rintro ⟨⟨h1, h2⟩, h3⟩
@@ -330,7 +330,7 @@ def ballSites (x : Site 2) (k : ℕ) : Finset (Site 2) :=
   (ballFinset 2 (k : ℝ)).image (fun w => w + x)
 
 theorem mem_ballSites {x z : Site 2} {k : ℕ} : z ∈ ballSites x k ↔ z ∈ euclideanBall x k := by
-  simp only [ballSites, Finset.mem_image, mem_ballFinset_iff, euclideanBall, Set.mem_setOf_eq,
+  simp only [ballSites, Finset.mem_image, mem_ballFinset_iff, euclideanBall, Set.mem_ofPred_eq,
     euclideanDistance_eq]
   constructor
   · rintro ⟨w, hw, rfl⟩
@@ -364,7 +364,7 @@ theorem joinedIn_of_agree {ω ω' : EdgeField} {S : Set (Site 2)} {x y : Site 2}
       · intro z hz
         rcases Sym2.mem_iff.1 hz with rfl | rfl
         · exact hp _ (by simp)
-        · exact hp _ (by simp [SimpleGraph.Walk.start_mem_support])
+        · exact hp _ (List.mem_cons_of_mem _ (SimpleGraph.Walk.start_mem_support p))
     refine ⟨SimpleGraph.Walk.cons hab' q, fun z hz => ?_⟩
     rw [SimpleGraph.Walk.support_cons, List.mem_cons] at hz
     rcases hz with rfl | hz
@@ -393,7 +393,7 @@ theorem not_joinedIn_eq_biUnion (x y : Site 2) (k : ℕ) :
     {ω | ¬JoinedIn ω (euclideanBall x k) x y} =
       ⋃ p ∈ badPatterns x y k, FiniteAvalanches.Trees.Lattice.cylinder (ballEdges x k) p := by
   ext ω
-  simp only [Set.mem_setOf_eq, Set.mem_iUnion, badPatterns, Finset.mem_filter, Finset.mem_univ,
+  simp only [Set.mem_ofPred_eq, Set.mem_iUnion, badPatterns, Finset.mem_filter, Finset.mem_univ,
     true_and, FiniteAvalanches.Trees.Lattice.cylinder, exists_prop, joinedIn_iff_restrict ω x y k]
   constructor
   · intro h
@@ -426,7 +426,7 @@ theorem finiteLaw_not_joinedIn_le (x y : Site 2) (hxy : (lattice 2).Adj x y) (k 
   have hEbox : ∀ e ∈ E, ∀ z ∈ e.val, FiniteWired.inBox N z := by
     intro e he z hz
     have h := mem_ballEdges.1 he z hz
-    simp only [euclideanBall, Set.mem_setOf_eq, euclideanDistance_eq] at h
+    simp only [euclideanBall, Set.mem_ofPred_eq, euclideanDistance_eq] at h
     have := inBox_of_euclidNorm_lt (N := N) (x := x) (w := z - x) (by nlinarith)
     simpa using this
   -- the query list
@@ -454,8 +454,8 @@ theorem finiteLaw_not_joinedIn_le (x y : Site 2) (hxy : (lattice 2).Adj x y) (k 
     refine joinedIn_of_agree (fun e he => ?_) hj
     have heE : e ∈ E := mem_ballEdges.2 he
     have := hpat e heE
-    simp only [pe, dif_pos heE] at this
-    simp only [samplerEdgeField, extendPattern, dif_pos (show e ∈ ballEdges x k from heE)]
+    simp only [pe, dite_eq_left heE] at this
+    simp only [samplerEdgeField, extendPattern, dite_eq_left (show e ∈ ballEdges x k from heE)]
     exact this
   have hdisjC : Set.PairwiseDisjoint (↑(badPatterns x y k)) (FiniteAvalanches.Trees.Lattice.cylinder E) := by
     intro p _ p' _ hpp
@@ -473,7 +473,7 @@ theorem finiteLaw_not_joinedIn_le (x y : Site 2) (hxy : (lattice 2).Adj x y) (k 
     funext e
     have h1 := hpat e.val e.property
     have h2 := hpat' e.val e.property
-    simp only [pe, e.property, dif_pos] at h1 h2
+    simp only [pe, e.property, dite_eq_left] at h1 h2
     exact h1.symm.trans h2
   calc finiteLaw N {ω | ¬JoinedIn ω (euclideanBall x k) x y}
       = ∑ p ∈ badPatterns x y k, finiteLaw N (FiniteAvalanches.Trees.Lattice.cylinder E p) := by
@@ -605,7 +605,7 @@ theorem adjacent_ust_path_euclidean_tail_le :
   have hsub : treePathLeavesEuclidean x y k ⊆ treePathLeavesEuclidean x y K := by
     rintro ω ⟨hω, z, hz, hout⟩
     refine ⟨hω, z, hz, fun hin => hout ?_⟩
-    simp only [euclideanBall, Set.mem_setOf_eq] at hin ⊢
+    simp only [euclideanBall, Set.mem_ofPred_eq] at hin ⊢
     linarith
   have hmono : (squareLatticeUST : Measure EdgeField).real (treePathLeavesEuclidean x y k) ≤
       (squareLatticeUST : Measure EdgeField).real (treePathLeavesEuclidean x y K) :=
