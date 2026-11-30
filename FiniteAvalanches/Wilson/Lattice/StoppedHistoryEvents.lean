@@ -51,7 +51,7 @@ theorem stoppedDirectionHistory_eq_iff (t : WalkDriver → ℕ)
             rfl
           exact eq_of_heq heq
         have hval : w i = u ⟨i, hi⟩ := congrFun hv ⟨i, hi⟩
-        simp only [DirectionHistory.extend, dif_pos hi]
+        simp only [DirectionHistory.extend, dite_eq_left hi]
         exact hval.symm
     have he := ht w p.extend (fun i hi => hw i (hn ▸ hi))
     exact ⟨he.trans hn, fun i hi => (hw i hi).symm⟩
@@ -71,7 +71,7 @@ theorem stoppedDirectionHistory_eq_iff (t : WalkDriver → ℕ)
       have hij' : i.val = j.val := Fin.val_eq_val_of_heq hij
       dsimp only
       rw [hij']
-      simp only [DirectionHistory.extend, dif_pos j.isLt]
+      simp only [DirectionHistory.extend, dite_eq_left j.isLt]
 
 /-- Every exact finite stopped direction history is a measurable walk event. -/
 theorem measurableSet_stoppedDirectionHistory_eq (t : WalkDriver → ℕ)
@@ -80,17 +80,17 @@ theorem measurableSet_stoppedDirectionHistory_eq (t : WalkDriver → ℕ)
   have he : {w | stoppedDirectionHistory t w = p} =
       if t p.extend = p.1 then {w | ∀ i < p.1, w i = p.extend i} else ∅ := by
     ext w
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [stoppedDirectionHistory_eq_iff t ht w p]
     split_ifs with h
-    · simp only [h, true_and, Set.mem_setOf_eq]
+    · simp only [h, true_and, Set.mem_ofPred_eq]
     · simp only [h, false_and, Set.mem_empty_iff_false]
   rw [he]
   split_ifs
   · have heq : {w : WalkDriver | ∀ i < p.1, w i = p.extend i} =
         ⋂ i : Fin p.1, {w | w i.val = p.extend i.val} := by
       ext w
-      simp only [Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter]
       constructor
       · intro h i
         exact h i.val i.isLt

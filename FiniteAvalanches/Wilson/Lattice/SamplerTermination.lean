@@ -17,7 +17,7 @@ theorem SamplerState.covered_subset_of_samplerStep {st out : SamplerState}
     {x : Site 2} {w : WalkDriver} (h : samplerStep st x w = some out) :
     st.covered ⊆ out.covered := by
   by_cases hx : x ∈ st.covered
-  · simp only [samplerStep, if_pos hx, Option.some.injEq] at h
+  · simp only [samplerStep, ite_eq_left hx, Option.some.injEq] at h
     subst out
     exact Set.Subset.rfl
   · cases ht : hitTime st.covered x w with
@@ -25,10 +25,10 @@ theorem SamplerState.covered_subset_of_samplerStep {st out : SamplerState}
     | some T =>
       have hend : st.colors (position x w T) ≠ none :=
         (hitTime_eq_some_iff _ _ _ _).mp ht |>.1
-      simp only [samplerStep, hx, if_false, ht, Option.some.injEq] at h
+      simp only [samplerStep, hx, ite_false, ht, Option.some.injEq] at h
       subst out
       intro y hy
-      simp only [SamplerState.covered, Set.mem_setOf_eq] at hy ⊢
+      simp only [SamplerState.covered, Set.mem_ofPred_eq] at hy ⊢
       split_ifs <;> assumption
 
 /-- A walk which reaches a covered site produces a successful sampler step. -/
@@ -43,7 +43,7 @@ theorem exists_samplerStep_of_hit {st : SamplerState} {x : Site 2} {w : WalkDriv
     cases ht : hitTime st.covered x w with
     | none => exact (hn ht).elim
     | some T =>
-      simp only [samplerStep, hx, if_false, ht]
+      simp only [samplerStep, hx, ite_false, ht]
       exact ⟨_, rfl⟩
 
 /-- A common covered site hit by each row ensures termination of a finite run. -/

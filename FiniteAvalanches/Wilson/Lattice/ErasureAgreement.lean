@@ -24,7 +24,7 @@ private theorem takeWhile_ne_append_of_mem (l m : List (Site 2)) (v : Site 2) (h
     · subst x
       simp
     · have hv' : v ∈ xs := (List.mem_cons.mp hv).resolve_left (Ne.symm hx)
-      simp only [List.cons_append, List.takeWhile_cons, decide_eq_true_eq, if_pos hx]
+      simp only [List.cons_append, List.takeWhile_cons, decide_eq_true_eq, ite_eq_left hx]
       exact congrArg (List.cons x) (ih hv')
 
 private theorem takeWhile_ne_append_singleton_of_not_mem (l : List (Site 2)) (v : Site 2)
@@ -34,7 +34,7 @@ private theorem takeWhile_ne_append_singleton_of_not_mem (l : List (Site 2)) (v 
   | cons x xs ih =>
     have hx : x ≠ v := fun h => hv (h ▸ List.mem_cons_self)
     have hv' : v ∉ xs := fun h => hv (List.mem_cons_of_mem _ h)
-    simp only [List.cons_append, List.takeWhile_cons, decide_eq_true_eq, if_pos hx]
+    simp only [List.cons_append, List.takeWhile_cons, decide_eq_true_eq, ite_eq_left hx]
     exact congrArg (List.cons x) (ih hv')
 
 /-- On a simple quiver path, truncation agrees with the corresponding list prefix. -/
@@ -65,10 +65,10 @@ theorem loopErase_cons_vertices [Quiver (Site 2)] {a b c : Site 2}
     (loopErase (p.cons e)).vertices = eraseStep (loopErase p).vertices c := by
   rw [loopErase_cons_eq]
   by_cases hc : c ∈ (loopErase p).vertices
-  · rw [dif_pos hc, prefixTo_vertices_eq_takeWhile (loopErase p)
+  · rw [dite_eq_left hc, prefixTo_vertices_eq_takeWhile (loopErase p)
       (loopErase_vertices_nodup p) c hc]
     rfl
-  · rw [dif_neg hc, Quiver.Path.vertices_cons, List.concat_eq_append]
+  · rw [dite_eq_right hc, Quiver.Path.vertices_cons, List.concat_eq_append]
     unfold eraseStep
     have ht : (loopErase p).vertices.takeWhile (fun u => decide (u ≠ c)) =
         (loopErase p).vertices := by
@@ -89,13 +89,14 @@ theorem stackTrace_loopErase_vertices (x : Site 2) (k : Cursor (Site 2))
     letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
     ∀ n, (loopErase (instructionTrace latticeDirectionHead (fun v i => σ (v, i)) k x n).2).vertices =
       walkErase x (readingLetter latticeDirectionHead x k σ) n := by
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   intro n
   induction n with
   | zero => simp [instructionTrace, loopErase, walkErase, eraseStep]
   | succ n ih =>
     change (loopErase ((instructionTrace latticeDirectionHead (fun v i => σ (v, i)) k x n).2.cons _)).vertices = _
-    rw [loopErase_cons_vertices, ih, walkErase_succ_local]
+    refine (loopErase_cons_vertices _ _).trans ?_
+    rw [ih, walkErase_succ_local]
     congr 1
     exact lattice_instructionTrace_position x k σ (n + 1)
 

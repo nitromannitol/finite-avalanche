@@ -23,14 +23,14 @@ theorem hitTime_eq_some_iff (S : Set (Site 2)) (x : Site 2) (w : WalkDriver) (T 
     hitTime S x w = some T ↔ position x w T ∈ S ∧ ∀ n < T, position x w n ∉ S := by
   unfold hitTime
   by_cases h : ∃ n, position x w n ∈ S
-  · rw [dif_pos h, Option.some.injEq]
+  · rw [dite_eq_left h, Option.some.injEq]
     constructor
     · rintro rfl
       exact ⟨Nat.find_spec h, fun n hn => Nat.find_min h hn⟩
     · rintro ⟨h1, h2⟩
       exact le_antisymm (Nat.find_min' h h1)
         (not_lt.mp fun hlt => h2 _ hlt (Nat.find_spec h))
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     constructor
     · intro hh; cases hh
     · rintro ⟨h1, _⟩
@@ -40,13 +40,13 @@ theorem hitTime_eq_none_iff (S : Set (Site 2)) (x : Site 2) (w : WalkDriver) :
     hitTime S x w = none ↔ ∀ n, position x w n ∉ S := by
   unfold hitTime
   by_cases h : ∃ n, position x w n ∈ S
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     constructor
     · intro hh; cases hh
     · intro hn
       obtain ⟨n, hm⟩ := h
       exact (hn n hm).elim
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     exact ⟨fun _ n hn => h ⟨n, hn⟩, fun _ => rfl⟩
 
 /-- Non-stopping retains its actual infinite walk, not a finite surrogate or default. -/
@@ -115,7 +115,7 @@ theorem samplerRun_of_covered (st : SamplerState) (L : List (Site 2))
   | nil => rfl
   | cons x xs ih =>
     have hx : x ∈ st.covered := h x (by simp)
-    simp only [samplerRun, samplerStep, if_pos hx, Option.bind_some]
+    simp only [samplerRun, samplerStep, ite_eq_left hx, Option.bind_some]
     exact ih (fun y hy => h y (by simp [hy])) _
 
 /-- The complete finite JOINT pattern, including absent as well as present edges. -/

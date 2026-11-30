@@ -36,13 +36,14 @@ theorem historyTrace_stoppedDirectionHistory
     letI : Quiver V := instructionQuiver head
     historyTrace head x (stoppedDirectionHistory t (readingLetter head x k σ)) =
       instructionTrace head (fun v i => σ (v, i)) k x (t (readingLetter head x k σ)) := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   let w := readingLetter head x k σ
   let p := stoppedDirectionHistory t w
   have hp : ∀ i < p.1, p.extend i = w i := by
     intro i hi
     have hi' : i < t w := hi
-    simp only [p, stoppedDirectionHistory, DirectionHistory.extend, dif_pos hi']
+    simp only [p, stoppedDirectionHistory, DirectionHistory.extend]
+    exact dite_eq_left hi'
   have htrace := wordTrace_eq_of_prefix head x w p.extend p.1 hp
   exact htrace.trans (instructionTrace_eq_wordTrace head x k σ (t w)).symm
 
@@ -54,7 +55,7 @@ theorem rawStackStep_eq_history_of_boundedHit
     (h : boundedWordHit head R x k N (readingLetter head x k σ) < N) :
     let p := stoppedDirectionHistory (boundedWordHit head R x k N) (readingLetter head x k σ)
     rawStackStep head σ R k x = some (historyRoots head x R p, historyCursor head x k p) := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   let w := readingLetter head x k σ
   let t := boundedWordHit head R x k N w
   let p := stoppedDirectionHistory (boundedWordHit head R x k N) w
@@ -75,7 +76,7 @@ theorem rawStackStep_eq_history_of_boundedHit
   have hc := historyCursor_stoppedDirectionHistory head x k (boundedWordHit head R x k N) σ
   have hconsume := (instructionTrace_eq_readingState head x k σ t).2
   change rawStackStep head σ R k x = some (historyRoots head x R p, historyCursor head x k p)
-  simp only [rawStackStep, dif_pos hex]
+  simp only [rawStackStep, dite_eq_left hex]
   rw [hfind]
   change some (R ∪ {v | v ∈ (loopErase (instructionTrace head (fun v i => σ (v, i)) k x t).2).vertices},
       consume k (instructionTrace head (fun v i => σ (v, i)) k x t).2) =

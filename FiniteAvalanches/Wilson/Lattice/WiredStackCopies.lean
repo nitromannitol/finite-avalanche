@@ -23,11 +23,11 @@ theorem wiredHead_direction_endpoints {N : ℕ} (x : FiniteWired.Active N)
       (FiniteWired.endpoints (FiniteWired.directionEdge x d)).1 = wiredHead N (some x) d) := by
   rcases d with ⟨i, b⟩
   cases b
-  · simp only [wiredHead, FiniteWired.step, Bool.false_eq_true, if_false, ← sub_eq_add_neg]
+  · simp only [wiredHead, FiniteWired.step, Bool.false_eq_true, ite_false, ← sub_eq_add_neg]
     by_cases hb : FiniteWired.inBox N (FiniteWired.site x - unit i)
     · simp [FiniteWired.directionEdge, FiniteWired.endpoints, wiredSite, hb]
     · simp [FiniteWired.directionEdge, FiniteWired.endpoints, wiredSite, hb]
-  · simp only [wiredHead, FiniteWired.step, if_true]
+  · simp only [wiredHead, FiniteWired.step, ite_true]
     by_cases hb : FiniteWired.inBox N (FiniteWired.site x + unit i)
     · simp [FiniteWired.directionEdge, FiniteWired.endpoints, wiredSite, hb]
     · simp [FiniteWired.directionEdge, FiniteWired.endpoints, wiredSite, hb]
@@ -43,12 +43,12 @@ theorem wiredDirectionIncident_other {N : ℕ} (x : FiniteWired.Active N)
     other (WiredTrees.graph N) (some x) (wiredDirectionIncident x d) = wiredHead N (some x) d := by
   rcases wiredHead_direction_endpoints x d with h | h
   · simp only [other, wiredDirectionIncident, WiredTrees.graph, Multigraph.ofEndpoints, h.1,
-      if_true, h.2]
+      ite_true, h.2]
   · have hn : (FiniteWired.endpoints (FiniteWired.directionEdge x d)).1 ≠ some x := by
       intro he
       exact FiniteWired.endpoints_ne _ (he.trans h.1.symm)
     simp only [other, wiredDirectionIncident, WiredTrees.graph, Multigraph.ofEndpoints]
-    rw [if_neg hn, h.2]
+    exact (ite_eq_right hn).trans h.2
 
 /-- The four directions biject with the four individual incident copies. -/
 def wiredDirectionIncidentEquiv {N : ℕ} (x : FiniteWired.Active N) :

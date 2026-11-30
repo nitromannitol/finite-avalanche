@@ -39,14 +39,14 @@ theorem wiredHead_left_decreases (N : ℕ) (x : FiniteWired.Active N) :
     simp [y, FiniteWired.step, unit, sub_eq_add_neg]
   change wiredLeftRank N (wiredSite N y) < wiredLeftRank N (some x)
   by_cases hb : FiniteWired.inBox N y
-  · rw [wiredSite, dif_pos hb]
+  · rw [wiredSite, dite_eq_left hb]
     have hypos : 0 ≤ y 0 + (N : ℤ) + 1 := by omega
     have hq := Int.toNat_of_nonneg hypos
     have hpq := Int.toNat_of_nonneg hp
     change Int.toNat (y 0 + (N : ℤ) + 1) <
       Int.toNat (FiniteWired.site x 0 + (N : ℤ) + 1)
     omega
-  · rw [wiredSite, dif_neg hb]
+  · rw [wiredSite, dite_eq_right hb]
     have hpq := Int.toNat_of_nonneg hp
     change 0 < Int.toNat (FiniteWired.site x 0 + (N : ℤ) + 1)
     omega
