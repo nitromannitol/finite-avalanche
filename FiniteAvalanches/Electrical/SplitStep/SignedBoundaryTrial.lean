@@ -3,7 +3,7 @@ import FiniteAvalanches.Electrical.SplitStep.OrderedBoundary
 
 /-! The alpha-side midpoint of a physical copy square. -/
 namespace FiniteAvalanches.Electrical.PhysicalCharging
-open StatementGeometry Plane Geometry SplitStep ChordSplit
+open StatementGeometry Plane _root_.FiniteAvalanches.Electrical.Geometry SplitStep ChordSplit
 open scoped Classical BigOperators
 noncomputable section
 variable {V E : Type} [Fintype V] [Fintype E]

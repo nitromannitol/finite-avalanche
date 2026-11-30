@@ -4,7 +4,7 @@ import FiniteAvalanches.Electrical.SplitStep.SignedAngularOscillation
 /-! Signed midpoint trials on the unchanged physical squares and copied split graph. -/
 
 namespace FiniteAvalanches.Electrical.PhysicalCharging
-open StatementGeometry Plane Geometry SplitStep
+open StatementGeometry Plane _root_.FiniteAvalanches.Electrical.Geometry SplitStep
 open scoped Classical BigOperators
 noncomputable section
 variable {V E : Type} [Fintype V] [Fintype E]

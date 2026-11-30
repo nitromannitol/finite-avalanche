@@ -5,7 +5,7 @@ import FiniteAvalanches.Electrical.ChordSplit.CopiedDiagram
 
 /-! The copy square as the physical square, and the boundary values and range of the signed trial. -/
 namespace FiniteAvalanches.Electrical.PhysicalCharging
-open StatementGeometry Plane Geometry SplitStep ChordSplit
+open StatementGeometry Plane _root_.FiniteAvalanches.Electrical.Geometry SplitStep ChordSplit
 open scoped Classical BigOperators
 noncomputable section
 variable {V E : Type} [Fintype V] [Fintype E]
