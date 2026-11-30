@@ -173,7 +173,7 @@ private theorem path_member_iff (T : EndedTree) (x y z : Site 2) :
 
 private theorem measurable_path_member (x y z : Site 2) :
     Measurable (fun T : EndedTree => z ∈ (RootedPaths.path T.property.1 x y).support) := by
-  letI : Countable ((lattice 2).Walk x y) := Walk.support_injective.countable
+  let : Countable ((lattice 2).Walk x y) := Walk.support_injective.countable
   simp_rw [path_member_iff]
   exact Measurable.exists (fun p =>
     ((measurable_selectedWalk p.val).comp measurable_subtype_coe).and measurable_const)
@@ -219,11 +219,11 @@ theorem measurable_sourcePastComplement (S : Finset (Site 2)) (hS : S.Nonempty) 
   cases b
   · convert hp.setOf using 1
     ext T
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq,
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_ofPred_eq,
       sourcePastComplement, decide_eq_false_iff_not, not_not]
   · convert hp.not.setOf using 1
     ext T
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq,
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_ofPred_eq,
       sourcePastComplement, decide_eq_true_eq]
 
 private theorem measurable_contacts_pair :

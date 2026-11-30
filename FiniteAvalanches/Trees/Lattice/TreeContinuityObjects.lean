@@ -76,7 +76,7 @@ def finiteZN (N : ℕ) (S : Finset (Site 2)) (hS : S.Nonempty)
 
 theorem finiteZN_outside (N : ℕ) (S : Finset (Site 2)) (hS : S.Nonempty)
     (hN : ¬∀ x ∈ S, FiniteWired.inBox N x) (t : (WiredTrees.graph N).SpanningTree) :
-    finiteZN N S hS t = 0 := by rw [finiteZN, dif_neg hN]
+    finiteZN N S hS t = 0 := by rw [finiteZN, dite_eq_right hN]
 
 theorem finiteZN_inside (N : ℕ) (S : Finset (Site 2)) (hS : S.Nonempty)
     (hN : ∀ x ∈ S, FiniteWired.inBox N x) (t : (WiredTrees.graph N).SpanningTree) :
@@ -88,7 +88,7 @@ theorem finiteZN_inside (N : ℕ) (S : Finset (Site 2)) (hS : S.Nonempty)
             (finiteMarks N S) (finiteMarks_nonempty N S hS hN)))
           ((WiredTrees.graph N).span t (finiteMarks N S))).card
       else 0 := by
-  rw [finiteZN, dif_pos hN]
+  rw [finiteZN, dite_eq_left hN]
   unfold WiredTrees.reciprocal FiniteAvalanches.Trees.Multigraph.reciprocalWeight
   split <;> rfl
 

@@ -118,6 +118,7 @@ theorem eventually_cylinder_preimage_eq (F : Finset LatticeEdge) (p : F → Bool
   have he (t : (WiredTrees.graph N).SpanningTree) :
       F.restrict (originalWiredField t) = F.restrict (wiredField t) := by
     funext f
+    simp only [Finset.restrict]
     exact hN t f.val f.property
   ext t
   change F.restrict (originalWiredField t) = p ↔ F.restrict (wiredField t) = p

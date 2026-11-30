@@ -56,7 +56,9 @@ theorem actual_fixed_cut_probability_limit (o : Site 2) (f : LatticeEdge) (M : �
     have hFin : ∀ N ≥ R, ∀ t : (WiredTrees.graph N).SpanningTree,
         wiredField t ∈ cylinder F p → t ∈ AN b N := by
       intro N hN t hp
-      have he := hF₂ N hN t (fun e he => congrFun hp ⟨e, Finset.mem_union_right _ he⟩)
+      have he := hF₂ N hN t (fun e he => by
+        have h := congrFun hp ⟨e, Finset.mem_union_right _ he⟩
+        simpa only [p, Finset.restrict] using h)
       cases b
       · exact fun ht => hT (he.mp ht)
       · exact he.mpr hT

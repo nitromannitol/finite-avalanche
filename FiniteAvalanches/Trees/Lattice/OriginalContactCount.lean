@@ -23,12 +23,13 @@ private theorem crossing_direction_iff {N : ℕ} (C : Finset (Site 2))
     true_and, WiredTrees.graph, Multigraph.ofEndpoints, FiniteWired.endpoints,
     some_mem_activeLift, Finset.mem_coe, FiniteWired.site_activeOfSite,
     Option.some.injEq, sink_not_mem_activeLift, hx, true_and,
-    FiniteWired.step, Bool.false_eq_true, if_false, if_true, ← sub_eq_add_neg]
+    FiniteWired.step, Bool.false_eq_true, ite_false, ite_true, ← sub_eq_add_neg]
   · have hn : FiniteWired.activeOfSite N (FiniteWired.site x - unit i) hb ≠ x := by
       intro h
       have he := congrArg FiniteWired.site h
       have hi := congrFun he i
-      simp only [FiniteWired.site_activeOfSite, Pi.sub_apply, unit, Pi.single_eq_same] at hi
+      rw [FiniteWired.site_activeOfSite] at hi
+      simp only [Pi.sub_apply, unit, Pi.single_eq_same] at hi
       omega
     simp [hn]
   · have hn : FiniteWired.site x - unit i ∉ C := fun h => hb (hbox _ h)
@@ -37,7 +38,8 @@ private theorem crossing_direction_iff {N : ℕ} (C : Finset (Site 2))
       intro h
       have he := congrArg FiniteWired.site h
       have hi := congrFun he i
-      simp only [FiniteWired.site_activeOfSite, Pi.add_apply, unit, Pi.single_eq_same] at hi
+      rw [FiniteWired.site_activeOfSite] at hi
+      simp only [Pi.add_apply, unit, Pi.single_eq_same] at hi
       omega
     simp [hn]
   · have hn : FiniteWired.site x + unit i ∉ C := fun h => hb (hbox _ h)
@@ -107,7 +109,8 @@ theorem original_contact_count (N : ℕ) (K C : Finset (Site 2)) (hKC : K ⊆ C)
     exact congrArg FiniteWired.site (Option.some.inj h)
   have he : (activeLift N (K : Set (Site 2))).toFinset = K.attach.image f := by
     ext v
-    simp only [Set.mem_toFinset, activeLift, Set.mem_setOf_eq, Finset.mem_image,
+    rw [Set.mem_toFinset]
+    simp only [activeLift, Set.mem_ofPred_eq, Finset.mem_image,
       Finset.mem_attach, true_and]
     constructor
     · rintro ⟨x,rfl,hx⟩

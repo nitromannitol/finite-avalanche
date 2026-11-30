@@ -69,7 +69,7 @@ theorem path_support_transport (T : EndedTree) (S : Finset (Site 2)) (hS : S.Non
     simpa only [q, Walk.isPath_copy] using (Walk.isPath_map_iff_of_injective hφ).mpr hp
   rw [RootedPaths.path_eq _ q hq]
   ext v
-  simp only [q, Walk.support_copy, Walk.support_map, List.mem_map, activeLift, Set.mem_setOf_eq]
+  simp only [q, Walk.support_copy, Walk.support_map, List.mem_map, activeLift, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨z, hz, rfl⟩
     refine ⟨FiniteWired.activeOfSite N z.val (hbox _ z.property), rfl, ?_⟩
