@@ -35,8 +35,9 @@ theorem wiredDualFaceField_copy_iff {B : ℕ} (t : (wiredDualFaceGraph B).Spanni
 def wiredDualFaceLaw (B : ℕ) : Measure EdgeField :=
   Measure.map (@wiredDualFaceField B) (wiredDualFaceGraph B).treeLaw
 
-instance wiredDualFaceLaw_probability (B : ℕ) : IsProbabilityMeasure (wiredDualFaceLaw B) :=
-  inferInstance
+instance wiredDualFaceLaw_probability (B : ℕ) : IsProbabilityMeasure (wiredDualFaceLaw B) := by
+  unfold wiredDualFaceLaw
+  infer_instance
 
 /-- The dual face tree law as a probability measure. -/
 def wiredDualFaceProbability (B : ℕ) : ProbabilityMeasure EdgeField :=
