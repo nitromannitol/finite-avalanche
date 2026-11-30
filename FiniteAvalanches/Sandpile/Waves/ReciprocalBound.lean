@@ -69,8 +69,8 @@ theorem normalized_inverse_transitions_le_reciprocal {N : ℕ} (o : FiniteWired.
         · have hb : markedSites S ⊆ core g.val ∧
             ¬markedSites S ⊆ heldInterior g.val (coreShape g.val) :=
             ⟨hg.2, fun h => hg.1 (h.trans (held_interior_subset_core_forward g _))⟩
-          rw [if_pos hg, if_pos hb]
-        · rw [if_neg hg]
+          rw [ite_eq_left hg, ite_eq_left hb]
+        · rw [ite_eq_right hg]
           positivity
   calc
     _ ≤ (∑ g : Punctured N o,
@@ -112,8 +112,8 @@ theorem finite_avalanche_leaves_probability_le_reciprocal_add_omission {N : ℕ}
   apply Finset.sum_congr rfl
   intro g _
   by_cases hg : ¬markedSites S ⊆ core g.val ∧ ¬core g.val ⊆ B
-  · simp only [Set.mem_setOf_eq, hg]
-  · simp only [Set.mem_setOf_eq, hg, if_false]
+  · simp only [Set.mem_ofPred_eq, hg]
+  · simp only [Set.mem_ofPred_eq, hg, ite_false]
 
 end
 end FiniteAvalanches.Sandpile.Waves

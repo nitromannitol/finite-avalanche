@@ -84,7 +84,6 @@ theorem card_sourceVertices (r : ℕ) (hr : 2 ≤ r) : (sourceVertices r).card =
     obtain ⟨k, _hk, he⟩ := Finset.mem_image.mp hx
     have he0 := congrFun he 0
     norm_num [axisSite, unit] at he0
-    omega
   have hn1 : -unit (1 : Fin 2) ∉ sourceSegment r := by
     intro hx
     obtain ⟨k, _hk, he⟩ := Finset.mem_image.mp hx

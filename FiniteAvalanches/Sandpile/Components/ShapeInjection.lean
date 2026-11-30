@@ -110,18 +110,18 @@ theorem inner_stop_law {N : ℕ} {o : FiniteWired.Active N}
       ((WiredTrees.graph N).insideContact
         (positiveSupportEquiv S (Marked.source_mem_of_marked_neighbors S hN) C)) := by
   let dE : DecidableEq (InducedEdge (insideSupport C.val)) := inferInstance
-  letI : Nonempty (InnerTrees C.val) := Fintype.card_pos_iff.mp C.property.2.1
-  letI : Nonempty (InnerGraphAllowed C.val) :=
+  let : Nonempty (InnerTrees C.val) := Fintype.card_pos_iff.mp C.property.2.1
+  let : Nonempty (InnerGraphAllowed C.val) :=
     Nonempty.map (innerGraphTreeEquiv C.val).symm inferInstance
   let nf : Nonempty (@FiniteAvalanches.Trees.Multigraph.SpanningTree
       (insideSupport C.val) (InducedEdge (insideSupport C.val)) _ _ dE
       (inducedGraph (insideSupport C.val))) :=
     Nonempty.map (innerInducedTreeEquiv C.val).symm inferInstance
-  letI : LinearOrder (InducedEdge (insideSupport C.val)) :=
+  let : LinearOrder (InducedEdge (insideSupport C.val)) :=
     LinearOrder.lift' (Fintype.equivFin (InducedEdge (insideSupport C.val)))
       (Fintype.equivFin (InducedEdge (insideSupport C.val))).injective
-  letI : DecidableEq (InducedEdge (insideSupport C.val)) := LinearOrder.toDecidableEq
-  letI : Nonempty (inducedGraph (insideSupport C.val)).SpanningTree := by
+  let : DecidableEq (InducedEdge (insideSupport C.val)) := LinearOrder.toDecidableEq
+  let : Nonempty (inducedGraph (insideSupport C.val)).SpanningTree := by
     exact Nonempty.map
       ((inducedGraph (insideSupport C.val)).spanningTreeDecidableEquiv dE
         LinearOrder.toDecidableEq) nf
@@ -180,7 +180,7 @@ theorem inner_stop_law {N : ℕ} {o : FiniteWired.Active N}
   have ht := congrArg (fun μ => μ ((WiredTrees.graph N).insideContact
     (positiveSupportEquiv S (Marked.source_mem_of_marked_neighbors S hN) C)))
     (Marked.inner_induced_tree_law S (Marked.source_mem_of_marked_neighbors S hN) C)
-  rw [Measure.map_apply (measurable_of_finite _) (by trivial),
+  erw [Measure.map_apply (measurable_of_finite _) (by trivial),
     Marked.inside_contact_preimage S (Marked.source_mem_of_marked_neighbors S hN) C] at ht
   exact he.trans (hp.trans ht)
 
@@ -194,7 +194,7 @@ theorem card_held_missing_le_tree_weight {N : ℕ} {o : FiniteWired.Active N}
           (positiveSupportEquiv S (Marked.source_mem_of_marked_neighbors S hN) C)).real
           ((WiredTrees.graph N).insideContact
             (positiveSupportEquiv S (Marked.source_mem_of_marked_neighbors S hN) C)) := by
-  letI : Nonempty (InnerGraphAllowed C.val) :=
+  let : Nonempty (InnerGraphAllowed C.val) :=
     Nonempty.map (innerGraphTreeEquiv C.val).symm
       (Fintype.card_pos_iff.mp C.property.2.1)
   have he := congrArg ENNReal.toReal (inner_stop_law S C hN)
@@ -234,14 +234,14 @@ theorem sum_held_omissions_eq_positive {N : ℕ} (o : FiniteWired.Active N)
   apply Finset.sum_congr_set {C : ComponentShape o | markedSites S ⊆ C.val ∧
     0 < Fintype.card (InnerTrees C) ∧ 0 < Fintype.card (OuterTrees C)}
   · intro C hC
-    rw [if_pos hC.1, Nat.card_eq_fintype_card, Fintype.card_subtype]
+    rw [ite_eq_left hC.1, Nat.card_eq_fintype_card, Fintype.card_subtype]
     exact Finset.sum_boole _ _
   · intro C hC
     by_cases hS : markedSites S ⊆ C.val
-    · rw [if_pos hS]
-      letI : IsEmpty (CoreField o C.val) := ⟨fun h => hC ⟨hS, tree_cards_pos_of_core C h⟩⟩
+    · rw [ite_eq_left hS]
+      let : IsEmpty (CoreField o C.val) := ⟨fun h => hC ⟨hS, tree_cards_pos_of_core C h⟩⟩
       exact Finset.sum_eq_zero (fun h _ => isEmptyElim h)
-    · exact if_neg hS
+    · exact ite_eq_right hS
 
 end
 end FiniteAvalanches.Sandpile.Components.ShapeInjection

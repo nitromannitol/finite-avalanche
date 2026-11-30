@@ -60,7 +60,7 @@ theorem large_core_omission_le_cutSites {N : ℕ} (o : FiniteWired.Active N)
         ¬cutSites o t f ⊆ B} := by
     intro f
     ext t
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     by_cases hf : f ∈ (WiredTrees.graph N).rootPathCopies t (some o) none
     · simp only [hf, true_and, cutSites_subset_iff o t f hf B]
     · simp only [hf, false_and]
