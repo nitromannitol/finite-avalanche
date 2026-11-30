@@ -29,8 +29,9 @@ theorem finiteForestProbability_tendsto (R : RootPair) :
 /-- The paper's actual nu_(A,C): the full color projection of the uniquely identified law. -/
 def wilsonColorLaw (R : RootPair) : Measure ColorField :=
   (wilsonLaw R : Measure ForestField).map Prod.snd
-instance wilsonColorLaw_probability (R : RootPair) : IsProbabilityMeasure (wilsonColorLaw R) :=
-  inferInstance
+instance wilsonColorLaw_probability (R : RootPair) : IsProbabilityMeasure (wilsonColorLaw R) := by
+  unfold wilsonColorLaw
+  infer_instance
 
 /-- Genuine downstream finite-pattern law; unknown colors never satisfy a pattern. -/
 theorem wilsonColorLaw_apply_sampler (R : RootPair) (L : List (Site 2)) (D : Finset (Site 2))
@@ -48,7 +49,7 @@ theorem wilsonColorLaw_apply_sampler (R : RootPair) (L : List (Site 2)) (D : Fin
   rw [wilsonColorLaw, Measure.map_apply measurable_snd hm]
   have h := (wilsonLaw_isWilsonLaw R).2 L ∅ D (fun _ => false) p (by simp) hD
   simpa only [jointEvent, samplerEvent, Finset.notMem_empty, IsEmpty.forall_iff,
-    implies_true, forall_const, true_and, Set.preimage_setOf_eq] using h
+    implies_true, forall_const, true_and, Set.preimage_ofPred_eq] using h
 
 /-- Every finite Wilson exploration succeeds almost surely. -/
 theorem wilson_sampler_success_conull (R : RootPair) (L : List (Site 2)) :

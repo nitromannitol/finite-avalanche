@@ -1306,7 +1306,7 @@ theorem face_eq_of_unbounded (D : Drawing J) (F G : Face D)
     exact ⟨h.symm w, hz, h.apply_symm_apply w⟩
   have hycomp' : y ∈ connectedComponentIn (drawingTrace D)ᶜ x := by
     apply connectedComponentIn_mono _ hback
-    have hi := h.symm.continuous.image_connectedComponentIn_subset
+    have hi := h.symm.continuous.continuousOn.image_connectedComponentIn_subset
       (show a ∈ Kᶜ from by
         intro haK
         have := hR haK
@@ -1367,7 +1367,7 @@ theorem exists_unbounded_face (D : Drawing J) :
     · rintro _ ⟨z, hz, rfl⟩ ht
       exact hUoff hz ⟨h.symm z, ht, h.apply_symm_apply z⟩
   have hbu : Bornology.IsBounded (h.symm '' U) := hFb.subset hsub
-  have hbu' := (Complex.equivRealProdCLM.symm.toContinuousLinearMap.lipschitz).isBounded_image hbu
+  have hbu' := (Complex.equivRealProdCLM.symm.toContinuousLinearMap.lipschitzWith).isBounded_image hbu
   apply hUu
   change Bornology.IsBounded (Complex.equivRealProdCLM.symm ''
     (Complex.equivRealProdCLM '' U)) at hbu'
