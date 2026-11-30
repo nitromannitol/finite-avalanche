@@ -72,7 +72,8 @@ def boxLaw (N : ℕ) : Measure SourceState :=
   (RawInteger.integerRecurrentLaw N).map (boxEmbedding N)
 
 instance boxLaw_probability (N : ℕ) : IsProbabilityMeasure (boxLaw N) := by
-  exact inferInstance
+  unfold boxLaw
+  infer_instance
 
 def boxProbability (N : ℕ) : ProbabilityMeasure SourceState := ⟨boxLaw N, inferInstance⟩
 
