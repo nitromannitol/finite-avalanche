@@ -120,7 +120,8 @@ theorem actual_conditional_guarded_mean {N r : ℕ}
     _ = ∫ t, (f t)⁻¹.toReal ∂μ := by
       apply integral_congr_ae
       exact Filter.Eventually.of_forall fun t => by
-        rw [sourceFiniteReciprocal, ← source_marks_extended_eq_guarded hr hrN t]
+        unfold sourceFiniteReciprocal
+        rw [← source_marks_extended_eq_guarded hr hrN t]
     _ = ∫ z, z⁻¹.toReal ∂μ.map f := (integral_map hm.aemeasurable hi.aestronglyMeasurable).symm
     _ = ∫ z, z⁻¹.toReal ∂(wilsonColorLaw R).map (unorderedContacts (K : Set (Site 2))) := by
       rw [hmap]
