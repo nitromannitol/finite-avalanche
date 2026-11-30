@@ -22,8 +22,9 @@ def heldGraphTreeEquiv (B A : Finset (SourceVertex s)) (hBA : B ⊆ A) :
       ((copiedTreeGraph (complementGraph G s A)).SpanningTree ×
         (copiedTreeGraph (sourceHeldGraph G s B A hBA)).SpanningTree) :=
   (heldGraphFieldEquiv G s B A hBA).trans
-    (Equiv.prodCongr (burningEquiv (complementGraph G s A) (complementSink s A))
-      (burningEquiv (sourceHeldGraph G s B A hBA) none))
+    (Equiv.prodCongr
+      ((burningEquiv (complementGraph G s A) (complementSink s A)).trans (Equiv.cast (by congr!)))
+      ((burningEquiv (sourceHeldGraph G s B A hBA) none).trans (Equiv.cast (by congr!))))
 
 /-- Both graph fields and the entire original field are recovered by the composed equivalence. -/
 theorem held_graph_tree_reconstruct (B A : Finset (SourceVertex s)) (hBA : B ⊆ A)

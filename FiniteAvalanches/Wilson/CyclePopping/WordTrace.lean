@@ -29,7 +29,7 @@ theorem wordTrace_eq_of_prefix (head : V → D → V) (x : V) (w w' : ℕ → D)
     (n : ℕ) (h : ∀ i < n, w' i = w i) :
     letI : Quiver V := instructionQuiver head
     wordTrace head x w' n = wordTrace head x w n := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   induction n with
   | zero => rfl
   | succ n ih =>
@@ -47,7 +47,7 @@ theorem instructionTrace_eq_wordTrace (head : V → D → V) (x : V) (k : Cursor
     letI : Quiver V := instructionQuiver head
     ∀ n, instructionTrace head (fun v i => σ (v, i)) k x n =
       wordTrace head x (readingLetter head x k σ) n := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   intro n
   induction n with
   | zero => rfl

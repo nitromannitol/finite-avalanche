@@ -147,7 +147,7 @@ theorem Perfect.exists_diffuse_full_support_probability
           simp
         _ ≤ ν (b n ∩ K) := by
           dsimp only [ν]
-          exact Measure.le_iff'.1 (Measure.le_sum _ n) _
+          exact Measure.le_iff'.1 (Measure.le_sum (fun n => ((1 / 2 : ℝ≥0∞) ^ (n + 1)) • μ n) n) _
         _ ≤ ν U := measure_mono (inter_subset_left.trans hBU)
     exact hpos.trans_le hle
 

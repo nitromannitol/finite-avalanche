@@ -23,7 +23,7 @@ theorem instructionTrace_eq_until_roots (head : V → D → V) (R : Set V) (x : 
       (instructionTrace head (fun v j => σ (v, j)) k x i).1 ∉ R) :
     instructionTrace head (fun v j => σ (v, j)) k x n =
       instructionTrace head (fun v j => σ (v, j)) l x n := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   induction n with
   | zero => rfl
   | succ n ih =>

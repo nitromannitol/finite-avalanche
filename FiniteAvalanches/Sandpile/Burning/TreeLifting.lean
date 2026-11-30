@@ -120,8 +120,9 @@ theorem lift_tree_copies_card
   rw [Finset.card_union_of_disjoint (lift_tree_copies_disjoint G s A B hs hBA d a),
     Finset.card_image_of_injective _ Subtype.val_injective,
     Finset.card_image_of_injective _ Subtype.val_injective]
-  have hd := copied_tree_card (copiedTreeGraph (inducedGraph G (Finset.univ \ A))) d
-  have ha := copied_tree_card (copiedTreeGraph (heldGraph G s A B hs hBA)) a
+  have hd := copied_tree_card (copiedTreeGraph (inducedGraph G (Finset.univ \ A))) ⟨d.val, by convert d.property⟩
+  have ha := copied_tree_card (copiedTreeGraph (heldGraph G s A B hs hBA)) ⟨a.val, by convert a.property⟩
+  dsimp only at hd ha
   rw [Fintype.card_option, Fintype.card_coe] at ha
   rw [Fintype.card_coe] at hd
   have hsum := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ A)

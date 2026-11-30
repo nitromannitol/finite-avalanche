@@ -23,7 +23,7 @@ theorem instructionTrace_eq_readingState (head : V → D → V) (x : V) (k : Cur
         (readingState head x k σ n).1 ∧
       consume k (instructionTrace head (fun v i => σ (v, i)) k x n).2 =
         (readingState head x k σ n).2 := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   intro n
   induction n with
   | zero => exact ⟨rfl, rfl⟩
@@ -51,7 +51,7 @@ theorem instructionTrace_eq_read_driver (head : V → D → V) (x : V) (k : Curs
         (wordState head x k (readingLetter head x k σ) n).1 ∧
       consume k (instructionTrace head (fun v i => σ (v, i)) k x n).2 =
         (wordState head x k (readingLetter head x k σ) n).2 := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   intro n
   have hp : ∀ i < n, σ (wordAddress head x k (readingLetter head x k σ) i) =
       readingLetter head x k σ i :=

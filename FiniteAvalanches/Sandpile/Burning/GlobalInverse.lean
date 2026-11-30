@@ -106,9 +106,6 @@ theorem original_tree_parent_copies (h : SourceHeights G s)
   unfold treeParentCopies parentCopies
   rw [original_previous_distance G s h hn, tree_distance_burning_tree G s h hn]
   congr 1
-  ext w
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-  omega
 
 /-- First global inverse: every height of the original allowed field is recovered. -/
 theorem tree_heights_burning_tree (h : SourceHeights G s)

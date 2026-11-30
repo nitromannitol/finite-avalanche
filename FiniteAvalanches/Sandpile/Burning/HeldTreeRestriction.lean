@@ -102,7 +102,7 @@ theorem held_restriction_card (t : (copiedTreeGraph G).SpanningTree)
       (restrictCopies G (Finset.univ \ A) t.val)) :
     (restrictHeldCopies G A B t.val).card + 1 = Fintype.card (Option (InducedVertex A)) := by
   have ht := copied_tree_card (copiedTreeGraph G) t
-  have hdc := copied_tree_card (copiedTreeGraph (inducedGraph G (Finset.univ \ A))) ⟨_, hd⟩
+  have hdc := copied_tree_card (copiedTreeGraph (inducedGraph G (Finset.univ \ A))) ⟨_, by convert hd⟩
   have hsum := congrArg Finset.card (original_copies_partition G A B t.val hc)
   rw [Finset.card_union_of_disjoint (restricted_copies_disjoint G A B t.val),
     Finset.card_image_of_injective _ Subtype.val_injective,

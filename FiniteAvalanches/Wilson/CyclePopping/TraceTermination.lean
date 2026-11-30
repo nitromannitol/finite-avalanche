@@ -51,13 +51,13 @@ theorem instructionTrace_length (head : (v : V) → A v → V) (σ : Stacks A)
     (k : Cursor V) (x : V) :
     letI : Quiver V := instructionQuiver head
     ∀ n, (instructionTrace head σ k x n).2.length = n := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   intro n
   induction n with
   | zero => rfl
   | succ n ih =>
     change ((instructionTrace head σ k x n).2.cons _).length = n + 1
-    rw [Path.length_cons, ih]
+    exact congrArg (· + 1) ih
 
 omit [Quiver V] in
 /-- If a finite legal pop run reaches a terminal cursor, every chronological
@@ -67,7 +67,7 @@ theorem instructionTrace_hits_of_terminal (R : Set V) (head : (v : V) → A v �
     (hrun : Relation.ReflTransGen (pop_step R head σ) k t)
     (ht : terminal R head σ t) (x : V) :
     ∃ n, (instructionTrace head σ k x n).1 ∈ R := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   by_contra h
   push Not at h
   let n := (∑ v, (t v + 1)) + 1

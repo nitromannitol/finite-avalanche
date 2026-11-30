@@ -41,7 +41,7 @@ private theorem measurable_walkPrefix_of_eval (x : V) (n : ℕ) (m : MeasurableS
     (h : ∀ k < n, @Measurable _ _ m (inferInstance : MeasurableSpace (Letter G)) (fun ω => ω k)) :
     @Measurable _ _ m (inferInstance : MeasurableSpace (PrefixRecord (V := V) (E := E)))
       (fun ω => walkPrefix G x ω n) := by
-  letI := m
+  let := m
   induction n with
   | zero => exact measurable_const
   | succ n ih =>
@@ -109,7 +109,13 @@ theorem walkPrefix_law_eq (h : ∀ v : V, μ.map (fun a => a v) = ν.map (fun a 
     (driverLaw G μ).map (fun ω => walkPrefix G x ω n) =
       (driverLaw G ν).map (fun ω => walkPrefix G x ω n) := by
   induction n with
-  | zero => simp [walkPrefix]
+  | zero =>
+    let c : PrefixRecord (V := V) (E := E) := (x, [])
+    have hc : ∀ ρ : Measure (Driver G), Measure.map (fun ω => walkPrefix G x ω 0) ρ =
+        ρ Set.univ • Measure.dirac c :=
+      fun ρ => Measure.map_const ρ _
+    rw [hc, hc]
+    simp
   | succ n ih =>
     have hm : Measurable (fun p : PrefixRecord (V := V) (E := E) × Letter G => prefixStep G p.1 p.2) :=
       measurable_of_countable _

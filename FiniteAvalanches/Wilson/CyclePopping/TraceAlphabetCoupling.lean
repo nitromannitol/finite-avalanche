@@ -86,7 +86,7 @@ theorem instructionTraceErasedVertices_eq_fold (head : (v : V) → A v → V)
     (σ : Stacks A) (k : Cursor V) (x : V) (n : ℕ) :
     instructionTraceErasedVertices head σ k x n =
       (instructionTraceVertices head σ k x n).foldl eraseVertex [] := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   exact loopErase_vertices_fold (instructionTrace head σ k x n).2
 
 /-- Erased cursors depend on raw consumption and the retained vertex word. -/

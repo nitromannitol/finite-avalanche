@@ -119,7 +119,8 @@ theorem arcDivergence_eq {V E : Type*} [Fintype E] (a b : E → V)
   simp only [arcDivergence,Fintype.sum_sum_type,Fintype.sum_bool,arcTail,arcCurrent]
   rw [← divergence_eq_laplacian]
   unfold divergence
-  ring
+  rw [← add_assoc, add_right_comm]
+  congr 2
 
 /-- Terminal flux is derived from the literal original energy, with its positive Laplacian sign. -/
 theorem terminal_flux_eq_energy {V E : Type*} [Fintype V] [Fintype E]
