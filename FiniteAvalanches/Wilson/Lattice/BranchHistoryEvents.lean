@@ -23,7 +23,9 @@ theorem measurableSet_boundedBranchHistory_eq (head : V → FiniteWired.Directio
   | zero =>
     change Unit at a
     cases a
-    simp only [boundedBranchHistory, Set.setOf_true]
+    have h1 : {σ | boundedBranchHistory head x R k N σ 0 = PUnit.unit} = Set.univ :=
+      Set.eq_univ_of_forall fun _ => rfl
+    rw [h1]
     exact MeasurableSet.univ
   | succ n ih =>
     rcases a with ⟨b, p⟩
@@ -46,7 +48,7 @@ theorem measurableSet_boundedBranchHistory_eq (head : V → FiniteWired.Directio
           BranchHistory n × DirectionHistory) = (b, p) ↔
         boundedBranchHistory head x R k N σ n = b ∧
           readingLetter head (x n) (branchHistoryCursor head x k n b) σ ∈ A
-      simp only [Prod.mk.injEq, A, Set.mem_setOf_eq, t]
+      simp only [Prod.mk.injEq, A, Set.mem_ofPred_eq, t]
       constructor
       · rintro ⟨hb, hp⟩
         exact ⟨hb, by simpa only [hb] using hp⟩
@@ -84,7 +86,7 @@ theorem directionStackLaw_branchHistory_event_eq_wilsonRows
     exact hab (Subtype.ext (ha.symm.trans hb))
   have he : {σ | P (boundedBranchHistory head x R k N σ n)} = ⋃ a : I, E a := by
     ext σ
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, E]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, E]
     constructor
     · intro h
       exact ⟨⟨_, h⟩, rfl⟩
@@ -93,7 +95,7 @@ theorem directionStackLaw_branchHistory_event_eq_wilsonRows
       exact a.property
   have hf : {rows | P (rowBranchHistory head x R k N rows n)} = ⋃ a : I, F a := by
     ext rows
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, F]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, F]
     constructor
     · intro h
       exact ⟨⟨_, h⟩, rfl⟩

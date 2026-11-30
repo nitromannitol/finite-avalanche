@@ -46,7 +46,8 @@ theorem samplerRun_eq_branchHistorySampler (st : SamplerState) (x : ℕ → Site
       hitTime_eq_boundedWordHit mid.covered (x n) c N (rows n) hhit
     have hp : ∀ i < t, p.extend i = rows n i := by
       intro i hi
-      simp only [p, stoppedDirectionHistory, DirectionHistory.extend, dif_pos hi]
+      simp only [p, stoppedDirectionHistory, DirectionHistory.extend]
+      exact dite_eq_left hi
     have hpos : ∀ i ≤ t, position (x n) p.extend i = position (x n) (rows n) i := by
       intro i hi
       rw [← wordState_lattice_position (x n) c p.extend,

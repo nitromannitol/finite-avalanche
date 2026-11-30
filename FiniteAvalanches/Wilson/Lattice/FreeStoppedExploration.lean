@@ -28,8 +28,8 @@ theorem freeInteriorDirection_head_eq (N : ℕ) (x : FiniteWired.Active (N + 1))
       freeDirectionHead (N + 1) x d := by
   have hbox := inBox_succ_of_step N (FiniteWired.site x) hx d
   have h := freeInteriorDirection_head N x hx d
-  simp only [wiredHead, wiredSite, dif_pos hbox] at h
-  simp only [freeDirectionHead, dif_pos hbox]
+  simp only [wiredHead, wiredSite, dite_eq_left hbox] at h
+  simp only [freeDirectionHead, dite_eq_left hbox]
   exact Option.some.inj h
 
 /-- Restrict full direction stacks to the inner vertices. -/
@@ -60,9 +60,9 @@ theorem measurable_padFreeInteriorStacks (N : ℕ) : Measurable (padFreeInterior
   apply measurable_pi_iff.mpr
   rintro ⟨x, i⟩
   by_cases hx : FiniteWired.inBox N (FiniteWired.site x)
-  · simp only [padFreeInteriorStacks, dif_pos hx]
+  · simp only [padFreeInteriorStacks, dite_eq_left hx]
     exact measurable_pi_apply ((⟨x, hx⟩ : FreeInterior N), i)
-  · simp only [padFreeInteriorStacks, dif_neg hx]
+  · simp only [padFreeInteriorStacks, dite_eq_right hx]
     exact measurable_const
 
 /-- Free incident and direction explorations agree until the outer boundary. -/
@@ -79,7 +79,7 @@ theorem freeIncidentStackExplore_eq_paddedDirections (N : ℕ)
   have hin : FiniteWired.inBox N (FiniteWired.site v) := by
     by_contra hn
     exact hv (hR v hn)
-  simp only [padFreeInteriorStacks, dif_pos hin, freeInteriorDirectionStacks]
+  simp only [padFreeInteriorStacks, dite_eq_left hin, freeInteriorDirectionStacks]
   have h := freeInteriorDirection_head_eq N v hin
     ((freeInteriorDirectionEquiv N v hin).symm (σ (v, i)))
   simpa only [Equiv.apply_symm_apply] using h
@@ -98,7 +98,7 @@ theorem freeDirectionStackExplore_eq_pad (N : ℕ)
   have hin : FiniteWired.inBox N (FiniteWired.site v) := by
     by_contra hn
     exact hv (hR v hn)
-  simp only [padFreeInteriorStacks, dif_pos hin, freeInteriorProjection]
+  simp only [padFreeInteriorStacks, dite_eq_left hin, freeInteriorProjection]
 
 /-- Measurable events of stopped free-box explorations have the direction-stack law. -/
 theorem variableStackLaw_freeStoppedExplore_event_eq (N : ℕ)

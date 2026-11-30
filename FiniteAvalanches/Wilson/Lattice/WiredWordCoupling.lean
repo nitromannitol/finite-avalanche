@@ -32,10 +32,10 @@ theorem wiredSite_wiredVertexSite (B : ℕ) (v : FiniteWired.Vertex B) :
     wiredSite B (wiredVertexSite B v) = v := by
   cases v with
   | none =>
-    rw [wiredSite, dif_neg (wiredVertexSite_none_not_inBox B)]
+    rw [wiredSite, dite_eq_right (wiredVertexSite_none_not_inBox B)]
   | some v =>
     have hv : FiniteWired.inBox B (FiniteWired.site v) := fun i => (v i).property
-    simp only [wiredVertexSite, wiredSite, dif_pos hv]
+    simp only [wiredVertexSite, wiredSite, hv, ↓reduceDIte]
     congr 1
 
 /-- The embedding of the finite wired vertex type into lattice sites is injective. -/
@@ -45,13 +45,14 @@ theorem wiredVertexSite_injective (B : ℕ) : Function.Injective (wiredVertexSit
 /-- Every site inside the box is unchanged by projection followed by embedding. -/
 theorem wiredVertexSite_wiredSite (B : ℕ) (x : Site 2) (hx : FiniteWired.inBox B x) :
     wiredVertexSite B (wiredSite B x) = x := by
-  simp only [wiredSite, dif_pos hx, wiredVertexSite, FiniteWired.site_activeOfSite]
+  simp only [wiredSite, dite_eq_left hx, wiredVertexSite, FiniteWired.site_activeOfSite]
 
 /-- If a lattice step remains inside the box, the wired step has the same endpoint. -/
 theorem wiredHead_wiredSite_of_inBox (B : ℕ) (x : Site 2) (d : FiniteWired.Direction)
     (hx : FiniteWired.inBox B x) :
     wiredHead B (wiredSite B x) d = wiredSite B (x + FiniteWired.step d) := by
-  simp only [wiredSite, dif_pos hx, wiredHead, FiniteWired.site_activeOfSite]
+  simp only [wiredSite, dite_eq_left hx, wiredHead, FiniteWired.site_activeOfSite]
+  rfl
 
 /-- While a lattice walk remains in a box, the walk with the same increments
 on the wired graph is its pointwise projection. -/
@@ -78,8 +79,8 @@ theorem wiredWordTrace_loopErase_of_confined (B : ℕ) (x : Site 2) (w : WalkDri
     letI : Quiver (FiniteWired.Vertex B) := instructionQuiver (wiredHead B)
     ((loopErase (wordTrace (wiredHead B) (wiredSite B x) w n).2).vertices.map
       (wiredVertexSite B)) = walkErase x w n := by
-  letI : Quiver (FiniteWired.Vertex B) := instructionQuiver (wiredHead B)
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (FiniteWired.Vertex B) := instructionQuiver (wiredHead B)
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   have h := wordTrace_loopErase_map_eq (wiredHead B) latticeDirectionHead
     (wiredVertexSite B) (wiredVertexSite_injective B) (wiredSite B x) x w n ?_
   · rw [wordTrace_lattice_loopErase_vertices x w n] at h

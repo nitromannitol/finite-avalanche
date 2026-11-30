@@ -78,14 +78,14 @@ theorem freeOriginRank_exists_descent (N : ℕ) (x : FiniteWired.Active (N + 1))
   rcases he with ⟨hl, hr⟩ | ⟨hr, hl⟩
   · refine ⟨⟨e, Or.inl hl⟩, ?_⟩
     dsimp only [incidentCopyHead]
-    rw [if_pos hl, hr]
+    rw [ite_eq_left hl, hr]
     exact hrank
   · refine ⟨⟨e, Or.inr hr⟩, ?_⟩
     have hn : (freeBoxGraph (N + 1)).left e ≠ x := by
       intro h
       exact (freeBoxGraph (N + 1)).loopless e (h.trans hr.symm)
     dsimp only [incidentCopyHead]
-    rw [if_neg hn, hl]
+    rw [ite_eq_right hn, hl]
     exact hrank
 
 /-- An origin-rooted free box has a cycle-free assignment of incident copies. -/
