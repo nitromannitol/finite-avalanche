@@ -51,7 +51,7 @@ theorem original_allEdge_tree_complement_iff
         ∀ e ∈ Aᶜ, ¬(sourceDeletedDualGraph D P marked Q charts).reaches (Aᶜ.erase e)
           ((sourceDeletedDualGraph D P marked Q charts).left e)
           ((sourceDeletedDualGraph D P marked Q charts).right e)) := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro A
   exact (NonemptyQuotient.allEdge_tree_iff_rooted_forest (StatementTypes.graph D P marked)
     (pairRoots (alpha D P) (beta D P)) A).trans

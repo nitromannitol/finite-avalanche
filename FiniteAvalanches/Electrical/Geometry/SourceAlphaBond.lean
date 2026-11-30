@@ -13,7 +13,7 @@ theorem primal_connected (D : Finset (Site 2)) (P : OneSet D)
     (hD : ((lattice 2).induce (↑D : Set (Site 2))).Connected)
     (marked : MarkedCopy D P) :
     (supportGraph (primalGraph D P).left (primalGraph D P).right).Connected := by
-  letI : Nonempty (Vertex D P) := ⟨alpha D P⟩
+  let : Nonempty (Vertex D P) := ⟨alpha D P⟩
   exact ⟨primal_preconnected D P hD marked⟩
 
 theorem project_ne_alpha_of_mem (D : Finset (Site 2)) (P : OneSet D)
@@ -89,7 +89,7 @@ theorem primal_without_alpha_connected (D : Finset (Site 2)) (P : OneSet D)
     ((supportGraph (primalGraph D P).left (primalGraph D P).right).induce
       {v : Vertex D P | v ≠ alpha D P}).Connected := by
   have hba : beta D P ≠ alpha D P := Sum.inl_injective.ne (by decide)
-  letI : Nonempty ↥({v : Vertex D P | v ≠ alpha D P} : Set (Vertex D P)) :=
+  let : Nonempty ↥({v : Vertex D P | v ≠ alpha D P} : Set (Vertex D P)) :=
     ⟨⟨beta D P, hba⟩⟩
   refine ⟨?_⟩
   intro x y
@@ -136,9 +136,8 @@ theorem alpha_star_is_bond (D : Finset (Site 2)) (P : OneSet D)
     (¬∀ x y, (Plane.SourceLattice.primalGraph D P).reaches (Finset.univ \ star) x y) ∧
       ∀ deleted : Finset (PrimalCopy D P), deleted ⊂ star →
         ∀ x y, (Plane.SourceLattice.primalGraph D P).reaches (Finset.univ \ deleted) x y := by
+  intro star
   let G := Plane.SourceLattice.primalGraph D P
-  let star := Finset.univ.filter fun e : PrimalCopy D P =>
-    G.left e = alpha D P ∨ G.right e = alpha D P
   have hba : beta D P ≠ alpha D P := Sum.inl_injective.ne (by decide)
   constructor
   · intro hconn
@@ -162,7 +161,9 @@ theorem alpha_star_is_bond (D : Finset (Site 2)) (P : OneSet D)
       intro hfd
       exact ((Finset.mem_filter.mp (hd.1 hfd)).2).elim hends.1 hends.2
     have off (v : Vertex D P) (hv : v ≠ alpha D P) : G.reaches survivors v (beta D P) :=
-      G.reaches_mono hsub (primal_reaches_without_alpha D P hD v (beta D P) hv hba)
+      by
+      have h := primal_reaches_without_alpha D P hD v (beta D P) hv hba
+      exact G.reaches_mono hsub (by convert h <;> rfl)
     have hab : G.reaches survivors (alpha D P) (beta D P) := by
       have he : e ∈ survivors := Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hed⟩
       rcases hi with hi | hi

@@ -6,7 +6,7 @@ import FiniteAvalanches.Electrical.Plane.SplitFormation
 /-! Copy squares, side and segment midpoints, and midpoint trial values on physical squares. -/
 set_option autoImplicit false
 namespace FiniteAvalanches.Electrical.PhysicalCharging
-open StatementGeometry BSST Plane Geometry
+open StatementGeometry BSST Plane _root_.FiniteAvalanches.Electrical.Geometry
 open scoped Classical BigOperators
 noncomputable section
 variable {V E : Type} [Fintype V] [Fintype E]

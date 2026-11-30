@@ -31,7 +31,7 @@ theorem original_diagonal_tree_forest_counts21 :
         Nat.card (B.TwoRootForest (vertices i) (vertices (Fin.last m))) ∧
       Nat.card (K.TwoRootForest (Sum.inr false) (Sum.inr true)) = Nat.card B.SpanningTree := by
   intro D P hD marked Q charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends i hi0 him B K
   obtain ⟨phi, _hphi⟩ := original_numerator_complement21 D P hD marked Q charts
     finiteFaces vertices hinj copies hends i hi0 him

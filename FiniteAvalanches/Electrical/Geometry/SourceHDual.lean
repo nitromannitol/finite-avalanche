@@ -123,10 +123,10 @@ theorem source_H_deleted_dual_realization (D : Finset (Site 2)) (P : OneSet D)
   obtain ⟨q, hq, Q, hp, hc⟩ := source_primal_realization D P hDc hP marked
   obtain ⟨charts⟩ := ChartExistence.consume_arc_straightening
     FiniteAvalanches.External.parametrized_plane_arc_straightening Q (primal_loopless D P)
-  letI : Nonempty (PrimalCopy D P) := ⟨markedPrimal D P marked⟩
+  let : Nonempty (PrimalCopy D P) := ⟨markedPrimal D P marked⟩
   obtain ⟨finiteFaces, hdual⟩ := FiniteAvalanches.External.finite_plane_geometric_dual
     (primalGraph D P) Q charts (primal_preconnected D P hD marked)
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   obtain ⟨dualDrawing, dualCharts, vertexFaces, hpoint, hvertex, hcross, hparts, hlocal, horient⟩ := hdual
   exact ⟨q, hq, Q, hp, hc, charts, finiteFaces, dualDrawing, dualCharts, vertexFaces,
     hpoint, hvertex, hcross, hparts, hlocal, horient,

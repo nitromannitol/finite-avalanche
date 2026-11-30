@@ -76,7 +76,7 @@ theorem original_diagonal_graph_recovery20
       ∀ F : B.TwoRootForest (vertices i) (vertices (Fin.last m)),
         ∃! k : Fin m, i.val ≤ k.val ∧
           ¬B.reaches F.val (B.left (copies k).val) (B.right (copies k).val) := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends i hi0 him B K Y
   refine ⟨original_diagonal_graph_precursor D P hD marked Q charts finiteFaces
     vertices hinj copies hends i hi0 him, ?_, ?_⟩

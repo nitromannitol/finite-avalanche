@@ -32,7 +32,7 @@ theorem original_split_free_det_eq_dual_tree_count
       (fun v : {v : Vertex D P // v ≠ alpha D P ∧ v ≠ beta D P} => Sum.inl v)
       (fun v : {v : Vertex D P // v ≠ alpha D P ∧ v ≠ beta D P} => Sum.inl v)).det =
       (Nat.card (sourceDeletedDualGraph D P marked Q charts).SpanningTree : ℝ) := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m copies i K
   let G := StatementTypes.graph D P marked
   have hJ : originalGraph D P marked = (⟨G.left, G.right⟩ : CopiedGraph _ _) := rfl

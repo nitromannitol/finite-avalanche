@@ -58,8 +58,8 @@ lemma signed_minus_endpoint_eq_one_sub (J : CopiedGraph V E) (D : Source.PlaneEm
   by_cases ha : x = alpha
   · subst x
     cases hs : side e <;> simp [splitEndpoint, signedSplitMidpointTrial, splitMidpointTrial, hs]
-  · simp only [splitEndpoint, dif_neg ha, signedSplitMidpointTrial, splitMidpointTrial,
-      if_neg hx, signed_angular_neg_eq_one_sub]
+  · simp only [splitEndpoint, dite_eq_right ha, signedSplitMidpointTrial, splitMidpointTrial,
+      ite_eq_right hx, signed_angular_neg_eq_one_sub]
 
 /-- Literal weighted-copy equality: beta remains zero in both trials and has actual zero weight. -/
 lemma signed_minus_weighted_copy_eq (J : CopiedGraph V E) (D : Source.PlaneEmbedding J)

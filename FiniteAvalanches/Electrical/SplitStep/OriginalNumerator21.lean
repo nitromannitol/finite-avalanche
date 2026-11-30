@@ -41,7 +41,7 @@ theorem original_tree_twoRootForest_complement_iff21 :
             ∀ r' ∈ ({vertices i, vertices (Fin.last m)} : Set (Face Q)),
               B.reaches Aᶜ x r' → r' = r) := by
   intro D P hD marked Q charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends i hi0 him B K A
   obtain ⟨precursor, ⟨phi, hphi⟩, hu⟩ := original_diagonal_graph_recovery20
     D P hD marked Q charts finiteFaces vertices hinj copies hends i hi0 him
@@ -83,7 +83,7 @@ theorem original_numerator_complement21 :
         ∀ T : K.SpanningTree, (phi T).val = T.valᶜ
  := by
   intro D P hD marked Q charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends i hi0 him B K
   let hcomp := original_tree_twoRootForest_complement_iff21 D P hD marked Q charts
     finiteFaces vertices hinj copies hends i hi0 him

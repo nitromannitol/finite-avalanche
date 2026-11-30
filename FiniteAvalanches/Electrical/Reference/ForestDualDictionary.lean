@@ -50,7 +50,7 @@ theorem source_forest_dual_iff (D : Finset (Site 2)) (P : OneSet D)
       ∀ e ∈ Fᶜ, ¬(sourceDeletedDualGraph D P marked Q charts).reaches
         (Fᶜ.erase e) ((sourceDeletedDualGraph D P marked Q charts).left e)
         ((sourceDeletedDualGraph D P marked Q charts).right e)) := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro F
   have hc := hstandard (primalGraph D P) Q charts
     ⟨alpha D P, Set.mem_univ _⟩ (primal_reaches_of_domain_connected D P hD marked)
@@ -104,7 +104,7 @@ theorem source_boundary_color_path (D : Finset (Site 2)) (P : OneSet D)
         (sourceForestDualEquiv hstandard D P hD marked Q charts finiteFaces F)
         ((sourceDualGraph D P Q charts).left (markedPrimal D P marked))
         ((sourceDualGraph D P Q charts).right (markedPrimal D P marked)) e := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro F e x hends
   let G := StatementTypes.graph D P marked
   let K : CopiedGraph (Vertex D P) (Copy D P marked) :=
@@ -129,7 +129,7 @@ theorem source_boundary_color_path (D : Finset (Site 2)) (P : OneSet D)
     have hd : e ∉ (equiv F).val := by
       change e ∉ F.valᶜ
       exact Finset.notMem_compl.mpr he
-    rw [if_neg hc, CopiedGraph.pathIndicator, if_neg (fun h => hd h.1)]
+    rw [ite_eq_right hc, CopiedGraph.pathIndicator, ite_eq_right (fun h => hd h.1)]
   · have hnz : z ∉ F.val.image f := by
       rintro hz
       obtain ⟨a, _, ha⟩ := Finset.mem_image.mp hz
@@ -181,9 +181,9 @@ theorem source_forest_uniform_mean (D : Finset (Site 2)) (P : OneSet D)
       (∑ T : (sourceDeletedDualGraph D P marked Q charts).SpanningTree,
         a ((sourceForestDualEquiv hstandard D P hD marked Q charts finiteFaces).symm T)) /
         (Fintype.card (sourceDeletedDualGraph D P marked Q charts).SpanningTree : ℝ) := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro treeEnumeration
-  letI := treeEnumeration
+  let := treeEnumeration
   intro a
   let equiv := sourceForestDualEquiv hstandard D P hD marked Q charts finiteFaces
   have hs := (equiv.symm.sum_comp a).symm

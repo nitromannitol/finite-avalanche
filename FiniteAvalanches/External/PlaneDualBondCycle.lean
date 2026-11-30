@@ -45,6 +45,7 @@ theorem finite_plane_dual_bond_cycle : (
   convert hcard using 1
   congr 1
   ext e
-  simp only [Finset.mem_filter, CopiedGraph.Crosses]
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  exact Iff.rfl
 
 end FiniteAvalanches.External

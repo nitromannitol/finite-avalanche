@@ -65,7 +65,7 @@ theorem original_boundary_increments_of_stream_and_balance (D : Finset (Site 2))
           copyB D P marked (copies k).val else copyA D P marked (copies k).val) *
         ((if copyA D P marked (copies k).val = alpha D P then 1 else 0) -
           (if copyB D P marked (copies k).val = alpha D P then 1 else 0))
-      rw [if_pos ha, if_pos ha, if_neg hb, ha, hp0]
+      rw [ite_eq_left ha, ite_eq_left ha, ite_eq_right hb, ha, hp0]
       ring
     · have hb := (copies k).property.resolve_left ha
       simp only [p, c, g, K, Plane.copyGradient]
@@ -74,7 +74,7 @@ theorem original_boundary_increments_of_stream_and_balance (D : Finset (Site 2))
           copyB D P marked (copies k).val else copyA D P marked (copies k).val) *
         ((if copyA D P marked (copies k).val = alpha D P then 1 else 0) -
           (if copyB D P marked (copies k).val = alpha D P then 1 else 0))
-      rw [if_neg ha, if_neg ha, if_pos hb, hb, hp0]
+      rw [ite_eq_right ha, ite_eq_right ha, ite_eq_left hb, hb, hp0]
       ring
   have hdelta : psi (vertices k.succ) - psi (vertices k.castSucc) =
       -p k * pathFlowCoefficient a vertices c k := by
@@ -89,7 +89,7 @@ theorem original_boundary_increments_of_stream_and_balance (D : Finset (Site 2))
       simpa only [pathFlowCoefficient, a, ha, ↓reduceIte] using hstream
     · rw [ha, hb] at hstream
       have hc' : pathFlowCoefficient a vertices c k = -c k := by
-        simp only [pathFlowCoefficient, a, ha, if_neg hne]
+        simp only [pathFlowCoefficient, a, ha, ite_eq_right hne]
       rw [hc']
       linarith only [hstream]
   rw [hc k] at hdelta

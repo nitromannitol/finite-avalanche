@@ -37,14 +37,14 @@ theorem chartHalf_component (Q : Drawing J) (e : E) (c : EdgeChart Q e)
   have hconn : IsPreconnected (chartHalf Q e c positive) := by
     unfold chartHalf
     cases positive <;> exact isPreconnected_Ioo.prod isPreconnected_Ioo
-  letI : PreconnectedSpace (chartHalf Q e c positive) := isPreconnected_iff_preconnectedSpace.mp hconn
+  let : PreconnectedSpace (chartHalf Q e c positive) := isPreconnected_iff_preconnectedSpace.mp hconn
   let g : chartHalf Q e c positive → {w : Plane // w ∉ drawingTrace Q} :=
     fun w => ⟨c.chart.map.symm w.val,chartHalf_off_trace Q e c positive w.val w.property⟩
   have hg : Continuous g := by
     exact Continuous.subtype_mk (c.chart.map.symm.continuous.comp continuous_subtype_val) _
   let center : Plane := (1/2,if positive then c.radius/2 else -(c.radius/2))
   have hc : center ∈ chartHalf Q e c positive := by
-    cases positive <;> simp only [center,chartHalf,Set.mem_prod,Bool.false_eq_true,if_false,if_true,Set.mem_Ioo]
+    cases positive <;> simp only [center,chartHalf,Set.mem_prod,Bool.false_eq_true,ite_false,ite_true,Set.mem_Ioo]
     all_goals constructor <;> constructor <;> linarith [c.radius_pos]
   have heq : ConnectedComponents.mk (g ⟨z,hz⟩) = ConnectedComponents.mk (g ⟨center,hc⟩) := by
     apply ConnectedComponents.coe_eq_coe'.mpr

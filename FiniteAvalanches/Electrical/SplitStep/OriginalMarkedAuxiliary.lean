@@ -49,14 +49,14 @@ theorem marked_parameter_endpoints (D : Finset (Site 2)) (P : OneSet D)
   rcases marked.property with h | h
   · have ha : (LatticeDrawing.primalGraph D P).left (markedPrimal D P marked) = alpha D P := h.1
     have hb : (LatticeDrawing.primalGraph D P).right (markedPrimal D P marked) = beta D P := h.2
-    simp only [markedParameter, if_pos ha, Homeomorph.refl_apply]
+    simp only [markedParameter, ite_eq_left ha, Homeomorph.refl_apply]
     exact ⟨(Q.start _).trans (congrArg Q.point ha),
       (Q.finish _).trans (congrArg Q.point hb)⟩
   · have hb : (LatticeDrawing.primalGraph D P).left (markedPrimal D P marked) = beta D P := h.1
     have ha : (LatticeDrawing.primalGraph D P).right (markedPrimal D P marked) = alpha D P := h.2
     have hn : (LatticeDrawing.primalGraph D P).left (markedPrimal D P marked) ≠ alpha D P := by
       rw [hb]; intro he; cases he
-    simp only [markedParameter, if_neg hn]
+    simp only [markedParameter, ite_eq_right hn]
     change Q.curve _ (unitInterval.symm 0) = _ ∧ Q.curve _ (unitInterval.symm 1) = _
     rw [unitInterval.symm_zero, unitInterval.symm_one]
     exact ⟨(Q.finish _).trans (congrArg Q.point ha),

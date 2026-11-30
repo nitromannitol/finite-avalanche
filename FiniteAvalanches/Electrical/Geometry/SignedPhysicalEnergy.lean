@@ -27,7 +27,7 @@ theorem signed_trial_boundary_and_range (J : CopiedGraph V E) (D : Source.PlaneE
       f (.inl ⟨beta, hne.symm⟩) = 0 ∧ ∀ v, 0 ≤ f v ∧ f v ≤ 1 := by
   intro f
   refine ⟨rfl, rfl, ?_, ?_⟩
-  · simp only [f, signedSplitMidpointTrial, if_true]
+  · simp only [f, signedSplitMidpointTrial, ite_true]
   · exact signedSplitMidpointTrial_mem_unitInterval J D alpha beta A phi psi sigma epsilon y0 hsigma he
 
 end

@@ -32,7 +32,7 @@ theorem original_quotient_erase_tree_iff
       ¬(sourceDeletedDualGraph D P marked Q charts).reaches F.val
         ((sourceDeletedDualGraph D P marked Q charts).left e)
         ((sourceDeletedDualGraph D P marked Q charts).right e) := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro u v hne F e
   have h := original_allEdge_tree_complement_iff D P hD marked Q charts finiteFaces
     (F.valᶜ.erase e)
@@ -61,7 +61,7 @@ theorem original_quotient_tree_plus_suffix
       ∃ T : (originalAllEdgeQuotient D P marked).SpanningTree,
         T.val = F.valᶜ.erase (copies k).val ∧
           insert (copies k).val T.val = F.valᶜ := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends i him F
   let B := sourceDeletedDualGraph D P marked Q charts
   have hne : vertices i ≠ vertices (Fin.last m) := by

@@ -38,7 +38,7 @@ theorem original_twoRootForest_unique_suffix_cut
       ¬(sourceDeletedDualGraph D P marked Q charts).reaches F.val
         ((sourceDeletedDualGraph D P marked Q charts).left (copies k).val)
         ((sourceDeletedDualGraph D P marked Q charts).right (copies k).val) := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends i him F
   let B := sourceDeletedDualGraph D P marked Q charts
   let Y := originalAllEdgeQuotient D P marked

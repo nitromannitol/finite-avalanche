@@ -49,8 +49,8 @@ theorem original_star_internal_residual (D : Finset (Site 2)) (P : OneSet D)
        (if J.right (markedPrimal D P marked) = vertices k.succ then
         g (markedPrimal D P marked) else 0)) = 0 := by
     rcases hmarked with ⟨ha, hb⟩ | ⟨hb, ha⟩
-    · simp only [J, ha, hb, if_neg hn0, if_neg hnm, sub_self]
-    · simp only [J, ha, hb, if_neg hn0, if_neg hnm, sub_self]
+    · simp only [J, ha, hb, ite_eq_right hn0, ite_eq_right hnm, sub_self]
+    · simp only [J, ha, hb, ite_eq_right hn0, ite_eq_right hnm, sub_self]
   have hs := original_alpha_boundary_sum D P marked Q charts copies (vertices k.succ)
   change Plane.copyBoundary J.left J.right g (vertices k.succ) = _ at hs
   rw [hs, hzero, add_zero]

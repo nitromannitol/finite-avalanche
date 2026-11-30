@@ -43,9 +43,9 @@ theorem finite_plane_geometric_dual :
           positiveChartFace dualDrawing e (dualCharts e) = vertexFaces (J.left e) ∧
           negativeChartFace dualDrawing e (dualCharts e) = vertexFaces (J.right e)) := by
   intro V E _ _ _ J D charts hc
-  letI : Finite (Face D) := finite_faces_of_drawing D
+  let : Finite (Face D) := finite_faces_of_drawing D
   let finiteFaces : Fintype (Face D) := Fintype.ofFinite (Face D)
-  letI : Fintype (Face D) := finiteFaces
+  let : Fintype (Face D) := finiteFaces
   obtain ⟨D', dualCharts, vertexFaces, hpoint, hvertex, hcross, hside, hchart, hfaces⟩ :=
     exists_geometric_dual D charts hc
   exact ⟨finiteFaces, D', dualCharts, vertexFaces, hpoint, hvertex, hcross, hside, hchart,

@@ -83,7 +83,7 @@ theorem original_diagonal_graph_precursor
           (∀ x y, Y.reaches (F.valᶜ.erase e) x y) ∧
           ∀ f ∈ F.valᶜ.erase e, ¬Y.reaches ((F.valᶜ.erase e).erase f) (Y.left f) (Y.right f)) ↔
           ¬B.reaches F.val (B.left e) (B.right e) := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends i _hi0 him B K Y
   refine ⟨original_identify_grounded_graph D P marked copies i.val,
     original_allEdge_tree_complement_iff D P hD marked Q charts finiteFaces,

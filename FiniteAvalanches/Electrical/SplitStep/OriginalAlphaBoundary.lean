@@ -18,13 +18,13 @@ theorem alpha_indicator_gradient {V E : Type} [DecidableEq V] (J : CopiedGraph V
   refine ⟨?_, ?_, ?_⟩
   · intro ha
     have hb : J.right e ≠ alpha := fun hb => hloop e (ha.trans hb.symm)
-    simp only [g, Plane.copyGradient, if_pos ha, if_neg hb, sub_zero]
+    simp only [g, Plane.copyGradient, ite_eq_left ha, ite_eq_right hb, sub_zero]
   · intro hb
     have ha : J.left e ≠ alpha := fun ha => hloop e (ha.trans hb.symm)
-    simp only [g, Plane.copyGradient, if_neg ha, if_pos hb, zero_sub]
+    simp only [g, Plane.copyGradient, ite_eq_right ha, ite_eq_left hb, zero_sub]
   · intro hn
     simp only [not_or] at hn
-    simp only [g, Plane.copyGradient, if_neg hn.1, if_neg hn.2, sub_self]
+    simp only [g, Plane.copyGradient, ite_eq_right hn.1, ite_eq_right hn.2, sub_self]
 
 /-- The original full-H face boundary is exactly the supplied complete star path plus marked ID. -/
 theorem original_alpha_boundary_sum (D : Finset (Site 2)) (P : OneSet D)
@@ -92,7 +92,7 @@ theorem path_boundary_internal {W : Type} {m : ℕ} (a b : Fin m → W)
       omega
     rcases hends j with ⟨ha, hb⟩ | ⟨hb, ha⟩
     · simp only [c, pathFlowCoefficient, ha, hb, ↓reduceIte]
-    · simp only [c, pathFlowCoefficient, ha, if_neg hne, hb]
+    · simp only [c, pathFlowCoefficient, ha, ite_eq_right hne, hb]
       split_ifs <;> ring
   have hleft (j : Fin m) : vertices j.castSucc = vertices k.succ ↔ j = ⟨k.val + 1, hk⟩ := by
     constructor
@@ -111,7 +111,7 @@ theorem path_boundary_internal {W : Type} {m : ℕ} (a b : Fin m → W)
       omega
     · rintro rfl; rfl
   simp only [Plane.copyBoundary, ht, hleft, hright, Finset.sum_sub_distrib]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rfl
 
 end
