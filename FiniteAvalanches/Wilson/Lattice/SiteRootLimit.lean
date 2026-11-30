@@ -121,7 +121,7 @@ theorem isPiSystem_allPresent : IsPiSystem (Set.range allPresent) := by
   rintro s ⟨Fl, rfl⟩ t ⟨Fl', rfl⟩ _
   refine ⟨Fl ∪ Fl', ?_⟩
   ext ω
-  simp only [allPresent, Set.mem_setOf_eq, Set.mem_inter_iff, Finset.mem_union]
+  simp only [allPresent, Set.mem_ofPred_eq, Set.mem_inter_iff, Finset.mem_union]
   constructor
   · intro h
     exact ⟨fun e he => h e (Or.inl he), fun e he => h e (Or.inr he)⟩
