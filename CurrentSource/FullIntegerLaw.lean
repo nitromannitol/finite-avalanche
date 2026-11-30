@@ -91,7 +91,7 @@ theorem boxLaw_eq_stable_map (N : ℕ) :
   rfl
 
 theorem boxProbability_eq_stable_map (N : ℕ) :
-    boxProbability N = (RawFull.boxProbability N).map measurable_stableCoe.aemeasurable := by
+    boxProbability N = (RawFull.boxProbability N).map (Subtype.val : RawFull.SourceState → Field) := by
   apply Subtype.ext
   exact boxLaw_eq_stable_map N
 
@@ -99,14 +99,14 @@ theorem boxProbability_eq_stable_map (N : ℕ) :
 inclusion; the resulting uniqueness quantifies over every probability on Field. -/
 theorem boxProbability_tendsto_stable_map :
     Tendsto boxProbability atTop
-      (nhds (RawFull.sourceLaw.map measurable_stableCoe.aemeasurable)) := by
+      (nhds (RawFull.sourceLaw.map (Subtype.val : RawFull.SourceState → Field))) := by
   have h := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous
     RawFull.boxProbability RawFull.sourceLaw RawFull.sourceLaw_tendsto continuous_stableCoe
   exact h.congr (fun N => (boxProbability_eq_stable_map N).symm)
 
 theorem existsUnique_sourceLaw :
     ∃! μ : ProbabilityMeasure Field, Tendsto boxProbability atTop (nhds μ) := by
-  refine ⟨RawFull.sourceLaw.map measurable_stableCoe.aemeasurable,
+  refine ⟨RawFull.sourceLaw.map (Subtype.val : RawFull.SourceState → Field),
     boxProbability_tendsto_stable_map, ?_⟩
   intro ν hν
   exact tendsto_nhds_unique hν boxProbability_tendsto_stable_map
@@ -126,11 +126,11 @@ theorem sourceLaw_full_characterization (μ : ProbabilityMeasure Field) :
   ⟨fun h => h ▸ sourceLaw_tendsto, sourceLaw_unique μ⟩
 
 theorem sourceLaw_eq_stable_map :
-    sourceLaw = RawFull.sourceLaw.map measurable_stableCoe.aemeasurable :=
+    sourceLaw = RawFull.sourceLaw.map (Subtype.val : RawFull.SourceState → Field) :=
   tendsto_nhds_unique sourceLaw_tendsto boxProbability_tendsto_stable_map
 
 theorem sourceLaw_eq_nn_map : sourceLaw =
-    infiniteVolumeLaw.map measurable_nnEmbedding.aemeasurable := by
+    infiniteVolumeLaw.map nnEmbedding := by
   apply ProbabilityMeasure.toMeasure_injective
   rw [sourceLaw_eq_stable_map, RawFull.sourceLaw_eq_nn_map]
   change ((infiniteVolumeLaw : Measure Sandpile.StableField).map RawFull.nnEmbedding).map

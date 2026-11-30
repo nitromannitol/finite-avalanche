@@ -83,13 +83,13 @@ theorem boxLaw_eq_nn_map (N : ℕ) :
   rfl
 
 theorem boxProbability_eq_nn_map (N : ℕ) :
-    boxProbability N = (Probability.finiteFieldProbability N).map measurable_nnEmbedding.aemeasurable := by
+    boxProbability N = (Probability.finiteFieldProbability N).map nnEmbedding := by
   apply Subtype.ext
   exact boxLaw_eq_nn_map N
 
 theorem boxProbability_tendsto_nn_map :
     Tendsto boxProbability atTop
-      (nhds (infiniteVolumeLaw.map measurable_nnEmbedding.aemeasurable)) := by
+      (nhds (infiniteVolumeLaw.map nnEmbedding)) := by
   have h := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous
     Probability.finiteFieldProbability infiniteVolumeLaw
     tendsto_finiteFieldProbability_infiniteVolumeLaw continuous_nnEmbedding
@@ -97,7 +97,7 @@ theorem boxProbability_tendsto_nn_map :
 
 theorem existsUnique_sourceLaw :
     ∃! μ : ProbabilityMeasure SourceState, Tendsto boxProbability atTop (nhds μ) := by
-  refine ⟨infiniteVolumeLaw.map measurable_nnEmbedding.aemeasurable,
+  refine ⟨infiniteVolumeLaw.map nnEmbedding,
     boxProbability_tendsto_nn_map, ?_⟩
   intro ν hν
   exact tendsto_nhds_unique hν boxProbability_tendsto_nn_map
@@ -119,7 +119,7 @@ theorem sourceLaw_full_characterization (μ : ProbabilityMeasure SourceState) :
   ⟨fun h => h ▸ sourceLaw_tendsto, sourceLaw_unique μ⟩
 
 theorem sourceLaw_eq_nn_map : sourceLaw =
-    infiniteVolumeLaw.map measurable_nnEmbedding.aemeasurable :=
+    infiniteVolumeLaw.map nnEmbedding :=
   tendsto_nhds_unique sourceLaw_tendsto boxProbability_tendsto_nn_map
 
 theorem sourceLaw_nonnegative_ae : ∀ᵐ η ∂(sourceLaw : Measure SourceState), Nonnegative η := by
