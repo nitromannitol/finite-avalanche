@@ -608,8 +608,8 @@ noncomputable def IsSquareMover.homeomorph {M N : Plane → Plane} (h : IsSquare
   invFun z := ⟨N z, h.mapsTo_inv z.2⟩
   left_inv z := Subtype.ext (h.invOn.1 z.2)
   right_inv z := Subtype.ext (h.invOn.2 z.2)
-  continuous_toFun := h.continuousOn.restrict.subtype_mk _
-  continuous_invFun := h.continuousOn_inv.restrict.subtype_mk _
+  continuous_toFun := h.continuousOn.domRestrict.subtype_mk _
+  continuous_invFun := h.continuousOn_inv.domRestrict.subtype_mk _
 
 @[simp] theorem IsSquareMover.homeomorph_apply {M N : Plane → Plane}
     (h : IsSquareMover c r M N) (z : closedSquare c r) :

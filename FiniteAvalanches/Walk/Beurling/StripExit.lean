@@ -56,7 +56,7 @@ theorem walkPos_one_add_apply (ω : ℕ → Dir 2) (t : ℕ) :
   rfl
 
 theorem measurableSet_verticalExit (n : ℕ) (y : ℤ) : MeasurableSet (verticalExit n y) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     (measurable_walkPos_pred 0 (fun z => (n : ℤ) ≤ |y + z 1|) t).and <| Measurable.forall fun s =>
       measurable_walkPos_pred 0 (fun z => s ≤ t → y + z 1 ≠ 0) s
 

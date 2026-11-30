@@ -336,7 +336,7 @@ def firstHitEvent (B : Set (Site 2)) (z x : Site 2) (k : ℕ) : Set (ℕ → Dir
 
 theorem measurableSet_firstHitEvent (B : Set (Site 2)) (z x : Site 2) (k : ℕ) :
     MeasurableSet (firstHitEvent B z x k) :=
-  measurableSet_setOf.2 <| (measurable_walkPos_pred x (· = z) k).and <|
+  measurableSet_setOfPred.2 <| (measurable_walkPos_pred x (· = z) k).and <|
     Measurable.forall fun s => measurable_walkPos_pred x (fun y => s < k → y ∈ B ∧ y ≠ z) s
 
 /-- The first-passage kernel of the network library is the probability of `firstHitEvent`. -/

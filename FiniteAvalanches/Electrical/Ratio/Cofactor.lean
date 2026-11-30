@@ -23,7 +23,7 @@ theorem adjugate_diagonal_eq_deleted_det (A : Matrix N N ℝ) (i : N) :
   let d : Fin k ≃ {x : N // x ≠ i} := (finSuccAboveEquiv j).trans
     (e.subtypeEquiv (fun x => by
       change x ≠ e.symm i ↔ e x ≠ i
-      exact not_congr e.apply_eq_iff_eq_symm_apply.symm))
+      exact not_congr e.eq_symm_apply))
   have h := congrArg (fun M : Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ => M j j)
     (Matrix.adjugate_submatrix_equiv_self e A)
   change (A.submatrix e e).adjugate j j = A.adjugate (e j) (e j) at h

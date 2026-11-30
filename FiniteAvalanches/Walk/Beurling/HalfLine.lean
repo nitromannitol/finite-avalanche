@@ -47,7 +47,7 @@ private def segmentPath (m : ℕ) : Set (ℕ → Site 2) :=
 
 private theorem measurableSet_visitPath (B : Set (Site 2)) (r : ℝ) :
     MeasurableSet (visitPath B r) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     ((measurable_of_countable fun y : Site 2 => y ∈ B).comp (measurable_pi_apply t)).and <|
       Measurable.forall fun s =>
         (measurable_of_countable fun y : Site 2 => s ≤ t → euclidNorm y < r).comp
@@ -58,7 +58,7 @@ private theorem measurableSet_segmentPath (m : ℕ) : MeasurableSet (segmentPath
 
 private theorem measurableSet_firstExitPath (r : ℝ) (w : Site 2) (t : ℕ) :
     MeasurableSet (firstExitPath r w t) :=
-  measurableSet_setOf.2 <| measurable_const.and <| measurable_const.and <|
+  measurableSet_setOfPred.2 <| measurable_const.and <| measurable_const.and <|
     ((measurable_of_countable fun y : Site 2 => y = w).comp (measurable_pi_apply t)).and <|
       (Measurable.forall fun s =>
         (measurable_of_countable fun y : Site 2 => s < t → euclidNorm y < r).comp

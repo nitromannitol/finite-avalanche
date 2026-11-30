@@ -92,21 +92,21 @@ theorem measurable_walkPos_pred (x : Site 2) (p : Site 2 → Prop) (t : ℕ) :
 /-- The event `{τ_r < T_B}` is measurable. -/
 theorem measurableSet_exitsBefore (r : ℝ) (B : Set (Site 2)) (x : Site 2) :
     MeasurableSet (exitsBefore r B x) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     (measurable_walkPos_pred x (fun z => r ≤ euclidNorm z) t).and <| Measurable.forall fun s =>
       measurable_walkPos_pred x (fun z => 1 ≤ s → s ≤ t → z ∉ B) s
 
 /-- The event `{T⁰_B < τ_r}` is measurable. -/
 theorem measurableSet_hitsBefore (B : Set (Site 2)) (r : ℝ) (x : Site 2) :
     MeasurableSet (hitsBefore B r x) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     (measurable_walkPos_pred x (· ∈ B) t).and <| Measurable.forall fun s =>
       measurable_walkPos_pred x (fun z => s ≤ t → euclidNorm z < r) s
 
 /-- The event `{ρ_r < T_B}` is measurable. -/
 theorem measurableSet_stripExitsBefore (r : ℝ) (B : Set (Site 2)) (x : Site 2) :
     MeasurableSet (stripExitsBefore r B x) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     (measurable_walkPos_pred x (fun z => r ≤ |((z 1 : ℤ) : ℝ)|) t).and <| Measurable.forall fun s =>
       measurable_walkPos_pred x (fun z => 1 ≤ s → s ≤ t → z ∉ B) s
 

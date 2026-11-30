@@ -169,7 +169,7 @@ private theorem measurable_pathExitIdx : Measurable (pathExitIdx B) := by
         · exact absurd (h n) h1
         · rfl
   rw [he]
-  exact measurableSet_setOf.2 (((hc n (· ∉ B)).and (Measurable.forall fun k =>
+  exact measurableSet_setOfPred.2 (((hc n (· ∉ B)).and (Measurable.forall fun k =>
     hc k (fun y => k < n → y ∈ B))).or (measurable_const.and (Measurable.forall fun t =>
       hc t (· ∈ B))))
 
@@ -212,7 +212,7 @@ private theorem ae_exists_walkPos_notMem (w : Site 2) :
   obtain ⟨q, hq⟩ := exists_not_mem_finset (by norm_num : 1 ≤ 2) B
   have hm : MeasurableSet
       {ξ : ℕ → Dir 2 | ∃ n : ℕ, w + ∑ j ∈ Finset.range n, dirVec (ξ j) = q} :=
-    measurableSet_setOf.2 (Measurable.exists fun n => measurable_walkPos_pred w (· = q) n)
+    measurableSet_setOfPred.2 (Measurable.exists fun n => measurable_walkPos_pred w (· = q) n)
   have h : ∀ᵐ ξ ∂pathLaw 2, ∃ n : ℕ, w + ∑ j ∈ Finset.range n, dirVec (ξ j) = q :=
     (mem_ae_iff_prob_eq_one hm).2 (pathLaw_two_dim_hit_site w q)
   filter_upwards [h] with ξ hξ

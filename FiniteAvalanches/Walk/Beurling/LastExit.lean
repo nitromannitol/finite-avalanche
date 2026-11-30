@@ -58,7 +58,7 @@ private def lastPath (r : ℝ) (B : Set (Site 2)) (w : Site 2) (t : ℕ) : Set (
 
 private theorem measurableSet_hitPath (B : Set (Site 2)) (r : ℝ) :
     MeasurableSet (hitPath B r) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     ((measurable_of_countable fun y : Site 2 => y ∈ B).comp (measurable_pi_apply t)).and <|
       Measurable.forall fun s =>
         (measurable_of_countable fun y : Site 2 => s ≤ t → euclidNorm y < r).comp
@@ -66,7 +66,7 @@ private theorem measurableSet_hitPath (B : Set (Site 2)) (r : ℝ) :
 
 private theorem measurableSet_exitPath (r : ℝ) (B : Set (Site 2)) :
     MeasurableSet (exitPath r B) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     ((measurable_of_countable fun y : Site 2 => r ≤ euclidNorm y).comp
       (measurable_pi_apply t)).and <|
       Measurable.forall fun s =>
@@ -75,7 +75,7 @@ private theorem measurableSet_exitPath (r : ℝ) (B : Set (Site 2)) :
 
 private theorem measurableSet_stayPath (r : ℝ) (w : Site 2) (t : ℕ) :
     MeasurableSet (stayPath r w t) :=
-  measurableSet_setOf.2 <|
+  measurableSet_setOfPred.2 <|
     (Measurable.forall fun s =>
       (measurable_of_countable fun y : Site 2 => s ≤ t → euclidNorm y < r).comp
         (measurable_pi_apply s)).and

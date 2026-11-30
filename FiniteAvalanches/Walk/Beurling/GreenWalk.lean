@@ -37,7 +37,7 @@ private def stayAt (B : Set (Site 2)) (z : Site 2) (t : ℕ) : Set (ℕ → Site
 
 private theorem measurableSet_stayAt (B : Set (Site 2)) (z : Site 2) (t : ℕ) :
     MeasurableSet (stayAt B z t) :=
-  measurableSet_setOf.2 <|
+  measurableSet_setOfPred.2 <|
     (Measurable.forall fun s => (measurable_of_countable fun y : Site 2 => s ≤ t → y ∈ B).comp
       (measurable_pi_apply s)).and
     ((measurable_of_countable fun y : Site 2 => y = z).comp (measurable_pi_apply t))

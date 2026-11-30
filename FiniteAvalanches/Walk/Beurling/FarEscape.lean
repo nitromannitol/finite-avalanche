@@ -98,7 +98,7 @@ private theorem le_euclidNorm_add_dirVec (y : Site 2) (a : Dir 2) :
 
 private theorem measurableSet_exitsAvoiding (r : ℝ) (B : Set (Site 2)) (y : Site 2) :
     MeasurableSet (exitsAvoiding r B y) :=
-  measurableSet_setOf.2 <| Measurable.exists fun t =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun t =>
     (measurable_walkPos_pred y (fun z => r ≤ euclidNorm z) t).and <| Measurable.forall fun s =>
       measurable_walkPos_pred y (fun z => s ≤ t → z ∉ B) s
 

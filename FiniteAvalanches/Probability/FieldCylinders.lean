@@ -1,7 +1,8 @@
 import FiniteAvalanches.Model.FiniteWired
 import FiniteAvalanches.Sandpile.Measurability
 import Mathlib.MeasureTheory.Constructions.Cylinders
-import Mathlib.MeasureTheory.Measure.Dirac
+import Mathlib.MeasureTheory.Measure.Dirac.Basic
+import Mathlib.MeasureTheory.Measure.Dirac.Def
 
 /-! Finite height patterns determine a measure and a local limit, when it exists. -/
 namespace FiniteAvalanches.Probability

@@ -423,7 +423,7 @@ def entersBy (w x : Site 2) (t : ℕ) : Set (ℕ → Dir 2) :=
   {ω | ∃ s, 1 ≤ s ∧ s ≤ t ∧ walkPos x ω s = w ∧ ∀ r, 1 ≤ r → r < s → walkPos x ω r 1 ≠ 0}
 
 theorem measurableSet_entersBy (w x : Site 2) (t : ℕ) : MeasurableSet (entersBy w x t) :=
-  measurableSet_setOf.2 <| Measurable.exists fun s =>
+  measurableSet_setOfPred.2 <| Measurable.exists fun s =>
     (measurable_const (a := 1 ≤ s)).and <| (measurable_const (a := s ≤ t)).and <|
       (measurable_walkPos_pred x (· = w) s).and <| Measurable.forall fun r =>
         measurable_walkPos_pred x (fun z => 1 ≤ r → r < s → z 1 ≠ 0) r
