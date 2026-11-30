@@ -54,7 +54,7 @@ theorem variableStackLaw_originSinkEdgeEvent_eq_finiteForestLaw (B : ℕ)
         σ ∈ terminalOutputEvent (wiredOriginAndSink B) (incidentCopyHead (WiredTrees.graph B)) k
           (fun v i σ => σ (v, i)) a} := by
     ext σ
-    simp only [incidentStackEdgeEvent, Set.mem_setOf_eq]
+    simp only [incidentStackEdgeEvent, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨a, ha, hσ⟩
       refine ⟨a, ?_, hσ⟩

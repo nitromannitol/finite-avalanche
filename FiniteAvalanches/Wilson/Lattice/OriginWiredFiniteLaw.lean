@@ -32,7 +32,7 @@ theorem variableStackLaw_originEdgeEvent_eq_finiteLaw (B : ℕ)
     {t | wiredField t ∈ cylinder E p}]
   congr 1
   ext σ
-  simp only [incidentStackEdgeEvent, Set.mem_setOf_eq]
+  simp only [incidentStackEdgeEvent, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨a, ha, hσ⟩
     refine ⟨a, ?_, hσ⟩
@@ -41,16 +41,14 @@ theorem variableStackLaw_originEdgeEvent_eq_finiteLaw (B : ℕ)
     funext e
     rw [← incidentArrowEdgeField_eq_wiredField]
     change incidentArrowEdgeField B (wiredOriginRoot B) a e.val = p e
-    simpa only [dif_pos e.property] using ha e.val e.property
+    simpa only [dite_eq_left e.property] using ha e.val e.property
   · rintro ⟨a, ha, hσ⟩
     refine ⟨a, ?_, hσ⟩
     intro e he
     have heq := congrFun ha ⟨e, he⟩
-    change wiredField (singletonRootedForestEquiv (WiredTrees.graph B)
-      (some (wiredOrigin B)) (incidentArrowForest (WiredTrees.graph B) (wiredOriginRoot B) a)) e =
-        p ⟨e, he⟩ at heq
-    rw [← incidentArrowEdgeField_eq_wiredField] at heq
-    simpa only [dif_pos he] using heq
+    simp only [Finset.restrict] at heq
+    rw [dite_eq_left he]
+    exact heq
 
 end
 end FiniteAvalanches.Wilson.Lattice
