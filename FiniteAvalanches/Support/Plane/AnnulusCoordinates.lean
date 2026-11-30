@@ -24,7 +24,7 @@ noncomputable def annulusCoordinates :
     ⟨(1 + (p.1 : ℝ)) • (C p.2 : ℂ), by
       have hn : ‖(C p.2 : ℂ)‖ = 1 := Circle.norm_coe _
       have hp : 0 ≤ 1 + (p.1 : ℝ) := by linarith [p.1.property.1]
-      simp only [closedUnitAnnulus, mem_setOf_eq, norm_smul, Real.norm_eq_abs,
+      simp only [closedUnitAnnulus, mem_ofPred_eq, norm_smul, Real.norm_eq_abs,
         abs_of_nonneg hp, hn, mul_one]
       exact ⟨by linarith [p.1.property.1], by linarith [p.1.property.2]⟩⟩
   have hnorm (p : unitInterval × AddCircle (1 : ℝ)) : ‖(f p : ℂ)‖ = 1 + p.1 := by
@@ -65,7 +65,12 @@ noncomputable def annulusCoordinates :
       exact h
     have hs : (R w).2.val = ‖z.val‖ := by
       simp only [R, homeomorphUnitSphereProd_apply_snd_coe, w]
-    simpa only [a, b, C.apply_symm_apply, hs, add_sub_cancel] using hr
+    have hCb : C b = (R w).1 := C.apply_symm_apply _
+    have ha : (1 + (a : ℝ)) = ‖z.val‖ := by
+      show 1 + (‖z.val‖ - 1) = ‖z.val‖
+      ring
+    rw [hCb, ha, ← hs]
+    exact hr
   let e : unitInterval × AddCircle (1 : ℝ) ≃ closedUnitAnnulus :=
     Equiv.ofBijective f ⟨hinj, hsurj⟩
   apply Continuous.homeoOfEquivCompactToT2 (f := e)

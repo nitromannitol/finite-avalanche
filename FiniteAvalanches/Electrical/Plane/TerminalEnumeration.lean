@@ -13,10 +13,10 @@ noncomputable def incidenceCount {V E : Type*} [Fintype E] (a b : E → V) (x : 
 
 theorem incidenceCount_eq_degree {V E : Type*} [Fintype E] (a b : E → V) (x : V) :
     (incidenceCount a b x : ℝ) = FiniteAvalanches.Electrical.Geometry.degree a b x := by
-  simp only [incidenceCount,Fintype.card_subtype,Finset.card_eq_sum_ones,Finset.sum_filter,
-    Nat.cast_sum,Fintype.sum_prod_type,Fintype.sum_bool,
-    tail,Bool.false_eq_true,↓reduceIte]
+  simp only [incidenceCount,Fintype.card_subtype,Finset.card_eq_sum_ones,Nat.cast_sum,tail]
   unfold FiniteAvalanches.Electrical.Geometry.degree
+  erw [Finset.sum_filter]
+  simp only [Fintype.sum_prod_type,Fintype.sum_bool,Bool.false_eq_true,↓reduceIte,Nat.cast_one]
   apply Finset.sum_congr rfl
   intro e _
   by_cases ha : a e = x <;> by_cases hb : b e = x <;> norm_num [ha,hb]

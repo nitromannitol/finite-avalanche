@@ -31,12 +31,14 @@ theorem identify_grounded_splitEndpoint (alpha beta : V) (side : E → Bool)
   · subst x
     simp only [splitEndpoint, groundMap, identifyGroundedTerminals,
       NonemptyQuotient.project, pairRoots, Set.mem_insert_iff, Set.mem_singleton_iff,
-      true_or, dif_pos]
+      true_or, dite_eq_left]
+    simp
   · by_cases hb : x = beta
     · subst x
-      simp only [splitEndpoint, dif_neg ha, groundMap,
+      simp only [splitEndpoint, dite_eq_right ha, groundMap,
         identifyGroundedTerminals, NonemptyQuotient.project, pairRoots,
-        Set.mem_insert_iff, Set.mem_singleton_iff, or_true, dif_pos]
+        Set.mem_insert_iff, Set.mem_singleton_iff, or_true, dite_eq_left]
+      simp
     · simp only [splitEndpoint, groundMap,
         identifyGroundedTerminals, NonemptyQuotient.project, pairRoots,
         Set.mem_insert_iff, Set.mem_singleton_iff, ha, hb, or_self, ↓reduceDIte]

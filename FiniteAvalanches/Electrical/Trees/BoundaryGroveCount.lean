@@ -110,7 +110,9 @@ theorem contact_sum_eq_card (u v : V) (e f : E) :
   apply Finset.sum_congr rfl
   intro T _
   simp only [pathIndicator,bothOnPath]
-  split_ifs <;> simp_all
+  rw [ite_zero_mul_ite_zero, mul_one]
+  unfold bothOnPath
+  congr
 
 /-- Exact two-boundary-copy source average with the original full-tree denominator.
 All three within-block coincidences and either endpoint storage orientation are retained. -/
