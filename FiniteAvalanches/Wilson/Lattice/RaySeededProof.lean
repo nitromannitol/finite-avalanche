@@ -170,9 +170,6 @@ theorem wilsonRows_completion_pattern (order : ℕ → Site 2) (γ : SimpleRay) 
   obtain ⟨st, hst⟩ := hs m
   obtain ⟨out, hout, hedges⟩ := (prefixRun_iff γ order ξ m (fun s => s = st.edges)).mp ⟨st, hst, rfl⟩
   apply propext
-  change (∀ e ∈ E, completion order (γ, ξ) e = pE e) ↔
-    ∃ out, samplerRun (coverState γ.vertices) ((List.range m).map order) ξ = some out ∧
-      ∀ e ∈ E, decide (e.val ∈ out.edges ∨ e.val ∈ seedEdges γ) = pE e
   have key : ∀ e ∈ E, completion order (γ, ξ) e =
       decide (e.val ∈ out.edges ∨ e.val ∈ seedEdges γ) := by
     intro e he
