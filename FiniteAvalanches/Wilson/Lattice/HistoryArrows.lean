@@ -60,7 +60,7 @@ theorem selected_constant_top (head : V → FiniteWired.Direction → V)
       selected (instructionArrowStacks head (fun v i => σ (v, i))) k p) :
     letI : Quiver V := instructionQuiver head
     selected (instructionArrowStacks head (fun v _ => σ (v, k v))) (fun _ => 0) p := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   induction p with
   | nil => trivial
   | cons p e ih => exact ⟨ih h.1, h.2⟩
@@ -99,7 +99,7 @@ theorem selected_directions_eq_of_mem_departures
     (hb : letI : Quiver V := instructionQuiver head
       selected (instructionArrowStacks head (fun v _ => b v)) (fun _ => 0) p)
     {v : V} (hv : letI : Quiver V := instructionQuiver head; v ∈ departures p) : a v = b v := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   induction p with
   | nil => exact False.elim (List.not_mem_nil hv)
   | @cons u w p e ih =>
@@ -120,7 +120,7 @@ theorem BranchHistory.Realizes.eq_of_mem_roots
     (ha : BranchHistory.Realizes head x a n h)
     (hb : BranchHistory.Realizes head x b n h)
     {v : V} (hv : v ∈ branchHistoryRoots head x R n h) (hvR : v ∉ R) : a v = b v := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   induction n with
   | zero => exact (hvR hv).elim
   | succ n ih =>

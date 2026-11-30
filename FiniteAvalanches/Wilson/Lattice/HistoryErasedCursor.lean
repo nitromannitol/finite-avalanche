@@ -36,7 +36,7 @@ theorem stackStep_eq_history_of_boundedHit
       some (historyRoots head x R p, erasedCursor k (historyTrace head x p).2) ∧
       ∀ v, v ∉ historyRoots head x R p →
         erasedCursor k (historyTrace head x p).2 v = historyCursor head x l p v := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   let w := readingLetter head x l σ
   let t := boundedWordHit head R x l N w
   let p := stoppedDirectionHistory (boundedWordHit head R x l N) w
@@ -68,7 +68,7 @@ theorem stackStep_eq_history_of_boundedHit
       ∀ v, v ∉ historyRoots head x R p →
         erasedCursor k (historyTrace head x p).2 v = historyCursor head x l p v
   constructor
-  · simp only [stackStep, dif_pos hk]
+  · simp only [stackStep, dite_eq_left hk]
     rw [hfind, ← heq, ← hp]
     rfl
   · intro v hv

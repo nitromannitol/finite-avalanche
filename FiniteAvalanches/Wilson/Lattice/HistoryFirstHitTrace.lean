@@ -25,7 +25,7 @@ theorem firstHitTrace_eq_history_of_boundedHit
     let p := stoppedDirectionHistory (boundedWordHit head R x l N) (readingLetter head x l σ)
     ∃ hh : ∃ i, (instructionTrace head (fun v j => σ (v, j)) k x i).1 ∈ R,
       instructionTrace head (fun v j => σ (v, j)) k x (Nat.find hh) = historyTrace head x p := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   let w := readingLetter head x l σ
   let t := boundedWordHit head R x l N w
   let p := stoppedDirectionHistory (boundedWordHit head R x l N) w

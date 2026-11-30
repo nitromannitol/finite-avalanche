@@ -24,7 +24,7 @@ theorem BranchHistory.Realizes.successor_mem_roots
     (ha : BranchHistory.Realizes head x a n h) :
     ∀ v ∈ branchHistoryRoots head x R n h, v ∉ R →
       head v (a v) ∈ branchHistoryRoots head x R n h := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   induction n with
   | zero => intro v hv hvR; exact (hvR hv).elim
   | succ n ih =>

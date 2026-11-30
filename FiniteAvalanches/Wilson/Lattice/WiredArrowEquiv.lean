@@ -26,7 +26,7 @@ def forestDirectionsWithRoots (R : RootPair) (N : ℕ) (F : FiniteForest R N)
   apply hc.congr
   intro v hv
   have hnot := hc.avoids_roots v hv
-  simp only [a, dif_neg hnot, forestDirections]
+  simp only [a, dite_eq_right hnot, forestDirections]
 
 /-- The arbitrary choices at roots do not alter the underlying forest. -/
 theorem wiredArrowForest_forestDirectionsWithRoots (R : RootPair) (N : ℕ)
@@ -36,7 +36,7 @@ theorem wiredArrowForest_forestDirectionsWithRoots (R : RootPair) (N : ℕ)
       wiredArrowForest R N (forestDirections R N F) := by
     apply wiredArrowForest_eq_of_nonroot_eq
     intro v hv
-    simp only [forestDirectionsWithRoots, dif_neg hv, forestDirections]
+    simp only [forestDirectionsWithRoots, dite_eq_right hv, forestDirections]
   exact he.trans (wiredArrowForest_forestDirections R N F)
 
 /-- Good wired directions are exactly a rooted forest and independent root directions. -/
@@ -49,16 +49,16 @@ def wiredArrowForestEquiv (R : RootPair) (N : ℕ) :
     apply Subtype.ext
     funext v
     by_cases hv : v ∈ (wiredRoots R N).val
-    · simp only [forestDirectionsWithRoots, dif_pos hv]
+    · simp only [forestDirectionsWithRoots, dite_eq_left hv]
     · have he := wiredArrowForest_eq_imp_nonroot_eq R N
         (forestDirections R N (wiredArrowForest R N a)) a
         (wiredArrowForest_forestDirections R N (wiredArrowForest R N a)) hv
-      simpa only [forestDirectionsWithRoots, dif_neg hv, forestDirections] using he
+      simpa only [forestDirectionsWithRoots, dite_eq_right hv, forestDirections] using he
   right_inv p := by
     apply Prod.ext
     · exact wiredArrowForest_forestDirectionsWithRoots R N p.1 p.2
     · funext r
-      simp only [forestDirectionsWithRoots, dif_pos r.property]
+      simp only [forestDirectionsWithRoots, dite_eq_left r.property]
 
 end
 end FiniteAvalanches.Wilson.Lattice

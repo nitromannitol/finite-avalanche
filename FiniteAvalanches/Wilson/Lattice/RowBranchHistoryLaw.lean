@@ -34,9 +34,9 @@ theorem wilsonRows_branchHistory_indep (head : V → FiniteWired.Direction → V
   have hm : ∀ i, Measurable (fun p : S → WalkDriver => extend p i) := by
     intro i
     by_cases hi : i < n
-    · simpa only [extend, dif_pos hi] using
+    · simpa only [extend, dite_eq_left hi] using
         (measurable_pi_apply (⟨i, Finset.mem_range.mpr hi⟩ : S))
-    · simpa only [extend, dif_neg hi] using
+    · simpa only [extend, dite_eq_right hi] using
         (measurable_const : Measurable (fun _ : S → WalkDriver =>
           ((fun _ => (0, false)) : WalkDriver)))
   have hE : MeasurableSet E := measurableSet_rowBranchHistory_eq head x R k N n
@@ -46,13 +46,13 @@ theorem wilsonRows_branchHistory_indep (head : V → FiniteWired.Direction → V
       measurable_pi_apply _) hA
   have hf : f ⁻¹' E = {rows | rowBranchHistory head x R k N rows n = a} := by
     ext rows
-    simp only [Set.mem_preimage, E, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, E, Set.mem_ofPred_eq]
     have he := rowBranchHistory_eq_of_prefix head x R k N n rows (extend (f rows))
-      (fun i hi => by simp only [extend, dif_pos hi, f])
+      (fun i hi => by simp only [extend, dite_eq_left hi, f])
     rw [he]
   have hg : g ⁻¹' B = {rows | rows n ∈ A} := by
     ext rows
-    simp only [Set.mem_preimage, B, Set.mem_setOf_eq, g]
+    simp only [Set.mem_preimage, B, Set.mem_ofPred_eq, g]
   have hind : iIndepFun (fun i : ℕ => fun rows : ℕ → WalkDriver => rows i) wilsonRows := by
     exact iIndepFun_infinitePi (X := fun (_ : ℕ) (w : WalkDriver) => w) (fun _ => measurable_id)
   have hprod := (hind.indepFun_finset S T hdis (fun i => measurable_pi_apply i))
@@ -87,7 +87,7 @@ theorem wilsonRows_rowBranchHistory_succ (head : V → FiniteWired.Direction →
         (branchHistoryCursor head x k n (rowBranchHistory head x R k N rows n)) N) (rows n)) :
         BranchHistory n × DirectionHistory) = (a, p) ↔
       rowBranchHistory head x R k N rows n = a ∧ rows n ∈ A
-    simp only [Prod.mk.injEq, A, Set.mem_setOf_eq, t]
+    simp only [Prod.mk.injEq, A, Set.mem_ofPred_eq, t]
     constructor
     · rintro ⟨ha, hp⟩
       exact ⟨ha, by simpa only [ha] using hp⟩
@@ -107,7 +107,11 @@ theorem directionStackLaw_branchHistory_eq_wilsonRows [Fintype V]
   | zero =>
     change Unit at a
     cases a
-    simp only [boundedBranchHistory, rowBranchHistory, Set.setOf_true, measure_univ]
+    have h1 : {σ | boundedBranchHistory head x R k N σ 0 = PUnit.unit} = Set.univ :=
+      Set.eq_univ_of_forall fun _ => rfl
+    have h2 : {rows | rowBranchHistory head x R k N rows 0 = PUnit.unit} = Set.univ :=
+      Set.eq_univ_of_forall fun _ => rfl
+    rw [h1, h2, measure_univ, measure_univ]
   | succ n ih =>
     rcases a with ⟨a, p⟩
     rw [directionStackLaw_boundedBranchHistory_succ, wilsonRows_rowBranchHistory_succ]

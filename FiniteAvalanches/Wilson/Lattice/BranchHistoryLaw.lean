@@ -50,7 +50,7 @@ theorem directionStackLaw_boundedBranchHistory_succ (head : V → FiniteWired.Di
       boundedBranchHistory head x R k N σ n = a ∧
         readingLetter head (x n)
           (branchHistoryCursor head x k n (boundedBranchHistory head x R k N σ n)) σ ∈ A
-    simp only [Prod.mk.injEq, A, Set.mem_setOf_eq, t]
+    simp only [Prod.mk.injEq, A, Set.mem_ofPred_eq, t]
     constructor
     · rintro ⟨ha, hp⟩
       refine ⟨ha, ?_⟩

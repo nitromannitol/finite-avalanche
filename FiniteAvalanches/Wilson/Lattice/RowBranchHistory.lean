@@ -54,7 +54,7 @@ theorem measurableSet_rowBranchHistory_eq {Ω : Type*} [MeasurableSpace Ω]
   | zero =>
     have he : {ω | rowBranchHistory head x R k N (fun i => rows i ω) 0 = a} = Set.univ := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+      simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
       change Unit at a
       cases a
       rfl
@@ -77,7 +77,7 @@ theorem measurableSet_rowBranchHistory_eq {Ω : Type*} [MeasurableSpace Ω]
           (branchHistoryCursor head x k n (rowBranchHistory head x R k N (fun i => rows i ω) n)) N)
           (rows n ω)) : BranchHistory n × DirectionHistory) = (b, p) ↔
         rowBranchHistory head x R k N (fun i => rows i ω) n = b ∧ rows n ω ∈ A
-      simp only [Prod.mk.injEq, A, Set.mem_setOf_eq, t]
+      simp only [Prod.mk.injEq, A, Set.mem_ofPred_eq, t]
       constructor
       · rintro ⟨hb, hp⟩
         exact ⟨hb, by simpa only [hb] using hp⟩

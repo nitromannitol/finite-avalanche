@@ -24,7 +24,7 @@ theorem historyTrace_selected_of_boundedHit
     let p := stoppedDirectionHistory (boundedWordHit head R x l N) (readingLetter head x l σ)
     selected (instructionArrowStacks head (fun v i => σ (v, i)))
       (erasedCursor k (historyTrace head x p).2) (loopErase (historyTrace head x p).2) := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   let w := readingLetter head x l σ
   let t := boundedWordHit head R x l N w
   let p := stoppedDirectionHistory (boundedWordHit head R x l N) w
@@ -77,7 +77,7 @@ theorem BranchHistory.Selected.congr (head : V → FiniteWired.Direction → V)
     (hs : BranchHistory.Selected head x σ k n h)
     (he : ∀ v ∈ branchHistoryRoots head x R n h, k v = l v) :
     BranchHistory.Selected head x σ l n h := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   induction n with
   | zero => trivial
   | succ n ih =>
@@ -103,7 +103,7 @@ theorem branchHistory_selected_of_hits
     (h : ∀ i < n, (boundedBranchHistory head x R k N σ (i + 1)).2.1 < N) :
     let a := boundedBranchHistory head x R k N σ n
     BranchHistory.Selected head x σ (branchHistoryErasedCursor head x k n a) n a := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   induction n with
   | zero => trivial
   | succ n ih =>

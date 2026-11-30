@@ -56,7 +56,7 @@ theorem forestDirection_spec (R : RootPair) (N : ℕ) (F : FiniteForest R N)
     forestRootRank (WiredTrees.graph N) (wiredRoots R N).val F
         (wiredHead N v (forestDirection R N F v)) <
       forestRootRank (WiredTrees.graph N) (wiredRoots R N).val F v := by
-  simp only [forestDirection, dif_pos hv]
+  simp only [forestDirection, dite_eq_left hv]
   exact Classical.choose_spec (exists_forest_rootward_direction R N F v hv)
 
 /-- The descending directions have no cycle away from the roots. -/

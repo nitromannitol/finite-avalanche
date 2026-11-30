@@ -19,7 +19,7 @@ noncomputable section
 theorem wordTrace_lattice_position (x : Site 2) (w : WalkDriver) :
     letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
     ∀ n, (wordTrace latticeDirectionHead x w n).1 = position x w n := by
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   intro n
   induction n with
   | zero => rfl
@@ -33,13 +33,14 @@ theorem wordTrace_lattice_position (x : Site 2) (w : WalkDriver) :
 theorem wordTrace_lattice_loopErase_vertices (x : Site 2) (w : WalkDriver) :
     letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
     ∀ n, (loopErase (wordTrace latticeDirectionHead x w n).2).vertices = walkErase x w n := by
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   intro n
   induction n with
   | zero => simp [wordTrace, loopErase, walkErase, eraseStep]
   | succ n ih =>
     change (loopErase ((wordTrace latticeDirectionHead x w n).2.cons _)).vertices = _
-    rw [loopErase_cons_vertices, ih]
+    refine (loopErase_cons_vertices _ _).trans ?_
+    rw [ih]
     have hwalk : walkErase x w (n + 1) = eraseStep (walkErase x w n) (position x w (n + 1)) := by
       simp only [walkErase, List.range_succ, List.foldl_append, List.foldl_cons, List.foldl_nil]
     rw [hwalk]
@@ -64,12 +65,13 @@ theorem historyTrace_stopped_loopErase_vertices (x : Site 2) (w : WalkDriver) (t
     letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
     (loopErase (historyTrace latticeDirectionHead x
       (stoppedDirectionHistory (fun _ => t) w)).2).vertices = walkErase x w t := by
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   let p := stoppedDirectionHistory (fun _ => t) w
   have hp : ∀ i < p.1, p.extend i = w i := by
     intro i hi
     have hi' : i < t := hi
-    simp only [p, stoppedDirectionHistory, DirectionHistory.extend, dif_pos hi']
+    simp only [p, stoppedDirectionHistory, DirectionHistory.extend]
+    exact dite_eq_left hi'
   have ht := wordTrace_eq_of_prefix latticeDirectionHead x w p.extend t hp
   change (loopErase (wordTrace latticeDirectionHead x p.extend t).2).vertices = walkErase x w t
   rw [ht]
@@ -78,7 +80,7 @@ theorem historyTrace_stopped_loopErase_vertices (x : Site 2) (w : WalkDriver) (t
 /-- An erased finite lattice walk ends at its actual walk endpoint. -/
 theorem walkErase_dropLast_append_endpoint (x : Site 2) (w : WalkDriver) (t : ℕ) :
     (walkErase x w t).dropLast ++ [position x w t] = walkErase x w t := by
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   rw [← wordTrace_lattice_position x w t, ← wordTrace_lattice_loopErase_vertices x w t]
   exact Path.dropLast_append_end_eq (loopErase (wordTrace latticeDirectionHead x w t).2)
 
@@ -94,7 +96,7 @@ theorem samplerStep_covered_eq_historyRoots (st : SamplerState) (x : Site 2)
   let p := stoppedDirectionHistory (fun _ => t) w
   have ht : hitTime st.covered x w = some t := hitTime_eq_boundedWordHit st.covered x k N w h
   have hroot : position x w t ∈ st.covered := (hitTime_eq_some_iff _ _ _ _).mp ht |>.1
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   have herase := historyTrace_stopped_loopErase_vertices x w t
   change ∃ out, samplerStep st x w = some out ∧
     out.covered = historyRoots latticeDirectionHead x st.covered p
@@ -107,16 +109,16 @@ theorem samplerStep_covered_eq_historyRoots (st : SamplerState) (x : Site 2)
     have hpath : (loopErase (historyTrace latticeDirectionHead x p).2).vertices = [x] := by
       rw [herase, he]
       simp [walkErase, eraseStep]
-    refine ⟨st, by simp only [samplerStep, if_pos hx], ?_⟩
+    refine ⟨st, by simp only [samplerStep, ite_eq_left hx], ?_⟩
     ext v
-    simp only [historyRoots, Set.mem_union, Set.mem_setOf_eq, hpath, List.mem_singleton]
+    simp only [historyRoots, Set.mem_union, Set.mem_ofPred_eq, hpath, List.mem_singleton]
     exact ⟨Or.inl, fun h => h.elim id (fun hv => hv.symm ▸ hx)⟩
   · let out : SamplerState :=
       { colors := fun v => if v ∈ (walkErase x w t).dropLast then st.colors (position x w t) else st.colors v
         edges := st.edges ∪ branchEdges (walkErase x w t)
         history := st.history ++ [dirWalkFinite x w t] }
     have hstep : samplerStep st x w = some out := by
-      simp only [samplerStep, if_neg hx, ht, out]
+      simp only [samplerStep, ite_eq_right hx, ht, out]
     refine ⟨out, hstep, ?_⟩
     ext v
     have hend : st.colors (position x w t) ≠ none := hroot
@@ -128,16 +130,16 @@ theorem samplerStep_covered_eq_historyRoots (st : SamplerState) (x : Site 2)
     change (if v ∈ (walkErase x w t).dropLast then st.colors (position x w t) else st.colors v) ≠ none ↔
       v ∈ st.covered ∪ {v | v ∈ (loopErase (historyTrace latticeDirectionHead x p).2).vertices}
     rw [herase]
-    simp only [Set.mem_union, Set.mem_setOf_eq, SamplerState.covered, hvpath]
+    simp only [Set.mem_union, Set.mem_ofPred_eq, SamplerState.covered, hvpath]
     by_cases hv : v ∈ (walkErase x w t).dropLast
-    · simp only [hv, if_true, or_true, true_or]
+    · simp only [hv, ite_true, or_true, true_or]
       exact ⟨fun _ => trivial, fun _ => hend⟩
-    · simp only [hv, if_false, false_or]
+    · simp only [hv, ite_false, false_or]
       constructor
       · exact Or.inl
       · rintro (hv' | hv')
         · exact hv'
-        · simpa only [hv', if_false] using hend
+        · simpa only [hv', ite_false] using hend
 
 /-- A concatenation of query lists uses the corresponding consecutive rows. -/
 theorem samplerRun_append_rows (st : SamplerState) (L M : List (Site 2))

@@ -27,7 +27,7 @@ theorem wiredStackForestEvent_eq_iUnion (R : RootPair) (N : ℕ)
       terminalOutputEvent (wiredRoots R N).val (wiredHead N) k (fun v i σ => σ (v, i))
         (forestDirectionsWithRoots R N F d) := by
   ext σ
-  simp only [wiredStackForestEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+  simp only [wiredStackForestEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
   constructor
   · rintro ⟨a, ha, hσ⟩
     refine ⟨fun r => a.val r.val, ?_⟩
@@ -76,7 +76,7 @@ theorem directionStackLaw_forest_uniform (R : RootPair) (N : ℕ)
       Fintype.card (FiniteForest R N) * Fintype.card (WiredRootDirections R N) := by
     rw [Fintype.card_congr (wiredArrowForestEquiv R N), Fintype.card_prod]
   rw [hcard, Nat.cast_mul]
-  letI : Nonempty (WiredRootDirections R N) := ⟨fun _ => (0, false)⟩
+  let : Nonempty (WiredRootDirections R N) := ⟨fun _ => (0, false)⟩
   have hne : (Fintype.card (WiredRootDirections R N) : ℝ≥0∞) ≠ 0 := by
     exact_mod_cast Fintype.card_ne_zero
   have htop : (Fintype.card (WiredRootDirections R N) : ℝ≥0∞) ≠ ⊤ := ENNReal.natCast_ne_top _
@@ -132,7 +132,7 @@ theorem directionStackLaw_forestEvent_eq (R : RootPair) (N : ℕ)
         σ ∈ terminalOutputEvent (wiredRoots R N).val (wiredHead N) k (fun v i σ => σ (v, i)) a} =
       ⋃ F : S, wiredStackForestEvent R N k F.val := by
     ext σ
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, wiredStackForestEvent]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, wiredStackForestEvent]
     constructor
     · rintro ⟨a, ha, hσ⟩
       exact ⟨⟨wiredArrowForest R N a, ha⟩, a, rfl, hσ⟩

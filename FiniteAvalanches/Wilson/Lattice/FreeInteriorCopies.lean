@@ -23,7 +23,7 @@ theorem inBox_succ_of_step (N : ℕ) (z : Site 2) (hz : FiniteWired.inBox N z)
   rcases d with ⟨i, b⟩
   fin_cases i <;> cases b <;>
     simp only [FiniteWired.inBox, Fin.forall_fin_two, Pi.add_apply, FiniteWired.step,
-      Bool.false_eq_true, if_false, if_true, unit, Pi.neg_apply, Pi.single_apply] <;>
+      Bool.false_eq_true, ite_false, ite_true, unit, Pi.neg_apply, Pi.single_apply] <;>
     norm_num <;> omega
 
 /-- An interior copied edge is also an incident copy in the wired graph. -/
@@ -91,7 +91,7 @@ theorem freeIncidentToWired_head {N : ℕ} (x : FiniteWired.Active N)
       some (incidentCopyHead (freeBoxGraph N) x e) := by
   simp only [incidentCopyHead, freeIncidentToWired, WiredTrees.graph, freeBoxGraph,
     Multigraph.ofEndpoints, FiniteWired.endpoints, Option.some.injEq]
-  split_ifs <;> rfl
+  split_ifs <;> simp_all
 
 /-- The direction of an interior free-box instruction gives its lattice successor. -/
 theorem freeInteriorDirection_head (N : ℕ) (x : FiniteWired.Active (N + 1))
