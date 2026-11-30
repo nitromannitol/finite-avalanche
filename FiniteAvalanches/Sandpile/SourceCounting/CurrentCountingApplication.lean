@@ -67,8 +67,8 @@ theorem finite_source_counting {N r M : ℕ} (hr : 2 ≤ r) (hrN : r ≤ N) :
     apply Finset.sum_congr rfl
     intro g _
     by_cases hg : ¬markedSites S ⊆ core g.val ∧ ¬core g.val ⊆ boxSites M
-    · simp only [Set.mem_setOf_eq, hg]
-    · simp only [Set.mem_setOf_eq, hg, if_false]
+    · simp only [Set.mem_ofPred_eq, hg]
+    · simp only [Set.mem_ofPred_eq, hg, ite_false]
   rw [he] at h
   exact h.trans (add_le_add
     (Paper.InjectionOutflow.normalized_held_omissions_le_reciprocal (origin N) S hN)

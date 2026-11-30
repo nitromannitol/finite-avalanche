@@ -161,7 +161,7 @@ theorem existsUnique_present {ω : EdgeField} (hω : IsTree ω) (o z : Site 2) :
     exact r.val.edges_subset_edgeSet he
   · rintro ⟨p, hp⟩ hpres
     have hpres' := (present_iff_toGraph p ω).mp hpres
-    have hu := hω.isAcyclic.subsingleton_path ⟨p.transfer (toGraph ω) hpres', hp.transfer hpres'⟩ r
+    have hu := (hω.isAcyclic.subsingleton_path _ _).elim ⟨p.transfer (toGraph ω) hpres', hp.transfer hpres'⟩ r
     apply Subtype.ext
     apply SimpleGraph.Walk.support_injective
     have hs := congrArg (fun s : (toGraph ω).Path o z => s.val.support) hu
