@@ -36,7 +36,7 @@ theorem integrable_source_reciprocal_conditional {N r : ℕ}
         {t | (graph N).copiedConnectorObservation t₀ t none
           (markedVertices (activeMarks N r))
           (marked_vertices_nonempty _ (source_mem_activeMarks N r))}) := by
-  haveI := ProbabilityTheory.cond_isProbabilityMeasure
+  have := ProbabilityTheory.cond_isProbabilityMeasure
     (finite_whole_observation_pos N (markedVertices (activeMarks N r))
       (marked_vertices_nonempty _ (source_mem_activeMarks N r)) t₀).ne'
   apply (integrable_const (1 : ℝ)).mono'
@@ -55,7 +55,7 @@ theorem integral_le_of_complete_partition {X : Type*} [Finite X]
     (hbound : ∀ x, μ {y | s.r x y} ≠ 0 →
       (∫ y, f y ∂ProbabilityTheory.cond μ {y | s.r x y}) ≤ B) :
     (∫ x, f x ∂μ) ≤ B := by
-  letI : Fintype (Quotient s) := Fintype.ofFinite _
+  let : Fintype (Quotient s) := Fintype.ofFinite _
   let P (q : Quotient s) : Set X := {x | s.r q.out x}
   have hmeas (q : Quotient s) : MeasurableSet (P q) := (Set.toFinite _).measurableSet
   have hcover : (⋃ q, P q) = Set.univ := by
@@ -160,7 +160,8 @@ theorem source_mean_le_of_forest (a C : ℝ) (ha : 0 < a)
           have hs : (graph N).ancestorOf t none S hS = none := ht.2.2.1.trans hsink
           change sourceFiniteReciprocal N (sourceMarks r) (Finset.insert_nonempty _ _)
             (fun _ hx => sourceMarks_inBox hr hrN hx) t = 0
-          rw [sourceFiniteReciprocal,← CountDictionaryReview.source_marks_extended_eq_guarded hr hrN t,
+          unfold sourceFiniteReciprocal
+          rw [← CountDictionaryReview.source_marks_extended_eq_guarded hr hrN t,
             FiniteAvalanches.Paper.CurrentDF176.finiteExtendedContacts_of_sink N S hS t hs]
           simp only [ENNReal.inv_top,ENNReal.toReal_zero]
         _ = 0 := integral_zero _ _
