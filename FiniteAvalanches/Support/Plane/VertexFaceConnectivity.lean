@@ -51,7 +51,7 @@ theorem vertexFaceGraph_reachable (D : Drawing J) [Nonempty E] (v : V)
     (F G : Face D) (hF : incident D v F) (hG : incident D v G) :
     (vertexFaceGraph D v).Reachable F G := by
   classical
-  letI : Finite (Face D) := finite_faces_of_drawing D
+  let : Finite (Face D) := finite_faces_of_drawing D
   obtain ⟨r, hr, hrinc⟩ := exists_ball_meeting_only_incident_edges D v
   let U : Set Plane := Metric.ball (D.point v) r
   let S : Set Plane := U \ range D.point

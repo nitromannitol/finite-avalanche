@@ -98,7 +98,7 @@ theorem dualBoundary_primalGradient {V E : Type*} [Fintype E] {a b : E → V}
     copyBoundary (dualA R da db) (dualB R da db)
       (copyGradient (arcA a alpha) (arcB b beta) q) f = 0 := by
   classical
-  letI : DecidableEq (ArcFace R da db) := Classical.decEq _
+  let : DecidableEq (ArcFace R da db) := Classical.decEq _
   rw [copyBoundary_eq_dart_sum]
   have he : ∀ d : Dart (ArcEdge E),
       (if tail (dualA R da db) (dualB R da db) d = f then

@@ -43,8 +43,8 @@ theorem loopDeletedVoltage_spec (J : CopiedGraph V E) (alpha beta : V) (side : E
     (deleteLoops_boundary_reachable _ _ (identified_boundary_reachable J alpha beta side hc))
     (fun x => if x = .inr true then (1 : ℝ) else 0)
   refine ⟨?_,?_,?_⟩
-  · exact (hs.1 _ (by simp)).trans (if_neg (by intro h; cases h))
-  · exact (hs.1 _ (by simp)).trans (if_pos rfl)
+  · exact (hs.1 _ (by simp)).trans (ite_eq_right (by intro h; cases h))
+  · exact (hs.1 _ (by simp)).trans (ite_eq_left rfl)
   · intro x h0 h1
     exact hs.2 x (by simp only [Finset.mem_insert,Finset.mem_singleton,not_or]; exact ⟨h0,h1⟩)
 
@@ -59,8 +59,8 @@ theorem loopDeletedVoltage_unique (J : CopiedGraph V E) (alpha beta : V) (side :
   constructor
   · intro x hx
     rcases Finset.mem_insert.mp hx with rfl | hx
-    · rw [h0,if_neg (by intro h; cases h)]
-    · rw [Finset.mem_singleton.mp hx,h1,if_pos rfl]
+    · rw [h0,ite_eq_right (by intro h; cases h)]
+    · rw [Finset.mem_singleton.mp hx,h1,ite_eq_left rfl]
   · intro x hx
     have hp : x ≠ .inr false ∧ x ≠ .inr true := by
       simpa only [Finset.mem_insert,Finset.mem_singleton,not_or] using hx

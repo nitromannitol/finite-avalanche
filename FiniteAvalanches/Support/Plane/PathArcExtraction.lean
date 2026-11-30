@@ -25,7 +25,7 @@ theorem exists_injective_path_in_range
     (hS.interior_loopResidual_nonempty_of_maximal p hxy hmax).mono subset_closure
   obtain ⟨μ, hμprob, hμatom, hμK, hμfull⟩ :=
     Perfect.exists_diffuse_full_support_probability hK hKne
-  letI : IsProbabilityMeasure μ := hμprob
+  let : IsProbabilityMeasure μ := hμprob
   let g := unitIntervalCDF μ
   have hg := unitIntervalCDF_continuous_monotone μ hμatom
   have hend := unitIntervalCDF_endpoints μ hμatom

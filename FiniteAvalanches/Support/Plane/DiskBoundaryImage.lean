@@ -20,7 +20,7 @@ private theorem unbounded_complex_exterior :
   intro h
   have hcover : Metric.closedBall (0 : ℂ) 2 ∪ {z : ℂ | 2 < ‖z‖} = univ := by
     ext z
-    simp only [mem_union, Metric.mem_closedBall, dist_zero_right, mem_setOf_eq, mem_univ,
+    simp only [mem_union, Metric.mem_closedBall, dist_zero_right, mem_ofPred_eq, mem_univ,
       iff_true]
     exact le_or_gt ‖z‖ 2
   have hb : Bornology.IsBounded (Metric.closedBall (0 : ℂ) 2 ∪ {z : ℂ | 2 < ‖z‖}) :=

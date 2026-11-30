@@ -47,16 +47,16 @@ def homeomorphPaste {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   }
   · intro x
     by_cases hx : x ∈ K
-    · simp only [Set.piecewise, hx, if_true, (hfmem x).2 hx, f.symm_apply_apply]
-    · simp only [Set.piecewise, hx, if_false, mt (hgmem x).1 hx, g.symm_apply_apply]
+    · simp only [Set.piecewise, hx, ite_true, (hfmem x).2 hx, f.symm_apply_apply]
+    · simp only [Set.piecewise, hx, ite_false, mt (hgmem x).1 hx, g.symm_apply_apply]
   · intro y
     by_cases hy : y ∈ L
     · have hx : f.symm y ∈ K := (hfmem (f.symm y)).1 (by simpa only [f.apply_symm_apply] using hy)
-      simp only [Set.piecewise, hy, if_true, hx, f.apply_symm_apply]
+      simp only [Set.piecewise, hy, ite_true, hx, f.apply_symm_apply]
     · have hx : g.symm y ∉ K := by
         intro hx
         exact hy (by simpa only [g.apply_symm_apply] using (hgmem (g.symm y)).2 hx)
-      simp only [Set.piecewise, hy, if_false, hx, g.apply_symm_apply]
+      simp only [Set.piecewise, hy, ite_false, hx, g.apply_symm_apply]
 
 /-- The pasted homeomorphism agrees with its first factor on the chosen set. -/
 theorem homeomorphPaste_apply_of_mem {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -65,7 +65,7 @@ theorem homeomorphPaste_apply_of_mem {X Y : Type*} [TopologicalSpace X] [Topolog
     homeomorphPaste f g K himage hboundary x = f x := by
   classical
   change K.piecewise f g x = f x
-  simp only [Set.piecewise, hx, if_true]
+  simp only [Set.piecewise, hx, ite_true]
 
 /-- The pasted homeomorphism agrees with its second factor outside the set. -/
 theorem homeomorphPaste_apply_of_notMem {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -74,7 +74,7 @@ theorem homeomorphPaste_apply_of_notMem {X Y : Type*} [TopologicalSpace X] [Topo
     homeomorphPaste f g K himage hboundary x = g x := by
   classical
   change K.piecewise f g x = g x
-  simp only [Set.piecewise, hx, if_false]
+  simp only [Set.piecewise, hx, ite_false]
 
 /-- If a plane homeomorphism and an oriented chart agree on the boundary of a
 compact set and have the same image of it, the homeomorphism agrees on that

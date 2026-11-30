@@ -58,7 +58,7 @@ theorem stream_dual_harmonic {V E : Type*} [Fintype E] {a b : E → V}
   have hprimal := dualBoundary_primalGradient R alpha beta hne da db ha hb phi f
   have hbnd : copyBoundary (dualA R da db) (dualB R da db) (physicalArcFlow a b phi M) f = 0 := by
     simpa only [copyBoundary,Fintype.sum_sum_type,Fintype.sum_unique,physicalArcFlow,
-      copyGradient,arcA,arcB,if_neg hr,if_neg hl,sub_self,add_zero] using hprimal
+      copyGradient,arcA,arcB,ite_eq_right hr,ite_eq_right hl,sub_self,add_zero] using hprimal
   rw [← copyBoundary_gradient,hg]
   have hn := congrFun ((boundaryMap (dualA R da db) (dualB R da db)).map_neg (physicalArcFlow a b phi M)) f
   change copyBoundary _ _ (-physicalArcFlow a b phi M) f = -copyBoundary _ _ (physicalArcFlow a b phi M) f at hn
@@ -111,7 +111,7 @@ theorem voltage_range_and_levels {V E : Type*} [Fintype V] [Fintype E] (a b : E 
     ∀ t : ℝ, 0 < t → t < 1 →
       ((supportGraph a b).induce {x | phi x < t}).Connected ∧
       ((supportGraph a b).induce {x | t < phi x}).Connected := by
-  letI : Nonempty V := ⟨alpha⟩
+  let : Nonempty V := ⟨alpha⟩
   exact ⟨voltage_range a b alpha beta hc phi hp0 hp1 hh,
     fun t ht0 ht1 => connected_voltage_levels a b ⟨hc⟩ phi alpha beta hh hp0 hp1 t ht0 ht1⟩
 

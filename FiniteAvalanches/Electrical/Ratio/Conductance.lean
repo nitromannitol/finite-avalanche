@@ -22,9 +22,9 @@ theorem groundedGreen_diagonal_eq_conductance_inv (J : CopiedGraph V E) (s t : V
     · intro x hxs
       rw [laplacian_smul]
       by_cases hxt : x = t
-      · rw [hxt, if_pos rfl, ← effectiveConductance_eq_flux J s t hne hc]
+      · rw [hxt, ite_eq_left rfl, ← effectiveConductance_eq_flux J s t hne hc]
         exact inv_mul_cancel₀ hC
-      · rw [hh x hxs hxt, if_neg hxt, mul_zero]
+      · rw [hh x hxs hxt, ite_eq_right hxt, mul_zero]
   rw [← hsolve]
   simp only [Pi.smul_apply, smul_eq_mul, ht, mul_one]
   rfl

@@ -16,7 +16,7 @@ open scoped Classical
 theorem spanningTree_card_add_one {V E : Type} [Fintype V] [Fintype E]
     (J : CopiedGraph V E) (T : J.SpanningTree) : T.val.card + 1 = Fintype.card V := by
   classical
-  letI : DecidableEq {e : E // J.left e ≠ J.right e} := J.nonloopCopyDec
+  let : DecidableEq {e : E // J.left e ≠ J.right e} := J.nonloopCopyDec
   let U := J.nonloopTreeEquiv T
   have hc := (J.nonloopGraph.toSimple_isTree U.property).card_edgeFinset
   rw [FiniteAvalanches.Sandpile.Burning.copied_edge_finset, Finset.card_image_of_injOn

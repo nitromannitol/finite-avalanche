@@ -57,7 +57,7 @@ theorem cornerToCusp_mem {w : ℝ × ℝ} (hw : w ∈ closedBall (0 : ℝ × ℝ
     cornerToCusp w ∈ cuspTri := by
   rw [mem_closedBall_iff', abs_le, abs_le] at hw
   obtain ⟨⟨h1, h2⟩, ⟨h3, h4⟩⟩ := hw
-  simp only [cuspTri, cornerToCusp, mem_setOf_eq]
+  simp only [cuspTri, cornerToCusp, mem_ofPred_eq]
   refine ⟨by linarith, by linarith, ?_⟩
   rw [abs_le]
   constructor <;> linarith
@@ -170,10 +170,10 @@ theorem SquareRealization.insert {S Y Y' : Set V} {T TY TY' : Set E} {p q a : �
     exact ⟨cornerToCusp w, cornerToCusp_mem (hP₀Q hw), rfl⟩
   let cusp : Fin (m + 1) → ℝ × ℝ → ℝ × ℝ :=
     fun i => if i = va then M.cusp va ∘ cuspDown else M.cusp i
-  have hcusp_a : cusp va = M.cusp va ∘ cuspDown := by simp only [cusp, if_true]
+  have hcusp_a : cusp va = M.cusp va ∘ cuspDown := by simp only [cusp, ite_true]
   have hcusp_ne : ∀ i, i ≠ va → cusp i = M.cusp i := by
     intro i hi
-    simp only [cusp, hi, if_false]
+    simp only [cusp, hi, ite_false]
   have hdownmem : ∀ w ∈ cuspTri, cuspDown w ∈ cuspTri := fun w hw => cuspDown_mem hw
   refine ⟨{ U with
     trace_sub := ?_

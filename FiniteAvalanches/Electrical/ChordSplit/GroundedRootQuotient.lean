@@ -51,7 +51,7 @@ theorem groundedRootVertexEquiv_project (alpha beta : V) (x : GroundedSplitVerte
     have hx : (Sum.inl v : GroundedSplitVertex alpha beta) ∉
         (pairRoots (Sum.inr false) (Sum.inr true)).val := by
       rintro (h | h) <;> cases h
-    rw [NonemptyQuotient.project, dif_neg hx]
+    rw [NonemptyQuotient.project, dite_eq_right hx]
     rfl
   | inr b =>
     have hx : (Sum.inr b : GroundedSplitVertex alpha beta) ∈

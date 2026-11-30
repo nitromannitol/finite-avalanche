@@ -24,7 +24,7 @@ theorem primalBoundary_dualGradient (J : CopiedGraph V E) (K : CopiedGraph W E)
     intro e _
     exact mul_comm _ _
   have hb := hp.trans (hs.trans hd.symm)
-  simpa only [q,ite_mul,one_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,if_true] using hb
+  simpa only [q,ite_mul,one_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,ite_true] using hb
 
 /-- Complementary spanning trees and facial telescoping integrate every balanced copied current.
 The tree integration is independent of the chosen tree, by uniqueness of the grounded potential. -/

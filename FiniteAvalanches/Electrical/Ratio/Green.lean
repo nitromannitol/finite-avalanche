@@ -47,8 +47,8 @@ theorem groundedGreen_eq_inverse (J : CopiedGraph V E) (v : V)
     funext z
     by_cases hz : z ∈ ({v} : Finset V)
     · have hzv : z = v := Finset.mem_singleton.mp hz
-      rw [zeroExtend, dif_pos hz, hzv, groundedGreen_ground]
-    · rw [zeroExtend, dif_neg hz]
+      rw [zeroExtend, dite_eq_left hz, hzv, groundedGreen_ground]
+    · rw [zeroExtend, dite_eq_right hz]
   have hmul : groundMatrix J v *ᵥ u = Pi.single x 1 := by
     funext z
     rw [groundMatrix_mulVec, hu, groundedGreen_laplacian J.left J.right v hc x.val z.val

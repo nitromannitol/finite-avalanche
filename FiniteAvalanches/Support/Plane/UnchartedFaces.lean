@@ -94,7 +94,7 @@ theorem finite_faces_of_drawing (D : Drawing J) [Nonempty E] : Finite (Face D) :
 /-- Every point belongs to the closure of a face of a finite drawing with an edge. -/
 theorem exists_face_closure_of_drawing (D : Drawing J) [Nonempty E] (z : Plane) :
     ∃ F : Face D, z ∈ closure (faceRegion D F) := by
-  letI : Finite (Face D) := finite_faces_of_drawing D
+  let : Finite (Face D) := finite_faces_of_drawing D
   have hfaces : (⋃ F : Face D, faceRegion D F) = (drawingTrace D)ᶜ := by
     ext w
     constructor
@@ -114,7 +114,7 @@ theorem exists_face_closure_of_drawing (D : Drawing J) [Nonempty E] (z : Plane) 
 /-- Every vertex has a finite nonempty set of incident faces. -/
 theorem vertex_incident_faces_finite_nonempty (D : Drawing J) [Nonempty E] (v : V) :
     {F : Face D | incident D v F}.Nonempty ∧ {F : Face D | incident D v F}.Finite := by
-  letI : Finite (Face D) := finite_faces_of_drawing D
+  let : Finite (Face D) := finite_faces_of_drawing D
   obtain ⟨F, hF⟩ := exists_face_closure_of_drawing D (D.point v)
   exact ⟨⟨F, hF⟩, Set.toFinite _⟩
 

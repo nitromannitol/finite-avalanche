@@ -57,16 +57,16 @@ theorem circleCutMap_strictMono_or_strictAnti
   let g := circleCutMap F hF
   let u : ℝ → ℝ := fun x => if hx : x ∈ Ioo (0 : ℝ) 1 then (g ⟨x, hx⟩ : ℝ) else 0
   have hu : ContinuousOn u (Ioo (0 : ℝ) 1) := by
-    rw [continuousOn_iff_continuous_restrict]
+    rw [continuousOn_iff_continuous_domRestrict]
     change Continuous (fun x : Ioo (0 : ℝ) 1 => u x)
     have h : (fun x : Ioo (0 : ℝ) 1 => u x) = fun x => (g x : ℝ) := by
       funext x
-      simp only [u, dif_pos x.property]
+      simp only [u, dite_eq_left x.property]
     rw [h]
     exact continuous_subtype_val.comp g.continuous
   have hi : InjOn u (Ioo (0 : ℝ) 1) := by
     intro x hx y hy hxy
-    simp only [u, dif_pos hx, dif_pos hy] at hxy
+    simp only [u, dite_eq_left hx, dite_eq_left hy] at hxy
     exact congrArg Subtype.val (g.injective (Subtype.ext hxy))
   have h := hu.strictMonoOn_of_injOn_Ioo (by norm_num) hi
   rcases h with h | h
@@ -74,11 +74,11 @@ theorem circleCutMap_strictMono_or_strictAnti
     intro x y hxy
     have h' := h x.property y.property hxy
     change (g x : ℝ) < (g y : ℝ)
-    simpa only [u, dif_pos x.property, dif_pos y.property] using h'
+    simpa only [u, dite_eq_left x.property, dite_eq_left y.property] using h'
   · right
     intro x y hxy
     have h' := h x.property y.property hxy
     change (g y : ℝ) < (g x : ℝ)
-    simpa only [u, dif_pos x.property, dif_pos y.property] using h'
+    simpa only [u, dite_eq_left x.property, dite_eq_left y.property] using h'
 
 end FiniteAvalanches.Electrical.StatementGeometry

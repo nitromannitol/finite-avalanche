@@ -654,13 +654,13 @@ theorem Drawing.mem_closure_puncturedMap_faceRegion_iff (D : Drawing J) {p : Pla
   have hA : (Subtype.val : {z : Plane // z ≠ p} → Plane) '' A =
       BSST.faceRegion D F \ {p} := by
     ext w
-    simp only [Set.mem_image, Set.mem_sdiff, Set.mem_singleton_iff, A, Set.mem_setOf_eq]
+    simp only [Set.mem_image, Set.mem_sdiff, Set.mem_singleton_iff, A, Set.mem_ofPred_eq]
     exact ⟨fun ⟨x, hx, he⟩ => ⟨he ▸ hx, he ▸ x.property⟩,
       fun ⟨hw, hwp⟩ => ⟨⟨w, hwp⟩, hw, rfl⟩⟩
   have hB : (Subtype.val : {z : Plane // z ≠ (0, 0)} → Plane) '' B =
       BSST.faceRegion (D.puncturedMap hp c) (D.puncturedMap_faces hp c F) \ {(0, 0)} := by
     ext w
-    simp only [Set.mem_image, Set.mem_sdiff, Set.mem_singleton_iff, B, Set.mem_setOf_eq]
+    simp only [Set.mem_image, Set.mem_sdiff, Set.mem_singleton_iff, B, Set.mem_ofPred_eq]
     exact ⟨fun ⟨x, hx, he⟩ => ⟨he ▸ hx, he ▸ x.property⟩,
       fun ⟨hw, hw0⟩ => ⟨⟨w, hw0⟩, hw, rfl⟩⟩
   have hc : z ∈ closure A ↔ c z ∈ closure B := by

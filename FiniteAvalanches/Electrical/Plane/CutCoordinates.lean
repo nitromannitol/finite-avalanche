@@ -27,7 +27,7 @@ theorem cut_faces_of_lt {V E : Type*} [Fintype E] {a b : E → V}
     (h : phi (a e.val) < t) :
     cutA R da db phi t e = dualB R da db (.inl e.val) ∧
       cutB R da db phi t e = dualA R da db (.inl e.val) := by
-  simp only [cutA,cutB,cutDart,if_pos h]
+  simp only [cutA,cutB,cutDart,ite_eq_left h]
   exact ⟨rfl,rfl⟩
 
 theorem cut_faces_of_not_lt {V E : Type*} [Fintype E] {a b : E → V}
@@ -35,7 +35,7 @@ theorem cut_faces_of_not_lt {V E : Type*} [Fintype E] {a b : E → V}
     (h : ¬ phi (a e.val) < t) :
     cutA R da db phi t e = dualA R da db (.inl e.val) ∧
       cutB R da db phi t e = dualB R da db (.inl e.val) := by
-  simp only [cutA,cutB,cutDart,if_neg h]
+  simp only [cutA,cutB,cutDart,ite_eq_right h]
   exact ⟨rfl,rfl⟩
 
 /-- Zero-current copies cannot occur in this actual cut carrier. -/
@@ -48,13 +48,13 @@ theorem cut_current_pos {V E : Type*} [Fintype E]
       rcases hm with hm | hm
       · exact hm.2
       · exact (not_le_of_gt ha hm.2).elim
-    simp only [cutDart,if_pos ha]
+    simp only [cutDart,ite_eq_left ha]
     exact sub_pos.mpr (ha.trans_le hb)
   · have hb : phi (b e.val) < t := by
       rcases hm with hm | hm
       · exact (ha hm.1).elim
       · exact hm.1
-    simp only [cutDart,if_neg ha]
+    simp only [cutDart,ite_eq_right ha]
     exact sub_pos.mpr (hb.trans_le (le_of_not_gt ha))
 
 /-- The actual crossing dual copies increase the proved stream strictly. -/

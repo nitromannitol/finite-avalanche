@@ -27,7 +27,7 @@ open scoped Graph
 
 namespace Schoenflies
 
-open Graph
+open _root_.Schoenflies.Graph
 
 namespace IsPlaneSubdivisionExtension
 

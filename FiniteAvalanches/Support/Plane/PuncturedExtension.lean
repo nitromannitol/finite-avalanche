@@ -23,7 +23,7 @@ noncomputable def puncturedExtend (h : ({0}ᶜ : Set E) → ({0}ᶜ : Set E)) (x
 theorem puncturedExtend_of_ne (h : ({0}ᶜ : Set E) → ({0}ᶜ : Set E))
     (x : E) (hx : x ≠ 0) :
     puncturedExtend h x = h ⟨x, by simpa using hx⟩ := by
-  simp only [puncturedExtend, dif_neg hx]
+  simp only [puncturedExtend, dite_eq_right hx]
 
 /-- A continuous punctured map that fixes a neighborhood of zero extends
 continuously to the origin. -/
@@ -44,7 +44,7 @@ theorem continuous_puncturedExtend (h : ({0}ᶜ : Set E) → ({0}ᶜ : Set E))
         exact congrArg Subtype.val (hr ⟨y, by simpa using hy0⟩ hynorm)
     exact continuousAt_id.congr_of_eventuallyEq he
   · have hcont : ContinuousOn (puncturedExtend h) ({0}ᶜ : Set E) := by
-      rw [continuousOn_iff_continuous_restrict]
+      rw [continuousOn_iff_continuous_domRestrict]
       have heq : (fun x : ({0}ᶜ : Set E) => puncturedExtend h x) =
           (fun x : ({0}ᶜ : Set E) => (h x : E)) := by
         funext x

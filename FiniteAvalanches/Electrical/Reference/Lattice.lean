@@ -98,7 +98,7 @@ theorem project_eq_free_iff (x : {x : D // x ∉ P.val}) (y : Site 2) :
 theorem project_eq_alpha_iff (x : Site 2) :
     project D P x = alpha D P ↔ x ∉ D := by
   by_cases hx : x ∈ D
-  · simp only [project,dif_pos hx,alpha]
+  · simp only [project,dite_eq_left hx,alpha]
     split <;> simp [hx]
   · simp [project,hx,alpha]
 
@@ -300,7 +300,7 @@ theorem freeClockwise_transport (marked : MarkedCopy D P)
 theorem free_incidenceCount (marked : MarkedCopy D P) (x : {x : D // x ∉ P.val}) :
     incidenceCount (copyA D P marked) (copyB D P marked) (.inr x) = 4 := by
   classical
-  letI : DecidableEq (Vertex D P) := Classical.decEq _
+  let : DecidableEq (Vertex D P) := Classical.decEq _
   unfold incidenceCount
   have h := Fintype.card_congr (freeIncidenceEquiv D P marked x)
   simpa [Direction] using h.symm
@@ -403,13 +403,14 @@ def marked : MarkedCopy domain one :=
     left
     constructor
     · simp [project,alpha,domain,originalA,xy,funext_iff,Fin.forall_fin_two]
+      rfl
     · have he : originalB (xy 0 (-1),1) = xy 0 0 := by
         ext i
         fin_cases i <;> norm_num [originalB,xy,unit]
       rw [he]
       unfold project
-      rw [dif_pos (by simp [domain])]
-      rw [dif_pos (by simp only [one,Finset.mem_filter,Finset.mem_univ,true_and]; rfl)]
+      rw [dite_eq_left (by simp [domain])]
+      rw [dite_eq_left (by simp only [one,Finset.mem_filter,Finset.mem_univ,true_and]; rfl)]
       rfl⟩
 
 /-- Two different original copies reach the same zero terminal after contraction. -/
@@ -425,8 +426,7 @@ theorem east_south_parallel :
     have he := congrArg (fun e : Copy domain one marked => e.val.2) h
     norm_num [freeDart,incidentID] at he
   · constructor <;>
-      simp [freeDart_head,project,lower,alpha,domain,one,xy,step,unit,
-        funext_iff,Fin.forall_fin_two] <;> rfl
+      simp [lower,alpha,domain,one] <;> rfl
 
 def potential (x : Vertex domain one) : ℝ :=
   match x with

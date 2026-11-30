@@ -56,8 +56,8 @@ theorem deleteLoops_laplacian [Fintype E] (J : CopiedGraph V E)
   intro e he
   rw [he]
   by_cases hx : J.right e = x
-  · rw [if_pos hx,hx,sub_self,add_zero]
-  · rw [if_neg hx,add_zero]
+  · rw [ite_eq_left hx,hx,sub_self,add_zero]
+  · rw [ite_eq_right hx,add_zero]
 
 theorem deleteLoops_supportGraph (J : CopiedGraph V E) :
     supportGraph (deleteLoops J).left (deleteLoops J).right =
@@ -79,8 +79,8 @@ theorem deleteLoops_conductance [Fintype E] (J : CopiedGraph V E) (x y : V) :
     conductance (deleteLoops J).left (deleteLoops J).right x y =
       conductance J.left J.right x y := by
   by_cases hxy : x = y
-  · simp only [conductance,if_pos hxy]
-  · simp only [conductance,if_neg hxy]
+  · simp only [conductance,ite_eq_left hxy]
+  · simp only [conductance,ite_eq_right hxy]
     apply sum_nonloop J (fun e => (if J.left e = x ∧ J.right e = y then 1 else 0) +
       (if J.right e = x ∧ J.left e = y then 1 else 0))
     intro e he
@@ -88,7 +88,7 @@ theorem deleteLoops_conductance [Fintype E] (J : CopiedGraph V E) (x y : V) :
       fun h => hxy (h.1.symm.trans (he.trans h.2))
     have h2 : ¬(J.right e = x ∧ J.left e = y) :=
       fun h => hxy (h.1.symm.trans (he.symm.trans h.2))
-    rw [if_neg h1,if_neg h2,add_zero]
+    rw [ite_eq_right h1,ite_eq_right h2,add_zero]
 
 theorem deleteLoops_boundary_reachable (J : CopiedGraph V E) (B : Finset V)
     (hB : ∀ x, ∃ y ∈ B, (supportGraph J.left J.right).Reachable x y) :
@@ -144,8 +144,8 @@ theorem effectiveConductance_le_trial [Fintype V] [Fintype E] (J : CopiedGraph V
   apply energy_harmonicExtension_le
   intro x hx
   rcases Finset.mem_insert.mp hx with rfl | hx
-  · rw [hg,if_neg hne]
-  · rw [Finset.mem_singleton.mp hx,hs,if_pos rfl]
+  · rw [hg,ite_eq_right hne]
+  · rw [Finset.mem_singleton.mp hx,hs,ite_eq_left rfl]
 
 theorem effectiveConductance_pos [Fintype V] [Fintype E] (J : CopiedGraph V E)
     (ground source : V) (hne : ground ≠ source)

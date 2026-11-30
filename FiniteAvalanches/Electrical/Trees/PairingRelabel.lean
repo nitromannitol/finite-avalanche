@@ -58,7 +58,7 @@ theorem groundedGreen_relabel (J : CopiedGraph V E) (ρ : V ≃ W) (g : V)
         exact hz (by simpa using congrArg ρ h)
       have hlap : laplacian (J.relabel ρ).left (J.relabel ρ).right f z =
           laplacian J.left J.right (groundedGreen J.left J.right g hc u) (ρ.symm z) := by
-        simp [laplacian, relabel, f, ρ.apply_eq_iff_eq_symm_apply]
+        simp [laplacian, relabel, f, ρ.eq_symm_apply]
       rw [hlap, groundedGreen_laplacian J.left J.right g hc u (ρ.symm z) hz']
       congr 1
       exact propext ρ.symm_apply_eq

@@ -28,7 +28,7 @@ theorem tree_boundary_arc_variance {V E : Type} [Fintype V] [Fintype E]
     (∑ T : J.SpanningTree, (Y T - mean)^2) / (Fintype.card J.SpanningTree : ℝ) ≤
       mean + 3 * ∑ i : Fin m, (G 0 i.castSucc - G 0 i.succ) *
         (G i.castSucc i.castSucc - G 0 i.castSucc + G i.succ i.succ - G 0 i.succ) := by
-  letI : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
+  let : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
   intro Y mean G
   let I := fun T : J.SpanningTree => fun i : Fin m =>
     J.pathIndicator T (p 0) (p (Fin.last m)) (copies i)
@@ -75,7 +75,7 @@ theorem tree_boundary_arc_variance {V E : Type} [Fintype V] [Fintype E]
       · exact fun e t => (reflectPoint_mem_disk _).mpr (hedges e t)
     obtain ⟨hcount, _hcountReal, hpair⟩ := ordered_tree_pair_contacts J D' hc hv he
       m p hp θ hmono hspan hangles copies hends
-    letI : Nonempty J.SpanningTree := Fintype.card_pos_iff.mp hcount
+    let : Nonempty J.SpanningTree := Fintype.card_pos_iff.mp hcount
     have hsq : ∀ T i, (I T i)^2 = I T i := by
       intro T i
       unfold I CopiedGraph.pathIndicator

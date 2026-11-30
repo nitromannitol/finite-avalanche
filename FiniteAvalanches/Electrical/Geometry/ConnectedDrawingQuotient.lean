@@ -30,7 +30,7 @@ def merge {V : Type} (a b : V) (hne : a ≠ b) (x : V) : {v : V // v ≠ b} :=
 
 theorem merge_coe {V : Type} (a b : V) (hne : a ≠ b) (x : {v : V // v ≠ b}) :
     merge a b hne x.val = x := by
-  simp only [merge, dif_neg x.property]
+  simp only [merge, dite_eq_right x.property]
 
 theorem merge_surjective {V : Type} (a b : V) (hne : a ≠ b) :
     Function.Surjective (merge a b hne) := by
@@ -47,9 +47,9 @@ theorem merge_kernel {V : Type} (a b : V) (hne : a ≠ b) (x y : V) :
 theorem merge_fiber {V W : Type} (p : V → W) (a b : V) (hne : a ≠ b)
     (hab : p a = p b) (x : V) : p (merge a b hne x).val = p x := by
   by_cases hx : x = b
-  · simp only [merge, dif_pos hx]
+  · simp only [merge, dite_eq_left hx]
     exact hab.trans (congrArg p hx.symm)
-  · simp only [merge, dif_neg hx]
+  · simp only [merge, dite_eq_right hx]
 
 private theorem quotient_induction (n : ℕ) :
     ∀ {V E W : Type} [Fintype V] [Fintype E] [Fintype W]
@@ -108,7 +108,7 @@ private theorem quotient_induction (n : ℕ) :
       let m := merge (J.left e) (J.right e) hne
       let V' := {v : V // v ≠ J.right e}
       let E' := {f : E // m (J.left f) ≠ m (J.right f)}
-      letI : Fintype E' := @Subtype.fintype E
+      let : Fintype E' := @Subtype.fintype E
         (fun f => m (J.left f) ≠ m (J.right f))
         (fun f => @instDecidableNot (m (J.left f) = m (J.right f))
           (Classical.propDecidable _)) inferInstance

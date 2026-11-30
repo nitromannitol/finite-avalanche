@@ -28,8 +28,8 @@ theorem copiedLaplacian_nonloop (J : CopiedGraph V E) :
       apply Finset.sum_congr rfl
       intro e _
       by_cases he : p e
-      · rw [if_pos he]
-      · rw [if_neg he]
+      · rw [ite_eq_left he]
+      · rw [ite_eq_right he]
         have hloop : J.left e = J.right e := not_ne_iff.mp he
         simp only [f, hloop, sub_self, zero_mul]
     _ = ∑ e ∈ Finset.univ.filter p, f e := (Finset.sum_filter p f).symm

@@ -119,48 +119,48 @@ def union {S₁ S₂ : Set V} {T₁ T₂ : Set E} (P₁ : PartialDrawing J S₁ 
       rw [hvu, hwu]
     intro v hv w hw h
     simp only at h
-    by_cases hv1 : v ∈ S₁ <;> by_cases hw1 : w ∈ S₁ <;> simp only [hv1, hw1, if_true,
-      if_false] at h
+    by_cases hv1 : v ∈ S₁ <;> by_cases hw1 : w ∈ S₁ <;> simp only [hv1, hw1, ite_true,
+      ite_false] at h
     · exact P₁.point_injOn hv1 hw1 h
     · exact cross v hv1 w (hw.resolve_left hw1) h
     · exact (cross w hw1 v (hv.resolve_left hv1) h.symm).symm
     · exact P₂.point_injOn (hv.resolve_left hv1) (hw.resolve_left hw1) h
   continuous e he := by
     by_cases h1 : e ∈ T₁
-    · simp only [h1, if_true]
+    · simp only [h1, ite_true]
       exact P₁.continuous e h1
-    · simp only [h1, if_false]
+    · simp only [h1, ite_false]
       exact P₂.continuous e (he.resolve_left h1)
   injOn e he := by
     by_cases h1 : e ∈ T₁
-    · simp only [h1, if_true]
+    · simp only [h1, ite_true]
       exact P₁.injOn e h1
-    · simp only [h1, if_false]
+    · simp only [h1, ite_false]
       exact P₂.injOn e (he.resolve_left h1)
   start e he := by
     by_cases h1 : e ∈ T₁
-    · simp only [h1, if_true, (hTS₁ e h1).1]
+    · simp only [h1, ite_true, (hTS₁ e h1).1]
       exact P₁.start e h1
     · have h2 := he.resolve_left h1
-      simp only [h1, if_false]
+      simp only [h1, ite_false]
       by_cases hl : J.left e ∈ S₁
-      · simp only [hl, if_true]
+      · simp only [hl, ite_true]
         rw [P₂.start e h2, hpt _ ⟨hl, (hTS₂ e h2).1⟩]
-      · simp only [hl, if_false]
+      · simp only [hl, ite_false]
         exact P₂.start e h2
   finish e he := by
     by_cases h1 : e ∈ T₁
-    · simp only [h1, if_true, (hTS₁ e h1).2]
+    · simp only [h1, ite_true, (hTS₁ e h1).2]
       exact P₁.finish e h1
     · have h2 := he.resolve_left h1
-      simp only [h1, if_false]
+      simp only [h1, ite_false]
       by_cases hr : J.right e ∈ S₁
-      · simp only [hr, if_true]
+      · simp only [hr, ite_true]
         rw [P₂.finish e h2, hpt _ ⟨hr, (hTS₂ e h2).2⟩]
-      · simp only [hr, if_false]
+      · simp only [hr, ite_false]
         exact P₂.finish e h2
   avoids e he t h0 h1 v hv := by
-    by_cases he1 : e ∈ T₁ <;> by_cases hv1 : v ∈ S₁ <;> simp only [he1, hv1, if_true, if_false]
+    by_cases he1 : e ∈ T₁ <;> by_cases hv1 : v ∈ S₁ <;> simp only [he1, hv1, ite_true, ite_false]
     · exact P₁.avoids e he1 t h0 h1 v hv1
     · intro h
       have hv2 := hv.resolve_left hv1
@@ -181,8 +181,8 @@ def union {S₁ S₂ : Set V} {T₁ T₂ : Set E} (P₁ : PartialDrawing J S₁ 
         hmeet _ (P₁.curve_mem_trace he s) (h ▸ P₂.curve_mem_trace hf t)
       exact ⟨P₁.param_of_eq_point he hu1 hzu,
         P₂.param_of_eq_point hf hu2 (h.symm.trans (hzu.trans (hpt u ⟨hu1, hu2⟩)))⟩
-    by_cases he1 : e ∈ T₁ <;> by_cases hf1 : f ∈ T₁ <;> simp only [he1, hf1, if_true,
-      if_false] at h
+    by_cases he1 : e ∈ T₁ <;> by_cases hf1 : f ∈ T₁ <;> simp only [he1, hf1, ite_true,
+      ite_false] at h
     · exact P₁.intersects e he1 f hf1 hef s t h
     · exact cross e he1 f (hf.resolve_left hf1) s t h
     · exact (cross f hf1 e (he.resolve_left he1) t s h.symm).symm
@@ -197,15 +197,15 @@ theorem union_trace_subset {S₁ S₂ : Set V} {T₁ T₂ : Set E} (P₁ : Parti
   rintro z (⟨v, hv, rfl⟩ | ⟨e, he, t, rfl⟩)
   · change (if v ∈ S₁ then P₁.point v else P₂.point v) ∈ _
     by_cases hv1 : v ∈ S₁
-    · simp only [hv1, if_true]
+    · simp only [hv1, ite_true]
       exact Or.inl (P₁.point_mem_trace hv1)
-    · simp only [hv1, if_false]
+    · simp only [hv1, ite_false]
       exact Or.inr (P₂.point_mem_trace (hv.resolve_left hv1))
   · change (if e ∈ T₁ then P₁.curve e else P₂.curve e) t ∈ _
     by_cases he1 : e ∈ T₁
-    · simp only [he1, if_true]
+    · simp only [he1, ite_true]
       exact Or.inl (P₁.curve_mem_trace he1 t)
-    · simp only [he1, if_false]
+    · simp only [he1, ite_false]
       exact Or.inr (P₂.curve_mem_trace (he.resolve_left he1) t)
 
 theorem union_point_left {S₁ S₂ : Set V} {T₁ T₂ : Set E} (P₁ : PartialDrawing J S₁ T₁)
@@ -215,7 +215,7 @@ theorem union_point_left {S₁ S₂ : Set V} {T₁ T₂ : Set E} (P₁ : Partial
     (hmeet : ∀ z ∈ P₁.trace, z ∈ P₂.trace → ∃ v ∈ S₁ ∩ S₂, z = P₁.point v) {v : V}
     (hv : v ∈ S₁) : (P₁.union P₂ hTS₁ hTS₂ hpt hmeet).point v = P₁.point v := by
   change (if v ∈ S₁ then P₁.point v else P₂.point v) = _
-  simp only [hv, if_true]
+  simp only [hv, ite_true]
 
 theorem union_point_right {S₁ S₂ : Set V} {T₁ T₂ : Set E} (P₁ : PartialDrawing J S₁ T₁)
     (P₂ : PartialDrawing J S₂ T₂) (hTS₁ : ∀ e ∈ T₁, J.left e ∈ S₁ ∧ J.right e ∈ S₁)
@@ -225,9 +225,9 @@ theorem union_point_right {S₁ S₂ : Set V} {T₁ T₂ : Set E} (P₁ : Partia
     (hv : v ∈ S₂) : (P₁.union P₂ hTS₁ hTS₂ hpt hmeet).point v = P₂.point v := by
   change (if v ∈ S₁ then P₁.point v else P₂.point v) = _
   by_cases hv1 : v ∈ S₁
-  · simp only [hv1, if_true]
+  · simp only [hv1, ite_true]
     exact hpt v ⟨hv1, hv⟩
-  · simp only [hv1, if_false]
+  · simp only [hv1, ite_false]
 
 theorem union_curve_left {S₁ S₂ : Set V} {T₁ T₂ : Set E} (P₁ : PartialDrawing J S₁ T₁)
     (P₂ : PartialDrawing J S₂ T₂) (hTS₁ : ∀ e ∈ T₁, J.left e ∈ S₁ ∧ J.right e ∈ S₁)
@@ -236,7 +236,7 @@ theorem union_curve_left {S₁ S₂ : Set V} {T₁ T₂ : Set E} (P₁ : Partial
     (hmeet : ∀ z ∈ P₁.trace, z ∈ P₂.trace → ∃ v ∈ S₁ ∩ S₂, z = P₁.point v) {e : E}
     (he : e ∈ T₁) : (P₁.union P₂ hTS₁ hTS₂ hpt hmeet).curve e = P₁.curve e := by
   change (if e ∈ T₁ then P₁.curve e else P₂.curve e) = _
-  simp only [he, if_true]
+  simp only [he, ite_true]
 
 theorem union_curve_right {S₁ S₂ : Set V} {T₁ T₂ : Set E} (P₁ : PartialDrawing J S₁ T₁)
     (P₂ : PartialDrawing J S₂ T₂) (hTS₁ : ∀ e ∈ T₁, J.left e ∈ S₁ ∧ J.right e ∈ S₁)
@@ -245,7 +245,7 @@ theorem union_curve_right {S₁ S₂ : Set V} {T₁ T₂ : Set E} (P₁ : Partia
     (hmeet : ∀ z ∈ P₁.trace, z ∈ P₂.trace → ∃ v ∈ S₁ ∩ S₂, z = P₁.point v) {e : E}
     (he1 : e ∉ T₁) : (P₁.union P₂ hTS₁ hTS₂ hpt hmeet).curve e = P₂.curve e := by
   change (if e ∈ T₁ then P₁.curve e else P₂.curve e) = _
-  simp only [he1, if_false]
+  simp only [he1, ite_false]
 
 end PartialDrawing
 

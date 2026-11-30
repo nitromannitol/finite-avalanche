@@ -18,7 +18,7 @@ theorem incrementSquare_subset_rectangle {V E : Type*} [Fintype V] [Fintype E] {
       arcCurrent a b phi (energy a b phi) d)
     (h0 : psi (arcRightFace R da db (.inr false)) = 0) (d : Dart E) :
     (incrementSquare R da db phi psi d (hp (.inl d))).carrier ⊆ rectangle 0 1 0 (energy a b phi) := by
-  rw [incrementSquare_carrier]
+  rw [incrementSquare_carrier R da db phi psi d (hp (.inl d))]
   have hv := voltage_range a b alpha beta hc phi hp0 hp1 hh
   have hs := stream_range R alpha beta hne da db ha hb hc phi (energy a b phi)
     (energy_nonneg a b phi) psi hp h0

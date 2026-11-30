@@ -1004,14 +1004,14 @@ theorem isFiniteArcTree_finset_polygonal_chains {ι : Type*} (s : Finset ι)
   have hp : ∀ i ∈ s, Function.Injective (p i) := by
     intro i hi
     dsimp only [p]
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
     apply (hs i hi).path_injective
     rw [hh i hi, hl i hi]
     exact hne i hi
   have htrace : ∀ i ∈ s, range (p i) = LatticeProb.Topology.polygonalChain (vs i) := by
     intro i hi
     dsimp only [p]
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
     exact LatticeProb.Topology.range_polygonal_chain_path _ _
   have ht := isFiniteArcTree_finset_paths s p hp (by
     intro i hi j hj hij
@@ -1192,14 +1192,14 @@ theorem exists_disjoint_path_star {ι : Type*} {U S : Set (ℝ × ℝ)}
   have hp : ∀ i ∈ s, Function.Injective (p i) := by
     intro i hi
     dsimp only [p]
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
     apply (hs i hi).path_injective
     rw [hh i hi, hl i hi]
     exact hxr i hi
   have htrace : ∀ i ∈ s, range (p i) = LatticeProb.Topology.polygonalChain (vs i) := by
     intro i hi
     dsimp only [p]
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
     exact LatticeProb.Topology.range_polygonal_chain_path _ _
   refine ⟨p, hp, ?_, ?_⟩
   · intro i hi

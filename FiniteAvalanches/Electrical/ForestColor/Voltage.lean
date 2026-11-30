@@ -18,7 +18,7 @@ def colorMass (x : Fin (n + 2)) : ℝ :=
     (Nat.card (Forest G) : ℝ)
 
 theorem colorMass_zero : colorMass G 0 = 0 := by
-  haveI : IsEmpty {F : Forest G // G.reaches F.val 0 (1 : Fin (n + 2))} := ⟨by
+  have : IsEmpty {F : Forest G // G.reaches F.val 0 (1 : Fin (n + 2))} := ⟨by
     intro F
     obtain ⟨r, _, _, hu⟩ := F.val.property.2 0
     have ha := hu 0 (by simp [rootPair]) .refl
@@ -29,7 +29,7 @@ theorem colorMass_zero : colorMass G 0 = 0 := by
 
 theorem forest_count_pos (hconn : ∀ x y, G.reaches Finset.univ x y) :
     0 < (Nat.card (Forest G) : ℝ) := by
-  haveI : Nonempty (Forest G) := G.nonempty_rootedForest _
+  have : Nonempty (Forest G) := G.nonempty_rootedForest _
     (by exact ⟨0, by simp [rootPair]⟩) hconn
   exact_mod_cast (Nat.card_pos (α := Forest G))
 
@@ -69,7 +69,7 @@ theorem colorMass_harmonic (x : Fin (n + 2)) (hx0 : x ≠ 0) (hx1 : x ≠ 1) :
   have h := congrArg (fun A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ => A j 0)
     (Matrix.mul_adjugate (groundedMatrix G))
   simp only [Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply,
-    if_neg hj, mul_zero] at h
+    ite_eq_right hj, mul_zero] at h
   rw [h, zero_div]
 
 /-- Color probabilities equal every fully characterized zero/one voltage; no marginal is assumed. -/

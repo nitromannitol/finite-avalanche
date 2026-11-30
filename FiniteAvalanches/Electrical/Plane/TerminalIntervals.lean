@@ -30,7 +30,7 @@ theorem alpha_stream_prefix {V E : Type*} [Fintype E] {a b : E â†’ V}
   | zero =>
     intro _
     simp only [Nat.zero_add,pow_one,arcLeftFace_next,h0,boundaryHeight,
-      Nat.not_lt_zero,if_false,Finset.sum_const_zero]
+      Nat.not_lt_zero,ite_false,Finset.sum_const_zero]
   | succ n ih =>
     intro hn
     have hnLt : n < incidenceCount a b alpha := by omega
@@ -85,7 +85,7 @@ theorem sum_alphaCurrentSequence_eq_energy {V E : Type*} [Fintype E] {a b : E â†
   rw [(alpha_first_return R alpha beta hne da db ha hb).1] at h
   have hu := exterior_stream_values R da db phi psi (energy a b phi) (hpsi (.inr false)) h0
   rw [hu] at h
-  simp only [boundaryHeight,Fin.isLt,if_true] at h
+  simp only [boundaryHeight,Fin.isLt,ite_true] at h
   exact h.symm
 
 end FiniteAvalanches.Electrical.Plane

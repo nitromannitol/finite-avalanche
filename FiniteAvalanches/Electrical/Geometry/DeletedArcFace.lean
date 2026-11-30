@@ -78,7 +78,7 @@ theorem common_face (D : Drawing K) (gamma : ArcParameter → Plane)
     (hc.comp (continuous_subtype_val.subtype_mk _)).subtype_mk _
   let mid : Set.Ioo (0 : ℝ) 1 := ⟨1/2, by constructor <;> norm_num⟩
   let face : Face D := ConnectedComponents.mk (f mid)
-  letI : PreconnectedSpace (Set.Ioo (0 : ℝ) 1) := Subtype.preconnectedSpace isPreconnected_Ioo
+  let : PreconnectedSpace (Set.Ioo (0 : ℝ) 1) := Subtype.preconnectedSpace isPreconnected_Ioo
   have hconn : IsPreconnected (Set.range f) := isPreconnected_range hf
   have hface (t : ArcParameter) (ht0 : 0 < t.val) (ht1 : t.val < 1) :
       gamma t ∈ faceRegion D face := by

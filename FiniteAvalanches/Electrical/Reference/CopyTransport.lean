@@ -148,7 +148,7 @@ theorem pathIndicator_swap (J : CopiedGraph V E) (T : J.SpanningTree)
       ⟨fun h => TwoCopy.reaches_symm J h, fun h => TwoCopy.reaches_symm J h⟩)
   unfold pathIndicator
   by_cases h : e ∈ T.val ∧ ¬J.reaches (T.val.erase e) u v
-  · rw [if_pos h, if_pos (hi.mp h)]
-  · rw [if_neg h, if_neg (fun h' => h (hi.mpr h'))]
+  · rw [ite_eq_left h, ite_eq_left (hi.mp h)]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h (hi.mpr h'))]
 end
 end FiniteAvalanches.Electrical.StatementGeometry.CopiedGraph

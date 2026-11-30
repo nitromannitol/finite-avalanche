@@ -135,10 +135,10 @@ theorem SquareRealization.combine {S₁ S₂ : Set V} {T₁ T₂ : Set E} {p a q
     fun i => if (i : ℕ) ≤ a then σL ∘ L.cusp i else σR ∘ R.cusp i
   have hcuspL : ∀ i : Fin (m + 1), (i : ℕ) ≤ a → cusp i = σL ∘ L.cusp i := by
     intro i hi
-    simp only [cusp, hi, if_true]
+    simp only [cusp, hi, ite_true]
   have hcuspR : ∀ i : Fin (m + 1), ¬ (i : ℕ) ≤ a → cusp i = σR ∘ R.cusp i := by
     intro i hi
-    simp only [cusp, hi, if_false]
+    simp only [cusp, hi, ite_false]
   -- separation of the two halves
   have hLlt : ∀ w ∈ ball (0 : ℝ × ℝ) 1, (σL w).1 < -1 + 2 * ℓ :=
     fun w hw => squeeze_fst_lt hℓ0 (abs_lt.mp (mem_ball_iff'.mp hw).1).2

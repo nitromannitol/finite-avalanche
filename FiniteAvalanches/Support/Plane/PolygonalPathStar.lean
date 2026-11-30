@@ -35,14 +35,14 @@ theorem exists_disjoint_polygonal_path_star {ι : Type*} {U S : Set (ℝ × ℝ)
   have hp : ∀ i ∈ s, Function.Injective (p i) := by
     intro i hi
     dsimp only [p]
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
     apply (hs i hi).path_injective
     rw [hh i hi, hl i hi]
     exact hxr i hi
   have htrace : ∀ i ∈ s, range (p i) = LatticeProb.Topology.polygonalChain (vs i) := by
     intro i hi
     dsimp only [p]
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
     exact LatticeProb.Topology.range_polygonal_chain_path _ _
   refine ⟨vs, p, hs, hp, htrace, ?_, ?_⟩
   · intro i hi

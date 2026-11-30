@@ -34,7 +34,7 @@ theorem signedPathTraversal_eq_difference (J : CopiedGraph V E) (T : J.SpanningT
       simp [signedPathTraversal, hhit.1, hhit.2, hr, hn]
   · have hfalse (P : Prop) : ¬(e ∈ T.val ∧ ¬J.reaches (T.val.erase e) u v ∧ P) :=
       fun h => hhit ⟨h.1,h.2.1⟩
-    simp only [signedPathTraversal, if_neg hhit, if_neg (hfalse _), sub_self]
+    simp only [signedPathTraversal, ite_eq_right hhit, ite_eq_right (hfalse _), sub_self]
 
 end CopiedGraph
 
@@ -74,15 +74,15 @@ theorem boundary_signedPathTraversal (D : Drawing J) (T : J.SpanningTree)
     rcases hends i with ⟨hl, hr⟩ | ⟨hr, hl⟩
     · have hreach : J.reaches (T.val.erase (copies i)) (p 0) (J.left (copies i)) :=
         by simpa only [hl] using hforward.1
-      rw [CopiedGraph.signedPathTraversal, if_pos hhit, if_pos hreach,
-        CopiedGraph.pathIndicator, if_pos hhit]
+      rw [CopiedGraph.signedPathTraversal, ite_eq_left hhit, ite_eq_left hreach,
+        CopiedGraph.pathIndicator, ite_eq_left hhit]
       simp only [hl, ↓reduceIte, mul_one]
     · have hnot : ¬J.reaches (T.val.erase (copies i)) (p 0) (J.left (copies i)) := by
         rw [hl]
         exact fun h => hhit.2 (h.trans hforward.2)
-      rw [CopiedGraph.signedPathTraversal, if_pos hhit, if_neg hnot,
-        CopiedGraph.pathIndicator, if_pos hhit]
-      simp only [hl, if_neg hne, mul_one]
+      rw [CopiedGraph.signedPathTraversal, ite_eq_left hhit, ite_eq_right hnot,
+        CopiedGraph.pathIndicator, ite_eq_left hhit]
+      simp only [hl, ite_eq_right hne, mul_one]
   · simp [CopiedGraph.signedPathTraversal, CopiedGraph.pathIndicator, hhit]
 
 /-- Reorient the signed tree traversal before averaging on the full original tree carrier. -/

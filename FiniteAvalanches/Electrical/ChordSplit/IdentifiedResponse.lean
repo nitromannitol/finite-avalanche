@@ -35,10 +35,10 @@ theorem mapped_copies_reachable {W : Type} (a b : E → V) (q : V → W) {x y : 
   | inr k => simp only [groundMap,Sum.inr_ne_inl]
   | inl y =>
     by_cases hy : y.val = beta
-    · simp only [groundMap,dif_pos hy,Sum.inr_ne_inl,Sum.inl.injEq,Subtype.ext_iff,false_iff]
+    · simp only [groundMap,dite_eq_left hy,Sum.inr_ne_inl,Sum.inl.injEq,Subtype.ext_iff,false_iff]
       intro h
       exact x.property.2 (h.symm.trans hy)
-    · simp only [groundMap,dif_neg hy,Sum.inl.injEq,Subtype.ext_iff]
+    · simp only [groundMap,dite_eq_right hy,Sum.inl.injEq,Subtype.ext_iff]
 
 /-- All components of the identified network meet its genuine two-terminal boundary. -/
 theorem identified_boundary_reachable (J : CopiedGraph V E) (alpha beta : V)
@@ -58,7 +58,7 @@ theorem identified_boundary_reachable (J : CopiedGraph V E) (alpha beta : V)
   | inr k => exact lift (.inr k)
   | inl v =>
     have h := lift (.inl ⟨v.val,v.property.1⟩)
-    simpa only [groundMap,dif_neg v.property.2] using h
+    simpa only [groundMap,dite_eq_right v.property.2] using h
 
 /-- The unique zero/one harmonic voltage on the literal identified split graph. -/
 def identifiedVoltage [Fintype V] [Fintype E] (J : CopiedGraph V E) (alpha beta : V)
@@ -78,7 +78,7 @@ theorem identified_laplacian_inl [Fintype E] (J : CopiedGraph V E) (alpha beta :
     laplacian (splitGraph J alpha side).left (splitGraph J alpha side).right
       (fun z => f (groundMap alpha beta z)) (.inl ⟨x.val,x.property.1⟩) := by
   have hmap : groundMap alpha beta (.inl ⟨x.val,x.property.1⟩) = .inl x := by
-    simp only [groundMap,dif_neg x.property.2]
+    simp only [groundMap,dite_eq_right x.property.2]
   simp only [laplacian,groundedSplitGraph,groundMap_eq_inl,hmap]
 
 /-- The actual harmonic voltage pulls back to split values (0,1,0). -/
@@ -98,9 +98,9 @@ theorem identified_voltage_pullback [Fintype V] [Fintype E]
     (identified_boundary_reachable J alpha beta side hc)
     (fun x => if x = .inr true then (1 : ℝ) else 0)
   have h0 : u (.inr false) = 0 := by
-    exact (hu.1 _ (by simp)).trans (if_neg (by intro h; have hb := Sum.inr.inj h; cases hb))
+    exact (hu.1 _ (by simp)).trans (ite_eq_right (by intro h; have hb := Sum.inr.inj h; cases hb))
   have h1 : u (.inr true) = 1 := by
-    exact (hu.1 _ (by simp)).trans (if_pos rfl)
+    exact (hu.1 _ (by simp)).trans (ite_eq_left rfl)
   apply eq_of_harmonic_boundary (splitGraph J alpha side).left
     (splitGraph J alpha side).right (terminalSet r) hR
   · intro x hx

@@ -146,7 +146,7 @@ theorem EdgeCrossingSign.trans {D : Drawing J} {e : E} {a b c : ℝ × ℝ} {P :
         have hhalf : ¬ (t : ℝ) ≤ 1 / 2 := by
           intro h
           linarith [ht.1]
-        rw [Path.trans_apply, dif_neg hhalf]
+        rw [Path.trans_apply, dite_eq_right hhalf]
         rw [hloc _ (by
           simp only
           rw [abs_lt]
@@ -175,7 +175,7 @@ theorem EdgeCrossingSign.trans {D : Drawing J} {e : E} {a b c : ℝ × ℝ} {P :
         rw [abs_lt] at ht
         simp only at ht
         have hhalf : (t : ℝ) ≤ 1 / 2 := by linarith [ht.2]
-        rw [Path.trans_apply, dif_pos hhalf]
+        rw [Path.trans_apply, dite_eq_left hhalf]
         rw [hloc _ (by
           simp only
           rw [abs_lt]

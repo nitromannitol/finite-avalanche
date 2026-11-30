@@ -27,8 +27,8 @@ theorem ordered_tree_pair_contacts {V E : Type} [Fintype V] [Fintype E]
       G (p 0) (p i.succ) * (G (p i.castSucc) (p j.castSucc)-G (p i.castSucc) (p j.succ)) -
       G (p 0) (p j.castSucc) * (G (p i.castSucc) (p j.succ)-G (p i.succ) (p j.succ)) +
       G (p 0) (p j.succ) * (G (p i.castSucc) (p j.castSucc)-G (p i.succ) (p j.castSucc)) := by
-  letI : Nonempty V := ⟨p 0⟩
-  letI : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
+  let : Nonempty V := ⟨p 0⟩
+  let : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
   have htree : Nonempty J.SpanningTree := J.nonempty_spanningTree_of_reaches
     (fun x y => J.reaches_univ_of_supportGraph_reachable (hc x y))
   have hcount : 0 < Fintype.card J.SpanningTree := Fintype.card_pos_iff.mpr htree

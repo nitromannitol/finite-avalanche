@@ -15,7 +15,7 @@ theorem cutColor_pow {X : Type*} [Fintype X] (f : Equiv.Perm X) (A : X) (k i : �
     cutColor f A k (.inl ((f^i) A)) = decide (0 < i ∧ i ≤ k) := by
   have h : f.SameCycle A ((f^i) A) := by
     simpa only [Equiv.Perm.sameCycle_pow_right] using Equiv.Perm.SameCycle.refl f A
-  simp only [cutColor,dif_pos h,orbitIndex_pow f A i hi]
+  simp only [cutColor,dite_eq_left h,orbitIndex_pow f A i hi]
 
 theorem cutColor_invariant {X : Type*} [Fintype X] (f : Equiv.Perm X) (A : X) (k : ℕ)
     (hk0 : 0 < k) (hk : k < (cyclePoints f A).card) (d : X ⊕ Bool) :
@@ -63,7 +63,7 @@ theorem cutColor_invariant {X : Type*} [Fintype X] (f : Equiv.Perm X) (A : X) (k
       have hb : x ≠ (f^k) A := by intro he; subst x; exact hx (by simpa using Equiv.Perm.SameCycle.refl f A)
       have hfx : ¬ f.SameCycle A (f x) := by simpa using hx
       rw [splitPermutation_other _ _ _ _ ha hb]
-      simp only [cutColor,dif_neg hx,dif_neg hfx]
+      simp only [cutColor,dite_eq_right hx,dite_eq_right hfx]
   | inr c => cases c with
     | false =>
       rw [splitPermutation_false,hstep]

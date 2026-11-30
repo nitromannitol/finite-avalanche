@@ -37,7 +37,7 @@ theorem continuous_parametric_puncturedExtend {T E : Type*} [TopologicalSpace T]
   · let U : Set (T × E) := {q | q.2 ≠ 0}
     have hU : IsOpen U := isOpen_compl_singleton.preimage continuous_snd
     have hcont : ContinuousOn (fun q : T × E => puncturedExtend (h q.1) q.2) U := by
-      rw [continuousOn_iff_continuous_restrict]
+      rw [continuousOn_iff_continuous_domRestrict]
       change Continuous (fun q : U => puncturedExtend (h q.val.1) q.val.2)
       have heq : (fun q : U => puncturedExtend (h q.val.1) q.val.2) =
           (fun q : U => (h q.val.1 ⟨q.val.2, by simpa only [mem_compl_iff, mem_singleton_iff] using

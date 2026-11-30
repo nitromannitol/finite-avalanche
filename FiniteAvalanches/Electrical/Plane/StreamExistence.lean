@@ -71,7 +71,7 @@ theorem streamCycleMap_surjective_of_euler {V E : Type*} [Fintype V] [Fintype E]
     (hface : R.rightFace da = R.rightFace db)
     (heuler : Fintype.card V+Fintype.card R.Face = Fintype.card E+2) :
     Function.Surjective (streamCycleMap R alpha beta hne da db ha hb) := by
-  letI : DecidableEq (ArcFace R da db) := Classical.decEq _
+  let : DecidableEq (ArcFace R da db) := Classical.decEq _
   have hneD : da ≠ db := by intro h; rw [h,hb] at ha; exact hne ha.symm
   have hf := (arcFace_card_and_distinct R da db hneD hface).1
   have hv : 0 < Fintype.card V := Fintype.card_pos_iff.mpr ⟨alpha⟩
@@ -114,7 +114,7 @@ theorem existsUnique_stream_of_euler {V E : Type*} [Fintype V] [Fintype E] {a b 
       by_cases hf : f = streamBase R da db
       · subst f
         rw [rootExtend_root,hchi.2]
-      · simp only [rootExtend,LinearMap.coe_mk,AddHom.coe_mk,dif_neg hf,r]
+      · simp only [rootExtend,LinearMap.coe_mk,AddHom.coe_mk,dite_eq_right hf,r]
     have hchiFlow : streamMap R da db chi = j := by
       funext e
       have hh := hchi.1 (arcForward e)

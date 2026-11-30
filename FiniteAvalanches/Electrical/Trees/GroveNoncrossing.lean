@@ -138,7 +138,7 @@ theorem card_pairing_grove_eq_zero_of_crossing (x : Fin 6 → V)
     (U W : Fin 3 → Fin 6) (p : Equiv.Perm (Fin 3))
     (hcross : ¬triple_noncrossing U W p) :
     Nat.card (J.PairingGrove (x ∘ U) (x ∘ W) p) = 0 := by
-  letI : IsEmpty (J.PairingGrove (x ∘ U) (x ∘ W) p) :=
+  let : IsEmpty (J.PairingGrove (x ∘ U) (x ∘ W) p) :=
     ⟨fun F => hcross (drawing.pairing_grove_noncrossing x hvertices hedges horder U W p F)⟩
   exact Nat.card_of_isEmpty
 end Drawing

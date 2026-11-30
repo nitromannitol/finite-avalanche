@@ -23,7 +23,7 @@ noncomputable def openIntervalExtend (g : Ioo (0 : ℝ) 1 → Ioo (0 : ℝ) 1)
 theorem openIntervalExtend_apply_interior (g : Ioo (0 : ℝ) 1 → Ioo (0 : ℝ) 1)
     (x : unitInterval) (hx : (x : ℝ) ∈ Ioo (0 : ℝ) 1) :
     (openIntervalExtend g x : ℝ) = g ⟨x, hx⟩ := by
-  simp only [openIntervalExtend, dif_pos hx]
+  simp only [openIntervalExtend, dite_eq_left hx]
 
 /-- The extension fixes both endpoints. -/
 theorem openIntervalExtend_endpoints (g : Ioo (0 : ℝ) 1 → Ioo (0 : ℝ) 1) :

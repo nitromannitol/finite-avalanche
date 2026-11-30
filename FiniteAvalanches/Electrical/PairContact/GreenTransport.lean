@@ -47,7 +47,7 @@ theorem all_six_minor_coeff {V E : Type} [Fintype V] [Fintype E]
     simpa using groundedGreen_pendant_leaf_leaf a b x (x 0) hc k k
   have cross (r s : Fin 3) : H (Sum.inr (U r)) (Sum.inr (W s)) =
       G (x (U r)) (x (W s)) := by
-    simpa only [if_neg (hcross r s),add_zero] using
+    simpa only [ite_eq_right (hcross r s),add_zero] using
       groundedGreen_pendant_leaf_leaf a b x (x 0) hc (U r) (W s)
   have heq : (Matrix.of fun r s : Fin 3 => (X : Polynomial ℝ)-C
       ((H (Sum.inr (U r)) (Sum.inr (U r))+H (Sum.inr (W s)) (Sum.inr (W s))-

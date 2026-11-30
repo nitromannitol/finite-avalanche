@@ -43,16 +43,16 @@ theorem sum_crossing_current_eq_energy {V E : Type*} [Fintype V] [Fintype E]
       if x = alpha then -energy a b phi else 0 := by
     by_cases hxa : x = alpha
     · subst x
-      rw [if_pos rfl,(terminal_flux_eq_energy a b phi alpha beta hne hp0 hp1 hh).1]
-      simp only [w,hp0,if_pos ht0,one_mul]
+      rw [ite_eq_left rfl,(terminal_flux_eq_energy a b phi alpha beta hne hp0 hp1 hh).1]
+      simp only [w,hp0,ite_eq_left ht0,one_mul]
     · by_cases hxb : x = beta
       · subst x
         have hbt : ¬ phi beta < t := by rw [hp1]; exact not_lt.mpr ht1.le
-        simp only [w,if_neg hbt,zero_mul,if_neg hxa]
-      · rw [hh x hxa hxb,mul_zero,if_neg hxa]
+        simp only [w,ite_eq_right hbt,zero_mul,ite_eq_right hxa]
+      · rw [hh x hxa hxb,mul_zero,ite_eq_right hxa]
   have hi := incidence_sum a b phi w
   rw [Finset.sum_congr rfl (fun x _ => hx x)] at hi
-  simp only [Finset.sum_ite_eq',Finset.mem_univ,if_true] at hi
+  simp only [Finset.sum_ite_eq',Finset.mem_univ,ite_true] at hi
   have he (e : E) : (phi (a e)-phi (b e))*(w (a e)-w (b e)) =
       -(if e ∈ crossingEdges a b phi t then |phi (a e)-phi (b e)| else 0) := by
     simp only [mem_crossingEdges]

@@ -40,7 +40,7 @@ theorem chartDualGraph_preconnected_of_interior_incidence
       0 < t.val → t.val < 1 → D.curve e t ∈ closure (faceRegion D F) →
       F = positiveChartFace D e (charts e) ∨ F = negativeChartFace D e (charts e)) :
     (chartDualGraph D charts).Preconnected := by
-  letI : Finite (Face D) := finite_faces_of_interior_incidence D charts
+  let : Finite (Face D) := finite_faces_of_interior_incidence D charts
     (fun F e t ht0 ht1 ht => hinc F e t ht0 ht1 (frontier_subset_closure ht))
   let label := (chartDualGraph D charts).connectedComponentMk
   have hmeet : ∀ {z : Plane}, z ∉ range D.point → ∀ F G : Face D,

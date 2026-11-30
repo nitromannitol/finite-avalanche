@@ -17,7 +17,7 @@ noncomputable def incidenceDarts {V E : Type*} [Fintype E] (a b : E → V) (x : 
 theorem incidenceDarts_nonempty {V E : Type*} [Fintype E] (a b : E → V)
     (alpha beta : V) (hne : alpha ≠ beta) (hc : (supportGraph a b).Preconnected) (x : V) :
     (incidenceDarts a b x).Nonempty := by
-  letI : Nontrivial V := ⟨⟨alpha,beta,hne⟩⟩
+  let : Nontrivial V := ⟨⟨alpha,beta,hne⟩⟩
   obtain ⟨y,_,e,he⟩ := hc.exists_adj_of_nontrivial x
   rcases he with he | he
   · exact ⟨(e,false),(mem_incidenceDarts a b x _).mpr he.1⟩

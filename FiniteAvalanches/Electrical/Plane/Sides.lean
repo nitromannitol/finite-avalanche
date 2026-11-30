@@ -34,7 +34,7 @@ theorem incidentSquare_side_subset {V E : Type*} [Fintype E] {a b : E → V}
     exact ⟨⟨hzx.ge,hzx.le⟩,⟨(le_min hl.1 hr.1).trans hz.2.1,
       hz.2.2.trans (max_le hl.2 hr.2)⟩⟩
   intro z hz hzx
-  rw [incrementSquare_carrier] at hz
+  rw [incrementSquare_carrier R da db phi psi d (hp (.inl d))] at hz
   rcases hd with hd | hd
   · exact atTail d hd z hz hzx
   · apply atTail (reverse E d) hd z _ hzx

@@ -46,7 +46,7 @@ theorem faceProjection_eq_iff_dual_reaches_of_restrictDrawing
     · exact h
   · intro hproject
     by_contra hAB
-    letI : Finite (Face D) := (finite_faces_and_card_le D charts).1
+    let : Finite (Face D) := (finite_faces_and_card_le D charts).1
     let P : Face D → Prop := fun F => dual.reaches S A F
     let C : Set Plane := ⋃ F : {F : Face D // P F}, closure (faceRegion D F.val)
     let N : Set Plane := ⋃ F : {F : Face D // ¬ P F}, closure (faceRegion D F.val)

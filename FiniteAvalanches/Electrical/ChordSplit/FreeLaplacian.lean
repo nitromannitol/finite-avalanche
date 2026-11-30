@@ -31,14 +31,14 @@ theorem groundedSplitEndpoint_eq_free (alpha beta : V) (side : E → Bool)
     groundMap alpha beta (splitEndpoint alpha side x e) = Sum.inl v ↔ x = v.val := by
   by_cases ha : x = alpha
   · subst x
-    simp only [splitEndpoint, dif_pos, groundMap, Sum.inr_ne_inl, false_iff]
+    simp only [splitEndpoint, dite_eq_left, groundMap, Sum.inr_ne_inl, false_iff]
     exact Ne.symm v.property.1
-  · simp only [splitEndpoint, dif_neg ha, groundMap]
+  · simp only [splitEndpoint, dite_eq_right ha, groundMap]
     by_cases hb : x = beta
     · subst x
-      simp only [dif_pos, Sum.inr_ne_inl, false_iff]
+      simp only [dite_eq_left, Sum.inr_ne_inl, false_iff]
       exact Ne.symm v.property.2
-    · simp only [dif_neg hb, Sum.inl.injEq, Subtype.ext_iff]
+    · simp only [dite_eq_right hb, Sum.inl.injEq, Subtype.ext_iff]
 
 omit [Fintype V] in
 /-- Reindexing the entire free block uses the original free vertices and every original copy. -/

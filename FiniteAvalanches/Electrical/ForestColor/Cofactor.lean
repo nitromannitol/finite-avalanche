@@ -19,7 +19,7 @@ theorem matching_identity (j : Fin (n + 1)) (π : Equiv.Perm (Fin 2))
     intro hp
     have hh := h 1
     rw [rootPair_enumeration, rootPair_enumeration, hp] at hh
-    simp only [show (1 : Fin 2) ≠ 0 by decide, if_false, if_true,
+    simp only [show (1 : Fin 2) ≠ 0 by decide, ite_false, ite_true,
       show (0 : Fin (n + 1)).succ = (1 : Fin (n + 2)) by rfl] at hh
     obtain ⟨r, _, _, hu⟩ := F.property.2 (1 : Fin (n + 2))
     have hb := hu 1 (by simp [rootPair]) .refl
@@ -89,7 +89,7 @@ theorem adjugate_eq_color_count (j : Fin (n + 1)) :
                right_inv := fun _ => rfl }
       · have h1 := F.property.2 1
         simp only [Equiv.Perm.one_apply, rootPair_enumeration,
-          show (1 : Fin 2) ≠ 0 by decide, if_false] at h1
+          show (1 : Fin 2) ≠ 0 by decide, ite_false] at h1
         exact G.reaches_symm h1
       · intro r
         fin_cases r
@@ -105,7 +105,7 @@ theorem adjugate_eq_color_count (j : Fin (n + 1)) :
     have he : (j : ℕ) + (j : ℕ) = 2 * (j : ℕ) := by omega
     rw [he, pow_mul, neg_one_sq, one_pow, one_mul]
   · intro π _ hπ
-    haveI : IsEmpty {F : Finset E //
+    have : IsEmpty {F : Finset E //
         G.is_rooted_forest (rootPair (0 : Fin (n + 1)) : Set (Fin (n + 2))) F ∧
         ∀ r : Fin 2, G.reaches F
           ((rootPair (0 : Fin (n + 1))).orderEmbOfFin (rootPair_card _) r)
