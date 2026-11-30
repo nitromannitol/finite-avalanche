@@ -30,9 +30,9 @@ theorem source_compatible_path_disk
         (∀ F, diskDrawing.point F ∈ disk) ∧
         (∀ e t, diskDrawing.curve e t ∈ disk) ∧
         (∀ i t, diskDrawing.curve (copies i) t ∈ circle) := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hboundary hends
-  letI : Nonempty (PrimalCopy D P) := ⟨markedPrimal D P marked⟩
+  let : Nonempty (PrimalCopy D P) := ⟨markedPrimal D P marked⟩
   obtain ⟨finiteFaces', hdual⟩ := FiniteAvalanches.External.finite_plane_geometric_dual
     (primalGraph D P) Q charts (primal_preconnected D P hD marked)
   have hfinite : finiteFaces' = finiteFaces := Subsingleton.elim _ _

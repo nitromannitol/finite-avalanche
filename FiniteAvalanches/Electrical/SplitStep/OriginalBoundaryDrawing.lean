@@ -35,7 +35,7 @@ theorem original_boundary_disk_drawing
     ∃ B : Drawing (sourceDeletedDualGraph D P marked Q charts),
       (∀ x, B.point x ∈ disk) ∧ (∀ e t, B.curve e t ∈ disk) ∧
       (∀ k t, B.curve (copies k).val t ∈ circle) := by
-  letI : Nonempty (LatticeDrawing.PrimalCopy D P) := ⟨markedPrimal D P marked⟩
+  let : Nonempty (LatticeDrawing.PrimalCopy D P) := ⟨markedPrimal D P marked⟩
   obtain ⟨finiteFaces, hdual⟩ := FiniteAvalanches.External.finite_plane_geometric_dual
     (primalGraph D P) Q charts (primal_preconnected D P hD marked)
   have henum : finiteFaces = sourceFaces := Subsingleton.elim _ _

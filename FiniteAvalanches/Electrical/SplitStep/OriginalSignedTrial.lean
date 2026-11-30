@@ -26,10 +26,10 @@ theorem original_alpha_abs_current_eq (D : Finset (Site 2)) (P : OneSet D)
   have hp := boundary_voltage_pos_le_one D P hD marked e
   have ha := (Repair8.voltage_spec D P hD marked).1
   by_cases hl : copyA D P marked e.val = alpha D P
-  · rw [if_pos hl] at hp ⊢
+  · rw [ite_eq_left hl] at hp ⊢
     rw [hl, ha, zero_sub, abs_neg, abs_of_pos hp.1]
   · have hr := e.property.resolve_left hl
-    rw [if_neg hl] at hp ⊢
+    rw [ite_eq_right hl] at hp ⊢
     rw [hr, ha, sub_zero, abs_of_pos hp.1]
 
 end

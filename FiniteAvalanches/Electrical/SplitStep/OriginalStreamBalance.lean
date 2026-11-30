@@ -73,13 +73,13 @@ theorem original_face_balance_of_side_equations
       rcases marked.property with ⟨ha, hb⟩ | ⟨hb, ha⟩
       · change (LatticeDrawing.primalGraph D P).left (markedPrimal D P marked) = alpha D P at ha
         change (LatticeDrawing.primalGraph D P).right (markedPrimal D P marked) = beta D P at hb
-        rw [if_pos ha] at hmarked
+        rw [ite_eq_left ha] at hmarked
         exact Or.inl ⟨ha, hb, hmarked.1, hmarked.2⟩
       · change (LatticeDrawing.primalGraph D P).left (markedPrimal D P marked) = beta D P at hb
         change (LatticeDrawing.primalGraph D P).right (markedPrimal D P marked) = alpha D P at ha
         have hn : (LatticeDrawing.primalGraph D P).left (markedPrimal D P marked) ≠ alpha D P := by
           rw [hb]; intro h; cases h
-        rw [if_neg hn] at hmarked
+        rw [ite_eq_right hn] at hmarked
         exact Or.inr ⟨hb, ha, hmarked.1, hmarked.2⟩
   intro q F
   rw [Plane.copyBoundary_gradient_transport_of_per_edge_equations copies faces

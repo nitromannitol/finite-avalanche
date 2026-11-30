@@ -3,7 +3,7 @@ import FiniteAvalanches.Electrical.Geometry.SourceDualPath
 
 namespace FiniteAvalanches.Electrical.LovaszApplication
 open LatticeProb StatementGeometry Source BSST Plane.SourceLattice LatticeDrawing LatticeCell SplitStep
-open Geometry LovaszStream
+open _root_.FiniteAvalanches.Electrical.Geometry LovaszStream
 open scoped Classical BigOperators
 noncomputable section
 
@@ -44,7 +44,7 @@ theorem exists_original_boundary_witness (D : Finset (Site 2)) (P : OneSet D)
   obtain ⟨q, hq, Q, hp, hc, charts, finiteFaces, hdual⟩ :=
     source_deleted_dual_path_of_bond_cycle FiniteAvalanches.External.finite_plane_dual_bond_cycle
       D P hD hDc hP marked
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   obtain ⟨_dualDrawing, _dualCharts, _vertexFaces, _hpoint, _hvertex, _hcross,
     _hparts, _hlocal, _horient, _Hstar, _hsp, _hsc, m, hm, vertices, hinj, copies, hends, hmarked⟩ := hdual
   exact ⟨⟨q, hq, Q, hp, hc, charts, finiteFaces, m, hm, vertices, hinj, copies, hends, hmarked⟩⟩
@@ -68,7 +68,7 @@ theorem boundary_green_copy_rectangle (D : Finset (Site 2)) (P : OneSet D)
     0 < p ∧ p ≤ 1 ∧ |phi (J.left (W.copies j).val) - phi (J.right (W.copies j).val)| = p ∧
       copiedSquare J phi (fun F => -G F) K.left K.right (W.copies j).val =
         Set.Icc 0 p ×ˢ Set.Icc (-G (W.vertices j.castSucc)) (-G (W.vertices j.succ)) := by
-  letI : Fintype (Face W.Q) := W.finiteFaces
+  let : Fintype (Face W.Q) := W.finiteFaces
   dsimp only
   let J := originalGraph D P marked
   let K := sourceDeletedDualGraph D P marked W.Q W.charts
@@ -90,14 +90,14 @@ theorem boundary_green_copy_rectangle (D : Finset (Site 2)) (P : OneSet D)
       (max (phi (J.left (W.copies j).val)) (phi (J.right (W.copies j).val))) = Set.Icc 0 p ∧
       |phi (J.left (W.copies j).val) - phi (J.right (W.copies j).val)| = p := by
     by_cases ha : copyA D P marked (W.copies j).val = alpha D P
-    · rw [if_pos ha] at hv
+    · rw [ite_eq_left ha] at hv
       change Set.Icc (min (phi (copyA D P marked (W.copies j).val))
         (phi (copyB D P marked (W.copies j).val)))
         (max (phi (copyA D P marked (W.copies j).val)) (phi (copyB D P marked (W.copies j).val))) = _ ∧
         |phi (copyA D P marked (W.copies j).val) - phi (copyB D P marked (W.copies j).val)| = p
       rw [ha, hphi0, hv, min_eq_left hp.le, max_eq_right hp.le]
       exact ⟨rfl, by simpa only [zero_sub, abs_neg] using abs_of_nonneg hp.le⟩
-    · rw [if_neg ha] at hv
+    · rw [ite_eq_right ha] at hv
       have hb := (W.copies j).property.resolve_left ha
       change Set.Icc (min (phi (copyA D P marked (W.copies j).val))
         (phi (copyB D P marked (W.copies j).val)))

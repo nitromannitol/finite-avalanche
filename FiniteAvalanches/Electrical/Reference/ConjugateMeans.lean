@@ -57,7 +57,7 @@ theorem boundary_means_on_source_drawing
     ReferenceMoment.forestMean D P marked = G (vertices 0) (vertices 0) ∧
     G (vertices 0) (vertices 0) = energy (copyA D P marked) (copyB D P marked) phi := by
   intro J hc G phi F
-  letI : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
+  let : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
   obtain ⟨sigma, hsigma, hheight⟩ := LovaszApplication.constructed_original_height_eq_neg_green
     D P hD marked Q charts (vertices 0) (vertices (Fin.last m)) hc hmarked
   have hstream := (LovaszStream.originalStream_spec D P hD marked Q charts).1
@@ -80,7 +80,7 @@ theorem boundary_means_on_source_drawing
   have hsum := (source_path_probability_bounds D P hD hDc hP marked Q charts
     finiteFaces m vertices hinj copies hends hmarked).2
   have ht := sum_suffix_sub m (fun j => G (vertices 0) (vertices j)) (0 : Fin (m + 1))
-  simp only [Fin.val_zero, Nat.zero_le, if_true] at ht
+  simp only [Fin.val_zero, Nat.zero_le, ite_true] at ht
   have hg : G (vertices 0) (vertices (Fin.last m)) = 0 :=
     groundedGreen_ground J.left J.right (vertices (Fin.last m)) hc (vertices 0)
   rw [hg, sub_zero] at ht

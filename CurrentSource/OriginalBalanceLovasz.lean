@@ -49,10 +49,10 @@ theorem original_source_full_stream_balance_lovasz
     simp only [Function.comp_apply, (hfaces e).1, (hfaces e).2]
     exact hpsi.1 e
   · split_ifs with ha
-    · rw [if_pos ha] at hmarked
+    · rw [ite_eq_left ha] at hmarked
       simp only [Function.comp_apply, hmarked.1, hmarked.2]
       exact ⟨hpsi.2.2.1,hpsi.2.2.2⟩
-    · rw [if_neg ha] at hmarked
+    · rw [ite_eq_right ha] at hmarked
       simp only [Function.comp_apply, hmarked.1, hmarked.2]
       exact ⟨hpsi.2.2.2,hpsi.2.2.1⟩
 

@@ -45,7 +45,7 @@ theorem original_split_geometry22 :
   obtain ⟨q, hq, Q, hpoint, hcurve, charts, finiteFaces, hdual⟩ :=
     source_deleted_dual_path_of_bond_cycle
       @FiniteAvalanches.External.finite_plane_dual_bond_cycle D P hD hDc hP marked
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   obtain ⟨_dualDrawing, _dualCharts, _vertexFaces, _hpoint, _hvertex, _hcross,
     _hparts, _hlocal, _horient, _Hstar, _hsp, _hsc,
     m, _hm, vertices, hinj, copies, hpath, hmarked⟩ := hdual
@@ -189,7 +189,7 @@ theorem internal_split_of_whole_diagonal_and_trial22
   intro D P hD hDc hP marked
   refine ⟨original_split_geometry22 D P hD hDc hP marked, ?_⟩
   intro q hq Q hpoint hcurve charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hpath hmarked
   dsimp only
   intro i hi0 him j hadjacent

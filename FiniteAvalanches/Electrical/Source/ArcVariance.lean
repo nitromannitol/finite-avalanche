@@ -54,8 +54,8 @@ theorem arc_variance_on_original_geometry
         variance ≤ mean + 3 * ∑ k : Fin m,
           p k * (g k.castSucc - psi k.castSucc + g k.succ - psi k.succ) := by
   intro F mean variance m vertices hinj copies hends hmarked J hc G psi g p
-  letI : Fintype (Face Q) := finiteFaces
-  letI : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
+  let : Fintype (Face Q) := finiteFaces
+  let : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
   obtain ⟨diskDrawing, hpoints, hcurves, hcircle⟩ :=
     source_compatible_path_disk D P hD hDc hP marked Q charts finiteFaces
       m vertices hinj (fun i => (copies i).val) (fun i => (copies i).property) hends
@@ -140,7 +140,7 @@ theorem arc_variance :
   · obtain ⟨q, hq, Q, hp, hc, charts, finiteFaces, hdual⟩ :=
       source_deleted_dual_path_of_bond_cycle FiniteAvalanches.External.finite_plane_dual_bond_cycle
         D P hD hDc hP marked
-    letI : Fintype (Face Q) := finiteFaces
+    let : Fintype (Face Q) := finiteFaces
     obtain ⟨_dualDrawing, _dualCharts, _vertexFaces, _hpoint, _hvertex, _hcross,
       _hparts, _hlocal, _horient, _Hstar, _hsp, _hsc,
       m, _hm, vertices, hinj, copies, hends, hmarked⟩ := hdual

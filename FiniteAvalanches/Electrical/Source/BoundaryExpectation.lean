@@ -46,7 +46,7 @@ theorem original_boundary_expectation
       0 < Fintype.card J.SpanningTree ∧
       0 < (Fintype.card J.SpanningTree : ℝ) ∧ 0 < mean ∧ mean ≤ 1 := by
   intro J hc G mean
-  letI : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
+  let : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
   have hvoltage := original_boundary_voltage_eq_tree_average D P hD marked Q charts
     vertices copies hmarked k
   have hgreen := original_boundary_voltage_eq_green_drop D P hD hDc hP marked Q charts

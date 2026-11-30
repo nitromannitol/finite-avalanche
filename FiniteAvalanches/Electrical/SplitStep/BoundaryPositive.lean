@@ -18,10 +18,10 @@ theorem boundary_other_endpoint_in_D (D : Finset (Site 2)) (P : OneSet D)
   have hd := (mem_domainCopies D e.val.val).mp (Finset.mem_filter.mp e.val.property).1
   by_cases ha : copyA D P marked e.val = alpha D P
   · have ho : originalA e.val.val ∉ D := (project_eq_alpha_iff D P _).mp ha
-    exact ⟨originalB e.val.val, hd.resolve_left ho, if_pos ha⟩
+    exact ⟨originalB e.val.val, hd.resolve_left ho, ite_eq_left ha⟩
   · have hb := e.property.resolve_left ha
     have ho : originalB e.val.val ∉ D := (project_eq_alpha_iff D P _).mp hb
-    exact ⟨originalA e.val.val, hd.resolve_right ho, if_neg ha⟩
+    exact ⟨originalA e.val.val, hd.resolve_right ho, ite_eq_right ha⟩
 
 /-- Positivity comes from connectedness inside D and its nonempty held set P. -/
 theorem boundary_voltage_pos_le_one (D : Finset (Site 2)) (P : OneSet D)

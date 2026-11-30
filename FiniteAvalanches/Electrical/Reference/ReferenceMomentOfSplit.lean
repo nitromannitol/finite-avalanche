@@ -109,7 +109,7 @@ theorem reference_moment_of_split (hsplit :
   obtain ⟨hgeometry, hsplit_bound⟩ := hsplit D P hD hDc hP marked
   obtain ⟨q, hq, Q, hpoints, hcurves, charts, finiteFaces, m, vertices,
     hinj, copies, hends, hmarked⟩ := hgeometry
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   let J := sourceDeletedDualGraph D P marked Q charts
   let hc := source_deleted_dual_preconnected_of_classical
     D P hD hDc hP marked Q charts

@@ -81,10 +81,10 @@ theorem split_estimate_expectations :
   obtain ⟨hgeometry, hbound⟩ := hC D P hD hDc hP marked
   refine ⟨hgeometry, ?_⟩
   intro q hq Q hpoint hcurve charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends hmarked
   let J := sourceDeletedDualGraph D P marked Q charts
-  letI : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
+  let : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
   dsimp only
   intro i hi0 him j hj
   have h := hbound q hq Q hpoint hcurve charts finiteFaces

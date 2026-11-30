@@ -77,7 +77,7 @@ theorem actual_source_deleted_dual_disk_drawing
       FiniteAvalanches.External.finite_plane_dual_bond_cycle
       FiniteAvalanches.External.plane_edge_chart_incidence
       FiniteAvalanches.External.plane_punctured_face_transport D P hD hDc hP marked
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   obtain ⟨_fullDual, _merged, _halpha, _hbeta, _halphaSafe, _harc,
     _p, _hpole, _hpinside, _c, _hproper, _hformula, redrawn, _hnewp, _hnewc,
     faces, _hregions, _hclosures, _hfrontier, _hincidences, _hcurveclosures,

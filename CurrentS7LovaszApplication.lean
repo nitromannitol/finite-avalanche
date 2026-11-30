@@ -2,7 +2,7 @@ import CurrentOriginalBoundary
 
 namespace FiniteAvalanches.Electrical.LovaszApplication
 open LatticeProb StatementGeometry Source BSST Plane.SourceLattice LatticeDrawing SplitStep
-open Geometry LovaszStream
+open _root_.FiniteAvalanches.Electrical.Geometry LovaszStream
 open scoped Classical BigOperators
 noncomputable section
 
@@ -60,7 +60,7 @@ theorem current_S7_lovasz_application (D : Finset (Site 2)) (P : OneSet D)
                 16 * (1 + Real.log (2 / p))) := by
   obtain ⟨W⟩ := exists_original_boundary_witness D P hD hDc hP marked
   refine ⟨W, ?_⟩
-  letI : Fintype (Face W.Q) := W.finiteFaces
+  let : Fintype (Face W.Q) := W.finiteFaces
   dsimp only
   let J := originalGraph D P marked
   let K := sourceDeletedDualGraph D P marked W.Q W.charts

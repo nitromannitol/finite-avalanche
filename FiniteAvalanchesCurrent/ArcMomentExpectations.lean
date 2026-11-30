@@ -90,10 +90,10 @@ theorem arc_variance_expectations :
   obtain ⟨hgeometry, hbound⟩ := arc_variance D P hD hDc hP marked
   refine ⟨hgeometry, ?_⟩
   intro q hq Q hpoint hcurve charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends hmarked
   let J := sourceDeletedDualGraph D P marked Q charts
-  letI : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
+  let : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
   have h := hbound q hq Q hpoint hcurve charts finiteFaces
     m vertices hinj copies hends hmarked
   dsimp only at h ⊢

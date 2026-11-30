@@ -67,7 +67,7 @@ theorem boundary_means
   obtain ⟨q, hq, Q, hpoints, hcurves, charts, finiteFaces,
     m, vertices, hinj, copies, hends, hmarked⟩ :=
       original_split_geometry22 D P hD hDc hP marked
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   exact ⟨q, hq, Q, hpoints, hcurves, charts, finiteFaces,
     m, vertices, hinj, copies, hends, hmarked,
     boundary_means_on_source_drawing D P hD hDc hP marked Q charts vertices hinj copies hends hmarked⟩

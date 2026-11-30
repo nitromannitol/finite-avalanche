@@ -11,7 +11,7 @@ import ActualS7Consumer
 
 namespace FiniteAvalanches.Electrical.SplitStep
 open LatticeProb hiding Plane
-open StatementGeometry Source BSST Plane.SourceLattice LatticeDrawing ChordSplit Geometry
+open StatementGeometry Source BSST Plane.SourceLattice LatticeDrawing ChordSplit _root_.FiniteAvalanches.Electrical.Geometry
 open FiniteAvalanches.Electrical.LatticeCell
 open FiniteAvalanches.Electrical.Plane.SourceLattice.CurrentMinimumCorners
 open FiniteAvalanches.Electrical.Source.CurrentTerminalHeight
@@ -71,7 +71,7 @@ theorem current_whole_weighted_minimum_trial_of_original_cutoff :
                     (2 / (G (vertices 0) (vertices j.castSucc) -
                       G (vertices 0) (vertices j.succ))))) := by
   intro D P hD hDc hP marked _q _hq Q _hpoint _hcurve charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends hmarked
   obtain ⟨B,A,faces,hfaces,psi,_hpsi,sigma,_hsigma,hglobal,hterminal⟩ :=
     source_height_terminal_canonical D P hD hDc hP marked Q charts
@@ -108,14 +108,14 @@ theorem current_whole_weighted_minimum_trial_of_original_cutoff :
       (A.embedding.leftFace (.inl (copies k).val)) (Or.inl rfl)
     by_cases hik : i.val ≤ k.val
     · rw [show side (copies k).val = true from boundarySide_suffix _ _ _ copies i.val k hik]
-      simp only [if_true]
+      simp only [ite_true]
       have hh := hkterm.2.2.1 hik
       change p/2 ≤ H (A.embedding.leftFace (.inl (copies k).val))-y0 at hh
       linarith only [hh,le_max_left (H (A.embedding.leftFace (.inl (copies k).val)))
         (H (A.embedding.rightFace (.inl (copies k).val)))]
     · have hki : k.val < i.val := Nat.lt_of_not_ge hik
       rw [show side (copies k).val = false from boundarySide_prefix _ _ _ copies i.val k hki]
-      simp only [Bool.false_eq_true,if_false]
+      simp only [Bool.false_eq_true,ite_false]
       have hh := hkterm.2.1 hki
       change H (A.embedding.leftFace (.inl (copies k).val))-y0 ≤ -(p/2) at hh
       linarith only [hh,min_le_left (H (A.embedding.leftFace (.inl (copies k).val)))
@@ -211,7 +211,7 @@ theorem current_whole_weighted_minimum_trial :
                     (2 / (G (vertices 0) (vertices j.castSucc) -
                       G (vertices 0) (vertices j.succ))))) := by
   intro D P hD hDc hP marked q hq Q hpoints hcurves charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends hmarked
   let J := sourceDeletedDualGraph D P marked Q charts
   let hc := source_deleted_dual_preconnected_of_classical D P hD hDc hP marked Q charts

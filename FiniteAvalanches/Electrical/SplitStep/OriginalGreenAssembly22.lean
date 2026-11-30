@@ -57,7 +57,7 @@ theorem original_green_sub_current_le_weightedEnergy22 :
                     (actualSplit D P marked copies i.val).right
                     (fun x => 1 - splitVoltage D P hD marked x) f) := by
   intro D P hD hDc hP marked q hq Q hpoint hcurve charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hpath hmarked
   dsimp only
   intro i hi0 him f hf0 hf1

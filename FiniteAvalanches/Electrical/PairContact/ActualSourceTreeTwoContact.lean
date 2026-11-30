@@ -84,7 +84,7 @@ theorem actual_source_deleted_dual_tree_two_contact
                 (G (vertices i.castSucc) (vertices j.castSucc) - G (vertices i.succ) (vertices j.castSucc))) := by
   obtain ⟨q, hq, Q, hp, hc, charts, finiteFaces, hgeometry⟩ :=
     actual_source_deleted_dual_disk_drawing D P hD hDc hP marked
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   obtain ⟨m, hm, vertices, hinj, copies, hcopyinj, hcoverage, hends, hnonmarked,
     hmarked, hconn, hreach, Hstar, outerFace, hunbounded, htrace,
     diskDrawing, hdiskPoints, hdiskCurves, hcircle, hwholeCircle,

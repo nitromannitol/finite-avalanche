@@ -181,7 +181,7 @@ theorem original_height_eq_neg_green
     · intro F hF
       change laplacian R.left R.right ((-sigma) • (eta - fun _ => eta vm)) F = _
       rw [laplacian_smul, laplacian_sub, laplacian_const, sub_zero, hres F,
-        if_neg hF, sub_zero]
+        ite_eq_right hF, sub_zero]
       split_ifs <;> nlinarith only [hsq]
   refine ⟨sigma, hsigma, ?_⟩
   intro F

@@ -108,9 +108,9 @@ theorem original_green_unit_laplacian (D : Finset (Site 2)) (P : OneSet D)
   dsimp only
   by_cases hF : F = vm
   · subst F
-    rw [groundedGreen_laplacian_ground _ _ vm hc v0 hne, if_neg hne.symm, if_pos rfl]
+    rw [groundedGreen_laplacian_ground _ _ vm hc v0 hne, ite_eq_right hne.symm, ite_eq_left rfl]
     norm_num
-  · rw [groundedGreen_laplacian _ _ vm hc v0 F hF, if_neg hF, sub_zero]
+  · rw [groundedGreen_laplacian _ _ vm hc v0 F hF, ite_eq_right hF, sub_zero]
 
 end
 end FiniteAvalanches.Electrical.LovaszApplication

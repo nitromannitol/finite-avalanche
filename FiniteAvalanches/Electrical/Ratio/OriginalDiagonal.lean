@@ -59,7 +59,7 @@ theorem original_diagonal_eq_totalResponse :
             ∀ i : Fin (m + 1), 0 < i.val → i.val < m →
               G (vertices i) (vertices i) = totalResponse D P hD marked copies i.val := by
   intro D P hD hDc hP marked q _hq Q _hpoint _hcurve charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends _hmarked J hc G i hi0 him
   let K := groundedSplitGraph (originalGraph D P marked) (alpha D P) (beta D P)
     (boundarySide _ _ _ copies i.val)

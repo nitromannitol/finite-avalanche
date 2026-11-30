@@ -24,17 +24,17 @@ theorem actual_alpha_endpoint
       (actualSplit D P marked copies i).right (copies k).val) =
         .inr (decide (i ≤ k.val)) := by
   by_cases ha : copyA D P marked (copies k).val = alpha D P
-  · rw [if_pos ha]
+  · rw [ite_eq_left ha]
     change splitEndpoint (alpha D P)
       (boundarySide (copyA D P marked) (copyB D P marked) (alpha D P) copies i)
       (copyA D P marked (copies k).val) (copies k).val = _
-    rw [splitEndpoint, dif_pos ha, boundarySide_copy]
-  · rw [if_neg ha]
+    rw [splitEndpoint, dite_eq_left ha, boundarySide_copy]
+  · rw [ite_eq_right ha]
     have hb := (copies k).property.resolve_left ha
     change splitEndpoint (alpha D P)
       (boundarySide (copyA D P marked) (copyB D P marked) (alpha D P) copies i)
       (copyB D P marked (copies k).val) (copies k).val = _
-    rw [splitEndpoint, dif_pos hb, boundarySide_copy]
+    rw [splitEndpoint, dite_eq_left hb, boundarySide_copy]
 
 /-- A retained copy incident to beta has zero actual source weight after every split. -/
 theorem actual_beta_weight_zero

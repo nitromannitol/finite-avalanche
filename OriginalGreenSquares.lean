@@ -3,7 +3,7 @@ import FiniteAvalanches.Electrical.Physical.Undilated.Square
 
 namespace FiniteAvalanches.Electrical.LovaszApplication
 open LatticeProb StatementGeometry Source BSST Plane.SourceLattice LatticeDrawing SplitStep
-open Geometry LovaszStream
+open _root_.FiniteAvalanches.Electrical.Geometry LovaszStream
 open scoped Classical BigOperators
 noncomputable section
 

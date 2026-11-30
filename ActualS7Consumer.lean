@@ -1,7 +1,7 @@
 import CurrentS7LovaszApplication
 
 namespace FiniteAvalanches.Electrical.LovaszApplication
-open LatticeProb StatementGeometry Source BSST Plane.SourceLattice LatticeDrawing SplitStep Geometry
+open LatticeProb StatementGeometry Source BSST Plane.SourceLattice LatticeDrawing SplitStep _root_.FiniteAvalanches.Electrical.Geometry
 open scoped Classical BigOperators
 noncomputable section
 

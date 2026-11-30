@@ -40,7 +40,7 @@ theorem boundary_expectation_log_factor
     (Fintype.card J.SpanningTree : ℝ) ≠ 0 ∧ 0 < mean ∧
       1 ≤ 1 + Real.log (2 / mean) := by
   intro J mean
-  letI : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
+  let : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
   have hdata := original_boundary_expectation D P hD hDc hP marked Q charts
     vertices hinj copies hends hmarked k
   exact ⟨ne_of_gt hdata.2.2.1, hdata.2.2.2.1,

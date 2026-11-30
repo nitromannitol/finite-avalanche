@@ -55,7 +55,7 @@ theorem current_whole_weighted_trial_compat :
                     (2 / (G (vertices 0) (vertices j.castSucc) -
                       G (vertices 0) (vertices j.succ))))) := by
   intro D P hD hDc hP marked q hq Q hpoint hcurve charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends hmarked
   dsimp only
   intro i hi0 him j hj
@@ -127,7 +127,7 @@ theorem current_split_estimate_sharp :
   intro D P hD hDc hP marked
   refine ⟨original_split_geometry22 D P hD hDc hP marked,?_⟩
   intro q hq Q hpoint hcurve charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends hmarked
   dsimp only
   intro i hi0 him j hj
@@ -202,7 +202,7 @@ theorem current_split_estimate_compat :
   obtain ⟨hgeometry,hbound⟩ := current_split_estimate_sharp D P hD hDc hP marked
   refine ⟨hgeometry,?_⟩
   intro q hq Q hpoint hcurve charts finiteFaces
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends hmarked
   dsimp only
   intro i hi0 him j hj

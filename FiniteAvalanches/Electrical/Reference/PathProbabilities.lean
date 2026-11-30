@@ -40,9 +40,9 @@ theorem source_path_probability_bounds
       let p := fun k : Fin m => G (vertices 0) (vertices k.castSucc) -
         G (vertices 0) (vertices k.succ)
       (∀ k, 0 ≤ p k ∧ p k ≤ 1) ∧ (∑ k, p k) = ReferenceMoment.forestMean D P marked := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices hinj copies hends hmarked J hc G p
-  letI : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
+  let : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
   obtain ⟨drawing, hpoints, hcurves, hcircle⟩ :=
     source_compatible_path_disk D P hD hDc hP marked Q charts finiteFaces
       m vertices hinj (fun i => (copies i).val) (fun i => (copies i).property) hends

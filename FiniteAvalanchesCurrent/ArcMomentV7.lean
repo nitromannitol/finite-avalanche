@@ -87,7 +87,7 @@ theorem arc_variance :
   · obtain ⟨q, hq, Q, hp, hc, charts, finiteFaces, hdual⟩ :=
       source_deleted_dual_path_of_bond_cycle FiniteAvalanches.External.finite_plane_dual_bond_cycle
         D P hD hDc hP marked
-    letI : Fintype (Face Q) := finiteFaces
+    let : Fintype (Face Q) := finiteFaces
     obtain ⟨_dualDrawing, _dualCharts, _vertexFaces, _hpoint, _hvertex, _hcross,
       _hparts, _hlocal, _horient, _Hstar, _hsp, _hsc,
       m, _hm, vertices, hinj, copies, hends, hmarked⟩ := hdual

@@ -18,11 +18,11 @@ theorem original_poles_order (D : Finset (Site 2)) (P : OneSet D) (marked : Mark
     (originalGroundFace D P marked Q charts = v0 ∧ originalSourceFace D P marked Q charts = vm) ∨
     (originalGroundFace D P marked Q charts = vm ∧ originalSourceFace D P marked Q charts = v0) := by
   by_cases ha : (LatticeDrawing.primalGraph D P).left (markedPrimal D P marked) = alpha D P
-  · simp only [originalGroundFace, originalSourceFace, if_pos ha]
+  · simp only [originalGroundFace, originalSourceFace, ite_eq_left ha]
     rcases hmarked with h | h
     · exact Or.inl h
     · exact Or.inr ⟨h.2, h.1⟩
-  · simp only [originalGroundFace, originalSourceFace, if_neg ha]
+  · simp only [originalGroundFace, originalSourceFace, ite_eq_right ha]
     rcases hmarked with h | h
     · exact Or.inr ⟨h.2, h.1⟩
     · exact Or.inl h

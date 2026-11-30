@@ -85,7 +85,7 @@ theorem original_boundary_color_average_eq_tree_average (k : Fin m) :
       J.pathIndicator T (vertices 0) (vertices (Fin.last m)) (copies k).val) /
       (Fintype.card J.SpanningTree : ℝ) := by
   let J := sourceDeletedDualGraph D P marked Q charts
-  letI : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
+  let : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
   let x := if copyA D P marked (copies k).val = alpha D P
     then copyB D P marked (copies k).val else copyA D P marked (copies k).val
   let equiv := sourceForestDualEquiv FiniteAvalanches.External.finite_plane_tree_complement
@@ -97,8 +97,8 @@ theorem original_boundary_color_average_eq_tree_average (k : Fin m) :
       (copyB D P marked (copies k).val = alpha D P ∧
       copyA D P marked (copies k).val = x) := by
     by_cases ha : copyA D P marked (copies k).val = alpha D P
-    · exact Or.inl ⟨ha, (if_pos ha).symm⟩
-    · exact Or.inr ⟨(copies k).property.resolve_left ha, (if_neg ha).symm⟩
+    · exact Or.inl ⟨ha, (ite_eq_left ha).symm⟩
+    · exact Or.inr ⟨(copies k).property.resolve_left ha, (ite_eq_right ha).symm⟩
   have hcolor (F : ReferenceMoment.Forest D P marked) :
       color F = J.pathIndicator (equiv F) (vertices 0) (vertices (Fin.last m)) (copies k).val := by
     have h := source_boundary_color_path FiniteAvalanches.External.finite_plane_tree_complement
@@ -133,7 +133,7 @@ theorem original_boundary_voltage_eq_tree_average (k : Fin m) :
       J.pathIndicator T (vertices 0) (vertices (Fin.last m)) (copies k).val) /
       (Fintype.card J.SpanningTree : ℝ) := by
   let J := sourceDeletedDualGraph D P marked Q charts
-  letI : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
+  let : Fintype J.SpanningTree := Fintype.ofFinite J.SpanningTree
   let x := if copyA D P marked (copies k).val = alpha D P
     then copyB D P marked (copies k).val else copyA D P marked (copies k).val
   have hv := (ReferenceMoment.indicator_average_eq_colorMass D P marked x).trans
@@ -186,10 +186,10 @@ theorem actual_suffixCurrent_eq_original_green (i : Fin (m + 1)) :
     apply Finset.sum_congr rfl
     intro k _
     by_cases h : i.val ≤ k.val
-    · simp only [if_pos h]
+    · simp only [ite_eq_left h]
       exact original_boundary_voltage_eq_green_drop D P hD hDc hP marked Q charts
         vertices hinj copies hends hmarked k
-    · simp only [if_neg h]
+    · simp only [ite_eq_right h]
   have ht := sum_suffix_sub m (fun j => G (vertices 0) (vertices j)) i
   have hg : G (vertices 0) (vertices (Fin.last m)) = 0 := groundedGreen_ground _ _ _ _ _
   rw [hg, sub_zero] at ht

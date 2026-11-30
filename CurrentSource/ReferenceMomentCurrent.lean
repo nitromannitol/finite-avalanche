@@ -42,7 +42,7 @@ theorem reference_moment_current :
     rw [henergy]
     exact Repair8.voltage_energy_pos D P hD marked
   obtain ⟨sourceWitness,hfamily⟩ := LovaszApplication.current_S7_original_family_cutoff D P hD hDc hP marked
-  letI : Fintype (Face sourceWitness.Q) := sourceWitness.finiteFaces
+  let : Fintype (Face sourceWitness.Q) := sourceWitness.finiteFaces
   obtain ⟨R,hR,_hdisjoint,_hzero,hcutoff⟩ := hfamily
   let q := sourceWitness.q
   let Q := sourceWitness.Q
