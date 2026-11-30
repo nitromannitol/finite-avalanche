@@ -25,21 +25,21 @@ theorem ground_energy_eq_current (a b : E → V) (r : Fin 3 → V)
     fin_cases i
     · change (1 - phi (r 0)) * f (r 0) ^ 2 * -laplacian a b phi (r 0) =
         if (0 : Fin 3) = 1 then -laplacian a b phi (r 1) else 0
-      rw [hp0, hf0, if_neg (by decide)]
+      rw [hp0, hf0, ite_eq_right (by decide)]
       ring
     · change (1 - phi (r 1)) * f (r 1) ^ 2 * -laplacian a b phi (r 1) =
         if (1 : Fin 3) = 1 then -laplacian a b phi (r 1) else 0
-      rw [hp1, hf1, if_pos rfl]
+      rw [hp1, hf1, ite_eq_left rfl]
       ring
     · change (1 - phi (r 2)) * f (r 2) ^ 2 * -laplacian a b phi (r 2) =
         if (2 : Fin 3) = 1 then -laplacian a b phi (r 1) else 0
-      rw [hp2, if_neg (by decide)]
+      rw [hp2, ite_eq_right (by decide)]
       ring
   rw [sum_eq_terminal_sum r hr _ (by
     intro x hx
     rw [laplacian_one_sub, hp x hx, neg_zero, mul_zero])]
   simp_rw [ht]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true, sub_eq_add_neg]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true, sub_eq_add_neg]
 
 /-- The total diagonal, after subtracting the actual inward current, is bounded by
 the weighted energy. The value of the trial function at the third terminal is free. -/

@@ -49,7 +49,7 @@ theorem ordered_split_terminals_incident {V E : Type*} [Fintype E] {a b : E → 
     have hv : splitEndpoint alpha side (tail a b z) z.1 = .inr k := by
       rw [hz]
       unfold splitEndpoint
-      rw [dif_pos rfl]
+      rw [dite_eq_left rfl]
       exact congrArg Sum.inr hk
     refine ⟨z.1,?_⟩
     rcases z with ⟨e,c⟩

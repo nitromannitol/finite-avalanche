@@ -132,7 +132,7 @@ theorem boundary_split_reaches_beta (D : Finset (Site 2)) (P : OneSet D)
     have hleft : (actualSplit D P marked copies i).left e = .inr (decide (i ≤ k.val)) := by
       change splitEndpoint (alpha D P) (boundarySide _ _ _ copies i)
         (copyA D P marked (copies k).val) (copies k).val = _
-      rw [splitEndpoint, dif_pos ha, hs]
+      rw [splitEndpoint, dite_eq_left ha, hs]
     have hright : (actualSplit D P marked copies i).right e = .inl ⟨copyB D P marked e, hn⟩ :=
       (splitEndpoint_eq_inl _ _ _ _ _).mpr rfl
     rw [hleft, hright] at hedge
@@ -142,7 +142,7 @@ theorem boundary_split_reaches_beta (D : Finset (Site 2)) (P : OneSet D)
     have hright : (actualSplit D P marked copies i).right e = .inr (decide (i ≤ k.val)) := by
       change splitEndpoint (alpha D P) (boundarySide _ _ _ copies i)
         (copyB D P marked (copies k).val) (copies k).val = _
-      rw [splitEndpoint, dif_pos hb, hs]
+      rw [splitEndpoint, dite_eq_left hb, hs]
     have hleft : (actualSplit D P marked copies i).left e = .inl ⟨copyA D P marked e, hn⟩ :=
       (splitEndpoint_eq_inl _ _ _ _ _).mpr rfl
     rw [hleft, hright] at hedge
@@ -156,7 +156,7 @@ theorem actual_split_connected (D : Finset (Site 2)) (P : OneSet D)
     (i : ℕ) (hi0 : 0 < i) (him : i < m) :
     (supportGraph (actualSplit D P marked copies i).left
       (actualSplit D P marked copies i).right).Connected := by
-  letI : Nonempty (SplitVertex (alpha D P)) := ⟨.inr false⟩
+  let : Nonempty (SplitVertex (alpha D P)) := ⟨.inr false⟩
   have reaches (x : SplitVertex (alpha D P)) :
       (supportGraph (actualSplit D P marked copies i).left
         (actualSplit D P marked copies i).right).Reachable x
@@ -187,7 +187,7 @@ theorem actual_grounded_preconnected (D : Finset (Site 2)) (P : OneSet D)
     cases x with
     | inl v =>
       refine ⟨.inl ⟨v.val, v.property.1⟩, ?_⟩
-      simp only [groundMap, dif_neg v.property.2]
+      simp only [groundMap, dite_eq_right v.property.2]
     | inr k => exact ⟨.inr k, rfl⟩
   intro x y
   obtain ⟨u, rfl⟩ := hsurj x

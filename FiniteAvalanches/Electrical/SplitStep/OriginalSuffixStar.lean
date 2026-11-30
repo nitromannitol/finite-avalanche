@@ -13,9 +13,9 @@ theorem groundMap_eq_true (alpha beta : V) (x : SplitVertex alpha) :
   cases x with
   | inl v =>
     by_cases h : v.val = beta
-    · simp only [groundMap, dif_pos h, Sum.inr.injEq, Sum.inl_ne_inr]
+    · simp only [groundMap, dite_eq_left h, Sum.inr.injEq, Sum.inl_ne_inr]
       decide
-    · simp only [groundMap, dif_neg h, Sum.inl_ne_inr]
+    · simp only [groundMap, dite_eq_right h, Sum.inl_ne_inr]
   | inr b => simp only [groundMap, Sum.inr.injEq]
 
 theorem groundedEndpoint_eq_true (alpha beta : V) (side : E → Bool) (x : V) (e : E) :

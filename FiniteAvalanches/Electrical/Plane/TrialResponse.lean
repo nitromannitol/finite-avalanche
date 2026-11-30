@@ -147,11 +147,11 @@ theorem splitTrial_alpha_midpoint {V E : Type*} [Fintype E] {a b : E → V}
   by_cases hi : i.val < j1.val
   · have hf : orderedSide R alpha beta hne da db ha hb j1.val e = false :=
       Bool.eq_false_of_not_eq_true (fun h => (not_le_of_gt hi) (hside.mp h))
-    rw [if_pos hi] at hv
+    rw [ite_eq_left hi] at hv
     rw [hf]
     exact hv.symm
   · have ht : orderedSide R alpha beta hne da db ha hb j1.val e = true := hside.mpr (by omega)
-    rw [if_neg hi] at hv
+    rw [ite_eq_right hi] at hv
     rw [ht]
     exact hv.symm
 

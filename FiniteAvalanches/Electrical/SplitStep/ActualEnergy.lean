@@ -64,10 +64,10 @@ theorem actual_copy_inflow (D : Finset (Site 2)) (P : OneSet D)
   have hloop := copy_loopless D P marked e.val
   rcases e.property with ha | hb
   · have hn : copyB D P marked e.val ≠ alpha D P := fun h => hloop (ha.trans h.symm)
-    simp only [copyInflow, if_pos ha, if_neg hn, hp, sub_zero, add_zero]
+    simp only [copyInflow, ite_eq_left ha, ite_eq_right hn, hp, sub_zero, add_zero]
   · by_cases ha : copyA D P marked e.val = alpha D P
     · exact (hloop (ha.trans hb.symm)).elim
-    · simp only [copyInflow, if_neg ha, if_pos hb, hp, sub_zero, zero_add]
+    · simp only [copyInflow, ite_eq_right ha, ite_eq_left hb, hp, sub_zero, zero_add]
 
 /-- Kirchhoff's boundary sum is derived from the actual original copy enumeration. -/
 theorem actual_split_inflow (D : Finset (Site 2)) (P : OneSet D)
