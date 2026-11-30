@@ -106,9 +106,11 @@ different route from the source.
 - **Electrical networks.** Networks keep every copy of a parallel edge, and energies sum over these
   copies. The voltage between two terminal sets is defined when the terminals are distinct;
   [`docs/electrical-voltage.md`](docs/electrical-voltage.md) describes the domain.
-- **Not formalized.** The overview of the paper mentions a bound on the radius of avalanches in a
-  finite box, which follows from Theorem 1.1. It is not a numbered statement and is not formalized
-  separately. The figures and the survey of related work are not formalized.
+- **Finite wired boxes.** One exponent and one constant bound the probability that the radius exceeds `R` by
+  `C (log (R + 2))⁻ᵃ` under the uniform recurrent law of every wired box, for all real
+  `R ≥ 0`. The radius is that of the complete legal wired avalanche.
+  [FiniteRadiusTail.lean](FiniteAvalanches/Paper/Current/FiniteRadiusTail.lean)
+- **Not formalized.** The figures and the survey of related work are not formalized.
 
 ## Checking the proofs
 
@@ -116,7 +118,7 @@ different route from the source.
   [`FiniteAvalanchesAudit/MainOrigin/Challenge.lean`](FiniteAvalanchesAudit/MainOrigin/Challenge.lean)
   contains one intentional `sorry`, which the solution proves.
 - **Standard axioms only.** [`PublicVerification/Axioms.lean`](PublicVerification/Axioms.lean)
-  prints 68 axiom reports. [`scripts/check_public_axioms.py`](scripts/check_public_axioms.py)
+  prints 76 axiom reports. [`scripts/check_public_axioms.py`](scripts/check_public_axioms.py)
   checks that Theorem 1.1 uses exactly `propext`, `Classical.choice` and `Quot.sound`, and that
   the 24 results of other works and every other report use only these three.
 - **Independent check of the statement.** The challenge in
@@ -133,7 +135,7 @@ different route from the source.
   workflow runs the comparator on the pair. Both run on every push to `main`.
 
 [`docs/verification.md`](docs/verification.md) describes the checks in more detail. The library has
-about 252,900 lines of Lean in 1,549 files, built on mathlib and Lattice-Probability.
+about 253,600 lines of Lean in 1,554 files, built on mathlib and Lattice-Probability.
 
 ## Building
 
@@ -146,7 +148,7 @@ bash scripts/ci_build.sh  # the build and the axiom checks run by the continuous
 ```
 
 `scripts/ci_build.sh` checks the list of results of other works
-(`scripts/check_public_inputs.py`), builds every module with warnings as errors, prints the 68
+(`scripts/check_public_inputs.py`), builds every module with warnings as errors, prints the 76
 axiom reports of `PublicVerification/Axioms.lean`, and checks them
 (`scripts/check_public_axioms.py`). `lake build` alone builds the library. Further notes are in
 [`CONTRIBUTING.md`](CONTRIBUTING.md).

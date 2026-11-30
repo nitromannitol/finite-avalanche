@@ -73,11 +73,11 @@ status:
     in FiniteAvalanches/External/ and registered with their sources in
     audit/trusted-inputs.json, and two further registered results that the
     proofs do not use (Wilson's theorem on a finite network and ray-seeded
-    Wilson sampling on Z^2). SCOPE BOUNDARY: no result from the literature is
-    assumed by Theorem 1.1, and the registry holds no axiom. Not
-    formalized:
-    the finite-volume radius bound mentioned in the overview, the figures and
-    the survey of related work.
+    Wilson sampling on Z^2). A separate provider gives the finite wired-box
+    logarithmic radius tail with constants uniform in the box and radius.
+    SCOPE BOUNDARY: no result from the literature is assumed by Theorem 1.1,
+    and the registry holds no axiom. Not formalized: the figures and the
+    survey of related work.
   sorry_count: 0
   sorry_count_scope: "production library"
   comparator_challenge_sorry_count: 1

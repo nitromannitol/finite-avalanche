@@ -5,6 +5,7 @@ import CurrentSource.FullIntegerLaw
 import CurrentSource.FullIntegerRadius
 import CurrentSource.ReferenceMomentCurrent
 import FiniteAvalanches.Electrical.Dirichlet
+import FiniteAvalanches.Paper.Current.FiniteRadiusTail
 import FiniteAvalanches.Electrical.Energy
 import FiniteAvalanches.Electrical.Geometry.ArcCollapse
 import FiniteAvalanches.Electrical.Geometry.BSST
@@ -262,3 +263,12 @@ import FiniteAvalanchesCurrent.BoundaryMeanApplication
 #print axioms FiniteAvalanches.Electrical.CurrentSourceRoots.arc_variance_expectations
 #print axioms FiniteAvalanches.Electrical.CurrentSourceRoots.split_estimate_expectations
 #print axioms FiniteAvalanches.Electrical.CurrentSourceRoots.boundary_expectation_log_factor
+
+#print axioms FiniteAvalanches.Trees.Lattice.tightEvent_mono_stencil
+#print axioms FiniteAvalanches.Trees.Lattice.forestLaw_mono_stencil
+#print axioms FiniteAvalanches.Trees.Lattice.finiteLaw_tightEvent_le
+#print axioms FiniteAvalanches.Trees.Lattice.PastTail.tightEvent_tail
+#print axioms FiniteAvalanches.Trees.Lattice.wiredTree_adj_iff_wiredField
+#print axioms FiniteAvalanches.Trees.Lattice.finitePastEvent_compl_le_tightEvent
+#print axioms FiniteAvalanches.Trees.Lattice.PastTail.finite_past_escape_uniform
+#print axioms FiniteAvalanches.Paper.Current.finite_origin_radius_tail

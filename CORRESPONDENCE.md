@@ -45,6 +45,16 @@ declaration.
   terminals ([`docs/electrical-voltage.md`](docs/electrical-voltage.md)). The construction of the
   square tiling follows Lovász, *Graphs and Geometry*, §6.1 and Theorem 6.1.
 
+## Finite wired-box radius tail
+
+`FiniteAvalanches.Paper.Current.finite_origin_radius_tail` uses the finite
+reduction of Section 4 and the same uniform reciprocal estimate as Theorem
+1.1. The original finite sink-rooted past can leave the test box only when
+a local dual certificate fails. Domination of wired tree laws compares
+that event to the corresponding infinite-law event, which the four
+adjacent dual paths control. The resulting tail bound holds for every
+finite wired volume on its own uniform recurrent law.
+
 ## Results from the literature
 
 The registry [`audit/trusted-inputs.json`](audit/trusted-inputs.json) and the README list the 24

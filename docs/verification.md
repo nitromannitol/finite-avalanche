@@ -6,7 +6,7 @@ What the checks of this repository establish, and how to run them.
 | --- | --- |
 | Every module builds with warnings treated as errors | `bash scripts/ci_build.sh` (`lake --wfail build`, then `scripts/check_clean_log.py`) |
 | The registry of external inputs matches the Lean axioms, and the statement map and source inventory match the files | `python3 scripts/check_public_inputs.py` |
-| The 68 axiom reports of `PublicVerification/Axioms.lean`: Theorem 1.1 uses only `propext`, `Classical.choice` and `Quot.sound`; the 24 proved results from the literature use only these three axioms; every other report lists only standard axioms | `scripts/check_public_axioms.py`, run by `scripts/ci_build.sh` |
+| The 76 axiom reports of `PublicVerification/Axioms.lean`: Theorem 1.1 uses only `propext`, `Classical.choice` and `Quot.sound`; the 24 proved results from the literature use only these three axioms; every other report lists only standard axioms | `scripts/check_public_axioms.py`, run by `scripts/ci_build.sh` |
 | No `sorry`, `admit` or `native_decide` in the production files | `scripts/check_public_inputs.py` |
 | No reference to a local machine in any file | `python3 scripts/lint_public.py .` |
 | The comparator accepts the solution of the Theorem 1.1 challenge, with the Lean kernel and the nanoda kernel | `scripts/build_comparator_tools.sh`, `scripts/run_comparators.sh` |

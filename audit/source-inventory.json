@@ -231,9 +231,9 @@
     },
     {
       "path": "FiniteAvalanches.lean",
-      "sha256": "a4766402a1691f2fcb46fc8227b0a87a543503977455091b16ecd31fbfde32f7",
-      "code_sha256": "a4766402a1691f2fcb46fc8227b0a87a543503977455091b16ecd31fbfde32f7",
-      "bytes": 9540
+      "sha256": "3103b8fb537c2234a431d92137562eb67f8df39e011ffee81c6ac9c7c7c3303e",
+      "code_sha256": "3103b8fb537c2234a431d92137562eb67f8df39e011ffee81c6ac9c7c7c3303e",
+      "bytes": 9595
     },
     {
       "path": "FiniteAvalanches/Electrical/ChordSplit/AllEdgeQuotient.lean",
@@ -2358,6 +2358,12 @@
       "sha256": "c258177b9387c8004458d4781a3b0c45926fbc1cb423e0cebab196c356804a8f",
       "code_sha256": "f8cb2243db9f6d19f250dd50d015dc2785026ee0222026178c72302bbe28938d",
       "bytes": 5426
+    },
+    {
+      "path": "FiniteAvalanches/Paper/Current/FiniteRadiusTail.lean",
+      "sha256": "778420ba8f851a0603e0e10e3d9aafdc465e6478fb3e610655ba549062eca97e",
+      "code_sha256": "544fba15b4322e4e1ad6f1e594c8f17ad293a4c00f80f4b1f457ee55433586b0",
+      "bytes": 8563
     },
     {
       "path": "FiniteAvalanches/Paper/Current/GlobalContactMonotonicity.lean",
@@ -5978,6 +5984,12 @@
       "bytes": 1682
     },
     {
+      "path": "FiniteAvalanches/Trees/Lattice/FinitePastTail.lean",
+      "sha256": "4df4fb29d99acd4d24eae9059e4921d680fc17dce1a838bd88b7c36d731f552f",
+      "code_sha256": "90ed46c3dced8064448aa412e934a3f0ad92e350f1dabf96c762ff7bdb90aead",
+      "bytes": 7981
+    },
+    {
       "path": "FiniteAvalanches/Trees/Lattice/FixedCutCertificate.lean",
       "sha256": "f21ae7086245467c7c2439c9a5b037bbf6042c7bc5f41c95c0364e3c8a364495",
       "code_sha256": "cb63d341c23dab8e6843ac770212e69a13b68fb2064b2849098ab026d6854320",
@@ -6188,6 +6200,18 @@
       "bytes": 2597
     },
     {
+      "path": "FiniteAvalanches/Trees/Lattice/TightEventDomination.lean",
+      "sha256": "f91e96069ad0ebf0284d44f9eea52c42173e0e543f9fd8ebf0aa62ce6db07ad8",
+      "code_sha256": "dcb0e5caeb543d14889dc729500dd6ae294977c947ce6c35e77f5610acdc4f77",
+      "bytes": 5670
+    },
+    {
+      "path": "FiniteAvalanches/Trees/Lattice/TightEventTail.lean",
+      "sha256": "68570a6a56b32c409b55cd81c4e8d350af4e9b52a6139e9a26ec2cc0974f317a",
+      "code_sha256": "0492dc056c277eaaee6e704999bd3a995826b61b54ec5c11cb58b2891b9faa16",
+      "bytes": 4206
+    },
+    {
       "path": "FiniteAvalanches/Trees/Lattice/TightEvents.lean",
       "sha256": "cf5b2b115383de34194b384ce134d27d2c0c32675e66f157bc7752ff45b138e8",
       "code_sha256": "0013af747cdd6df0ace707f1abb1276b4571fa03cb4fe7738ed3a6b03115c334",
@@ -6219,9 +6243,9 @@
     },
     {
       "path": "FiniteAvalanches/Trees/Lattice/WiredCutComponents.lean",
-      "sha256": "5cc19df4d54f55fe3c1832d41512d23e75113a571db006560b87005133dd33b7",
-      "code_sha256": "c2c1011e9a9e2e916f06b97e51edffca4dc703418e9e03c5e6fdf0b9d398ccaa",
-      "bytes": 8301
+      "sha256": "8e5c1192f76a73aa1f20f95f218a062a4fdb38eec31c0bfdd4f4c81b97a9d8ad",
+      "code_sha256": "4b652a28f37f1b376e73424bd4987d6afb9d2884348bc015b13d34aeb51bee93",
+      "bytes": 8691
     },
     {
       "path": "FiniteAvalanches/Trees/Lattice/WiredIncidentPattern.lean",
@@ -6258,6 +6282,12 @@
       "sha256": "808331658c03400a98df020ef4b1ca0c9c4a9b3fd9a8980ff0e29f8996020e0c",
       "code_sha256": "0df68561d1c50a3ef05769c2bc8e2de456e8bd6864b5e29f6ce51be7f1268650",
       "bytes": 7248
+    },
+    {
+      "path": "FiniteAvalanches/Trees/Lattice/WiredPastTightEvent.lean",
+      "sha256": "2bf49c16a59df934cc63d477ebd9cb57bf396b47d0bde5fea285aee4a4e87d7f",
+      "code_sha256": "3d859d64cdc0ccb1aa37295805138481f6a5666c94699000790c0ea61fd476ed",
+      "bytes": 5648
     },
     {
       "path": "FiniteAvalanches/Trees/Lattice/WiredTreePasts.lean",
@@ -9285,9 +9315,9 @@
     },
     {
       "path": "PublicVerification/Axioms.lean",
-      "sha256": "a27e04a147a40f8685adba1a2c41f3d4cd96090afb72842845548fbdae0b99f7",
-      "code_sha256": "a27e04a147a40f8685adba1a2c41f3d4cd96090afb72842845548fbdae0b99f7",
-      "bytes": 15192
+      "sha256": "0003d4099796cf3c12254120293e8c097132318781e921ed6f2fb51433ac1e5e",
+      "code_sha256": "0003d4099796cf3c12254120293e8c097132318781e921ed6f2fb51433ac1e5e",
+      "bytes": 15831
     },
     {
       "path": "TreeFlowIntegration.lean",
@@ -9393,7 +9423,15 @@
     "FiniteAvalanches.Electrical.Source.original_boundary_expectation",
     "FiniteAvalanches.Electrical.CurrentSourceRoots.arc_variance_expectations",
     "FiniteAvalanches.Electrical.CurrentSourceRoots.split_estimate_expectations",
-    "FiniteAvalanches.Electrical.CurrentSourceRoots.boundary_expectation_log_factor"
+    "FiniteAvalanches.Electrical.CurrentSourceRoots.boundary_expectation_log_factor",
+    "FiniteAvalanches.Trees.Lattice.tightEvent_mono_stencil",
+    "FiniteAvalanches.Trees.Lattice.forestLaw_mono_stencil",
+    "FiniteAvalanches.Trees.Lattice.finiteLaw_tightEvent_le",
+    "FiniteAvalanches.Trees.Lattice.PastTail.tightEvent_tail",
+    "FiniteAvalanches.Trees.Lattice.wiredTree_adj_iff_wiredField",
+    "FiniteAvalanches.Trees.Lattice.finitePastEvent_compl_le_tightEvent",
+    "FiniteAvalanches.Trees.Lattice.PastTail.finite_past_escape_uniform",
+    "FiniteAvalanches.Paper.Current.finite_origin_radius_tail"
   ],
   "primitive_only_exports": [
     "FiniteAvalanches.External.ProvedConsumers.polya_exact_type",

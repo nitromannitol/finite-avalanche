@@ -5,6 +5,7 @@ import CurrentSource.FullIntegerLaw
 import CurrentSource.FullIntegerRadius
 import CurrentSource.ReferenceMomentCurrent
 import FiniteAvalanches.Electrical.Dirichlet
+import FiniteAvalanches.Paper.Current.FiniteRadiusTail
 import FiniteAvalanches.Electrical.Energy
 import FiniteAvalanches.Electrical.Geometry.ArcCollapse
 import FiniteAvalanches.Electrical.Geometry.BSST
