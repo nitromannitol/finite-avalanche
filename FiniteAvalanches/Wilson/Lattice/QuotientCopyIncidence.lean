@@ -17,11 +17,11 @@ theorem quotientVertexEquiv_project_active {N M : ℕ} (hNM : N ≤ M) (R : Root
   by_cases hx : (some x : FiniteWired.Vertex N) ∈ (wiredRoots R N).val
   · have hx' : (some (activeEmbedding hNM x) : FiniteWired.Vertex M) ∈
         (wiredRoots R M).val := hx
-    rw [project,dif_pos hx,project,dif_pos hx']
+    rw [project,dite_eq_left hx,project,dite_eq_left hx']
     rfl
   · have hx' : (some (activeEmbedding hNM x) : FiniteWired.Vertex M) ∉
         (wiredRoots R M).val := hx
-    rw [project,dif_neg hx,project,dif_neg hx']
+    rw [project,dite_eq_right hx,project,dite_eq_right hx']
     rfl
 
 theorem project_wired_sink (R : RootPair) (N : ℕ) :
@@ -62,8 +62,9 @@ theorem copyInLarger_quotient_endpoints {N M : ℕ} (hNM : N ≤ M) (R : RootPai
       split_ifs with hm
       · have ho := project_exterior_active R houtside
           (FiniteWired.activeOfSite M (FiniteWired.site (activeEmbedding hNM x) - unit i) hm)
-          (by simpa only [FiniteWired.site_activeOfSite,site_activeEmbedding,
-            sub_eq_add_neg] using he)
+          (by
+            show ¬FiniteWired.inBox N (FiniteWired.site (activeEmbedding hNM x) - unit i)
+            simpa only [site_activeEmbedding, sub_eq_add_neg] using he)
         exact Or.inr ⟨by simpa only [FiniteWired.endpoints,project_wired_sink,
           quotientVertexEquiv_none] using ho,
           (quotientVertexEquiv_project_active hNM R houtside x).symm⟩
@@ -78,7 +79,9 @@ theorem copyInLarger_quotient_endpoints {N M : ℕ} (hNM : N ≤ M) (R : RootPai
       split_ifs with hm
       · have ho := project_exterior_active R houtside
           (FiniteWired.activeOfSite M (FiniteWired.site (activeEmbedding hNM x) + unit i) hm)
-          (by simpa only [FiniteWired.site_activeOfSite,site_activeEmbedding] using he)
+          (by
+            show ¬FiniteWired.inBox N (FiniteWired.site (activeEmbedding hNM x) + unit i)
+            simpa only [site_activeEmbedding] using he)
         exact Or.inl ⟨(quotientVertexEquiv_project_active hNM R houtside x).symm,
           by simpa only [FiniteWired.endpoints,project_wired_sink,
             quotientVertexEquiv_none] using ho⟩
