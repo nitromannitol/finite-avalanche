@@ -18,7 +18,8 @@ theorem source_reciprocal_eq_finiteZN {N r : ℕ} (hr : 2 ≤ r) (hrN : r ≤ N)
     reciprocal N (markedVertices (activeMarks N r))
       (marked_vertices_nonempty _ (source_mem_activeMarks N r)) t =
         finiteZN N (sourceMarks r) (Finset.insert_nonempty _ _) t := by
-  rw [finiteZN, dif_pos (fun _ hx => sourceMarks_inBox hr hrN hx)]
+  unfold finiteZN
+  rw [dite_eq_left (fun _ hx => sourceMarks_inBox hr hrN hx)]
   have hm : markedVertices (activeMarks N r) = finiteMarks N (sourceMarks r) := by
     ext v
     constructor

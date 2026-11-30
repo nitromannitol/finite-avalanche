@@ -128,7 +128,7 @@ theorem finite_whole_observation_conditional_count_reciprocal (N : ℕ)
       have hne : (graph N).ancestorOf t none S hS ≠ none := by
         rw [ht.2.2.1]
         exact hne₀
-      exact (if_pos hne).symm
+      exact (ite_eq_left hne).symm
     _ = _ := finite_whole_observation_conditional_reciprocal_expectation N S hS t₀ hne₀
 
 end
