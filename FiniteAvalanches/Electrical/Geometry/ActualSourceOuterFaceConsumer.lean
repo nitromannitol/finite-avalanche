@@ -162,7 +162,7 @@ theorem actual_source_outer_face_path
             frontier (faceRegion R' (faces merged))) := by
   obtain ⟨q, hq, Q, hp, hc, charts, finiteFaces, hdual⟩ :=
     source_outer_face_path_of_closed_classical_inputs hbond hinc hpuncture D P hD hDc hP marked
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   obtain ⟨fullDual, _, _, _, _, merged, halpha, hbeta, halphaSafe, harc,
     m, hm, vertices, hinj, edges, hends, hmarked, _, _,
     p, hpole, hpinside, c, hproper, hformula, redrawn, hnewp, hnewc,

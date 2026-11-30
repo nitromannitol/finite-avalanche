@@ -41,9 +41,9 @@ theorem original_marked_physical_geometry (D : Finset (Site 2)) (P : OneSet D)
   refine ⟨B, A, inversionFaces.trans (originalPhysicalFaceEquiv D P marked Q' B A hdraw),
     hretained, ?_⟩
   by_cases ha : (LatticeDrawing.primalGraph D P).left (markedPrimal D P marked) = alpha D P
-  · simp only [if_pos ha] at hmarked ⊢
+  · simp only [ite_eq_left ha] at hmarked ⊢
     exact hmarked
-  · simp only [if_neg ha] at hmarked ⊢
+  · simp only [ite_eq_right ha] at hmarked ⊢
     exact hmarked
 
 end

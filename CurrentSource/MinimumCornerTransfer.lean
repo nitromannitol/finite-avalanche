@@ -76,7 +76,7 @@ theorem source_split_transfer21_of_terminal_corners
       have hphi : phi (alpha D P) = 0 := (Repair8.voltage_spec D P hD marked).1
       have hh := hheight e hex hi
       have hsplit : splitEndpoint (alpha D P) side (alpha D P) e = Sum.inr (side e) := by
-        simp only [splitEndpoint, dif_pos]
+        simp only [splitEndpoint, dite_eq_left]
       have hp : phi (alpha D P) ∈
           Set.Icc (min (phi (copyA D P marked e)) (phi (copyB D P marked e)))
             (max (phi (copyA D P marked e)) (phi (copyB D P marked e))) := by
@@ -86,7 +86,7 @@ theorem source_split_transfer21_of_terminal_corners
       cases hs : side e
       · refine ⟨(phi (alpha D P), min (psi (A.embedding.leftFace (.inl e)))
             (psi (A.embedding.rightFace (.inl e)))), ⟨hp, le_rfl, min_le_max⟩, ?_⟩
-        simp only [hs, Bool.false_eq_true, if_false] at hh
+        simp only [hs, Bool.false_eq_true, ite_false] at hh
         have hz := angular_axis_eq_zero epsilon y0 _ hepsilon hh
         rw [hsplit, hs]
         change (0 - angular epsilon y0 (phi (alpha D P), _))^2 ≤ _
@@ -94,7 +94,7 @@ theorem source_split_transfer21_of_terminal_corners
         exact hC _ _
       · refine ⟨(phi (alpha D P), max (psi (A.embedding.leftFace (.inl e)))
             (psi (A.embedding.rightFace (.inl e)))), ⟨hp, min_le_max, le_rfl⟩, ?_⟩
-        simp only [hs, if_true] at hh
+        simp only [hs, ite_true] at hh
         have hz := angular_axis_eq_one epsilon y0 _ hepsilon hh
         rw [hsplit, hs]
         change (1 - angular epsilon y0 (phi (alpha D P), _))^2 ≤ _
@@ -109,7 +109,7 @@ theorem source_split_transfer21_of_terminal_corners
         obtain ⟨z, hz, herr⟩ := minimum_corner_error D P marked hD Q A phi psi
           epsilon y0 hepsilon x e hi
         refine ⟨z, hz, ?_⟩
-        simpa only [f, splitEndpoint, dif_neg hxa, splitMinimumTrial, if_neg hx] using herr
+        simpa only [f, splitEndpoint, dite_eq_right hxa, splitMinimumTrial, ite_eq_right hx] using herr
   have hterm (e : Copy D P marked) :
       (1 - phi (copyA D P marked e)) * (1 - phi (copyB D P marked e)) *
         (f (a e) - f (b e))^2 ≤
@@ -125,12 +125,12 @@ theorem source_split_transfer21_of_terminal_corners
     have hn : 0 ≤ 3 * (B e + C (copyA D P marked e) e + C (copyB D P marked e) e) :=
       mul_nonneg (by norm_num) (add_nonneg (add_nonneg (hB e) (hC _ _)) (hC _ _))
     by_cases hex : e = exception
-    · rw [if_pos hex]
+    · rw [ite_eq_left hex]
       have hfa := splitMinimumTrial_range D P marked Q A phi psi epsilon y0 hepsilon (a e)
       have hfb := splitMinimumTrial_range D P marked Q A phi psi epsilon y0 hepsilon (b e)
       have hdiff : (f (a e) - f (b e))^2 ≤ 1 := by nlinarith only [hfa.1, hfa.2, hfb.1, hfb.2]
       linarith only [hweighted, hdiff, hn]
-    · rw [if_neg hex, zero_add]
+    · rw [ite_eq_right hex, zero_add]
       by_cases hzero : (1 - phi (copyA D P marked e)) * (1 - phi (copyB D P marked e)) = 0
       · simpa only [hzero, zero_mul] using hn
       have hbeta : phi (beta D P) = 1 := (Repair8.voltage_spec D P hD marked).2.1
@@ -156,7 +156,7 @@ theorem source_split_transfer21_of_terminal_corners
       Finset.sum_le_sum (fun e _ => hterm e)
     _ = 1 + 3 * ((∑ e, B e) + ∑ e, (C (copyA D P marked e) e + C (copyB D P marked e) e)) := by
       rw [Finset.sum_add_distrib, ← Finset.mul_sum]
-      simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.sum_add_distrib]
+      simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.sum_add_distrib]
       ring
     _ ≤ 1 + 21 * ∑ e, B e := by linarith only [hcharge]
 

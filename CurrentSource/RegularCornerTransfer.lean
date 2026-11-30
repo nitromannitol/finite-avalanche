@@ -94,7 +94,7 @@ theorem source_regular_weighted_transfer21
           (f (copyA D P marked e) - f (copyB D P marked e))^2 else 0) ≤
       3 * (B e + C (copyA D P marked e) e + C (copyB D P marked e) e) := by
     by_cases he : isRegular D P (copyA D P marked e) ∧ isRegular D P (copyB D P marked e)
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       have ha := source_voltage_weights D P marked hD (copyA D P marked e)
       have hb := source_voltage_weights D P marked hD (copyB D P marked e)
       have hw : (1 - phi (copyA D P marked e)) * (1 - phi (copyB D P marked e)) ≤ 1 := by
@@ -107,7 +107,7 @@ theorem source_regular_weighted_transfer21
           (sq_nonneg (f (copyA D P marked e) - f (copyB D P marked e)))
       exact hweighted.trans
         (minimum_corner_edge_sq_le D P marked hD Q A phi psi epsilon y0 hepsilon e he.1 he.2)
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       exact mul_nonneg (by norm_num)
         (add_nonneg (add_nonneg (hB e) (hC (copyA D P marked e) e)) (hC (copyB D P marked e) e))
   have hcharge := source_neighbor_charge_le_six D P marked B hB

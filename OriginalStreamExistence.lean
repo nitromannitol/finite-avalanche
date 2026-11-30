@@ -50,11 +50,11 @@ theorem original_poles_map (D : Finset (Site 2)) (P : OneSet D) (marked : Marked
     faces (originalGroundFace D P marked Q charts) = polarGround A ∧
       faces (originalSourceFace D P marked Q charts) = polarSource A := by
   by_cases ha : (LatticeDrawing.primalGraph D P).left (markedPrimal D P marked) = alpha D P
-  · simp only [if_pos ha] at hmarked
-    simp only [originalGroundFace,originalSourceFace,if_pos ha]
+  · simp only [ite_eq_left ha] at hmarked
+    simp only [originalGroundFace,originalSourceFace,ite_eq_left ha]
     exact hmarked
-  · simp only [if_neg ha] at hmarked
-    simp only [originalGroundFace,originalSourceFace,if_neg ha]
+  · simp only [ite_eq_right ha] at hmarked
+    simp only [originalGroundFace,originalSourceFace,ite_eq_right ha]
     exact ⟨hmarked.2,hmarked.1⟩
 
 /-- The original S7 stream exists uniquely without an assumed stream, face equivalence or rotation. -/

@@ -59,7 +59,7 @@ theorem source_deleted_dual_preconnected_of_classical
           negativeChartFace Q marked (charts marked) = vertices (Fin.last m))))
     : (supportGraph (sourceDeletedDualGraph D P marked Q charts).left
         (sourceDeletedDualGraph D P marked Q charts).right).Preconnected := by
-  letI : DecidableEq (PrimalCopy D P) := Classical.decEq _
+  let : DecidableEq (PrimalCopy D P) := Classical.decEq _
   have hmark :
       (((primalGraph D P).left (markedPrimal D P marked) ∈
           ({alpha D P} : Finset (Vertex D P)) ∧
@@ -83,7 +83,14 @@ theorem source_deleted_dual_preconnected_of_classical
       (by
         intro x y hx hy
         simp only [Finset.mem_singleton] at hx hy ⊢
-        exact primal_reaches_without_alpha D P hD x y hx hy)
+        have h := primal_reaches_without_alpha D P hD x y hx hy
+        have h2 : (primalGraph D P).reaches _ x y := h
+        convert h2
+        simp only [ne_eq]
+        refine Iff.of_eq ?_
+        congr 1
+        unfold Plane.SourceLattice.PrimalCopy Plane.SourceLattice.primalCopies
+        congr!)
       (markedPrimal D P marked) hmark
   let J := sourceDualGraph D P Q charts
   let K := sourceDeletedDualGraph D P marked Q charts
@@ -106,7 +113,7 @@ theorem source_deleted_dual_preconnected_of_classical
       exact hwalk
     · rw [hl, hr]
       exact J.grove_reaches_symm hwalk
-  letI : Nonempty (PrimalCopy D P) := ⟨markedPrimal D P marked⟩
+  let : Nonempty (PrimalCopy D P) := ⟨markedPrimal D P marked⟩
   have hconn : (supportGraph J.left J.right).Preconnected :=
     hdualConnected (primalGraph D P) Q charts (primal_preconnected D P hD marked)
   exact J.supportGraph_preconnected_of_erase_equiv K (markedPrimal D P marked)

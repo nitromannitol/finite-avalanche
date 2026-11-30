@@ -53,7 +53,7 @@ def physicalMarkedChart (D : Finset (Site 2)) (P : OneSet D)
     copyEdgeChart Q A.embedding.drawing (original_physical_trace D P marked Q B A hdraw)
       (markedPrimal D P marked) (.inr ()) (by
         rw [(original_physical_curves D P marked Q B A hdraw).2.2]
-        simp only [markedParameter, if_pos ha, Homeomorph.refl_apply, Function.comp_def]
+        simp only [markedParameter, ite_eq_left ha, Homeomorph.refl_apply, Function.comp_def]
         rfl)
       (A.embedding.edgeChart (.inr ()))
   else
@@ -62,7 +62,7 @@ def physicalMarkedChart (D : Finset (Site 2)) (P : OneSet D)
         intro t
         rw [(original_physical_curves D P marked Q B A hdraw).2.2]
         change Q.curve _ t = Q.curve _ (markedParameter D P marked (unitInterval.symm t))
-        simp only [markedParameter, if_neg ha]
+        simp only [markedParameter, ite_eq_right ha]
         change Q.curve _ t = Q.curve _ (unitInterval.symm (unitInterval.symm t))
         rw [unitInterval.symm_symm])
       (A.embedding.edgeChart (.inr ()))
@@ -81,10 +81,10 @@ theorem physical_marked_chart_faces (D : Finset (Site 2)) (P : OneSet D)
       (if (LatticeDrawing.primalGraph D P).left (markedPrimal D P marked) = alpha D P
         then A.embedding.leftFace (.inr ()) else A.embedding.rightFace (.inr ())) := by
   by_cases ha : (LatticeDrawing.primalGraph D P).left (markedPrimal D P marked) = alpha D P
-  · simp only [physicalMarkedChart, dif_pos ha, if_pos ha, originalPhysicalFaceEquiv]
+  · simp only [physicalMarkedChart, dite_eq_left ha, ite_eq_left ha, originalPhysicalFaceEquiv]
     exact copy_edge_chart_faces Q A.embedding.drawing
       (original_physical_trace D P marked Q B A hdraw) _ _ _ _
-  · simp only [physicalMarkedChart, dif_neg ha, if_neg ha, originalPhysicalFaceEquiv]
+  · simp only [physicalMarkedChart, dite_eq_right ha, ite_eq_right ha, originalPhysicalFaceEquiv]
     exact reverse_edge_chart_faces Q A.embedding.drawing
       (original_physical_trace D P marked Q B A hdraw) _ _ _ _
 

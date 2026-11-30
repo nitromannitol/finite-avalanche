@@ -112,7 +112,7 @@ theorem source_retained_path_frontier_of_classical_incidence
                   frontier (faceRegion Hstar merged)) := by
   obtain ⟨q, hq, Q, hp, hc, charts, finiteFaces, hdual⟩ :=
     source_path_face_merger_of_bond_cycle hbond D P hD hDc hP marked
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   obtain ⟨dualDrawing, dualCharts, vertexFaces, hpoint, hvertex, hcross,
     hparts, hlocal, horient, Hstar, hsp, hsc,
     merged, halpha, hbeta, harc, hregionAlpha, hregionBeta, hunique,

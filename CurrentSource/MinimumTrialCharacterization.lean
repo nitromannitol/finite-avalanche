@@ -64,7 +64,7 @@ theorem minimumPoint_signed_gauge_height (phi : Vertex D P → ℝ)
     PhysicalFaceStar14.physical_incident_values_extrema (sourceGraph D P marked) Q
       (Repair8.graph_connected D P hD marked).preconnected (alpha D P) (beta D P) A psi xc
   rcases hs with rfl | rfl
-  · simp only [one_mul,if_true]
+  · simp only [one_mul,ite_true]
     apply Eq.symm
     apply minimumPoint_height_unique D P marked hD Q A phi (fun F => psi F-gauge) x
     refine ⟨⟨F,hF,?_⟩,?_⟩
@@ -72,7 +72,7 @@ theorem minimumPoint_signed_gauge_height (phi : Vertex D P → ℝ)
     · intro K hK
       rw [hmin]
       exact sub_le_sub_right (hlo.2 ⟨K,hK,rfl⟩) gauge
-  · simp only [neg_one_mul,if_neg (by norm_num : (-1 : ℝ) ≠ 1)]
+  · simp only [neg_one_mul,ite_eq_right (by norm_num : (-1 : ℝ) ≠ 1)]
     apply Eq.symm
     apply minimumPoint_height_unique D P marked hD Q A phi (fun F => -(psi F-gauge)) x
     refine ⟨⟨G,hG,?_⟩,?_⟩
@@ -124,7 +124,7 @@ theorem splitMinimumTrial_scaled_spec (H : A.embedding.Face → ℝ) (p y0 : ℝ
       apply Prod.ext
       · rfl
       · exact hheight.symm
-    simp only [splitMinimumTrial,beta,Sum.inr_ne_inl,if_false,hpoint]
+    simp only [splitMinimumTrial,beta,Sum.inr_ne_inl,ite_false,hpoint]
     exact Physical.Undilated.angular_half_current_eq_literal_scaled p y0 hp _
 
 end

@@ -101,7 +101,7 @@ theorem source_path_face_merger_of_bond_cycle
                     (sourceDualGraph D P Q charts).left (markedPrimal D P marked) = vertices (Fin.last m))) := by
   obtain ⟨q, hq, Q, hp, hc, charts, finiteFaces, hdual⟩ :=
     source_deleted_dual_path_of_bond_cycle hbond D P hD hDc hP marked
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   obtain ⟨dualDrawing, dualCharts, vertexFaces, hpoint, hvertex, hcross,
     hparts, hlocal, horient, Hstar, hsp, hsc,
     m, hm, vertices, hinj, copies, hends, hmarked⟩ := hdual
@@ -206,7 +206,7 @@ theorem source_marked_dual_face_merger
                 Q.point (alpha D P) ∈ faceRegion Hstar face → face = merged) := by
   obtain ⟨q, hq, Q, hp, hc, charts, finiteFaces, hdual⟩ :=
     source_H_deleted_dual_realization D P hD hDc hP marked
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   obtain ⟨dualDrawing, dualCharts, vertexFaces, hpoint, hvertex, hcross,
     hparts, hlocal, horient, Hstar, hsp, hsc⟩ := hdual
   have htrace : drawingTrace Hstar ⊆ drawingTrace dualDrawing := by
