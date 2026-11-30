@@ -20,21 +20,21 @@ theorem collapseLarge_activeEmbedding {N M : ℕ} (hNM : N ≤ M)
     collapseLarge hNM (some (activeEmbedding hNM x)) = some x := by
   have hx : FiniteWired.inBox N (FiniteWired.site x) := fun i => (x i).property
   change wiredSite N (FiniteWired.site x) = some x
-  rw [wiredSite,dif_pos hx]
+  rw [wiredSite,dite_eq_left hx]
   exact congrArg some (FiniteWired.site_injective N rfl)
 
 theorem collapseLarge_exterior_active {N M : ℕ} (hNM : N ≤ M)
     (x : FiniteWired.Active M) (hx : ¬FiniteWired.inBox N (FiniteWired.site x)) :
     collapseLarge hNM (some x) = none := by
-  exact dif_neg hx
+  exact dite_eq_right hx
 
 theorem collapseLarge_wiredSite {N M : ℕ} (hNM : N ≤ M) (x : Site 2) :
     collapseLarge hNM (wiredSite M x) = wiredSite N x := by
   by_cases hx : FiniteWired.inBox M x
-  · rw [wiredSite,dif_pos hx]
+  · rw [wiredSite,dite_eq_left hx]
     rfl
   · have hx' : ¬FiniteWired.inBox N x := fun hn => hx (inBox_mono hNM hn)
-    rw [wiredSite,dif_neg hx,collapseLarge_none,wiredSite,dif_neg hx']
+    rw [wiredSite,dite_eq_right hx,collapseLarge_none,wiredSite,dite_eq_right hx']
 
 /-- Collapse preserves the unordered endpoints of every original copied edge. -/
 theorem collapseLarge_copy_endpoints {N M : ℕ} (hNM : N ≤ M) (e : FiniteWired.Edge N) :
@@ -57,8 +57,9 @@ theorem collapseLarge_copy_endpoints {N M : ℕ} (hNM : N ≤ M) (e : FiniteWire
       split_ifs with hm
       · have ho := collapseLarge_exterior_active hNM
           (FiniteWired.activeOfSite M (FiniteWired.site (activeEmbedding hNM x) - unit i) hm)
-          (by simpa only [FiniteWired.site_activeOfSite,site_activeEmbedding,
-            sub_eq_add_neg] using he)
+          (by
+            show ¬FiniteWired.inBox N (FiniteWired.site (activeEmbedding hNM x) - unit i)
+            simpa only [site_activeEmbedding, sub_eq_add_neg] using he)
         exact Or.inr ⟨ho,collapseLarge_activeEmbedding hNM x⟩
       · exact Or.inl ⟨collapseLarge_activeEmbedding hNM x,rfl⟩
     · change ¬FiniteWired.inBox N (FiniteWired.site x + unit i) at he
@@ -66,7 +67,9 @@ theorem collapseLarge_copy_endpoints {N M : ℕ} (hNM : N ≤ M) (e : FiniteWire
       split_ifs with hm
       · have ho := collapseLarge_exterior_active hNM
           (FiniteWired.activeOfSite M (FiniteWired.site (activeEmbedding hNM x) + unit i) hm)
-          (by simpa only [FiniteWired.site_activeOfSite,site_activeEmbedding] using he)
+          (by
+            show ¬FiniteWired.inBox N (FiniteWired.site (activeEmbedding hNM x) + unit i)
+            simpa only [site_activeEmbedding] using he)
         exact Or.inl ⟨collapseLarge_activeEmbedding hNM x,ho⟩
       · exact Or.inl ⟨collapseLarge_activeEmbedding hNM x,rfl⟩
 
@@ -92,7 +95,7 @@ theorem collapseLarge_copy_endpoints {N M : ℕ} (hNM : N ≤ M) (e : FiniteWire
       by_contra hn
       exact Set.disjoint_left.mp R.disjoint hv (houtside _ hn)
     change wiredSite N (FiniteWired.site x) ∈ wiredZero R N
-    rw [wiredSite,dif_pos hx]
+    rw [wiredSite,dite_eq_left hx]
     exact hv
 
  theorem collapseLarge_mem_wiredOne {N M : ℕ} (hNM : N ≤ M) (R : RootPair)
@@ -103,9 +106,9 @@ theorem collapseLarge_copy_endpoints {N M : ℕ} (hNM : N ≤ M) (e : FiniteWire
   | some x =>
     change wiredSite N (FiniteWired.site x) ∈ wiredOne R N
     by_cases hx : FiniteWired.inBox N (FiniteWired.site x)
-    · rw [wiredSite,dif_pos hx]
+    · rw [wiredSite,dite_eq_left hx]
       exact hv
-    · rw [wiredSite,dif_neg hx]
+    · rw [wiredSite,dite_eq_right hx]
       trivial
 
  theorem collapseLarge_color_reaches {N M : ℕ} (hNM : N ≤ M) (R : RootPair)
