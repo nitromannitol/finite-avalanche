@@ -38,8 +38,9 @@ theorem measurable_freeBoxField (N : ℕ) : Measurable (@freeBoxField N) := meas
 def freeBoxLaw (N : ℕ) : Measure EdgeField :=
   Measure.map (@freeBoxField N) (freeBoxGraph (N + 1)).treeLaw
 
-instance freeBoxLaw_probability (N : ℕ) : IsProbabilityMeasure (freeBoxLaw N) :=
-  inferInstance
+instance freeBoxLaw_probability (N : ℕ) : IsProbabilityMeasure (freeBoxLaw N) := by
+  unfold freeBoxLaw
+  infer_instance
 
 /-- The free-box law as a probability measure for weak convergence. -/
 def freeBoxProbability (N : ℕ) : ProbabilityMeasure EdgeField := ⟨freeBoxLaw N, inferInstance⟩
