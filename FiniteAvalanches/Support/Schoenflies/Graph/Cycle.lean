@@ -289,38 +289,38 @@ theorem IsAcyclic.mem_of_isLink_of_mem_walkVertices (hac : G.IsAcyclic) (hP : G.
  
 
 
-def IsBridge (G : Graph α β) (e : β) : Prop := e ∈ E(G) ∧ ¬ G.LiesOnCycle e
+def IsBridgeEdge (G : Graph α β) (e : β) : Prop := e ∈ E(G) ∧ ¬ G.LiesOnCycle e
 
-theorem IsBridge.edge_mem (h : G.IsBridge e) : e ∈ E(G) := h.1
+theorem IsBridgeEdge.edge_mem (h : G.IsBridgeEdge e) : e ∈ E(G) := h.1
 
-theorem IsBridge.not_liesOnCycle (h : G.IsBridge e) : ¬ G.LiesOnCycle e := h.2
+theorem IsBridgeEdge.not_liesOnCycle (h : G.IsBridgeEdge e) : ¬ G.LiesOnCycle e := h.2
 
  
-theorem IsBridge.not_reaches (h : G.IsBridge e) (hl : G.IsLink e u v) :
+theorem IsBridgeEdge.not_reaches (h : G.IsBridgeEdge e) (hl : G.IsLink e u v) :
     ¬ (G.deleteEdges {e}).Reaches u v :=
   fun hR ↦ h.not_liesOnCycle (LiesOnCycle.of_deleteEdges_reaches hl hR)
 
  
-theorem isBridge_of_not_reaches (hl : G.IsLink e u v)
-    (h : ¬ (G.deleteEdges {e}).Reaches u v) : G.IsBridge e :=
+theorem isBridgeEdge_of_not_reaches (hl : G.IsLink e u v)
+    (h : ¬ (G.deleteEdges {e}).Reaches u v) : G.IsBridgeEdge e :=
   ⟨hl.edge_mem, fun hc ↦ h (hc.deleteEdges_reaches hl)⟩
 
  
 
-theorem isBridge_iff_not_reaches (hl : G.IsLink e u v) :
-    G.IsBridge e ↔ ¬ (G.deleteEdges {e}).Reaches u v :=
-  ⟨fun h ↦ h.not_reaches hl, isBridge_of_not_reaches hl⟩
+theorem isBridgeEdge_iff_not_reaches (hl : G.IsLink e u v) :
+    G.IsBridgeEdge e ↔ ¬ (G.deleteEdges {e}).Reaches u v :=
+  ⟨fun h ↦ h.not_reaches hl, isBridgeEdge_of_not_reaches hl⟩
 
  
-theorem IsBridge.not_isLoopAt (h : G.IsBridge e) (x : α) : ¬ G.IsLoopAt e x :=
+theorem IsBridgeEdge.not_isLoopAt (h : G.IsBridgeEdge e) (x : α) : ¬ G.IsLoopAt e x :=
   fun hloop ↦ h.not_liesOnCycle (liesOnCycle_of_isLoopAt hloop)
 
  
 
 
-theorem isAcyclic_iff_forall_isBridge : G.IsAcyclic ↔ ∀ e ∈ E(G), G.IsBridge e :=
+theorem isAcyclic_iff_forall_isBridgeEdge : G.IsAcyclic ↔ ∀ e ∈ E(G), G.IsBridgeEdge e :=
   ⟨fun h _ he ↦ ⟨he, h he⟩, fun h _ he ↦ (h _ he).not_liesOnCycle⟩
 
-theorem IsAcyclic.isBridge (h : G.IsAcyclic) (he : e ∈ E(G)) : G.IsBridge e := ⟨he, h he⟩
+theorem IsAcyclic.isBridgeEdge (h : G.IsAcyclic) (he : e ∈ E(G)) : G.IsBridgeEdge e := ⟨he, h he⟩
 
 end Graph
