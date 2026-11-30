@@ -39,7 +39,7 @@ theorem isClopen_radius_le (o : Site2) (R : ℕ) :
 
 theorem isClopen_radius_gt (o : Site2) (R : ℕ) :
     IsClopen {η : StableField | (R : WithTop ℕ) < radius η o} := by
-  simpa only [Set.compl_setOf, not_le] using (isClopen_radius_le o R).compl
+  simpa only [Set.compl_ofPred, not_le] using (isClopen_radius_le o R).compl
 
 theorem measurableSet_radius_le_local (o : Site2) (R : ℕ) :
     MeasurableSet {η : StableField | radius η o ≤ (R : WithTop ℕ)} :=

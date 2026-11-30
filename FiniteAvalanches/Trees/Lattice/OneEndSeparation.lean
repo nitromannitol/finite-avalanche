@@ -43,9 +43,9 @@ theorem walk_mem_iff_even_count {V : Type*} {G : SimpleGraph V} (S : Set V) {a b
         rcases Sym2.eq_iff.mp he with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
         · exact hab
         · tauto
-      rw [if_pos (by simpa using he), Nat.even_add_one, ← ih]
+      rw [ite_eq_left (by simpa using he), Nat.even_add_one, ← ih]
       tauto
-    · rw [if_neg (by simpa using he), add_zero, ← ih]
+    · rw [ite_eq_right (by simpa using he), add_zero, ← ih]
       have := hS x x' h he
       tauto
 
@@ -173,13 +173,13 @@ theorem exists_finite_separation_of_dual_connected (ω : EdgeField)
     simpa [hcard] using hev
   refine ⟨{x | rayParity D x = 1}, ?_, ?_, ?_⟩
   · refine (rayParity_support_finite D hlatD hevenD).subset fun x hx => ?_
-    simp only [Set.mem_setOf_eq] at hx ⊢
+    simp only [Set.mem_ofPred_eq] at hx ⊢
     rw [hx]
     decide
   · have h := rayParity_add_of_adj D hlatD hevenD hlat
     have hin : (dualEdgeOf ⟨s(a, b), hlat⟩).val ∈ D := (hmemD _).mpr (Or.inl huv')
-    rw [if_pos hin] at h
-    simp only [Set.mem_setOf_eq]
+    rw [ite_eq_left hin] at h
+    simp only [Set.mem_ofPred_eq]
     generalize rayParity D a = p at h ⊢
     generalize rayParity D b = p' at h ⊢
     revert p p'
@@ -198,8 +198,8 @@ theorem exists_finite_separation_of_dual_connected (ω : EdgeField)
             dualEdgeOf ⟨s(x, y), hxy⟩ := rfl
         rw [this, hdf] at htrue
         exact Bool.false_ne_true htrue
-    rw [if_neg hout] at h
-    simp only [Set.mem_setOf_eq]
+    rw [ite_eq_right hout] at h
+    simp only [Set.mem_ofPred_eq]
     generalize rayParity D x = p at h ⊢
     generalize rayParity D y = p' at h ⊢
     revert p p'
@@ -210,7 +210,7 @@ component after every finite deletion. -/
 theorem existsUnique_infinite_componentCompl_of_dual_connected (ω : EdgeField)
     (hT : IsTree ω) (hD : (toGraph (dualField ω)).Connected) (K : Finset (Site 2)) :
     ∃! C : (toGraph ω).ComponentCompl (K : Set (Site 2)), C.supp.Infinite := by
-  haveI : Fact (toGraph ω).Preconnected := ⟨hT.connected.preconnected⟩
+  have : Fact (toGraph ω).Preconnected := ⟨hT.connected.preconnected⟩
   obtain ⟨en, hen⟩ := SimpleGraph.nonempty_ends_of_infinite (toGraph ω)
   refine ⟨en (Opposite.op K),
     SimpleGraph.end_componentCompl_infinite (toGraph ω) ⟨en, hen⟩ (Opposite.op K), ?_⟩

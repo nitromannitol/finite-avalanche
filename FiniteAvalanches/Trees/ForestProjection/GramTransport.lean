@@ -80,7 +80,7 @@ theorem relabelVertices_gram (ρ : V ≃ W) (R : Finset V) :
   have hv (w : {w : W // w ∉ R.map ρ.toEmbedding}) :
       ((nonrootRelabel ρ R).symm w).val = ρ.symm w.val := rfl
   simp only [rootGram, Matrix.mul_apply, Matrix.transpose_apply, rootIncidence_apply,
-    relabelVertices, Matrix.submatrix_apply, hv, Equiv.apply_eq_iff_eq_symm_apply]
+    relabelVertices, Matrix.submatrix_apply, hv, Equiv.eq_symm_apply]
 
 /-- The standard principal all-minors normalizer is consumed on arbitrary finite vertex carriers. -/
 theorem rootGram_det_eq_original_forest_count (R : Finset V) (hR : R.Nonempty) :

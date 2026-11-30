@@ -58,7 +58,7 @@ theorem row_edge_right_not_mem {N : ℕ} (x : FiniteWired.Active N) :
   change (FiniteWired.endpoints (rowEdge x)).2 ∉ prefixRow x
   rw [row_edge_endpoints]
   split
-  · simp only [prefixRow, Set.mem_setOf_eq, FiniteWired.activeOfSite, FiniteWired.site,
+  · simp only [prefixRow, Set.mem_ofPred_eq, FiniteWired.activeOfSite, FiniteWired.site,
       Pi.add_apply, LatticeProb.unit, Pi.single_apply]
     norm_num
   · simp [prefixRow]
@@ -72,7 +72,7 @@ theorem other_row_edge_same_side {N : ℕ} (x y : FiniteWired.Active N) (hne : y
     (FiniteWired.endpoints (rowEdge y)).2 ∈ prefixRow x
   rw [row_edge_endpoints]
   split
-  · simp only [prefixRow, Set.mem_setOf_eq, FiniteWired.activeOfSite, FiniteWired.site,
+  · simp only [prefixRow, Set.mem_ofPred_eq, FiniteWired.activeOfSite, FiniteWired.site,
       Pi.add_apply, LatticeProb.unit, Pi.single_apply]
     norm_num
     intro hrow
@@ -85,7 +85,7 @@ theorem other_row_edge_same_side {N : ℕ} (x y : FiniteWired.Active N) (hne : y
       have hle := (y 0).property.2
       omega
     have hx := (x 0).property.2
-    simp only [prefixRow, Set.mem_setOf_eq, iff_false]
+    simp only [prefixRow, Set.mem_ofPred_eq, iff_false]
     rintro ⟨hrow, hle⟩
     exact hn ⟨hrow, by omega⟩
 
@@ -124,12 +124,12 @@ theorem row_reaches_sink {N : ℕ} (x : FiniteWired.Active N) :
         have hstep : (graph N).adjacent (rowEdges N) (some x) (some y) := by
           refine ⟨rowEdge x, row_edge_mem x, Or.inl ⟨row_edge_left x, ?_⟩⟩
           change (FiniteWired.endpoints (rowEdge x)).2 = some y
-          rw [row_edge_endpoints, dif_pos hx]
+          rw [row_edge_endpoints, dite_eq_left hx]
         exact (Relation.ReflTransGen.single hstep).trans (ih _ hlt y rfl)
       · apply Relation.ReflTransGen.single
         refine ⟨rowEdge x, row_edge_mem x, Or.inl ⟨row_edge_left x, ?_⟩⟩
         change (FiniteWired.endpoints (rowEdge x)).2 = none
-        rw [row_edge_endpoints, dif_neg hx]
+        rw [row_edge_endpoints, dite_eq_right hx]
   exact hall _ x rfl
 
 theorem row_edges_is_tree (N : ℕ) : (graph N).is_tree Set.univ (rowEdges N) := by

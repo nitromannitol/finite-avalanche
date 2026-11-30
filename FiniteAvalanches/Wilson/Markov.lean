@@ -20,7 +20,9 @@ def letterKernel : Kernel V V where
   measurable' := measurable_of_countable _
 
 instance letterKernel_markov : IsMarkovKernel (letterKernel G μ) where
-  isProbabilityMeasure _ := inferInstance
+  isProbabilityMeasure v := by
+    show IsProbabilityMeasure (μ.map (fun a => other G v (a v)))
+    infer_instance
 
 abbrev pastSpace (n : ℕ) : MeasurableSpace (Driver G) :=
   ⨆ k ∈ {k : ℕ | k < n}, (inferInstance : MeasurableSpace (Letter G)).comap (fun ω => ω k)
@@ -28,7 +30,7 @@ abbrev pastSpace (n : ℕ) : MeasurableSpace (Driver G) :=
 private theorem measurable_position_of_eval (x : V) (n : ℕ) (m : MeasurableSpace (Driver G))
     (h : ∀ k < n, @Measurable _ _ m (inferInstance : MeasurableSpace (Letter G)) (fun ω => ω k)) :
     @Measurable _ _ m (inferInstance : MeasurableSpace V) (fun ω => position G x ω n) := by
-  letI := m
+  let := m
   induction n with
   | zero => exact measurable_const
   | succ n ih =>
@@ -82,7 +84,7 @@ theorem transition_given_past (x : V) (n : ℕ) (H : Set (Driver G))
   have hi := (Indep_iff _ _ _).mp (past_indep_next G μ n) A B hA hB
   have he : {ω : Driver G | ω ∈ H ∧ position G x ω n = v ∧ position G x ω (n + 1) ∈ U} = A ∩ B := by
     ext ω
-    simp only [A, B, Set.mem_inter_iff, Set.mem_setOf_eq, position]
+    simp only [A, B, Set.mem_inter_iff, Set.mem_ofPred_eq, position]
     constructor
     · rintro ⟨hH, hv, hU⟩
       subst v

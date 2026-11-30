@@ -34,7 +34,7 @@ private theorem killedGreenReal_translate (B : Finset (Site 2)) (a x y : Site 2)
     funext t
     congr 1
     ext ω'
-    simp only [Set.mem_setOf_eq, Finset.mem_image]
+    simp only [Set.mem_ofPred_eq, Finset.mem_image]
     have hp (s : ℕ) : walkPos (a + x) ω' s = a + walkPos x ω' s := by
       simp [walkPos, add_assoc]
     simp only [hp]

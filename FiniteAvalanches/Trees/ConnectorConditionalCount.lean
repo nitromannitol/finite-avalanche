@@ -36,7 +36,7 @@ variable [Nonempty G.SpanningTree]
 theorem treeLaw_containing_connector_pos (H : Finset E)
     (t₀ : G.SpanningTree) (hHt : H ⊆ t₀.val) :
     0 < G.treeLaw {t | H ⊆ t.val} := by
-  letI : Nonempty {t : G.SpanningTree // H ⊆ t.val} := ⟨⟨t₀,hHt⟩⟩
+  let : Nonempty {t : G.SpanningTree // H ⊆ t.val} := ⟨⟨t₀,hHt⟩⟩
   rw [show G.treeLaw {t | H ⊆ t.val} =
     (Nat.card {t : G.SpanningTree // H ⊆ t.val} : ℝ≥0∞) / Nat.card G.SpanningTree from
       FiniteAvalanches.uniformMeasure_apply _ _]
@@ -52,7 +52,7 @@ theorem treeLaw_joint_containing_connector (R : Set V) (H : Finset E)
       G.treeLaw {t | H ⊆ t.val} *
         ((Nat.card {F : G.RootedForest R // F.val ∈ A} : ℝ≥0∞) /
           Nat.card (G.RootedForest R)) := by
-  letI : Nonempty (G.RootedForest R) :=
+  let : Nonempty (G.RootedForest R) :=
     ⟨G.connectorCompletionEquiv R H hH ⟨t₀,hHt⟩⟩
   have hn : (Nat.card (G.RootedForest R) : ℝ≥0∞) ≠ 0 := by
     exact_mod_cast (Nat.card_pos (α := G.RootedForest R)).ne'

@@ -56,13 +56,13 @@ theorem phi_le_four_mul_of_incident (a b : E → V) (phi : V → ℝ) (hphi : �
   · intro h
     have h1 : phi (b e) ≤ (if a e = x then phi (b e) else 0) +
         (if b e = x then phi (a e) else 0) := by
-      rw [if_pos h]
+      rw [ite_eq_left h]
       split_ifs <;> linarith [hphi (a e)]
     linarith
   · intro h
     have h1 : phi (a e) ≤ (if a e = x then phi (b e) else 0) +
         (if b e = x then phi (a e) else 0) := by
-      rw [if_pos h]
+      rw [ite_eq_left h]
       split_ifs <;> linarith [hphi (b e)]
     linarith
 

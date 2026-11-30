@@ -56,7 +56,7 @@ theorem joining_probability_past (N : ℕ) (C S : Set (FiniteWired.Vertex N))
         (graph N).past u none ((graph N).ancestorOf u none S hS) hne = C ∧
           (graph N).internalEdges C u.val = t.val} := by
     ext u
-    simp only [Set.mem_setOf_eq, (graph N).event_iff_past hr hS u, exists_and_right]
+    simp only [Set.mem_ofPred_eq, (graph N).event_iff_past hr hS u, exists_and_right]
   rw [← he]
   exact joining_probability N C S hr hS hSC t
 

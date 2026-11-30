@@ -35,7 +35,7 @@ theorem lap_int_indicator (o x : V) :
   unfold lapInt
   by_cases hx : x = o
   · subst x
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     calc
       _ = ∑ y, (copies G o y : ℤ) := by
         apply Finset.sum_congr rfl
@@ -44,8 +44,8 @@ theorem lap_int_indicator (o x : V) :
         · subst y; simp [copies_self]
         · simp [hy]
       _ = (Burning.degree G o : ℤ) := by rw [degree_eq_sum_copies, Nat.cast_sum]
-  · rw [if_neg hx]
-    simp only [if_neg hx, zero_sub, mul_neg]
+  · rw [ite_eq_right hx]
+    simp only [ite_eq_right hx, zero_sub, mul_neg]
     simp
 
 /-- The full integer field is zero only at the actual sink. -/
@@ -74,7 +74,7 @@ theorem topple_raised_decrement (η : Field s) (n : V → ℕ)
     by_cases hy : y = o.val
     · subst y
       dsimp only [m]
-      rw [Function.update_self, if_pos (rfl : o.val = o.val)]
+      rw [Function.update_self, ite_eq_left (rfl : o.val = o.val)]
       exact_mod_cast (Nat.sub_add_cancel ho).symm
     · simp [m, hy]
   funext x
@@ -82,14 +82,14 @@ theorem topple_raised_decrement (η : Field s) (n : V → ℕ)
   rw [lap_int_add, lap_int_indicator] at hh
   by_cases hx : x = o
   · subst x
-    rw [if_pos (rfl : o.val = o.val)] at hh
+    rw [ite_eq_left (rfl : o.val = o.val)] at hh
     simp only [topple, raised]
     change η o + lapInt G (fun y => (n y : ℤ)) o.val - ↑(Burning.degree G o.val) =
       η o + lapInt G (fun y => (m y : ℤ)) o.val
     omega
   · have hxv : x.val ≠ o.val := fun h => hx (Subtype.ext h)
-    rw [if_neg hxv] at hh
-    simp only [topple, if_neg hx, raised]
+    rw [ite_eq_right hxv] at hh
+    simp only [topple, ite_eq_right hx, raised]
     change η x + lapInt G (fun y => (n y : ℤ)) x.val + ↑(copies G x.val o.val) =
       η x + lapInt G (fun y => (m y : ℤ)) x.val
     omega
@@ -100,7 +100,7 @@ theorem conductance_eq_copies (x y : V) :
   by_cases hx : x = y
   · subst y
     simp [FiniteAvalanches.Electrical.conductance, copies_self]
-  · rw [FiniteAvalanches.Electrical.conductance, if_neg hx]
+  · rw [FiniteAvalanches.Electrical.conductance, ite_eq_right hx]
     unfold copies Burning.degreeInto Burning.incidentInto
     rw [← Finset.sum_boole]
     apply Finset.sum_congr rfl
@@ -109,12 +109,12 @@ theorem conductance_eq_copies (x y : V) :
     by_cases h1 : G.left e = x ∧ G.right e = y
     · have h2 : ¬(G.right e = x ∧ G.left e = y) := by
         intro h2; exact hx (h1.1.symm.trans h2.2)
-      rw [if_pos h1, if_neg h2, if_pos (Or.inl h1)]
+      rw [ite_eq_left h1, ite_eq_right h2, ite_eq_left (Or.inl h1)]
       ring
     · by_cases h2 : G.right e = x ∧ G.left e = y
-      · rw [if_neg h1, if_pos h2, if_pos (Or.inr h2)]
+      · rw [ite_eq_right h1, ite_eq_left h2, ite_eq_left (Or.inr h2)]
         ring
-      · rw [if_neg h1, if_neg h2, if_neg (not_or.mpr ⟨h1, h2⟩)]
+      · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right (not_or.mpr ⟨h1, h2⟩)]
         ring
 
 theorem lap_real_eq_electrical (f : V → ℝ) (x : V) :

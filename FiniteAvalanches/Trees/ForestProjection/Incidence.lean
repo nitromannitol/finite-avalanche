@@ -39,7 +39,7 @@ theorem rootIncidence_apply (R : Finset V) (e : E) (v : {v : V // v ∉ R}) :
     by_cases hx : x ∈ R
     · have hne : x ≠ v.val := fun h => v.property (h ▸ hx)
       simp [zeroExtend, hx, hne]
-    · simp only [zeroExtend, dif_neg hx, Pi.single_apply]
+    · simp only [zeroExtend, dite_eq_right hx, Pi.single_apply]
       have he : (⟨x, hx⟩ : {v : V // v ∉ R}) = v ↔ x = v.val := Subtype.ext_iff
       simp only [he]
   change copyGradient G.left G.right (zeroExtend R (Pi.single v 1)) e = _
@@ -117,7 +117,7 @@ theorem rootIncidence_root_root_zero (R : Finset V) (e : E)
   funext v
   have hleft : G.left e ≠ v.val := fun h => v.property (h ▸ hl)
   have hright : G.right e ≠ v.val := fun h => v.property (h ▸ hr)
-  simp only [G.rootIncidence_apply, if_neg hleft, if_neg hright, sub_self, Pi.zero_apply]
+  simp only [G.rootIncidence_apply, ite_eq_right hleft, ite_eq_right hright, sub_self, Pi.zero_apply]
 
 /-- Parallel copies have equal incidence rows but remain distinct coordinates. -/
 theorem rootIncidence_parallel_rows (R : Finset V) (e f : E)

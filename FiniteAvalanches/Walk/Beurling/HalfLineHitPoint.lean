@@ -434,7 +434,7 @@ theorem entersBy_mono (w x : Site 2) {t t' : ℕ} (h : t ≤ t') : entersBy w x 
 theorem entersAt_axisSet_univ_eq (w x : Site 2) :
     entersAt (axisSet Set.univ) w x = ⋃ t, entersBy w x t := by
   ext ω
-  simp only [entersAt, entersBy, axisSet, Set.mem_iUnion, Set.mem_setOf_eq, Set.mem_univ,
+  simp only [entersAt, entersBy, axisSet, Set.mem_iUnion, Set.mem_ofPred_eq, Set.mem_univ,
     and_true]
   constructor
   · rintro ⟨t, ht1, ht2, ht3⟩

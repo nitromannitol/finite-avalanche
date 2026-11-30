@@ -53,7 +53,7 @@ theorem ae_terminalEvent (R : Set V) (head : (v : V) → A v → V)
   have hsum : (∑' l : Cursor V, μ {ω |
       Relation.ReflTransGen (pop_step R head (fun v i => X v i ω)) k l}) ≠ ⊤ :=
     ne_of_lt (ENNReal.lt_top_of_mul_ne_top_left hmul hpos)
-  have hfin := ae_finite_setOf_mem hsum
+  have hfin := ae_finite_setOfPred_mem hsum
   filter_upwards [hfin] with ω hω
   exact exists_terminal_run_of_finite R head (fun v i => X v i ω) k hω
 

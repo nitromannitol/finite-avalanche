@@ -50,7 +50,7 @@ def boxBarrier (R K : ℕ) : Counts :=
 theorem box_barrier_apply_inside {R K : ℕ} {x : Site2} (hx : x ∈ boxSites R) :
     (boxBarrier R K x : ℤ) = quadraticBarrier R K x := by
   have hb := (mem_box_sites R x).mp hx 0
-  simp only [boxBarrier, Finsupp.onFinset_apply, if_pos hx]
+  simp only [boxBarrier, Finsupp.onFinset_apply, ite_eq_left hx]
   exact Int.toNat_of_nonneg (quadratic_barrier_nonneg (by omega))
 
 theorem box_barrier_apply_outside {R K : ℕ} {x : Site2} (hx : x ∉ boxSites R) :

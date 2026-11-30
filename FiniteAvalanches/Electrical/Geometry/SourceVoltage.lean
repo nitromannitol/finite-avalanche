@@ -29,7 +29,7 @@ theorem voltage_spec (J : CopiedGraph V E) (alpha beta : V) (hne : alpha ≠ bet
   have h := harmonicExtension_spec J.left J.right {alpha,beta}
     (two_terminal_reachable J alpha beta hc) (fun x => if x = beta then (1 : ℝ) else 0)
   refine ⟨?_,?_,?_⟩
-  · simpa only [voltage,if_neg hne] using h.1 alpha (by simp)
+  · simpa only [voltage,ite_eq_right hne] using h.1 alpha (by simp)
   · simpa [voltage] using h.1 beta (by simp)
   · intro x ha hb
     exact h.2 x (by simp [ha,hb])
@@ -46,8 +46,8 @@ theorem voltage_unique (J : CopiedGraph V E) (alpha beta : V) (hne : alpha ≠ b
   · intro x hx
     simp only [Finset.mem_insert,Finset.mem_singleton] at hx
     rcases hx with rfl | rfl
-    · rw [ha,if_neg hne]
-    · rw [hb,if_pos rfl]
+    · rw [ha,ite_eq_right hne]
+    · rw [hb,ite_eq_left rfl]
   · intro x hx
     have h : x ≠ alpha ∧ x ≠ beta := by simpa only
       [Finset.mem_insert,Finset.mem_singleton,not_or] using hx

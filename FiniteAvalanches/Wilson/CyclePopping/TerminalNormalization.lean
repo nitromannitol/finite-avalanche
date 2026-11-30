@@ -45,7 +45,7 @@ theorem measurableSet_terminalOutputEvent (R : Set V) (head : (v : V) → A v �
       ({ω | Relation.ReflTransGen (pop_step R head (fun v i => X v i ω)) k l} ∩
        ⋂ v, {ω | X v (l v) ω = a.val v}) := by
     ext ω
-    simp only [terminalOutputEvent, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff,
+    simp only [terminalOutputEvent, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff,
       Set.mem_iInter]
   rw [he]
   apply MeasurableSet.iUnion
@@ -80,7 +80,7 @@ theorem terminalEvent_eq_iUnion (R : Set V) (head : (v : V) → A v → V)
     (k : Cursor V) (X : (v : V) → ℕ → Ω → A v) :
     terminalEvent R head k X = ⋃ a : GoodArrows R head, terminalOutputEvent R head k X a := by
   ext ω
-  simp only [terminalEvent, terminalOutputEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+  simp only [terminalEvent, terminalOutputEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
   constructor
   · rintro ⟨l, hl, ht⟩
     let a : (v : V) → A v := fun v => X v (l v) ω

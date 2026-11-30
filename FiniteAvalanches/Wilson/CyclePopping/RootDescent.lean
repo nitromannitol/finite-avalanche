@@ -22,7 +22,7 @@ theorem exists_goodArrows_of_descent (R : Set V) (head : (v : V) → A v → V)
   let a : (v : V) → A v := fun v =>
     if hv : v ∉ R then Classical.choose (h v hv) else Classical.choice (inferInstance : Nonempty (A v))
   have ha (v : V) (hv : v ∉ R) : rank (head v (a v)) < rank v := by
-    simp only [a, dif_pos hv]
+    simp only [a, dite_eq_left hv]
     exact Classical.choose_spec (h v hv)
   refine ⟨⟨a, ?_⟩⟩
   intro c hc

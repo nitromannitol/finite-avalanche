@@ -76,11 +76,13 @@ theorem burn_remainder_tree_heights (t : (copiedTreeGraph G).SpanningTree) (n : 
     ext v
     simp only [Finset.mem_filter, treeRemainder, Finset.mem_univ, true_and]
     constructor
-    · rintro ⟨hv, hb⟩
-      exact (tree_burn_test G s t n v hv).mp hb
+    · intro h
+      have h' := Finset.mem_filter.mp h
+      exact (tree_burn_test G s t n v (Finset.mem_filter.mp h'.1).2).mp h'.2
     · intro hv
       have hn : n < treeDistance G s t v.val := by omega
-      exact ⟨hn, (tree_burn_test G s t n v hn).mpr hv⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, hn⟩,
+        (tree_burn_test G s t n v hn).mpr hv⟩
 
 theorem burn_layer_tree_heights (t : (copiedTreeGraph G).SpanningTree) (n : ℕ) :
     burnLayer G s (treeHeights G s t) n =

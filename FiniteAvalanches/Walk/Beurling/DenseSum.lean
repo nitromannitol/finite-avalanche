@@ -92,20 +92,20 @@ private theorem killedHeat_add_right (C : Set (Site 2)) (v : Site 2) :
     intro x y
     rw [Network.killedHeat_zero, Network.killedHeat_zero]
     by_cases h : x + v ∈ C
-    · rw [if_pos h, if_pos (show x ∈ (· + v) ⁻¹' C from h)]
+    · rw [ite_eq_left h, ite_eq_left (show x ∈ (· + v) ⁻¹' C from h)]
       by_cases hxy : x = y
-      · rw [if_pos hxy, if_pos (show x + v = y + v by rw [hxy])]
-      · rw [if_neg hxy,
-          if_neg (show x + v ≠ y + v from fun h' => hxy (add_right_cancel h'))]
-    · rw [if_neg h, if_neg (show x ∉ (· + v) ⁻¹' C from h)]
+      · rw [ite_eq_left hxy, ite_eq_left (show x + v = y + v by rw [hxy])]
+      · rw [ite_eq_right hxy,
+          ite_eq_right (show x + v ≠ y + v from fun h' => hxy (add_right_cancel h'))]
+    · rw [ite_eq_right h, ite_eq_right (show x ∉ (· + v) ⁻¹' C from h)]
   | succ k ih =>
     intro x y
     rw [Network.killedHeat_succ, Network.killedHeat_succ, sum_neighborFinset_add_right v x
       (fun u => Graph.killedHeat (lattice 2) C k u (y + v)), degree_add_right]
     by_cases h : x + v ∈ C
-    · rw [if_pos h, if_pos (show x ∈ (· + v) ⁻¹' C from h)]
+    · rw [ite_eq_left h, ite_eq_left (show x ∈ (· + v) ⁻¹' C from h)]
       simp only [ih]
-    · rw [if_neg h, if_neg (show x ∉ (· + v) ⁻¹' C from h)]
+    · rw [ite_eq_right h, ite_eq_right (show x ∉ (· + v) ⁻¹' C from h)]
 
 /-- The killed Green function of the lattice is invariant under translations. -/
 private theorem killedGreenReal_add_right (C : Set (Site 2)) (v x y : Site 2) :

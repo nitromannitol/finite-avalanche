@@ -64,7 +64,7 @@ private theorem side_off_trace (e : E) (positive : Bool) :
   have hp : |c.radius/2| < c.radius := by rw [abs_of_pos (by linarith)]; linarith
   have hn : |-(c.radius/2)| < c.radius := by rw [abs_neg]; exact hp
   cases positive
-  · simp only [Bool.false_eq_true,if_false]
+  · simp only [Bool.false_eq_true,ite_false]
     change c.chart.map.symm (1/2,-(c.radius/2)) ∉ drawingTrace D.drawing
     exact fun h => (by linarith : -(c.radius/2) ≠ 0)
       ((c.trace_box _ h0 hn).mp h)

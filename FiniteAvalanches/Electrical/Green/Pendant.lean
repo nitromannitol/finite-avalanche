@@ -47,7 +47,7 @@ theorem pendant_laplacian_old (a b : E → V) (z : K → V)
       laplacian a b (fun x => f (Sum.inl x)) y +
         ∑ k, if z k = y then f (Sum.inl y)-f (Sum.inr k) else 0 := by
   simp only [laplacian,Fintype.sum_sum_type,pendantLeft,pendantRight,
-    Sum.inl.injEq,Sum.inr_ne_inl,if_false,add_zero]
+    Sum.inl.injEq,Sum.inr_ne_inl,ite_false,add_zero]
 
 omit [Fintype V] in
 theorem pendant_laplacian_leaf (a b : E → V) (z : K → V)
@@ -55,8 +55,8 @@ theorem pendant_laplacian_leaf (a b : E → V) (z : K → V)
     laplacian (pendantLeft a z) (pendantRight b) f (Sum.inr k) =
       f (Sum.inr k)-f (Sum.inl (z k)) := by
   simp only [laplacian,Fintype.sum_sum_type,pendantLeft,pendantRight,
-    Sum.inl_ne_inr,Sum.inr.injEq,if_false,zero_add,add_zero,Finset.sum_const_zero]
-  simp only [Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    Sum.inl_ne_inr,Sum.inr.injEq,ite_false,zero_add,add_zero,Finset.sum_const_zero]
+  simp only [Finset.sum_ite_eq',Finset.mem_univ,ite_true]
 
 /-- The actual unit-injection voltage extends constantly across every new pendant edge. -/
 theorem groundedGreen_pendant_old_source (a b : E → V) (z : K → V) (v : V)
@@ -83,7 +83,7 @@ theorem groundedGreen_pendant_old_source (a b : E → V) (z : K → V) (v : V)
       (fun h => hy (congrArg Sum.inl h))]
     simp only [Sum.inl.injEq]
   · rw [pendant_laplacian_leaf]
-    simp only [pendantCollapse,Sum.elim_inr,Sum.elim_inl,id_eq,sub_self,Sum.inr_ne_inl,if_false]
+    simp only [pendantCollapse,Sum.elim_inr,Sum.elim_inl,id_eq,sub_self,Sum.inr_ne_inl,ite_false]
 
 theorem groundedGreen_pendant_leaf_old (a b : E → V) (z : K → V) (v : V)
     (hc : (supportGraph a b).Preconnected) (k : K) (y : V) :
@@ -146,11 +146,11 @@ theorem groundedGreen_pendant_six_pair_expansion (a b : E → V)
   have h35 : H 3 5 = G 3 5 := groundedGreen_pendant_old_leaf a b z (x 0) hc (x 3) 2
   have h24 : H 2 4 = G 2 4 := by
     have h := groundedGreen_pendant_leaf_leaf a b z (x 0) hc 0 1
-    rw [if_neg (show (1 : Fin 3) ≠ 0 by decide),add_zero] at h
+    rw [ite_eq_right (show (1 : Fin 3) ≠ 0 by decide),add_zero] at h
     exact h
   have h25 : H 2 5 = G 2 5 := by
     have h := groundedGreen_pendant_leaf_leaf a b z (x 0) hc 0 2
-    rw [if_neg (show (2 : Fin 3) ≠ 0 by decide),add_zero] at h
+    rw [ite_eq_right (show (2 : Fin 3) ≠ 0 by decide),add_zero] at h
     exact h
   rw [h12,h13,h14,h15,h34,h35,h24,h25]
 

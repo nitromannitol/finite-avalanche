@@ -53,7 +53,7 @@ theorem even_commonCutCopies_of_even_incidence (G : Multigraph V E) (H : Multigr
       if G.crosses C e ∧ H.crosses D e then 1 else 0 := by
     dsimp only [f]
     by_cases hh : H.crosses D e
-    · simp only [hh, if_true, Finset.sum_add_distrib]
+    · simp only [hh, ite_true, Finset.sum_add_distrib]
       have hl : (∑ v ∈ T, if G.left e = v then (1 : ZMod 2) else 0) =
           if G.left e ∈ C then 1 else 0 := by
         simp [T, eq_comm]
@@ -103,8 +103,8 @@ theorem even_dualCutIncidentCopies_of_others (G : Multigraph V E) (H : Multigrap
     intro e _
     dsimp only [f]
     by_cases hh : H.crosses D e
-    · simp only [hh, if_true, Finset.sum_add_distrib]
-      simp only [eq_comm, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    · simp only [hh, ite_true, Finset.sum_add_distrib]
+      simp only [eq_comm, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       exact ZMod.natCast_self 2
     · simp [hh]
   have hsingle : (∑ v : V, (dualCutIncidentCopies G H D v).card : ZMod 2) =

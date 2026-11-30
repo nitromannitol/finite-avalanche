@@ -27,7 +27,7 @@ theorem measure_finite_coordinate_event (μ : Measure StableField) (F : Finset S
   have hp (p : F → Fin 4) : (F.restrict : StableField → F → Fin 4) ⁻¹' {p} =
       {η : StableField | F.restrict η = p} := by
     ext η
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_ofPred_eq]
   simp_rw [hp] at hs
   rw [Set.Finite.coe_toFinset] at hs
   exact (congrArg μ (finite_coordinate_event_eq_cylinder F E hE)).trans hs.symm

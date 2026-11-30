@@ -108,17 +108,21 @@ theorem needle_greedy_radius_drop_two (x : Point) (hx : 0 < radius x) :
   have h1 := abs_nonneg (x 1)
   by_cases hcase : |x 1| ≤ |x 0|
   · have hg : needleGreedyStep x = ![inwardCoordinate (x 0), x 1] :=
-      if_pos hcase
+      ite_eq_left hcase
     rw [hg, needleGreedyStep]
-    dsimp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-    split <;> dsimp only [radius, Matrix.cons_val_zero, Matrix.cons_val_one] at *
+    by_cases h2 : |(![inwardCoordinate (x 0), x 1] : Point) 1| ≤
+        |(![inwardCoordinate (x 0), x 1] : Point) 0| <;>
+      first | rw [ite_eq_left h2] | rw [ite_eq_right h2]
+    all_goals dsimp only [radius, Matrix.cons_val_zero, Matrix.cons_val_one] at *
     all_goals simp only [abs_inwardCoordinate] at *
     all_goals omega
   · have hg : needleGreedyStep x = ![x 0, inwardCoordinate (x 1)] :=
-      if_neg hcase
+      ite_eq_right hcase
     rw [hg, needleGreedyStep]
-    dsimp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-    split <;> dsimp only [radius, Matrix.cons_val_zero, Matrix.cons_val_one] at *
+    by_cases h2 : |(![x 0, inwardCoordinate (x 1)] : Point) 1| ≤
+        |(![x 0, inwardCoordinate (x 1)] : Point) 0| <;>
+      first | rw [ite_eq_left h2] | rw [ite_eq_right h2]
+    all_goals dsimp only [radius, Matrix.cons_val_zero, Matrix.cons_val_one] at *
     all_goals simp only [abs_inwardCoordinate] at *
     all_goals omega
 

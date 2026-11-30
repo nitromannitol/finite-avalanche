@@ -51,10 +51,10 @@ theorem exists_legal_maximum (η : Field s) (hη : NoFSC G s η)
     dsimp only
     have hcy : (0 : ℤ) ≤ copies G x.val y := Nat.cast_nonneg _
     by_cases hy : y ∈ A.image Subtype.val
-    · rw [if_pos hy]
+    · rw [ite_eq_left hy]
       exact mul_nonneg hcy (sub_nonneg.mpr (by
         exact_mod_cast (hm y).trans_eq hxm.symm))
-    · rw [if_neg hy]
+    · rw [ite_eq_right hy]
       have hlt : n y < n x.val := by
         have ht := hm y
         have hne := mt ((hmem y).mpr) hy

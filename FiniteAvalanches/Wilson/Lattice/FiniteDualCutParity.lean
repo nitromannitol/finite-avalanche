@@ -73,7 +73,7 @@ theorem dual_complement_connected_of_even_cuts (G : Multigraph V E) (H : Multigr
 /-- A finite copied spanning tree has one fewer copy than vertices. -/
 theorem copiedSpanningTree_card (G : Multigraph V E) (t : G.SpanningTree) :
     t.val.card + 1 = Fintype.card V := by
-  letI : DecidableEq V := Classical.decEq _
+  let : DecidableEq V := Classical.decEq _
   have htree := G.toSimple_isTree t.property
   have hcard := htree.card_edgeFinset
   rw [FiniteAvalanches.Sandpile.Burning.copied_edge_finset] at hcard
@@ -87,7 +87,7 @@ theorem dual_complement_tree_of_even_cuts [Nonempty W] (G : Multigraph V E) (H :
     (hparity : ∀ C : Set V, ∀ D : Set W, Even (commonCutCopies G H C D).card)
     (hEuler : Fintype.card E + 2 = Fintype.card V + Fintype.card W)
     (t : G.SpanningTree) : H.is_tree Set.univ t.valᶜ := by
-  letI : DecidableEq W := Classical.decEq _
+  let : DecidableEq W := Classical.decEq _
   have hconn := dual_complement_connected_of_even_cuts G H hH hparity t
   have htcard := copiedSpanningTree_card G t
   have hcompl : t.valᶜ.card + t.val.card = Fintype.card E := by

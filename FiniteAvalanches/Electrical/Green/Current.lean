@@ -13,7 +13,7 @@ theorem groundedGreen_laplacian_ground (a b : E → V) (v : V)
   have h : (∑ x, (laplacian a b (groundedGreen a b v hc u) x-(if x = u then (1 : ℝ) else 0))) =
       laplacian a b (groundedGreen a b v hc u) v := by
     rw [Finset.sum_eq_single v]
-    · rw [if_neg hu.symm,sub_zero]
+    · rw [ite_eq_right hu.symm,sub_zero]
     · intro x _ hx
       rw [groundedGreen_laplacian a b v hc u x hx,sub_self]
     · simp

@@ -56,7 +56,7 @@ theorem degree_erase (A : Finset Site2) (o x : Site2) :
   · rw [Finset.card_erase_of_mem ho]
     have hp := Finset.card_pos.mpr ⟨o, ho⟩
     simp only [Finset.mem_inter] at ho
-    simp only [ho.1, ho.2, and_self, if_true]
+    simp only [ho.1, ho.2, and_self, ite_true]
     omega
   · rw [Finset.erase_eq_of_notMem ho]
     have hn : ¬(o ∈ A ∧ o ∈ nbrFinset x) := by simpa [Finset.mem_inter, and_comm] using ho

@@ -29,7 +29,7 @@ theorem prob_strip_nonneg_eq_nonpos (n : ℕ) :
       stripExitsBefore n (axisSet {j | j ≤ 0}) 0 := by
     ext ω
     simp only [Set.mem_preimage, mem_stripExitsBefore_iff, walkPos_revNeg_zero,
-      Pi.neg_apply, abs_neg, axisSet, Set.mem_setOf_eq]
+      Pi.neg_apply, abs_neg, axisSet, Set.mem_ofPred_eq]
     simp only [neg_eq_zero, neg_nonneg]
   unfold prob
   rw [← he, (measurePreserving_revNeg 0).measure_preimage
@@ -58,13 +58,13 @@ theorem firstStep_escape_subset (n : ℕ) :
     have h1 : walkPos 0 ω (1 + u) 1 = walkPos 0 (shiftBy 1 ω) u 1 := by
       rw [walkPos_add_apply, walkPos_one, ha]
       simp [dirVec]
-    simp only [axisSet, Set.mem_setOf_eq] at hmem
+    simp only [axisSet, Set.mem_ofPred_eq] at hmem
     rw [h0, h1] at hmem
     by_cases hu0 : u = 0
     · subst u
       simp [walkPos] at hmem
     · have : walkPos 0 (shiftBy 1 ω) u ∈ axisSet {j | j < 0} := by
-        simp only [axisSet, Set.mem_setOf_eq]
+        simp only [axisSet, Set.mem_ofPred_eq]
         exact ⟨hmem.1, by omega⟩
       exact hs u (by omega) hu this
 

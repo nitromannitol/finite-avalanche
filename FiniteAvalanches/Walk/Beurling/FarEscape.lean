@@ -106,7 +106,7 @@ private theorem exitsAvoiding_eq_empty {r : ℝ} {B : Set (Site 2)} {y : Site 2}
     exitsAvoiding r B y = ∅ := by
   ext ω
   refine ⟨fun hω => absurd hω ?_, fun hω => absurd hω (Set.notMem_empty ω)⟩
-  simp only [exitsAvoiding, Set.mem_setOf_eq, not_exists,
+  simp only [exitsAvoiding, Set.mem_ofPred_eq, not_exists,
     not_and, not_forall]
   intro t _
   exact ⟨0, Nat.zero_le _, by simpa [walkPos] using not_not.2 hy⟩
@@ -114,7 +114,7 @@ private theorem exitsAvoiding_eq_empty {r : ℝ} {B : Set (Site 2)} {y : Site 2}
 private theorem exitsAvoiding_eq_univ {r : ℝ} {B : Set (Site 2)} {y : Site 2} (hy : y ∉ B)
     (hr : r ≤ euclidNorm y) : exitsAvoiding r B y = Set.univ := by
   ext ω
-  simp only [exitsAvoiding, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+  simp only [exitsAvoiding, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
   refine ⟨0, by simpa [walkPos] using hr, fun s hs => ?_⟩
   obtain rfl : s = 0 := by omega
   simpa [walkPos] using hy
@@ -131,7 +131,7 @@ private theorem exitsAvoiding_eq_firstStep {r : ℝ} {B : Set (Site 2)} {y : Sit
     (hyr : euclidNorm y < r) :
     exitsAvoiding r B y = {ω | shiftBy 1 ω ∈ exitsAvoiding r B (y + dirVec (ω 0))} := by
   ext ω
-  simp only [exitsAvoiding, Set.mem_setOf_eq]
+  simp only [exitsAvoiding, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨t, ht, hs⟩
     rcases Nat.eq_zero_or_pos t with rfl | hpos
@@ -314,7 +314,7 @@ private theorem exitsAvoiding_le_affine {ρ m lo hi : ℝ} (hρ : 0 ≤ ρ) (hlo
       have := mul_nonneg (sub_nonneg.2 (hlo _ h1 h2)) hspos.le
       linarith
     · have hB : z + dirVec a ∉ {z : Site 2 | euclidNorm z ≤ ρ} := by
-        simp only [Set.mem_setOf_eq, not_le]
+        simp only [Set.mem_ofPred_eq, not_le]
         linarith
       rw [exitsAvoiding_eq_univ hB h1, prob_univ]
       have := mul_le_mul_of_nonneg_right (sub_le_sub_right (hhi _ h1 h2) lo) hspos.le
@@ -349,7 +349,7 @@ private theorem affine_le_exitsAvoiding {ρ m lo hi : ℝ} (hρ : 0 ≤ ρ) (hlo
       have := mul_nonneg (sub_nonneg.2 (hlo _ h1 h2)) hspos.le
       nlinarith
     · have hB : z + dirVec a ∉ {z : Site 2 | euclidNorm z ≤ ρ} := by
-        simp only [Set.mem_setOf_eq, not_le]
+        simp only [Set.mem_ofPred_eq, not_le]
         linarith
       rw [exitsAvoiding_eq_univ hB h1, prob_univ]
       have := mul_le_mul_of_nonneg_right (sub_le_sub_right (hhi _ h1 h2) lo) hspos.le
@@ -539,13 +539,13 @@ private theorem exitsAvoiding_lower :
 private theorem farBefore_eq (n : ℕ) (w : Site 2) :
     farBefore n w = exitsAvoiding ((n : ℝ) ^ 4) {z | euclidNorm z ≤ 2 * n} w := by
   ext ω
-  simp only [farBefore, exitsAvoiding, Set.mem_setOf_eq, not_le]
+  simp only [farBefore, exitsAvoiding, Set.mem_ofPred_eq, not_le]
 
 private theorem exitsBefore_eq_firstStep {r : ℝ} {B : Set (Site 2)} {y : Site 2}
     (hyr : euclidNorm y < r) :
     exitsBefore r B y = {ω | shiftBy 1 ω ∈ exitsAvoiding r B (y + dirVec (ω 0))} := by
   ext ω
-  simp only [exitsBefore, exitsAvoiding, Set.mem_setOf_eq]
+  simp only [exitsBefore, exitsAvoiding, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨t, ht, hs⟩
     rcases Nat.eq_zero_or_pos t with rfl | hpos
@@ -684,7 +684,7 @@ theorem exitsBefore_shellPart_far : ∃ c : ℝ, ∃ N : ℕ, ∀ n : ℕ, N ≤
     simp only [hr]
     exact prob_exitsAvoiding_step (by simpa using hy1) hym
   have hrM : ∀ y, m ≤ euclidNorm y → r y = 1 := fun y hy => by
-    rw [hr, exitsAvoiding_eq_univ (by simp only [Set.mem_setOf_eq, not_lt]; linarith) hy,
+    rw [hr, exitsAvoiding_eq_univ (by simp only [Set.mem_ofPred_eq, not_lt]; linarith) hy,
       prob_univ]
   -- leaving the disk of radius `2n` before visiting `B` has probability at most `1 - cs`
   have hkle : ∀ y : Site 2, euclidNorm y < 3 * n / 2 → k y ≤ 1 - cs := fun y hy => by
@@ -769,7 +769,7 @@ theorem exitsBefore_shellPart_far : ∃ c : ℝ, ∃ N : ℕ, ∀ n : ℕ, N ≤
     rw [hr]
     refine le_trans (prob_mono (exitsAvoiding_anti (B := {z | euclidNorm z ≤ (n : ℝ) - 1 / 2})
       (B' := {z | euclidNorm z < n}) (fun z hz => ?_) _ _)) h
-    simp only [Set.mem_setOf_eq] at hz ⊢
+    simp only [Set.mem_ofPred_eq] at hz ⊢
     linarith
   have hz₀m : euclidNorm z₀ < m := by
     have := mem_diskFinset_iff'.1 hz₀

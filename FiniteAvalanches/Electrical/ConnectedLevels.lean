@@ -19,11 +19,11 @@ theorem eq_of_laplacian_eq_zero_of_neighbor_min (a b : E → V) (f : V → ℝ) 
     · by_cases hb : b e = x
       · simp [ha, hb]
       · have h := hm (b e) ⟨Ne.symm hb, e, Or.inl ⟨ha, rfl⟩⟩
-        simp only [if_pos ha, if_neg hb, add_zero]
+        simp only [ite_eq_left ha, ite_eq_right hb, add_zero]
         linarith
     · by_cases hb : b e = x
       · have h := hm (a e) ⟨Ne.symm ha, e, Or.inr ⟨hb, rfl⟩⟩
-        simp only [if_neg ha, if_pos hb, zero_add]
+        simp only [ite_eq_right ha, ite_eq_left hb, zero_add]
         linarith
       · simp [ha, hb]
   have hz := (Finset.sum_eq_zero_iff_of_nonpos (fun e _ => hinc e)).mp hh
@@ -31,10 +31,10 @@ theorem eq_of_laplacian_eq_zero_of_neighbor_min (a b : E → V) (f : V → ℝ) 
   have hez := hz e (Finset.mem_univ e)
   rcases he with ⟨ha, hb⟩ | ⟨hb, ha⟩
   · have hb' : b e ≠ x := by rw [hb]; exact Ne.symm hne
-    rw [if_pos ha, if_neg hb', add_zero, hb] at hez
+    rw [ite_eq_left ha, ite_eq_right hb', add_zero, hb] at hez
     linarith
   · have ha' : a e ≠ x := by rw [ha]; exact Ne.symm hne
-    rw [if_neg ha', if_pos hb, zero_add, ha] at hez
+    rw [ite_eq_right ha', ite_eq_left hb, zero_add, ha] at hez
     linarith
 
 /-- Every strict sublevel component of a harmonic field meets the boundary. -/
@@ -129,7 +129,7 @@ theorem connected_strict_superlevel (a b : E → V)
   change ((supportGraph a b).induce {x | (-1 : ℝ) * f x < -t}).Connected at h
   have hs : {x | (-1 : ℝ) * f x < -t} = {x | t < f x} := by
     ext x
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor <;> intro hx <;> linarith
   rw [hs] at h
   exact h

@@ -22,7 +22,7 @@ theorem isClosed_loopResidual (S : Set (unitInterval × unitInterval)) :
     IsClosed (loopResidual S) := by
   have heq : loopResidual S = (⋃ v ∈ S, Ioo v.1 v.2)ᶜ := by
     ext t
-    simp only [loopResidual, mem_setOf_eq, mem_compl_iff, mem_iUnion, not_exists]
+    simp only [loopResidual, mem_ofPred_eq, mem_compl_iff, mem_iUnion, not_exists]
   rw [heq]
   exact (isOpen_iUnion fun v => isOpen_iUnion fun _ => isOpen_Ioo).isClosed_compl
 

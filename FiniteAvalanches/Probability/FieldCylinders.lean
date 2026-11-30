@@ -41,10 +41,10 @@ theorem measure_eq_of_field_cylinders (μ ν : Measure StableField) [IsFiniteMea
     constructor
     · intro hη x hx
       have hx' := congrFun hη ⟨x, hx⟩
-      simpa only [Finset.restrict_def, ζ, dif_pos hx] using hx'
+      simpa only [Finset.restrict_def, ζ, dite_eq_left hx] using hx'
     · intro hη
       funext x
-      simpa only [Finset.restrict_def, ζ, dif_pos x.property] using hη x.val x.property
+      simpa only [Finset.restrict_def, ζ, dite_eq_left x.property] using hη x.val x.property
   rw [he]
   exact h F ζ
 

@@ -43,7 +43,7 @@ theorem Drawing.trace_isCompact {G : CopiedGraph V E} (D : Drawing G)
     have heq : {z | ∃ e ∈ A, ∃ t, D.curve e t = z} =
         ⋃ e ∈ A, range (D.curve e) := by
       ext z
-      simp only [mem_setOf_eq, mem_iUnion, mem_range]
+      simp only [mem_ofPred_eq, mem_iUnion, mem_range]
       constructor
       · rintro ⟨e, he, t, ht⟩
         exact ⟨e, he, t, ht⟩

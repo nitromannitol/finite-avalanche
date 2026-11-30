@@ -11,8 +11,8 @@ theorem exists_forwardPath_of_unitBoundary {V E : Type*} [Fintype V]
     (hB : ∀ x, unitBoundary a b S x = (if s = x then 1 else 0)-(if t = x then 1 else 0)) :
     ∃ p : ForwardPath a b s t, ∀ e ∈ p.edges, e ∈ S := by
   let r : V → V → Prop := fun x y => H y < H x
-  letI : IsTrans V r := ⟨fun _ _ _ hxy hyz => lt_trans hyz hxy⟩
-  letI : Std.Irrefl r := ⟨fun x => lt_irrefl (H x)⟩
+  let : IsTrans V r := ⟨fun _ _ _ hxy hyz => lt_trans hyz hxy⟩
+  let : Std.Irrefl r := ⟨fun x => lt_irrefl (H x)⟩
   have hwf := Finite.wellFounded_of_trans_of_irrefl r
   have hp (x : V) : x = s ∨ (∃ e ∈ S, b e = x) →
       ∃ p : ForwardPath a b x t, ∀ e ∈ p.edges, e ∈ S := by

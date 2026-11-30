@@ -53,7 +53,7 @@ theorem count_le_one_of_legal_list {s : Site2 → ℤ} {w : List Site2} (o : Sit
                 omega
               omega
             simp [hc0]
-        · simpa only [if_neg hx, add_zero] using ih x
+        · simpa only [ite_eq_right hx, add_zero] using ih x
       · rw [prefix_eq_terminal w (k + 1) (by omega)]
         have hi := ih x
         rw [prefix_eq_terminal w k (by omega)] at hi

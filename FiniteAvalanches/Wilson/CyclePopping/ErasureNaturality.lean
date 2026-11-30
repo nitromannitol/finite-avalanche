@@ -25,7 +25,7 @@ private theorem takeWhile_ne_append_of_mem (l m : List V) (v : V) (hv : v ∈ l)
     · subst x
       simp
     · have hv' : v ∈ xs := (List.mem_cons.mp hv).resolve_left (Ne.symm hx)
-      simp only [List.cons_append, List.takeWhile_cons, decide_eq_true_eq, if_pos hx]
+      simp only [List.cons_append, List.takeWhile_cons, decide_eq_true_eq, ite_eq_left hx]
       exact congrArg (List.cons x) (ih hv')
 
 private theorem takeWhile_ne_append_singleton_of_not_mem (l : List V) (v : V)
@@ -35,7 +35,7 @@ private theorem takeWhile_ne_append_singleton_of_not_mem (l : List V) (v : V)
   | cons x xs ih =>
     have hx : x ≠ v := fun h => hv (h ▸ List.mem_cons_self)
     have hv' : v ∉ xs := fun h => hv (List.mem_cons_of_mem _ h)
-    simp only [List.cons_append, List.takeWhile_cons, decide_eq_true_eq, if_pos hx]
+    simp only [List.cons_append, List.takeWhile_cons, decide_eq_true_eq, ite_eq_left hx]
     exact congrArg (List.cons x) (ih hv')
 
 /-- The vertices of a truncated simple path are the corresponding list prefix. -/
@@ -69,8 +69,8 @@ theorem loopErase_vertices_fold [Quiver V] {a b : V} (p : Path a b) :
     rw [Path.vertices_cons, List.concat_eq_append, List.foldl_append, List.foldl_cons,
       List.foldl_nil, ← ih, loopErase_cons_eq]
     by_cases hc : c ∈ (loopErase p).vertices
-    · rw [dif_pos hc, prefixTo_vertices_eq_erasePrefix _ (loopErase_vertices_nodup p) c hc]
-    · rw [dif_neg hc, Path.vertices_cons, List.concat_eq_append]
+    · rw [dite_eq_left hc, prefixTo_vertices_eq_erasePrefix _ (loopErase_vertices_nodup p) c hc]
+    · rw [dite_eq_right hc, Path.vertices_cons, List.concat_eq_append]
       unfold eraseVertex
       have ht : (loopErase p).vertices.takeWhile (fun u => decide (u ≠ c)) =
           (loopErase p).vertices := by
@@ -90,8 +90,8 @@ theorem map_eraseVertex (f : V → W) (hf : Function.Injective f) (l : List V) (
     · subst x
       simp [eraseVertex]
     · have hfx : f x ≠ f v := fun h => hx (hf h)
-      simp only [eraseVertex, List.takeWhile_cons, decide_eq_true_eq, if_pos hx,
-        List.map_cons, if_pos hfx, List.cons_append, List.map_cons] at ih ⊢
+      simp only [eraseVertex, List.takeWhile_cons, decide_eq_true_eq, ite_eq_left hx,
+        List.map_cons, ite_eq_left hfx, List.cons_append, List.map_cons] at ih ⊢
       exact congrArg (List.cons (f x)) ih
 
 /-- The online erasure of any finite vertex word is equivariant under an

@@ -65,7 +65,7 @@ theorem not_mem_centeredBox_of_innerBoundary {m n : ℕ} (hnm : n < m) {u : Site
     · subst hij
       simp only [Pi.add_apply, unit, Pi.single_eq_same]
       constructor <;> omega
-    · simp only [Pi.add_apply, unit, Pi.single_apply, hij, if_false, add_zero]
+    · simp only [Pi.add_apply, unit, Pi.single_apply, hij, ite_false, add_zero]
       exact hum j
   · intro j
     obtain ⟨h1, h2⟩ := hun j
@@ -74,7 +74,7 @@ theorem not_mem_centeredBox_of_innerBoundary {m n : ℕ} (hnm : n < m) {u : Site
     · subst hij
       simp only [Pi.add_apply, unit, Pi.single_eq_same] at hx h1 h2 ⊢
       constructor <;> omega
-    · simp only [Pi.add_apply, unit, Pi.single_apply, hij, if_false, add_zero] at hx ⊢
+    · simp only [Pi.add_apply, unit, Pi.single_apply, hij, ite_false, add_zero] at hx ⊢
       exact hx
 
 /-- Two sites of one component after deleting `K` are linked avoiding `K`. -/
@@ -142,7 +142,7 @@ theorem subset_pastSet (B : Finset (Site 2)) : (B : Set (Site 2)) ⊆ pastSet ω
 
 include hT in
 theorem pastSet_finite (B : Finset (Site 2)) : (pastSet ω hU B).Finite := by
-  haveI : Fact (toGraph ω).Preconnected := ⟨hT.connected.preconnected⟩
+  have : Fact (toGraph ω).Preconnected := ⟨hT.connected.preconnected⟩
   have hsub : pastSet ω hU B ⊆ (B : Set (Site 2)) ∪
       ⋃ C : {C : (toGraph ω).ComponentCompl (B : Set (Site 2)) // C ≠ infComp ω hU B},
         C.val.supp := by

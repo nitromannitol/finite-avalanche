@@ -176,7 +176,7 @@ theorem directionEdge_interior_left (N : ℕ) (e : InteriorEdge N) :
   have he := e.property.choose_spec
   have hin : inBox N (site e.val.1+unit e.property.choose) := by
     rw [← he]; exact fun i => (e.val.2 i).property
-  simp only [directionEdge, dif_pos hin]
+  simp only [directionEdge, dite_eq_left hin]
   congr 1
   apply Subtype.ext
   change (e.val.1, activeOfSite N (site e.val.1+unit e.property.choose) hin) = e.val
@@ -195,7 +195,7 @@ theorem directionEdge_interior_right (N : ℕ) (e : InteriorEdge N) :
           congrArg (fun q => q-unit e.property.choose) he
         _ = _ := add_sub_cancel_right _ _
     rw [he']; exact fun i => (e.val.1 i).property
-  simp only [directionEdge, dif_pos hin]
+  simp only [directionEdge, dite_eq_left hin]
   congr 1
   apply Subtype.ext
   change (activeOfSite N (site e.val.2-unit e.property.choose) hin, e.val.2) = e.val
@@ -257,7 +257,7 @@ theorem edge_trial_le_weight (h L : ℕ) (p : Fin (L+1) → Point) (e : Edge (2*
       · rw [heq, sub_self, zero_pow (by decide)]
         exact vertexWeight_nonneg h L p x
       · have hn := active_endpoint_near h L p x y hxy hd heq
-        rw [vertexWeight, if_pos hn]
+        rw [vertexWeight, ite_eq_left hn]
         have hb := trial_neighbor h L p x y hxy
         rw [min_eq_left (Nat.cast_le.mpr hd)] at hb
         have hc : 0 ≤ 2/(depth (2*h) x:ℝ) := by positivity
@@ -276,14 +276,14 @@ theorem edge_trial_le_weight (h L : ℕ) (p : Fin (L+1) → Point) (e : Edge (2*
     by_cases hn : targetDistance (target h L p) (target_nonempty h L p) (site e.val.1) ≤
         depth (2*h) e.val.1+2
     · dsimp [endpoints, charge]
-      rw [vertexWeight, if_pos hn, hd]
+      rw [vertexWeight, ite_eq_left hn, hd]
       obtain ⟨h0, h1⟩ := trial_bounds h L p (some e.val.1)
       have hb : (trial h L p (some e.val.1)-1)^2 ≤ (4:ℝ) := by
         nlinarith only [h0, h1, mul_nonneg h0 (sub_nonneg.mpr h1)]
       simpa only [trial, Nat.cast_one, div_one, show (2:ℝ)^2 = 4 by norm_num] using hb
     · have hf := trial_eq_one_of_far h L p e.val.1 (by omega)
       dsimp [endpoints, charge]
-      rw [vertexWeight, if_neg hn, hf]
+      rw [vertexWeight, ite_eq_right hn, hf]
       norm_num [trial]
 
 /-- Once-counted original-copy energy is charged injectively to four incidences per vertex. -/

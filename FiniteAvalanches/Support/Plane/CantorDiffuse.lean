@@ -58,11 +58,11 @@ theorem Perfect.exists_diffuse_probability_in_open
     {K U : Set X} (hK : Perfect K) (hU : IsOpen U) (hne : (U ∩ K).Nonempty) :
     ∃ μ : Measure X, IsProbabilityMeasure μ ∧ (∀ x, μ {x} = 0) ∧ μ (U ∩ K) = 1 := by
   obtain ⟨f, hfsub, hfc, hfi⟩ := Perfect.exists_nat_bool_injection_in_open hK hU hne
-  haveI : IsProbabilityMeasure cantorCoinMeasure := by
+  have : IsProbabilityMeasure cantorCoinMeasure := by
     unfold cantorCoinMeasure
     infer_instance
   have hfmeas : Measurable f := hfc.measurable
-  haveI : IsProbabilityMeasure (cantorCoinMeasure.map f) :=
+  have : IsProbabilityMeasure (cantorCoinMeasure.map f) :=
     inferInstance
   refine ⟨cantorCoinMeasure.map f, inferInstance, ?_, ?_⟩
   · intro x
@@ -106,7 +106,7 @@ theorem Perfect.exists_diffuse_full_support_probability
     · have hopen : IsOpen (b n) := hb.isOpen ⟨n, rfl⟩
       obtain ⟨μ, hprob, hatom, hμ⟩ := Perfect.exists_diffuse_probability_in_open hK hopen hn
       have hμK : μ K = 1 := by
-        letI : IsProbabilityMeasure μ := hprob
+        let : IsProbabilityMeasure μ := hprob
         apply le_antisymm
         · simpa only [measure_univ] using (measure_mono (subset_univ K) : μ K ≤ μ univ)
         · rw [← hμ]
@@ -125,7 +125,7 @@ theorem Perfect.exists_diffuse_full_support_probability
     simp only [Measure.smul_apply, smul_eq_mul]
     have hu : ∀ n, μ n univ = 1 := fun n => @IsProbabilityMeasure.measure_univ _ _ (μ n) (hprob n)
     simp only [hu, mul_one, hweights]
-  haveI : IsProbabilityMeasure ν := ⟨hνuniv⟩
+  have : IsProbabilityMeasure ν := ⟨hνuniv⟩
   refine ⟨ν, inferInstance, ?_, ?_, ?_⟩
   · intro x
     dsimp only [ν]
@@ -145,7 +145,9 @@ theorem Perfect.exists_diffuse_full_support_probability
         _ = (((1 / 2 : ℝ≥0∞) ^ (n + 1)) • μ n) (b n ∩ K) := by
           rw [Measure.smul_apply, hμbasis n hhit]
           simp
-        _ ≤ ν (b n ∩ K) := Measure.le_sum _ n _
+        _ ≤ ν (b n ∩ K) := by
+          dsimp only [ν]
+          exact Measure.le_iff'.1 (Measure.le_sum _ n) _
         _ ≤ ν U := measure_mono (inter_subset_left.trans hBU)
     exact hpos.trans_le hle
 

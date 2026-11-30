@@ -86,7 +86,7 @@ theorem responseEntry_comm (a b : E → V) (r : Fin 3 → V)
     rw [sum_eq_terminal_sum r hr _ (fun x hx => by
       rw [responseBasis_harmonic a b r hB j x hx, mul_zero])]
     simp_rw [responseBasis_terminal a b r hr hB, ite_mul, one_mul, zero_mul]
-    simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true, responseEntry]
+    simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true, responseEntry]
   rw [← hi j i, ← hi i j, incidence_sum, incidence_sum]
   exact Finset.sum_congr rfl fun e _ => mul_comm _ _
 
@@ -98,7 +98,7 @@ theorem responseEntry_nonpos (a b : E → V) (r : Fin 3 → V)
     (fun x => if x = r j then 1 else 0) (fun x _ => by split_ifs <;> norm_num)
   change ∀ x, 0 ≤ responseBasis a b r hB j x at hn
   unfold responseEntry laplacian
-  rw [responseBasis_terminal a b r hr hB, if_neg hij]
+  rw [responseBasis_terminal a b r hr hB, ite_eq_right hij]
   apply Finset.sum_nonpos
   intro e _
   change (if a e = r i then 0 - responseBasis a b r hB j (b e) else 0) +
@@ -114,7 +114,7 @@ theorem harmonic_extension_energy_eq_response (a b : E → V) (r : Fin 3 → V)
   intro f
   have hf (i : Fin 3) : f (r i) = t i := by
     simp only [f, responseBasis_terminal a b r hr hB]
-    simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   have hl (x : V) : laplacian a b f x =
       ∑ j, t j * laplacian a b (responseBasis a b r hB j) x := by
     rw [laplacian_sum]
@@ -161,7 +161,7 @@ theorem response_potential_spec (a b : E → V) (r : Fin 3 → V)
   constructor
   · intro i
     simp only [h, responseBasis_terminal a b r hr hB]
-    simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   · intro x hx
     rw [laplacian_sum]
     apply Finset.sum_eq_zero

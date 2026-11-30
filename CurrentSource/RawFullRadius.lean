@@ -46,7 +46,7 @@ theorem radius_of_stabilizes {η : SourceState} {o : Site2} {w : List Site2}
     (hw : Stabilizes η.val (oneGrain o) w) :
     radius η o = (countsRadius o (listCounts w) : WithTop ℕ) := by
   have h : FiniteStabilizable η o := ⟨w, hw⟩
-  rw [radius, dif_pos h, avalancheOdometer_eq_counts o ⟨η, h⟩ hw]
+  rw [radius, dite_eq_left h, avalancheOdometer_eq_counts o ⟨η, h⟩ hw]
 
 theorem radius_eq_top_iff (η : SourceState) (o : Site2) :
     radius η o = ⊤ ↔ ¬FiniteStabilizable η o := by
@@ -104,7 +104,7 @@ theorem measurableSet_height_test (x : Site2) (P : ℤ → Prop) :
 theorem measurableSet_stabilizes (ξ : Counts) (w : List Site2) :
     MeasurableSet {η : SourceState | Stabilizes η.val ξ w} := by
   have hl : MeasurableSet {η : SourceState | LegalList (initial η.val ξ) w} := by
-    simp only [LegalList, Set.setOf_forall]
+    simp only [LegalList, Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro k
     apply MeasurableSet.iInter
@@ -113,7 +113,7 @@ theorem measurableSet_stabilizes (ξ : Counts) (w : List Site2) :
       (fun a => 4 ≤ a + (ξ w[k] : ℤ) + lap (prefixCounts w k) w[k])
   have hs : MeasurableSet {η : SourceState |
       ∀ x, initial η.val ξ x + lap (fun y => (listCounts w y : ℤ)) x < 4} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro x
     exact measurableSet_height_test x
@@ -122,17 +122,17 @@ theorem measurableSet_stabilizes (ξ : Counts) (w : List Site2) :
 
 theorem measurableSet_finiteStabilizable (o : Site2) :
     MeasurableSet {η : SourceState | FiniteStabilizable η o} := by
-  simp only [FiniteStabilizable, Set.setOf_exists]
+  simp only [FiniteStabilizable, Set.ofPred_exists]
   exact MeasurableSet.iUnion fun w => measurableSet_stabilizes (oneGrain o) w
 
 theorem measurableSet_radius_le (o : Site2) (R : ℕ) :
     MeasurableSet {η : SourceState | radius η o ≤ (R : WithTop ℕ)} := by
   simp_rw [radius_le_iff_exists_word]
-  simp only [Set.setOf_exists, Set.setOf_and]
+  simp only [Set.ofPred_exists, Set.ofPred_and]
   exact MeasurableSet.iUnion fun w => (measurableSet_stabilizes (oneGrain o) w).inter
     (if h : countsRadius o (listCounts w) ≤ R then by
-      simpa only [h, Set.setOf_true] using MeasurableSet.univ
-    else by simpa only [h, Set.setOf_false] using MeasurableSet.empty)
+      simpa only [h, Set.ofPred_true] using MeasurableSet.univ
+    else by simpa only [h, Set.ofPred_false] using MeasurableSet.empty)
 
 theorem real_radius_tail_eq_floor (o : Site2) (R : ℝ) (hR : 0 ≤ R) :
     {η : SourceState | ENNReal.ofReal R < extendedCount (radius η o)} =
@@ -149,7 +149,7 @@ theorem real_radius_tail_eq_floor (o : Site2) (R : ℝ) (hR : 0 ≤ R) :
 theorem measurableSet_real_radius_tail (o : Site2) (R : ℝ) (hR : 0 ≤ R) :
     MeasurableSet {η : SourceState | ENNReal.ofReal R < extendedCount (radius η o)} := by
   rw [real_radius_tail_eq_floor o R hR]
-  simpa only [Set.compl_setOf, not_le] using (measurableSet_radius_le o ⌊R⌋₊).compl
+  simpa only [Set.compl_ofPred, not_le] using (measurableSet_radius_le o ⌊R⌋₊).compl
 
 def negativeStable : SourceState := ⟨fun _ => -1, fun _ => by norm_num⟩
 

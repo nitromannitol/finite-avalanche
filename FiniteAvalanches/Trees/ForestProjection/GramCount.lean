@@ -56,7 +56,7 @@ theorem det_principal_eq_original_forest_count (R : Finset (Fin n)) (hR : R.None
     · intro hF
       exact ⟨hF, fun r => by rw [Equiv.Perm.one_apply]; exact .refl⟩
   · intro π _ hπ
-    haveI : IsEmpty {F : Finset E // G.is_rooted_forest (R : Set (Fin n)) F ∧
+    have : IsEmpty {F : Finset E // G.is_rooted_forest (R : Set (Fin n)) F ∧
         ∀ r : Fin R.card, G.reaches F (R.orderEmbOfFin rfl r) (R.orderEmbOfFin rfl (π r))} :=
       ⟨fun F => hπ (root_matching_eq_one G R π ⟨F.val, F.property.1⟩ F.property.2)⟩
     rw [Nat.card_of_isEmpty, Nat.cast_zero, mul_zero]

@@ -135,7 +135,7 @@ theorem terminal_flux_eq_energy {V E : Type*} [Fintype V] [Fintype E]
     · subst x; simp [ha,hne]
     · simp [hh x hxa hxb,hxb]
   have henergy := energy_eq_incidence_sum a b phi
-  simp only [hpoint,Finset.sum_ite_eq',Finset.mem_univ,if_true] at henergy
+  simp only [hpoint,Finset.sum_ite_eq',Finset.mem_univ,ite_true] at henergy
   have hpoint' : ∀ x, laplacian a b phi x =
       (if x = alpha then laplacian a b phi alpha else 0)+(if x = beta then laplacian a b phi beta else 0) := by
     intro x
@@ -146,7 +146,7 @@ theorem terminal_flux_eq_energy {V E : Type*} [Fintype V] [Fintype E]
     · simp [hh x hxa hxb,hxa,hxb]
   have hsum := sum_laplacian_eq_zero a b phi
   rw [Finset.sum_congr rfl (fun x _ => hpoint' x),Finset.sum_add_distrib] at hsum
-  simp only [Finset.sum_ite_eq',Finset.mem_univ,if_true] at hsum
+  simp only [Finset.sum_ite_eq',Finset.mem_univ,ite_true] at hsum
   exact ⟨by linarith only [henergy,hsum],henergy.symm⟩
 
 /-- Every augmented vertex is balanced; no response or stream conclusion is assumed. -/

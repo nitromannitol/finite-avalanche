@@ -76,8 +76,8 @@ theorem wiredField_measurable (N : ℕ) :
 def finiteLaw (N : ℕ) : Measure EdgeField :=
   Measure.map (@wiredField N) (WiredTrees.law N)
 
-instance finiteLaw_probability (N : ℕ) : IsProbabilityMeasure (finiteLaw N) :=
-  inferInstance
+instance finiteLaw_probability (N : ℕ) : IsProbabilityMeasure (finiteLaw N) := by
+  unfold finiteLaw; infer_instance
 
 theorem finiteLaw_mass_one (N : ℕ) : finiteLaw N Set.univ = 1 := measure_univ
 

@@ -35,7 +35,7 @@ theorem componentRetract_project {F : Finset E} (hF : G.is_rooted_forest R.val F
     componentRetract G R hF r (project R v) =
       if componentRoot G R hF v = r then v else r := by
   by_cases hv : v ∈ R.val
-  · simp only [project, dif_pos hv, componentRetract, componentRoot_of_mem G R hF hv]
+  · simp only [project, dite_eq_left hv, componentRetract, componentRoot_of_mem G R hF hv]
     split_ifs with h <;> simp_all
   · simp [project, hv, componentRetract]
 

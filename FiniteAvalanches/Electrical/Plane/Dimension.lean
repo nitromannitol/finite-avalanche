@@ -28,7 +28,7 @@ noncomputable def rootExtend {X : Type*} (root : X) :
 
 @[simp] theorem rootExtend_nonroot {X : Type*} (root : X) (q : {x : X // x ≠ root} → ℝ)
     (x : {x : X // x ≠ root}) : rootExtend root q x.val = q x := by
-  simp only [rootExtend,LinearMap.coe_mk,AddHom.coe_mk,dif_neg x.property]
+  simp only [rootExtend,LinearMap.coe_mk,AddHom.coe_mk,dite_eq_right x.property]
 
 /-- The gauge-coordinate extension is injective before it is composed with any gradient. -/
 theorem rootExtend_injective {X : Type*} (root : X) : Function.Injective (rootExtend root) := by

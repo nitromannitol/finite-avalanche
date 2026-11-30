@@ -66,7 +66,7 @@ theorem all_roots_forests_empty (hR : R.val = Set.univ) (F : G.RootedForest R.va
 
 theorem all_roots_trees_empty (hR : R.val = Set.univ) (t : (graph G R).ComponentTree Set.univ) :
     t.val = ∅ := by
-  letI := all_roots_copy_empty G R hR
+  let := all_roots_copy_empty G R hR
   exact Finset.eq_empty_of_isEmpty t.val
 
 end

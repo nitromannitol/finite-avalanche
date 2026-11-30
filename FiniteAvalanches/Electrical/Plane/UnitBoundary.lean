@@ -22,7 +22,7 @@ theorem sum_mul_unitBoundary {V E : Type*} [Fintype V]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun e _ => ?_
   simp only [mul_sub,mul_ite,mul_one,mul_zero,Finset.sum_sub_distrib,
-    Finset.sum_ite_eq,Finset.mem_univ,if_true]
+    Finset.sum_ite_eq,Finset.mem_univ,ite_true]
 
 /-- A balanced finite flow supported on strictly increasing copies has no edges. -/
 theorem eq_empty_of_unitBoundary_zero {V E : Type*} [Fintype V]
@@ -48,21 +48,21 @@ theorem exists_outgoing_of_unitBoundary {V E : Type*}
     intro e he hax
     exact hnone ⟨e,he,hax⟩
   have hout : (∑ e ∈ S, if a e = x then (1 : ℝ) else 0) = 0 :=
-    Finset.sum_eq_zero (fun e he => if_neg (hnone' e he))
+    Finset.sum_eq_zero (fun e he => ite_eq_right (hnone' e he))
   have hin : 0 ≤ ∑ e ∈ S, if b e = x then (1 : ℝ) else 0 :=
     Finset.sum_nonneg (fun e _ => by split_ifs <;> norm_num)
   have hbalance := hB x
-  rw [unitBoundary_eq_sub,hout,if_neg hxt.symm,sub_zero] at hbalance
+  rw [unitBoundary_eq_sub,hout,ite_eq_right hxt.symm,sub_zero] at hbalance
   by_cases hxs : s = x
-  · rw [if_pos hxs] at hbalance
+  · rw [ite_eq_left hxs] at hbalance
     linarith only [hbalance,hin]
-  · rw [if_neg hxs] at hbalance
+  · rw [ite_eq_right hxs] at hbalance
     rcases hx with hx | ⟨e,he,hbx⟩
     · exact hxs hx.symm
     · have hpos : 0 < ∑ e ∈ S, if b e = x then (1 : ℝ) else 0 := by
         apply Finset.sum_pos'
         · intro e _; split_ifs <;> norm_num
-        · exact ⟨e,he,by rw [if_pos hbx]; norm_num⟩
+        · exact ⟨e,he,by rw [ite_eq_left hbx]; norm_num⟩
       linarith only [hbalance,hpos]
 
 end FiniteAvalanches.Electrical.Plane

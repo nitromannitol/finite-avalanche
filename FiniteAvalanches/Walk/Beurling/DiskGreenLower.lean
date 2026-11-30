@@ -127,11 +127,11 @@ private theorem nbrSum_potentialKernel_sub (w x : Site 2) :
   have h := walkOp_potentialKernel_sub (x - w)
   rw [e, e4]
   by_cases hxw : x = w
-  · rw [if_pos (sub_eq_zero.2 hxw)] at h
-    rw [if_pos hxw]
+  · rw [ite_eq_left (sub_eq_zero.2 hxw)] at h
+    rw [ite_eq_left hxw]
     linarith
-  · rw [if_neg (sub_ne_zero.2 hxw)] at h
-    rw [if_neg hxw]
+  · rw [ite_eq_right (sub_ne_zero.2 hxw)] at h
+    rw [ite_eq_right hxw]
     linarith
 
 private theorem green_symm (r : ℝ) (x w : Site 2) : green r x w = green r w x := by
@@ -334,7 +334,7 @@ private theorem green_ge_mul_of_quarter (b : ℝ) (hb0 : 0 < b) (hb1 : b < 1) :
             nbrSum (fun y => potentialKernel (y - 0)) x) := by
         simp only [nbrSum, Fin.sum_univ_two, sub_zero]
         ring
-      rw [hlin, nbrSum_green hwB hxB, nbrSum_potentialKernel_sub, sub_zero, if_neg hx0]
+      rw [hlin, nbrSum_green hwB hxB, nbrSum_potentialKernel_sub, sub_zero, ite_eq_right hx0]
       split_ifs <;> linarith)
     (fun x hx i y hxy hy => by
       obtain ⟨_, hxA⟩ := Finset.mem_sdiff.1 hx

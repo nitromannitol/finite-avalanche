@@ -29,13 +29,13 @@ noncomputable def componentLaw {r : V} {S : Set V} (C : G.PositiveSupport r S) :
 
 instance componentLaw_probability {r : V} {S : Set V} (C : G.PositiveSupport r S) :
     IsProbabilityMeasure (G.componentLaw C) := by
-  letI : Nonempty (G.ComponentTree C.val) := Fintype.card_pos_iff.mp C.property.2.2.1
+  let : Nonempty (G.ComponentTree C.val) := Fintype.card_pos_iff.mp C.property.2.2.1
   exact FiniteAvalanches.uniformMeasure_probability _
 
 theorem componentLaw_real_contact {r : V} {S : Set V} (C : G.PositiveSupport r S) :
     (G.componentLaw C).real (G.insideContact C) =
       (Nat.card (G.insideContact C) : ℝ) / Fintype.card (G.ComponentTree C.val) := by
-  letI : Nonempty (G.ComponentTree C.val) := Fintype.card_pos_iff.mp C.property.2.2.1
+  let : Nonempty (G.ComponentTree C.val) := Fintype.card_pos_iff.mp C.property.2.2.1
   rw [show G.componentLaw C = FiniteAvalanches.uniformMeasure (G.ComponentTree C.val)
     from rfl, FiniteAvalanches.uniformMeasure_real_apply]
   simp only [Nat.card_eq_fintype_card]

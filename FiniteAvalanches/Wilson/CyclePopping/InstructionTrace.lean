@@ -42,7 +42,7 @@ theorem instructionTrace_reads (head : (v : V) → A v → V) (σ : Stacks A)
     (k : Cursor V) (x : V) :
     letI : Quiver V := instructionQuiver head
     ∀ n, reads (instructionArrowStacks head σ) k (instructionTrace head σ k x n).2 := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   intro n
   induction n with
   | zero => trivial
@@ -55,13 +55,13 @@ theorem instructionTrace_departures (head : (v : V) → A v → V) (σ : Stacks 
     letI : Quiver V := instructionQuiver head
     ∀ n, departures (instructionTrace head σ k x n).2 =
       (List.range n).map (fun i => (instructionTrace head σ k x i).1) := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   intro n
   induction n with
   | zero => rfl
   | succ n ih =>
     change departures ((instructionTrace head σ k x n).2.cons _) = _
-    rw [departures_cons, ih, List.range_succ, List.map_append]
+    erw [departures_cons, ih, List.range_succ, List.map_append]
     rfl
 
 /-- Before its first visit to the roots, every departure of the trace is a nonroot. -/
@@ -70,7 +70,7 @@ theorem instructionTrace_departures_avoid (R : Set V) (head : (v : V) → A v �
     letI : Quiver V := instructionQuiver head
     ∀ n, (∀ i < n, (instructionTrace head σ k x i).1 ∉ R) →
       ∀ v ∈ departures (instructionTrace head σ k x n).2, v ∉ R := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   intro n hn v hv
   rw [instructionTrace_departures head σ k x n] at hv
   obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hv
@@ -90,7 +90,7 @@ theorem instructionTrace_erasure (R : Set V) (head : (v : V) → A v → V)
       consume (erasedCursor k (instructionTrace head σ k x n).2)
           (loopErase (instructionTrace head σ k x n).2) =
         consume k (instructionTrace head σ k x n).2 := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   intro n hn
   have h := loop_erase_cursor_spec R (instructionArrowStacks head σ) k
     (instructionTrace head σ k x n).2 (instructionTrace_reads head σ k x n) hn
@@ -113,7 +113,7 @@ theorem instructionTrace_firstHit_erasure (R : Set V) (head : (v : V) → A v �
       consume (erasedCursor k (instructionTrace head σ k x n).2)
           (loopErase (instructionTrace head σ k x n).2) =
         consume k (instructionTrace head σ k x n).2 := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   intro h
   refine ⟨Nat.find h, Nat.find_spec h, ?_, ?_⟩
   · intro i hi

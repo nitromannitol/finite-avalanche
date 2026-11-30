@@ -261,18 +261,18 @@ theorem four_mul_killedGreenReal_halfDisk_le : ∃ R₀ : ℝ, 1 ≤ R₀ ∧ �
       simp only [axisRefl_apply_one] at hxz
       nlinarith
     have hφx : φ x = potentialKernel (x - axisRefl z) - potentialKernel (x - z) :=
-      if_pos hxz.le
+      ite_eq_left hxz.le
     have hφn : nbrSum φ x = nbrSum (fun y => potentialKernel (y - axisRefl z)) x -
         nbrSum (fun y => potentialKernel (y - z)) x := by
       simp only [nbrSum, Fin.sum_univ_two, hφ]
-      rw [if_pos (hnbr x hx 0).1, if_pos (hnbr x hx 0).2, if_pos (hnbr x hx 1).1,
-        if_pos (hnbr x hx 1).2]
+      rw [ite_eq_left (hnbr x hx 0).1, ite_eq_left (hnbr x hx 0).2, ite_eq_left (hnbr x hx 1).1,
+        ite_eq_left (hnbr x hx 1).2]
       ring
     have hlin : nbrSum v x = 4 * nbrSum g x - nbrSum φ x := by
       simp only [hv, nbrSum, Fin.sum_univ_two]
       ring
     rw [hlin, hφn, hK x hx, nbrSum_potentialKernel_sub, nbrSum_potentialKernel_sub,
-      if_neg hxr]
+      ite_eq_right hxr]
     simp only [hv, hφx]
     split_ifs <;> ring
   have hout : ∀ x, x ∉ B → v x ≤ 1 := by
@@ -303,7 +303,7 @@ theorem four_mul_killedGreenReal_halfDisk_le : ∃ R₀ : ℝ, 1 ≤ R₀ ∧ �
     hout (fun x hx => absurd hx (Set.notMem_empty x)) z
   have hφz : φ z = potentialKernel (z - axisRefl z) := by
     rw [hφ]
-    simp only [if_pos hzz.le, sub_self, potentialKernel_zero, sub_zero]
+    simp only [ite_eq_left hzz.le, sub_self, potentialKernel_zero, sub_zero]
   have : v z = 4 * Graph.killedGreenReal (lattice 2) (B : Set (Site 2)) z z -
       potentialKernel (z - axisRefl z) := by
     simp only [hv, hg, hφz]
@@ -349,28 +349,28 @@ theorem prob_firstHitEvent (B : Set (Site 2)) (z : Site 2) (k : ℕ) (x : Site 2
     · have h : firstHitEvent B z x 0 = Set.univ := by
         ext ω
         simp [firstHitEvent, walkPos_at_zero, hx]
-      rw [h, prob_univ, if_pos hx]
+      rw [h, prob_univ, ite_eq_left hx]
     · have h : firstHitEvent B z x 0 = ∅ := by
         ext ω
         simp [firstHitEvent, walkPos_at_zero, hx]
-      rw [h, prob_empty, if_neg hx]
+      rw [h, prob_empty, ite_eq_right hx]
   | succ k ih =>
     rw [Network.firstHit_succ]
     by_cases hxz : x = z
     · have h : firstHitEvent B z x (k + 1) = ∅ := by
         ext ω
         refine ⟨fun hω => absurd hω ?_, fun hω => absurd hω (Set.notMem_empty ω)⟩
-        simp only [firstHitEvent, Set.mem_setOf_eq]
+        simp only [firstHitEvent, Set.mem_ofPred_eq]
         rintro ⟨-, h⟩
         exact (h 0 (Nat.succ_pos k)).2 (by rw [walkPos_at_zero, hxz])
-      rw [h, prob_empty, if_pos hxz]
-    rw [if_neg hxz]
+      rw [h, prob_empty, ite_eq_left hxz]
+    rw [ite_eq_right hxz]
     by_cases hxB : x ∈ B
-    · rw [if_pos hxB]
+    · rw [ite_eq_left hxB]
       have h : firstHitEvent B z x (k + 1) =
           {ω | shiftBy 1 ω ∈ firstHitEvent B z (x + dirVec (ω 0)) k} := by
         ext ω
-        simp only [firstHitEvent, Set.mem_setOf_eq, walkPos_succ_eq_shiftBy]
+        simp only [firstHitEvent, Set.mem_ofPred_eq, walkPos_succ_eq_shiftBy]
         constructor
         · rintro ⟨h1, h2⟩
           refine ⟨h1, fun s hs => ?_⟩
@@ -387,11 +387,11 @@ theorem prob_firstHitEvent (B : Set (Site 2)) (z : Site 2) (k : ℕ) (x : Site 2
         fun a => measurableSet_firstHitEvent B z _ k]
       simp_rw [ih]
       exact sum_quarter_eq_graphWalkOp (fun y => Network.firstHit (lattice 2) B z k y) x
-    · rw [if_neg hxB]
+    · rw [ite_eq_right hxB]
       have h : firstHitEvent B z x (k + 1) = ∅ := by
         ext ω
         refine ⟨fun hω => absurd hω ?_, fun hω => absurd hω (Set.notMem_empty ω)⟩
-        simp only [firstHitEvent, Set.mem_setOf_eq]
+        simp only [firstHitEvent, Set.mem_ofPred_eq]
         rintro ⟨-, h⟩
         have := (h 0 (Nat.succ_pos k)).1
         rw [walkPos_at_zero] at this
@@ -422,7 +422,7 @@ theorem prob_returnEvent_le (B : Finset (Site 2)) {z : Site 2} (hz : z ∈ B) :
     rintro ω ⟨t, ht, hzt, hs⟩
     obtain ⟨k, rfl⟩ : ∃ k, t = k + 1 := ⟨t - 1, by omega⟩
     refine Set.mem_iUnion.2 ⟨k, ?_⟩
-    simp only [Set.mem_setOf_eq, firstHitEvent]
+    simp only [Set.mem_ofPred_eq, firstHitEvent]
     refine ⟨by rw [← walkPos_succ_eq_shiftBy]; exact hzt, fun s hs' => ?_⟩
     rw [← walkPos_succ_eq_shiftBy]
     exact hs (s + 1) (by omega) (by omega)

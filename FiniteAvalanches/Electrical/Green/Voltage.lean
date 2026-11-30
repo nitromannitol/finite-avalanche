@@ -22,7 +22,7 @@ theorem groundedGreen_range (a b : E → V) (v : V)
     intro y hy
     have hu : y ≠ u := fun h => hy (by simp [B,h])
     have hv : y ≠ v := fun h => hy (by simp [B,h])
-    rw [groundedGreen_laplacian a b v hc u y hv,if_neg hu]
+    rw [groundedGreen_laplacian a b v hc u y hv,ite_eq_right hu]
   have hup := le_of_harmonic a b B hB (groundedGreen a b v hc u) (groundedGreen a b v hc u u)
     (by
       intro y hy
