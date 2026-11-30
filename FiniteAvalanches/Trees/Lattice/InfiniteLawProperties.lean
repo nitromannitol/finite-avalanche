@@ -12,8 +12,8 @@ theorem oneEnded_of_unique_infinite_components (ω : EdgeField) (hT : IsTree ω)
     (hK : ∀ K : Finset (Site 2), ∃! C : (toGraph ω).ComponentCompl (K : Set (Site 2)),
       (SimpleGraph.ComponentCompl.supp C).Infinite) : OneEnded ω := by
   have hT' : (toGraph ω).IsTree := hT
-  haveI : Fact (toGraph ω).Preconnected := ⟨hT'.connected.preconnected⟩
-  haveI : Infinite (Site 2) := inferInstance
+  have : Fact (toGraph ω).Preconnected := ⟨hT'.connected.preconnected⟩
+  have : Infinite (Site 2) := inferInstance
   refine ⟨Set.nonempty_coe_sort.mpr (SimpleGraph.nonempty_ends_of_infinite (toGraph ω)),
     ⟨fun a b => ?_⟩⟩
   apply Subtype.ext

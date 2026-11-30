@@ -48,7 +48,7 @@ theorem pastEvent_antitone (B S : Finset (Site 2)) :
 theorem pastLimitEvent_eq (B S : Finset (Site 2)) :
     pastLimitEvent B S = ⋂ m, pastEvent B S (centeredBox (m + nbrBox B)) := by
   ext ω
-  simp only [pastLimitEvent, Set.mem_setOf_eq, Set.mem_iInter]
+  simp only [pastLimitEvent, Set.mem_ofPred_eq, Set.mem_iInter]
   constructor
   · intro h m
     obtain ⟨N, hN⟩ := eventually_atTop.mp h

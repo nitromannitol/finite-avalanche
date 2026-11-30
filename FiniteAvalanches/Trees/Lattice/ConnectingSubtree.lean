@@ -24,8 +24,9 @@ private theorem selectedRayPrefix_support (ω : EdgeField) (hT : IsTree ω)
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [selectedRayPrefix, Walk.support_copy, Walk.support_concat, ih,
-      List.range_succ, List.map_append, List.map_cons, List.map_nil]
+    simp only [selectedRayPrefix]
+    erw [SimpleGraph.Walk.support_copy, Walk.support_concat, ih]
+    simp only [List.range_succ, List.map_append, List.map_cons, List.map_nil]
     rfl
 
 private theorem truePath_ray_support (ω : EdgeField) (hT : IsTree ω)
@@ -134,10 +135,10 @@ private theorem connected_path_convex {V : Type*} {T : SimpleGraph V}
   let f : T.induce A →g T := (SimpleGraph.Embedding.induce A).toHom
   let q : T.Walk x y := (p.map f).copy rfl rfl
   have hp' : q.IsPath := by
-    simpa only [q, Walk.isPath_copy] using
-      (Walk.isPath_map_iff_of_injective (p := p) (f := f) Subtype.val_injective).mpr hp
+    exact (SimpleGraph.Walk.isPath_copy _ _ _).mpr
+      ((Walk.isPath_map_iff_of_injective (p := p) (f := f) Subtype.val_injective).mpr hp)
   rw [RootedPaths.path_eq hT q hp'] at hz
-  simp only [q, Walk.support_copy, Walk.support_map] at hz
+  erw [SimpleGraph.Walk.support_copy, Walk.support_map] at hz
   obtain ⟨v, _, hv⟩ := List.mem_map.mp hz
   exact hv ▸ v.property
 
@@ -269,7 +270,8 @@ theorem sourcePastComplement_eq_true_iff (ω : EdgeField) (hT : IsTree ω)
     sourcePastComplement ω hT hOne S hS y = true ↔
       y ∉ cutComponent ω (outgoingEdge ω hT hOne (earliestCommonAncestor ω hT hOne S hS))
         (earliestCommonAncestor ω hT hOne S hS) := by
-  simp only [sourcePastComplement, decide_eq_true_eq, vertexPast_eq_cutComponent]
+  simp only [sourcePastComplement, vertexPast_eq_cutComponent]
+  exact decide_eq_true_iff
 
 /-- Every original lattice neighbor contributes, whether or not its edge was
 selected by the tree. -/
@@ -297,7 +299,7 @@ theorem connectingSites_singleton (ω : EdgeField) (hT : IsTree ω)
   apply ((connectingSites_characterization ω hT hOne {x}
     (Finset.singleton_nonempty x) ({x} : Set (Site 2))).mpr ?_).symm
   refine ⟨by simp, ?_, fun A hA _ => by simpa only [Finset.coe_singleton] using hA⟩
-  letI : Nonempty ({x} : Set (Site 2)) := ⟨⟨x, rfl⟩⟩
+  let : Nonempty ({x} : Set (Site 2)) := ⟨⟨x, rfl⟩⟩
   apply SimpleGraph.Connected.mk
   intro u v
   have huv : u = v := Subtype.ext (u.property.trans v.property.symm)
@@ -324,7 +326,7 @@ theorem connectingSites_pair (ω : EdgeField) (hT : IsTree ω)
   apply Finset.coe_injective
   rw [← he]
   ext z
-  simp only [A, Set.mem_setOf_eq, Finset.mem_coe, List.mem_toFinset]
+  simp only [A, Set.mem_ofPred_eq, Finset.mem_coe, List.mem_toFinset]
 
 namespace ConnectingConsumer
 open MeasureTheory

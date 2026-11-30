@@ -21,7 +21,7 @@ def pastEscapesSup (v : Site 2) (m : ℝ) : Set EdgeField :=
 theorem mem_pastEscapesSup_iff (ω : EdgeField) (hT : IsTree ω)
     (hOne : OneEnded ω) (v : Site 2) (m : ℝ) :
     ω ∈ pastEscapesSup v m ↔ ¬vertexPast ω hT hOne v ⊆ supBall v m := by
-  simp only [pastEscapesSup, Set.mem_setOf_eq, Set.not_subset]
+  simp only [pastEscapesSup, Set.mem_ofPred_eq, Set.not_subset]
   constructor
   · rintro ⟨_, _, z, hz, hfar⟩
     exact ⟨z, hz, hfar⟩
@@ -60,13 +60,13 @@ private theorem measurableSet_walk_selected {x y : Site 2} (p : (lattice 2).Walk
     exact forall_congr' fun f => forall_congr' fun hf =>
       edge_mem_toGraph_iff ω ⟨f, p.edges_subset_edgeSet hf⟩
   rw [hE]
-  simp only [Set.setOf_forall]
+  simp only [Set.ofPred_forall]
   exact MeasurableSet.iInter fun f => MeasurableSet.iInter fun hf =>
     (measurableSet_singleton true).preimage (measurable_pi_apply _)
 
 theorem measurableSet_cutReachable (e : LatticeEdge) (x y : Site 2) :
     MeasurableSet {ω : EdgeField | (cutGraph ω e).Reachable x y} := by
-  simp_rw [cutReachable_iff_walk, Set.setOf_exists]
+  simp_rw [cutReachable_iff_walk, Set.ofPred_exists]
   apply MeasurableSet.iUnion
   intro p
   exact (MeasurableSet.const (e.val ∉ p.edges)).inter (measurableSet_walk_selected p)
@@ -86,7 +86,7 @@ private theorem cutComponent_infinite_iff (ω : EdgeField) (e : LatticeEdge) (x 
 
 theorem measurableSet_cutComponent_infinite (e : LatticeEdge) (x : Site 2) :
     MeasurableSet {ω : EdgeField | (cutComponent ω e x).Infinite} := by
-  simp_rw [cutComponent_infinite_iff, Set.setOf_forall, Set.setOf_exists]
+  simp_rw [cutComponent_infinite_iff, Set.ofPred_forall, Set.ofPred_exists]
   apply MeasurableSet.iInter
   intro F
   apply MeasurableSet.iUnion
@@ -122,7 +122,7 @@ theorem measurableSet_pastEscapesSup (v : Site 2) (m : ℝ) :
       (cutComponent ω ⟨s(v, y), hAdj⟩ y).Infinite ∧
       ∃ z : Site 2, z ∉ supBall v m ∧
         (cutGraph ω ⟨s(v, y), hAdj⟩).Reachable z v} := by
-    simp only [Set.setOf_exists]
+    simp only [Set.ofPred_exists]
     apply MeasurableSet.iUnion
     intro y
     apply MeasurableSet.iUnion
@@ -131,7 +131,7 @@ theorem measurableSet_pastEscapesSup (v : Site 2) (m : ℝ) :
       (measurableSet_singleton true).preimage (measurable_pi_apply _)
     have hfar : MeasurableSet {ω : EdgeField | ∃ z : Site 2,
         z ∉ supBall v m ∧ (cutGraph ω ⟨s(v, y), hAdj⟩).Reachable z v} := by
-      simp only [Set.setOf_exists]
+      simp only [Set.ofPred_exists]
       exact MeasurableSet.iUnion fun z =>
         (MeasurableSet.const (z ∉ supBall v m)).inter (measurableSet_cutReachable _ z v)
     exact hsel.inter ((measurableSet_cutComponent_infinite _ y).inter hfar)

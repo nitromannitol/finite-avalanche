@@ -43,21 +43,21 @@ theorem latticeCutFlux_ne_zero_edge (A : Set (Site 2)) (x y : Site 2)
   by_cases hplus : y = x + unit i
   · by_cases hj : dualCutCurrent A (x, i) = 0
     · have hpos : (if y = x + unit i then dualCutCurrent A (x, i) else 0) = 0 := by
-        rw [if_pos hplus, hj]
+        rw [ite_eq_left hplus, hj]
       have hminus : x = y + unit i := by
         by_contra hn
-        exact hi (by rw [hpos, if_neg hn]; omega)
+        exact hi (by rw [hpos, ite_eq_right hn]; omega)
       have hne : dualCutCurrent A (y, i) ≠ 0 := by
         intro hzero
-        exact hi (by rw [hpos, if_pos hminus, hzero]; omega)
+        exact hi (by rw [hpos, ite_eq_left hminus, hzero]; omega)
       exact ⟨(y, i), hne, Or.inr ⟨rfl, hminus⟩⟩
     · exact ⟨(x, i), hj, Or.inl ⟨rfl, hplus⟩⟩
   · have hminus : x = y + unit i := by
       by_contra hn
-      exact hi (by rw [if_neg hplus, if_neg hn]; omega)
+      exact hi (by rw [ite_eq_right hplus, ite_eq_right hn]; omega)
     have hne : dualCutCurrent A (y, i) ≠ 0 := by
       intro hzero
-      exact hi (by rw [if_neg hplus, if_pos hminus, hzero]; omega)
+      exact hi (by rw [ite_eq_right hplus, ite_eq_left hminus, hzero]; omega)
     exact ⟨(y, i), hne, Or.inr ⟨rfl, hminus⟩⟩
 
 theorem latticeCutFlux_finite_support (A : Set (Site 2)) (hA : A.Finite) :
@@ -94,7 +94,7 @@ theorem latticeCutFlux_base (A : Set (Site 2)) (x : Site 2) (i : Fin 2) :
       dualCutCurrent A (x + unit i, j) else 0) = 0 := by
     apply Finset.sum_eq_zero
     intro j _
-    exact if_neg (no_two_positive_steps x i j)
+    exact ite_eq_right (no_two_positive_steps x i j)
   rw [hpos, hneg, sub_zero]
 
 /-- The finite vertex window is only a carrier for a finite sum; once it contains
@@ -112,8 +112,8 @@ theorem latticeCutFlux_divergence_zero (A : Set (Site 2)) (W : Finset (Site 2))
     · simp only [hi, ite_self, Finset.sum_const_zero]
     · have hx : x + unit i ∈ W := (hW x (x + unit i) (by rwa [latticeCutFlux_base])).2
       rw [Finset.sum_eq_single_of_mem (x + unit i) hx]
-      · exact if_pos rfl
-      · intro y _ hy; exact if_neg hy
+      · exact ite_eq_left rfl
+      · intro y _ hy; exact ite_eq_right hy
   have hneg : ∀ i : Fin 2,
       (∑ y ∈ W, if x = y + unit i then dualCutCurrent A (y, i) else 0) =
         dualCutCurrent A (x - unit i, i) := by
@@ -136,7 +136,7 @@ theorem latticeCutFlux_divergence_zero (A : Set (Site 2)) (W : Finset (Site 2))
       have hx : x - unit i ∈ W := (hW _ _ hflux).1
       rw [Finset.sum_eq_single_of_mem (x - unit i) hx]
       · simp only [ite_true]
-      · intro y _ hy; exact if_neg hy
+      · intro y _ hy; exact ite_eq_right hy
   simp_rw [Finset.sum_sub_distrib, hpos, hneg]
   simp only [Fin.sum_univ_two]
   have h := dualCutCurrent_divergence_zero A x

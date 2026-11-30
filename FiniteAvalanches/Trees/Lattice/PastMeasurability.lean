@@ -51,13 +51,13 @@ private theorem measurableSet_walk_selected {x y : Site 2} (p : (lattice 2).Walk
     exact forall_congr' fun e => forall_congr' fun he =>
       edge_mem_toGraph_iff ω ⟨e, p.edges_subset_edgeSet he⟩
   rw [hE]
-  simp only [Set.setOf_forall]
+  simp only [Set.ofPred_forall]
   exact MeasurableSet.iInter fun e => MeasurableSet.iInter fun he =>
     (measurableSet_singleton true).preimage (measurable_pi_apply _)
 
 theorem measurableSet_avoidingReachable (K : Finset (Site 2)) (x y : Site 2) :
     MeasurableSet {ω : EdgeField | avoidingReachable ω K x y} := by
-  simp_rw [avoidingReachable_iff_walk, Set.setOf_exists]
+  simp_rw [avoidingReachable_iff_walk, Set.ofPred_exists]
   apply MeasurableSet.iUnion
   intro p
   have hc : MeasurableSet {ω : EdgeField | ∀ z ∈ p.support, z ∉ (K : Set (Site 2))} :=
@@ -69,7 +69,7 @@ components coalescing outside a sufficiently large finite vertex set. -/
 theorem oneEnded_iff_finite_confinement (ω : EdgeField) (hT : IsTree ω) :
     OneEnded ω ↔ ∀ K : Finset (Site 2), ∃ F : Finset (Site 2),
       ∀ x y : Site 2, x ∉ F → y ∉ F → avoidingReachable ω K x y := by
-  letI : Fact (toGraph ω).Preconnected := ⟨hT.connected.preconnected⟩
+  let : Fact (toGraph ω).Preconnected := ⟨hT.connected.preconnected⟩
   constructor
   · intro hOne K
     obtain ⟨C, hCinf, hUnique⟩ := unique_infinite_components_of_oneEnded ω hT hOne K
@@ -117,7 +117,7 @@ theorem measurableSet_tree_oneEnded :
   have hconf : MeasurableSet {ω : EdgeField | ∀ K : Finset (Site 2),
       ∃ F : Finset (Site 2), ∀ x y : Site 2,
         x ∉ F → y ∉ F → avoidingReachable ω K x y} := by
-    simp only [Set.setOf_forall, Set.setOf_exists]
+    simp only [Set.ofPred_forall, Set.ofPred_exists]
     apply MeasurableSet.iInter
     intro K
     apply MeasurableSet.iUnion

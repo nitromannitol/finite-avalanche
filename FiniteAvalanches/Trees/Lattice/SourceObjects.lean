@@ -16,11 +16,11 @@ theorem unique_infinite_components_of_oneEnded (ω : EdgeField) (hT : IsTree ω)
       ∃! C : (toGraph ω).ComponentCompl (K : Set (Site 2)), C.supp.Infinite := by
   let G := toGraph ω
   let F := G.componentComplFunctor
-  letI : Fact G.Preconnected := ⟨hT.connected.preconnected⟩
+  let : Fact G.Preconnected := ⟨hT.connected.preconnected⟩
   obtain ⟨e₀⟩ := hOne.1
   have hML : F.IsMittagLeffler :=
     F.isMittagLeffler_of_exists_finite_range (fun j => ⟨j, 𝟙 j, Set.toFinite _⟩)
-  letI : ∀ j, Nonempty (F.toEventualRanges.obj j) := F.toEventualRanges_nonempty hML
+  let : ∀ j, Nonempty (F.toEventualRanges.obj j) := F.toEventualRanges_nonempty hML
   intro K
   refine ⟨e₀.val (Opposite.op K), G.end_componentCompl_infinite e₀ (Opposite.op K), ?_⟩
   intro C hC
