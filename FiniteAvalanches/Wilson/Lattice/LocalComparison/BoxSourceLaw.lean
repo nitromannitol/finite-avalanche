@@ -57,7 +57,7 @@ theorem primal_color_law (D : Finset (Site 2)) (P : OneSet D) (N : ℕ)
     letI : Nonempty (PrimalForest D P) := primalForest_nonempty D P N hDbox
     (uniformMeasure (PrimalForest D P)).map (primalField D P) =
       wilsonColorLaw (LocalZeroExterior.domainRoots D P) := by
-  letI : Nonempty (PrimalForest D P) := primalForest_nonempty D P N hDbox
+  let : Nonempty (PrimalForest D P) := primalForest_nonempty D P N hDbox
   have hm := uniform_measure_map_equiv (forestEquiv D P N hDbox)
   rw [← hm, Measure.map_map (measurable_of_finite _) (measurable_of_finite _)]
   have hf : primalField D P ∘ forestEquiv D P N hDbox =
@@ -73,7 +73,7 @@ theorem reference_color_law (D : Finset (Site 2)) (P : OneSet D) (N : ℕ)
     letI : Nonempty (ReferenceForest D P marked) := referenceForest_nonempty D P N hDbox marked
     (uniformMeasure (ReferenceForest D P marked)).map (referenceField D P marked) =
       wilsonColorLaw (LocalZeroExterior.domainRoots D P) := by
-  letI : Nonempty (ReferenceForest D P marked) := referenceForest_nonempty D P N hDbox marked
+  let : Nonempty (ReferenceForest D P marked) := referenceForest_nonempty D P N hDbox marked
   have hm := uniform_measure_map_equiv (referenceEquiv D P N hDbox marked)
   rw [← hm, Measure.map_map (measurable_of_finite _) (measurable_of_finite _)]
   have hf : referenceField D P marked ∘ referenceEquiv D P N hDbox marked =

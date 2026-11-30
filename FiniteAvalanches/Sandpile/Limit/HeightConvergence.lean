@@ -51,13 +51,13 @@ theorem sum_pastProb_volume (B : Finset Site2) (n : ℕ) :
   have hdisj : (⋃ S ∈ (Λ n).powerset, {t : (graph (Λ n)).SpanningTree |
       pastSites (Λ n) B t = S}) = Set.univ := by
     ext t
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, Finset.mem_powerset, exists_prop,
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq, Finset.mem_powerset, exists_prop,
       Set.mem_univ, iff_true]
     exact ⟨_, sitesOf_subset _ _, rfl⟩
   rw [← measure_univ (μ := (graph (Λ n)).treeLaw), ← hdisj, measure_biUnion_finset]
   · intro S _ S' _ hne
     exact Set.disjoint_left.mpr fun t h1 h2 => hne (h1.symm.trans h2)
-  · exact fun _ _ => measurableSet_setOf.mpr (measurable_of_countable _)
+  · exact fun _ _ => measurableSet_setOfPred.mpr (measurable_of_countable _)
 
 theorem eventually_heightEvent_eq (B : Finset Site2) (ξ : Site2 → ℕ) (hB : ∀ᶠ n in atTop, B ⊆ Λ n) :
     ∀ᶠ n in atTop, (finiteFieldLawOn (Λ n) (heightEvent B ξ)).toReal =

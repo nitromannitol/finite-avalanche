@@ -68,7 +68,7 @@ theorem nbr_mem_centeredBox_succ {k : ℕ} {x z : Site2} (h0 : |x 0| ≤ k) (h1 
       simp only [Pi.add_apply, unit, Pi.single_eq_same]
       push_cast
       constructor <;> omega
-    · simp only [Pi.add_apply, unit, Pi.single_apply, hij, if_false, add_zero]
+    · simp only [Pi.add_apply, unit, Pi.single_apply, hij, ite_false, add_zero]
       push_cast
       constructor <;> omega
   · intro j
@@ -78,7 +78,7 @@ theorem nbr_mem_centeredBox_succ {k : ℕ} {x z : Site2} (h0 : |x 0| ≤ k) (h1 
       simp only [Pi.add_apply, unit, Pi.single_eq_same] at this
       push_cast
       constructor <;> omega
-    · simp only [Pi.add_apply, unit, Pi.single_apply, hij, if_false, add_zero] at this
+    · simp only [Pi.add_apply, unit, Pi.single_apply, hij, ite_false, add_zero] at this
       push_cast
       constructor <;> omega
 
@@ -97,24 +97,24 @@ theorem sum_pastProb_add (B : Finset Site2) (n k : ℕ) :
   have hdisj : (⋃ S ∈ (centeredBox k).powerset, {t : (graph (Λ n)).SpanningTree |
       pastSites (Λ n) B t = S}) = {t | pastSites (Λ n) B t ⊆ centeredBox k} := by
     ext t
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, Finset.mem_powerset, exists_prop]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq, Finset.mem_powerset, exists_prop]
     exact ⟨fun ⟨S, hS, he⟩ => he ▸ hS, fun h => ⟨_, h, rfl⟩⟩
   have hsum : ∑ S ∈ (centeredBox k).powerset, pastProb Λ B S n =
       (graph (Λ n)).treeLaw {t | pastSites (Λ n) B t ⊆ centeredBox k} := by
     rw [← hdisj, measure_biUnion_finset]
     · intro S _ S' _ hne
       exact Set.disjoint_left.mpr fun t h1 h2 => hne (h1.symm.trans h2)
-    · exact fun _ _ => measurableSet_setOf.mpr (measurable_of_countable _)
+    · exact fun _ _ => measurableSet_setOfPred.mpr (measurable_of_countable _)
   rw [hsum, ← measure_union]
   · have hu : {t : (graph (Λ n)).SpanningTree | pastSites (Λ n) B t ⊆ centeredBox k} ∪
         {t | ¬pastSites (Λ n) B t ⊆ centeredBox k} = Set.univ := by
       ext t
-      simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+      simp only [Set.mem_union, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
       exact em _
     rw [hu]
     exact measure_univ
   · exact Set.disjoint_left.mpr fun t h1 h2 => h2 h1
-  · exact measurableSet_setOf.mpr (measurable_of_countable _)
+  · exact measurableSet_setOfPred.mpr (measurable_of_countable _)
 
 /-- The limiting probability of the past event of `B` with set `S`. -/
 abbrev pastWeight (B S : Finset Site2) : ℝ≥0∞ := ustMeasure (pastLimitEvent B S)

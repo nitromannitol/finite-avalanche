@@ -31,10 +31,10 @@ theorem full_finite (F : Finset (Site 2)) (σ : ColorField) :
     LocalFullContacts.full (F : Set (Site 2)) σ = (contacts F σ : ℝ≥0∞) := by
   rw [LocalFullContacts.full, tsum_eq_sum (s := F) (by
     intro x hx
-    exact if_neg hx), LocalFullContacts.cast_contacts]
+    exact ite_eq_right hx), LocalFullContacts.cast_contacts]
   apply Finset.sum_congr rfl
   intro x hx
-  rw [if_pos (show x ∈ (F : Set (Site 2)) from hx)]
+  rw [ite_eq_left (show x ∈ (F : Set (Site 2)) from hx)]
 
 theorem added_set (R : RootPair) (K Z : Finset (Site 2))
     (hR : R.zero = ((K ∪ Z : Finset (Site 2)) : Set (Site 2))) :

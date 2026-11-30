@@ -20,7 +20,7 @@ def siteVertex (Γ : Finset Site2) (x : Site2) : Vertex Γ :=
   if hx : x ∈ Γ then (vertexEquiv Γ ⟨x, hx⟩).val else none
 
 theorem siteVertex_of_mem {Γ : Finset Site2} {x : Site2} (hx : x ∈ Γ) :
-    siteVertex Γ x = (vertexEquiv Γ ⟨x, hx⟩).val := dif_pos hx
+    siteVertex Γ x = (vertexEquiv Γ ⟨x, hx⟩).val := dite_eq_left hx
 
 theorem siteVertex_eq_some {Γ : Finset Site2} {x : Site2} (hx : x ∈ Γ) :
     siteVertex Γ x = some ⟨some (ambient ⟨x, hx⟩), (activeEquiv Γ ⟨x, hx⟩).property⟩ := by
@@ -243,7 +243,7 @@ theorem treeLaw_pastSites_le {B S W : Finset Site2} (hBΓ : B ⊆ Γ) (hWΓ : W 
   rw [← treeLaw_preimage_gammaField Γ _ (measurableSet_pastEvent B S W)]
   apply measure_mono
   intro t ht
-  simp only [Set.mem_setOf_eq] at ht ⊢
+  simp only [Set.mem_ofPred_eq] at ht ⊢
   refine pastEvent_of_inPast (hT := treeGraph_isTree Γ t) (wiredTreeLink Γ t) hBΓ hWΓ hnbr
     fun x => ?_
   rw [← ht]
@@ -258,10 +258,10 @@ theorem treeLaw_pastSites_not_subset_le {B : Finset Site2} (hBΓ : B ⊆ Γ)
   have hsub : {t : (graph Γ).SpanningTree | ¬pastSites Γ B t ⊆ centeredBox k} ⊆
       ⋃ b ∈ B, {t | gammaField Γ t ∈ tightEvent b (centeredBox k)} := by
     intro t ht
-    simp only [Set.mem_setOf_eq, Finset.not_subset] at ht
+    simp only [Set.mem_ofPred_eq, Finset.not_subset] at ht
     obtain ⟨x, hx, hxk⟩ := ht
     obtain ⟨hxΓ, b, hb, hmem⟩ := (mem_pastSites_iff Γ t hBΓ x).mp hx
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
     refine ⟨b, hb, ?_⟩
     by_contra hcert
     obtain ⟨h0, h1⟩ := inPast_bounded (hT := treeGraph_isTree Γ t) (wiredTreeLink Γ t) (hBΓ hb)

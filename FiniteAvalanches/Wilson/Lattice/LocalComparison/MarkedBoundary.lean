@@ -46,14 +46,14 @@ theorem boundaryWeight_loop_zero (D : Finset (Site 2)) (P : OneSet D)
   cases b
   · change (if project D P (originalA e) = alpha D P ∧
       (StatementTypes.graph D P marked).reaches F.val (project D P (originalB e)) (beta D P) then (1 : ℝ) else 0) = 0
-    apply if_neg
+    apply ite_eq_right
     rintro ⟨ha,hb⟩
     have hba : project D P (originalB e) = alpha D P := he.symm.trans ha
     rw [hba] at hb
     exact hn hb
   · change (if project D P (originalB e) = alpha D P ∧
       (StatementTypes.graph D P marked).reaches F.val (project D P (originalA e)) (beta D P) then (1 : ℝ) else 0) = 0
-    apply if_neg
+    apply ite_eq_right
     rintro ⟨hb,ha⟩
     have hab : project D P (originalA e) = alpha D P := he.trans hb
     rw [hab] at ha
@@ -71,7 +71,7 @@ theorem boundaryWeight_marked_one (D : Finset (Site 2)) (P : OneSet D)
     (if project D P (originalA marked.val) = alpha D P ∧
       (StatementTypes.graph D P marked).reaches F.val (project D P (originalB marked.val)) (beta D P) then 1 else 0) = 1
   rcases marked.property with ⟨ha,hb⟩ | ⟨ha,hb⟩
-  all_goals simp only [ha,hb,hbb,hab,false_and,and_self,if_true,if_false,zero_add,add_zero]
+  all_goals simp only [ha,hb,hbb,hab,false_and,and_self,ite_true,ite_false,zero_add,add_zero]
 
 theorem reference_boundary_sum (D : Finset (Site 2)) (P : OneSet D)
     (marked : MarkedCopy D P) (F : ReferenceForest D P marked) :
@@ -116,8 +116,8 @@ theorem original_boundary_eq_primal (D : Finset (Site 2)) (P : OneSet D)
   apply Finset.sum_congr rfl
   intro e _
   by_cases he : project D P (originalA e) = project D P (originalB e)
-  · rw [if_neg (not_not.mpr he), boundaryWeight_loop_zero D P marked F e he]
-  · rw [if_pos he]
+  · rw [ite_eq_right (not_not.mpr he), boundaryWeight_loop_zero D P marked F e he]
+  · rw [ite_eq_left he]
 
 /-- Deleting the distinguished exterior-to-P copy subtracts exactly one from the full boundary count. -/
 theorem marked_boundary_subtract_one (D : Finset (Site 2)) (P : OneSet D)

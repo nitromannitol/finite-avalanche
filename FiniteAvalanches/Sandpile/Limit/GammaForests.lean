@@ -50,12 +50,12 @@ theorem quotVertexEquiv_project (Γ : Finset Site2) (v : FiniteWired.Vertex (rad
     quotVertexEquiv Γ (Burning.projectVertex (activeVertices Γ) v) = project (boxRoots Γ) v := by
   by_cases hv : v ∈ activeVertices Γ
   · have hr : v ∉ (boxRoots Γ).val := (mem_activeVertices_iff Γ v).mp hv
-    simp only [Burning.projectVertex, dif_pos hv, project, dif_neg hr]
+    simp only [Burning.projectVertex, dite_eq_left hv, project, dite_eq_right hr]
     rfl
   · have hr : v ∈ (boxRoots Γ).val := by
       by_contra h
       exact hv ((mem_activeVertices_iff Γ v).mpr h)
-    simp only [Burning.projectVertex, dif_neg hv, project, dif_pos hr]
+    simp only [Burning.projectVertex, dite_eq_right hv, project, dite_eq_left hr]
     rfl
 
 theorem retained_iff (Γ : Finset Site2) (e : FiniteWired.Edge (radius Γ)) :

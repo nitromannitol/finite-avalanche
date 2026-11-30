@@ -94,18 +94,18 @@ theorem siteOption_add (z : Site 2) (Γ : Set (Site 2)) (x : Site 2) :
     siteOption (shiftSet z Γ) (x + z) = shiftOption z Γ (siteOption Γ x) := by
   by_cases hx : x ∈ Γ
   · have hx' : x + z ∈ shiftSet z Γ := (add_mem_shiftSet z Γ x).mpr hx
-    rw [siteOption, dif_pos hx', siteOption, dif_pos hx]
+    rw [siteOption, dite_eq_left hx', siteOption, dite_eq_left hx]
     rfl
   · have hx' : x + z ∉ shiftSet z Γ := fun h => hx ((add_mem_shiftSet z Γ x).mp h)
-    rw [siteOption, dif_neg hx', siteOption, dif_neg hx]
+    rw [siteOption, dite_eq_right hx', siteOption, dite_eq_right hx]
     rfl
 
 theorem map_siteOption_of_not_mem (Γ : Set (Site 2)) (s : Sym2 (Site 2))
     (h : ∀ x ∈ s, x ∉ Γ) : s.map (siteOption Γ) = s(none, none) := by
   induction s using Sym2.ind with
   | h a b =>
-    rw [Sym2.map_mk, siteOption, siteOption, dif_neg (h a (Sym2.mem_mk_left a b)),
-      dif_neg (h b (Sym2.mem_mk_right a b))]
+    rw [Sym2.map_mk, siteOption, siteOption, dite_eq_right (h a (Sym2.mem_mk_left a b)),
+      dite_eq_right (h b (Sym2.mem_mk_right a b))]
 
 section Contraction
 
@@ -125,10 +125,10 @@ theorem quotientSiteEquiv_project_some (a : FiniteWired.Active N) :
       siteOption Γ (FiniteWired.site a) := by
   by_cases h : FiniteWired.site a ∈ Γ
   · have hna : (some a : FiniteWired.Vertex N) ∉ (roots Γ N).val := fun hr => hr h
-    rw [project, dif_neg hna, siteOption, dif_pos h]
+    rw [project, dite_eq_right hna, siteOption, dite_eq_left h]
     rfl
   · have hr : (some a : FiniteWired.Vertex N) ∈ (roots Γ N).val := h
-    rw [project, dif_pos hr, siteOption, dif_neg h]
+    rw [project, dite_eq_left hr, siteOption, dite_eq_right h]
     rfl
 
 /-- The contracted endpoints of a copy are the optional `Γ`-sites of its lattice edge. -/
@@ -144,7 +144,7 @@ theorem endpoints_siteOption (e : FiniteWired.Edge N) :
     rw [Sym2.map_mk, quotientSiteEquiv_project_some, quotientSiteEquiv_project_some]
   | inr e =>
     have hout : siteOption Γ (FiniteWired.site e.val.1 + FiniteWired.step e.val.2) = none :=
-      dif_neg (fun h => e.property (hΓ _ h))
+      dite_eq_right (fun h => e.property (hΓ _ h))
     change s(quotientSiteEquiv Γ N hΓ (project (roots Γ N) (some e.val.1)),
       quotientSiteEquiv Γ N hΓ (project (roots Γ N) none)) =
       Sym2.map (siteOption Γ) s(FiniteWired.site e.val.1,
@@ -196,7 +196,7 @@ theorem copyMeet_bijective : Function.Bijective (copyMeet Γ N hΓ) := by
         rcases Sym2.eq_iff.mp he with ⟨h1, h2⟩ | ⟨h1, h2⟩
         · exact h1.symm.trans h2
         · exact h2.symm.trans h1
-      rw [siteOption, dif_pos hxΓ] at hρ
+      rw [siteOption, dite_eq_left hxΓ] at hρ
       unfold siteOption at hρ
       split_ifs at hρ with hyΓ
       exact hadj.ne (congrArg Subtype.val (Option.some.inj hρ))
@@ -372,7 +372,7 @@ theorem squareLatticeUST_map_shiftField (z : Site 2) :
     constructor <;> omega
   have h3 := forestProbability_tendsto (fun n => shiftSet z (boxSet n)) (fun n => n + K) hM hΓ
   have he : (fun n => (forestProbability (boxSet n) n).map
-      (continuous_shiftField z).measurable.aemeasurable) =
+      (shiftField z)) =
       fun n => forestProbability (shiftSet z (boxSet n)) (n + K) := by
     funext n
     apply ProbabilityMeasure.toMeasure_injective

@@ -47,10 +47,10 @@ theorem incidentID_domain_of_colored (D : Finset (Site 2)) (σ : ColorField)
   rw [hdir] at hd
   cases b
   · left
-    simpa only [incidentID, Bool.false_eq_true, if_false, originalA,
+    simpa only [incidentID, Bool.false_eq_true, ite_false, originalA,
       FiniteWired.step, ← sub_eq_add_neg] using hd
   · right
-    simpa only [incidentID, if_true, originalB, FiniteWired.step] using hd
+    simpa only [incidentID, ite_true, originalB, FiniteWired.step] using hd
 
 /-- Each boundary neighbor occurrence is its own original dart, retaining parallel copies. -/
 def boundaryDirectionEquiv (D : Finset (Site 2)) (σ : ColorField)
@@ -105,7 +105,7 @@ theorem neighbors_direction_image (x : Site 2) :
     · exact ⟨i,Or.inl rfl⟩
   · rintro ⟨i,hi | hi⟩
     · exact ⟨(i,true),hi.symm⟩
-    · exact ⟨(i,false),by simpa only [FiniteWired.step, Bool.false_eq_true, if_false,
+    · exact ⟨(i,false),by simpa only [FiniteWired.step, Bool.false_eq_true, ite_false,
         ← sub_eq_add_neg] using hi.symm⟩
 
 theorem contacts_direction_sum (K : Finset (Site 2)) (σ : ColorField) :
@@ -142,7 +142,7 @@ theorem exterior_off_support_zero (D : Finset (Site 2)) (σ : ColorField)
     have hxy := (FiniteWired.mem_neighbors_iff x y).mp hy
     have hyx := (FiniteWired.mem_neighbors_iff y x).mpr ((lattice 2).symm.symm x y hxy)
     exact hs (Finset.mem_filter.mpr ⟨Finset.mem_biUnion.mpr ⟨y,hd,hyx⟩,hx⟩)
-  exact if_neg hn
+  exact ite_eq_right hn
 
 /-- Any finite source window containing the full contributing support computes the same L(A). -/
 theorem exteriorContacts_eq_window (D : Finset (Site 2)) (σ : ColorField)

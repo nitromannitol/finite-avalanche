@@ -31,12 +31,12 @@ def cylinderLimit (F : Finset Site2) (ζ : StableField) : ℝ≥0∞ :=
 theorem cylinder_eq_heightEvent (F : Finset Site2) (ζ : StableField) :
     {η : StableField | ∀ x ∈ F, η x = ζ x} = heightEvent F fun x => (ζ x).val := by
   ext η
-  simp only [Set.mem_setOf_eq, heightEvent, Fin.val_inj]
+  simp only [Set.mem_ofPred_eq, heightEvent, Fin.val_inj]
 
 theorem isClopen_cylinder' (F : Finset Site2) (ζ : StableField) :
     IsClopen {η : StableField | ∀ x ∈ F, η x = ζ x} :=
   isClopen_finite_coordinate_event F _ fun η η' h => by
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     exact forall₂_congr fun x hx => by rw [h x hx]
 
 /-- Cylinder probabilities converge along every exhaustion. -/
@@ -45,11 +45,11 @@ theorem tendsto_cylinder {Λ : ℕ → Finset Site2} (hΛ : IsExhaustion Λ) (F 
     Tendsto (fun n => finiteFieldLawOn (Λ n) {η | ∀ x ∈ F, η x = ζ x}) atTop
       (𝓝 (cylinderLimit F ζ)) := by
   by_cases hF : F.Nonempty
-  · rw [cylinderLimit, if_pos hF, cylinder_eq_heightEvent]
+  · rw [cylinderLimit, ite_eq_left hF, cylinder_eq_heightEvent]
     have h := (ENNReal.tendsto_ofReal (tendsto_heightEvent_toReal hΛ hF fun x => (ζ x).val))
     refine h.congr fun n => ?_
     exact ENNReal.ofReal_toReal (measure_ne_top _ _)
-  · rw [cylinderLimit, if_neg hF]
+  · rw [cylinderLimit, ite_eq_right hF]
     have he : {η : StableField | ∀ x ∈ F, η x = ζ x} = Set.univ := by
       rw [Finset.not_nonempty_iff_eq_empty] at hF
       subst hF
@@ -175,7 +175,7 @@ theorem map_translate_eq {μ : ProbabilityMeasure StableField} (hμ : IsInfinite
     (hμ _ isExhaustion_boxSites) (continuous_translate z)
   have he : (fun n => finiteFieldProbabilityOn ((boxSites n).image (· - z))) =
       fun n => (finiteFieldProbabilityOn (boxSites n)).map
-        (continuous_translate z).measurable.aemeasurable := by
+        (FiniteAvalanches.translate z) := by
     funext n
     apply ProbabilityMeasure.toMeasure_injective
     exact finiteFieldLawOn_image_sub (boxSites n) z

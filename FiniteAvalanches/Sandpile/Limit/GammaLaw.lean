@@ -229,13 +229,13 @@ theorem uniform_remainder_values {Γ B S : Finset Site2} (hB : B ⊆ Γ) (hS : S
     · exact latticeInnerValues_card_le B S ξ
   · have hempty : {h : AllowedHeights Γ | remainderSites Γ B h = S} = ∅ := by
       ext h
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       intro he
       exact hBS (he ▸ subset_remainderSites hB h)
     have hempty' : {h : AllowedHeights Γ | remainderSites Γ B h = S ∧
         ∀ x ∈ B, ((allowedHeightsEquiv Γ h).val x).val = ξ x} = ∅ := by
       ext h
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       intro he
       exact absurd (he ▸ subset_remainderSites hB h) hBS
     rw [hempty, hempty', measure_empty, zero_mul]
@@ -264,7 +264,7 @@ theorem finiteFieldLawOn_heightEvent {Γ B : Finset Site2} (hB : B ⊆ Γ) (ξ :
       ⋃ S ∈ Γ.powerset, {h : AllowedHeights Γ | remainderSites Γ B h = S ∧
         ∀ x ∈ B, ((allowedHeightsEquiv Γ h).val x).val = ξ x} := by
     ext h
-    simp only [Set.mem_preimage, heightEvent, Set.mem_setOf_eq, Set.mem_iUnion,
+    simp only [Set.mem_preimage, heightEvent, Set.mem_ofPred_eq, Set.mem_iUnion,
       Finset.mem_powerset, exists_prop]
     constructor
     · intro hv

@@ -84,8 +84,8 @@ theorem full_annulus_hitting_sum (r : ℕ) (hr : 1 ≤ r) :
   rw [tsum_eq_sum (s := O) (by
     intro x hx
     by_cases hxB : x ∈ boxSites (2*r-1)
-    · rw [if_neg (not_not.mpr hxB)]
-    · rw [if_pos hxB]
+    · rw [ite_eq_right (not_not.mpr hxB)]
+    · rw [ite_eq_left hxB]
       apply Finset.sum_eq_zero
       intro y hy
       apply hyzero
@@ -96,7 +96,7 @@ theorem full_annulus_hitting_sum (r : ℕ) (hr : 1 ≤ r) :
         walkLaw (hitBefore (boxSites (2*r-1) : Set (Site 2))ᶜ (boxSites r) y) := by
       apply Finset.sum_congr rfl
       intro x hx
-      rw [if_pos (Finset.mem_filter.mp hx).2]
+      rw [ite_eq_left (Finset.mem_filter.mp hx).2]
     _ = _ := annulus_hitting_sum r hr
 
 /-- The exact B_(2r) window for the full unwanted observable. -/

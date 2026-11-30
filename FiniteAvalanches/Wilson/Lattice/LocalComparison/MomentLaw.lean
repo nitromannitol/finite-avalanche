@@ -47,7 +47,7 @@ theorem actual_full_support (D : Finset (Site 2)) (P : OneSet D) (N : ℕ)
     (hDbox : ∀ x ∈ D, FiniteWired.inBox N x) (marked : MarkedCopy D P) (σ : ColorField) :
     0 < wilsonColorLaw (LocalZeroExterior.domainRoots D P) {σ} ↔
       σ ∈ Set.range (LocalBoxContraction.referenceField D P marked) := by
-  letI : Nonempty (LocalBoxContraction.ReferenceForest D P marked) :=
+  let : Nonempty (LocalBoxContraction.ReferenceForest D P marked) :=
     LocalBoxContraction.referenceForest_nonempty D P N hDbox marked
   rw [← LocalBoxContraction.reference_color_law D P N hDbox marked,
     Measure.map_apply (measurable_of_finite _) (measurableSet_singleton σ),
@@ -61,7 +61,7 @@ theorem actual_full_support (D : Finset (Site 2)) (P : OneSet D) (N : ℕ)
     obtain ⟨f⟩ := (Nat.card_pos_iff.mp hn).1
     exact ⟨f.val, Set.mem_singleton_iff.mp f.property⟩
   · rintro ⟨f,hf⟩
-    letI : Nonempty (LocalBoxContraction.referenceField D P marked ⁻¹' {σ}) :=
+    let : Nonempty (LocalBoxContraction.referenceField D P marked ⁻¹' {σ}) :=
       ⟨⟨f, Set.mem_singleton_iff.mpr hf⟩⟩
     constructor
     · apply ne_of_gt
@@ -84,7 +84,7 @@ theorem actual_law_moments (D : Finset (Site 2)) (P : OneSet D) (N : ℕ)
     Integrable (sourceY D) μ ∧ Integrable (fun σ => (sourceY D σ)^2) μ ∧
     (∫ σ, sourceY D σ ∂μ) = (∑ f : F, Y f)/(Fintype.card F : ℝ) ∧
     (∫ σ, (sourceY D σ)^2 ∂μ) = (∑ f : F, (Y f)^2)/(Fintype.card F : ℝ) := by
-  letI : Nonempty (LocalBoxContraction.ReferenceForest D P marked) :=
+  let : Nonempty (LocalBoxContraction.ReferenceForest D P marked) :=
     LocalBoxContraction.referenceForest_nonempty D P N hDbox marked
   dsimp only
   have hlaw := LocalBoxContraction.reference_color_law D P N hDbox marked
@@ -93,7 +93,7 @@ theorem actual_law_moments (D : Finset (Site 2)) (P : OneSet D) (N : ℕ)
   have hrange : ∀ᵐ σ ∂wilsonColorLaw (LocalZeroExterior.domainRoots D P),
       σ ∈ Set.range (LocalBoxContraction.referenceField D P marked) := by
     rw [← hlaw]
-    exact ae_map_mem_range _ hs.measurableSet _
+    exact ae_map_mem_range hs.measurableSet hfield.aemeasurable
   refine ⟨hs, (fun σ => actual_full_support D P N hDbox marked σ), hrange, ?_, ?_, ?_, ?_, ?_⟩
   · filter_upwards [hrange] with σ hσ
     obtain ⟨f,rfl⟩ := hσ
