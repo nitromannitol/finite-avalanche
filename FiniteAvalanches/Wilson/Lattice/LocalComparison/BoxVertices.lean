@@ -99,9 +99,9 @@ theorem vertexMap_wiredSite (D : Finset (Site 2)) (P : OneSet D) (N : ℕ)
     (hDbox : ∀ x ∈ D, FiniteWired.inBox N x) (x : Site 2) :
     vertexMap D P N (wiredSite N x) = project D P x := by
   by_cases hb : FiniteWired.inBox N x
-  · rw [wiredSite, dif_pos hb]
+  · rw [wiredSite, dite_eq_left hb]
     rfl
-  · rw [wiredSite, dif_neg hb]
+  · rw [wiredSite, dite_eq_right hb]
     exact ((project_eq_alpha_iff D P x).mpr (fun hd => hb (hDbox x hd))).symm
 
 theorem quotientVertexEquiv_project (D : Finset (Site 2)) (P : OneSet D) (N : ℕ)

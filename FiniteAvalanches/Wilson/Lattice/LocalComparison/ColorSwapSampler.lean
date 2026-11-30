@@ -55,17 +55,17 @@ theorem initial_state (R : RootPair) : initialSampler (roots R) = state (initial
   funext x
   by_cases h0 : x ∈ R.zero
   · have h1 : x ∉ R.one := fun h => Set.disjoint_left.mp R.disjoint h0 h
-    simp only [if_pos h0, if_neg h1, Option.map_some, Bool.not_false]
+    simp only [ite_eq_left h0, ite_eq_right h1, Option.map_some, Bool.not_false]
   · by_cases h1 : x ∈ R.one
-    · simp only [if_neg h0, if_pos h1, Option.map_some, Bool.not_true]
-    · simp only [if_neg h0, if_neg h1, Option.map_none]
+    · simp only [ite_eq_right h0, ite_eq_left h1, Option.map_some, Bool.not_true]
+    · simp only [ite_eq_right h0, ite_eq_right h1, Option.map_none]
 
 /-- The same stopped walk and chronological erasure are used after swapping colors. -/
 theorem step_state (st : SamplerState) (x : Site 2) (w : WalkDriver) :
     samplerStep (state st) x w = (samplerStep st x w).map state := by
   by_cases hx : x ∈ st.covered
-  · simp only [samplerStep, state_covered, if_pos hx, Option.map_some]
-  · simp only [samplerStep, state_covered, if_neg hx]
+  · simp only [samplerStep, state_covered, ite_eq_left hx, Option.map_some]
+  · simp only [samplerStep, state_covered, ite_eq_right hx]
     cases h : hitTime st.covered x w with
     | none => rfl
     | some T =>
@@ -76,8 +76,8 @@ theorem step_state (st : SamplerState) (x : Site 2) (w : WalkDriver) :
       congr 1
       funext v
       by_cases hv : v ∈ (walkErase x w T).dropLast
-      · simp only [if_pos hv]
-      · simp only [if_neg hv]
+      · simp only [ite_eq_left hv]
+      · simp only [ite_eq_right hv]
 
 /-- All finite query lists commute with complementation under unchanged iid rows. -/
 theorem run_state (st : SamplerState) (L : List (Site 2)) (ξ : ℕ → WalkDriver) :

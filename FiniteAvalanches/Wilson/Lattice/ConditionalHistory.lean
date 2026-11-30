@@ -73,7 +73,7 @@ theorem measurable_historyAtom_consumed (R : RootPair) (L : List (Site 2))
       · exact continuous_const)
     have hp : @Measurable Rows (Fin L.length → WalkDriver) (consumedRows L.length)
         inferInstance (fun ξ i => ξ i.val) := by
-      letI : MeasurableSpace Rows := consumedRows L.length
+      let : MeasurableSpace Rows := consumedRows L.length
       apply Measurable.of_eval
       intro i
       apply Measurable.of_comap_le
@@ -88,7 +88,7 @@ theorem measurable_historyAtom_consumed (R : RootPair) (L : List (Site 2))
       rw [samplerRun_eq_of_prefix (initialSampler R) L ξ (extend (fun i => ξ i.val))
         (fun i hi => by simp [extend, hi])]
     rw [he]
-    letI : MeasurableSpace Rows := consumedRows L.length
+    let : MeasurableSpace Rows := consumedRows L.length
     exact hf.preimage hp
   · have he : historyAtom R L out = ∅ := Set.not_nonempty_iff_eq_empty.mp hex
     rw [he]
@@ -141,14 +141,14 @@ theorem measurable_completed_observation (R : RootPair) (L : List (Site 2))
   have he : {ξ : Rows | ∃ out, samplerRun (initialSampler R) L ξ = some out ∧ P out} =
       ⋃ out ∈ A, historyAtom R L out := by
     ext ξ
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · rintro ⟨out, hs, hp⟩
       exact ⟨out, ⟨⟨ξ, hs⟩, hp⟩, hs⟩
     · rintro ⟨out, ha, hs⟩
       exact ⟨out, hs, ha.2⟩
   rw [he]
-  letI : MeasurableSpace Rows := fullHistory R L
+  let : MeasurableSpace Rows := fullHistory R L
   exact MeasurableSet.biUnion hA (fun out _ => measurable_historyAtom R L out)
 
 /-- The sigma-algebra really observes the entire Option-valued run, including
@@ -194,7 +194,7 @@ theorem freshRows_indep_fullHistory (R : RootPair) (L : List (Site 2)) :
 
 theorem measurable_tail_fresh (n : ℕ) :
     @Measurable Rows Rows (freshRows n) inferInstance (fun ξ i => ξ (i + n)) := by
-  letI : MeasurableSpace Rows := freshRows n
+  let : MeasurableSpace Rows := freshRows n
   apply Measurable.of_eval
   intro i
   apply Measurable.of_comap_le

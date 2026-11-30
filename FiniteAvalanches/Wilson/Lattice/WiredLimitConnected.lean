@@ -31,7 +31,7 @@ theorem isOpen_originConnection (x : Site 2) :
   have he : {ω : EdgeField | (toGraph ω).Reachable x 0} =
       ⋃ p : (lattice 2).Walk x 0, FiniteAvalanches.Trees.Lattice.cylinder (walkLatticeEdges p) (fun _ => true) := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · rintro ⟨p⟩
       let q := p.mapLe (toGraph_le_lattice ω)

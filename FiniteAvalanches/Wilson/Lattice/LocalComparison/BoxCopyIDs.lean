@@ -117,7 +117,8 @@ theorem boxID_covers_domain (D : Finset (Site 2)) (N : ℕ)
       (e.2,false), ?_⟩
     rw [boxID_direction]
     rcases e with ⟨x,i⟩
-    simp [incidentID, originalB, FiniteWired.site_activeOfSite]
+    simp [incidentID, originalB]
+    exact add_sub_cancel_right _ _
 
 end
 end LocalBoxContraction

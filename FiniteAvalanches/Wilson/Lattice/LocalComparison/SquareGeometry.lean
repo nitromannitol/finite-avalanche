@@ -41,21 +41,21 @@ theorem edge_endpoints (j t : ℕ) (ht : t < 8*j) :
   by_cases h0 : (t : ℤ) < 2*(j : ℤ)
   · right
     constructor <;> ext i <;> fin_cases i <;>
-      simp only [edge,if_pos h0,originalA,originalB,vertex,Pi.add_apply]
+      simp only [edge,ite_eq_left h0,originalA,originalB,vertex,Pi.add_apply]
     all_goals split_ifs <;> simp [xy,unit] <;> omega
   · by_cases h1 : (t : ℤ) < 4*(j : ℤ)
     · right
       constructor <;> ext i <;> fin_cases i <;>
-        simp only [edge,if_neg h0,if_pos h1,originalA,originalB,vertex,Pi.add_apply]
+        simp only [edge,ite_eq_right h0,ite_eq_left h1,originalA,originalB,vertex,Pi.add_apply]
       all_goals split_ifs <;> simp [xy,unit] <;> omega
     · by_cases h2 : (t : ℤ) < 6*(j : ℤ)
       · left
         constructor <;> ext i <;> fin_cases i <;>
-          simp only [edge,if_neg h0,if_neg h1,if_pos h2,originalA,originalB,vertex,Pi.add_apply]
+          simp only [edge,ite_eq_right h0,ite_eq_right h1,ite_eq_left h2,originalA,originalB,vertex,Pi.add_apply]
         all_goals split_ifs <;> simp [xy,unit] <;> omega
       · left
         constructor <;> ext i <;> fin_cases i <;>
-          simp only [edge,if_neg h0,if_neg h1,if_neg h2,originalA,originalB,vertex,Pi.add_apply]
+          simp only [edge,ite_eq_right h0,ite_eq_right h1,ite_eq_right h2,originalA,originalB,vertex,Pi.add_apply]
         all_goals split_ifs <;> simp [xy,unit] <;> omega
 
 theorem edge_radius (j t : ℕ) (ht : t < 8*j) :

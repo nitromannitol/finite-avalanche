@@ -32,8 +32,9 @@ theorem measurable_seed_tree (o : Site 2) :
 
 def rayLaw (o : Site 2) : Measure SimpleRay := endedUST.map (seed o)
 
-instance rayLaw_probability (o : Site 2) : IsProbabilityMeasure (rayLaw o) :=
-  inferInstance
+instance rayLaw_probability (o : Site 2) : IsProbabilityMeasure (rayLaw o) := by
+  unfold rayLaw
+  infer_instance
 
 /-- A genuine ray admits both existing root colors, without any finite-root claim.
 The color split is bookkeeping; every seed vertex is a separate absorbing root. -/
@@ -60,7 +61,7 @@ theorem initial_covered (γ : SimpleRay) :
     (initialSampler (seedRoots γ)).covered = γ.vertices := by
   rw [← seedRoots_union]
   ext x
-  simp only [SamplerState.covered, Set.mem_setOf_eq, initialSampler, Set.mem_union]
+  simp only [SamplerState.covered, Set.mem_ofPred_eq, initialSampler, Set.mem_union]
   split_ifs <;> simp_all
 
 /-- Actual sampler prefixes, including skipped/duplicate slots and their consumed rows. -/

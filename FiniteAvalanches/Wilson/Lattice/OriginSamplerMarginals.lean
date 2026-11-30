@@ -35,7 +35,7 @@ theorem measurable_originSamplerEdgeObservation (L : List (Site 2)) (E : Finset 
   have he : (fun rows => originSamplerEdgeObservation L E rows e) ⁻¹' {true} =
       originSamplerEvent L {e.val} (fun _ => true) := by
     ext rows
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, originSamplerEvent, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, originSamplerEvent, Set.mem_ofPred_eq]
     cases hs : samplerRun originInitialSampler L rows with
     | none => simp [originSamplerEdgeObservation, hs]
     | some st => simp [originSamplerEdgeObservation, hs, samplerEdgeField]
@@ -84,12 +84,12 @@ theorem wiredLimit_map_restrict (ν : ProbabilityMeasure EdgeField)
     refine ⟨st, hs, ?_⟩
     intro e he
     have hh := congrFun h ⟨e, he⟩
-    simpa only [samplerEdgeField, pe, dif_pos he] using hh
+    simpa only [samplerEdgeField, pe, dite_eq_left he] using hh
   · rintro ⟨st', hs', he⟩
     have hst : st = st' := Option.some.inj (hs.symm.trans hs')
     subst st'
     funext e
-    simpa only [samplerEdgeField, pe, dif_pos e.property] using he e.val e.property
+    simpa only [samplerEdgeField, pe, dite_eq_left e.property] using he e.val e.property
 
 end
 end FiniteAvalanches.Wilson.Lattice

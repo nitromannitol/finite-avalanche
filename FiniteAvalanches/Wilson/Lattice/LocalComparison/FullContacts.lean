@@ -19,13 +19,13 @@ theorem measurable_full (A : Set (Site 2)) : Measurable (full A) := by
   apply Measurable.tsum
   intro x
   by_cases hx : x ∈ A
-  · simp only [if_pos hx]
+  · simp only [ite_eq_left hx]
     apply Finset.measurable_sum
     intro y _
     exact Measurable.ite
       ((isClosed_eq (continuous_apply y : Continuous (fun σ : ColorField => σ y))
         continuous_const).measurableSet) measurable_const measurable_const
-  · simp only [if_neg hx]
+  · simp only [ite_eq_right hx]
     exact measurable_const
 
 theorem cast_contacts (K : Finset (Site 2)) (σ : ColorField) :
@@ -44,11 +44,11 @@ theorem ae_support (D : Finset (Site 2)) (P : FiniteAvalanches.Electrical.Plane.
       ∀ x ∉ D, σ x = false := by
   let R := LocalZeroExterior.domainRoots D P
   have hm : MeasurableSet {σ : ColorField | ∀ x ∉ D, σ x = false} := by
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     apply MeasurableSet.iInter
     intro x
     by_cases hx : x ∈ D
-    · simp only [hx, not_true_eq_false, IsEmpty.forall_iff, Set.setOf_true]
+    · simp only [hx, not_true_eq_false, IsEmpty.forall_iff, Set.ofPred_true]
       exact MeasurableSet.univ
     · simp only [hx, not_false_eq_true, forall_true_left]
       exact (isClosed_eq (continuous_apply x : Continuous (fun σ : ColorField => σ x))
@@ -83,7 +83,7 @@ theorem full_eq_window (D : Finset (Site 2)) (A : Set (Site 2)) (N : ℕ)
       (if x ∈ A then ∑ y ∈ nbrFinset x,
         if σ y = true then (1 : ℝ≥0∞) else 0 else 0) = 0 := by
     by_cases hxA : x ∈ A
-    · rw [if_pos hxA]
+    · rw [ite_eq_left hxA]
       apply Finset.sum_eq_zero
       intro y hy
       have hyD : y ∉ D := by
@@ -93,11 +93,11 @@ theorem full_eq_window (D : Finset (Site 2)) (A : Set (Site 2)) (N : ℕ)
         simpa only [window_zero] using neighbor_box N x y (hD hyD) hy
       rw [hσ y hyD]
       rfl
-    · exact if_neg hxA
+    · exact ite_eq_right hxA
   rw [full, tsum_eq_sum hz, localContacts, cast_contacts]
   apply Finset.sum_congr rfl
   intro x hx
-  rw [if_pos (Finset.mem_filter.mp hx).2]
+  rw [ite_eq_left (Finset.mem_filter.mp hx).2]
 
 /-- Every unwanted nonzero original incidence has its exterior endpoint beyond B_N. -/
 theorem unwanted_endpoint (N : ℕ) (A : Set (Site 2))

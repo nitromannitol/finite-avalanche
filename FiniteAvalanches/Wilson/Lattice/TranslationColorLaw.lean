@@ -120,7 +120,7 @@ theorem wilsonColorLaw_map (R : RootPair) (z : Site 2) :
   intro F p
   have hm : MeasurableSet {σ : ColorField | ∀ x ∈ F, σ x = p x} := by
     have he : {σ : ColorField | ∀ x ∈ F, σ x = p x} = ⋂ x ∈ F, {σ | σ x = p x} := by
-      ext σ; simp only [Set.mem_setOf_eq, Set.mem_iInter]
+      ext σ; simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     rw [he]
     exact Finset.measurableSet_biInter F (fun x _ =>
       (isClosed_eq (continuous_apply x : Continuous (fun σ : ColorField => σ x))

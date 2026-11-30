@@ -15,10 +15,10 @@ def roots (R : RootPair) (z : Site 2) : RootPair where
   disjoint := Set.disjoint_left.mpr (fun _ h0 h1 => Set.disjoint_left.mp R.disjoint h0 h1)
   zero_nonempty := by
     obtain ⟨x, hx⟩ := R.zero_nonempty
-    exact ⟨x + z, by simpa only [Set.mem_setOf_eq, add_sub_cancel_right] using hx⟩
+    exact ⟨x + z, by simpa only [Set.mem_ofPred_eq, add_sub_cancel_right] using hx⟩
   one_nonempty := by
     obtain ⟨x, hx⟩ := R.one_nonempty
-    exact ⟨x + z, by simpa only [Set.mem_setOf_eq, add_sub_cancel_right] using hx⟩
+    exact ⟨x + z, by simpa only [Set.mem_ofPred_eq, add_sub_cancel_right] using hx⟩
 
 /-- Translation on the entire Boolean field carrier, with no validity restriction. -/
 def colors (z : Site 2) (σ : ColorField) : ColorField := fun x => σ (x - z)
@@ -34,7 +34,7 @@ theorem position_add (x z : Site 2) (w : WalkDriver) (n : ℕ) :
 
 theorem initial_colors (R : RootPair) (z x : Site 2) :
     (initialSampler (roots R z)).colors (x + z) = (initialSampler R).colors x := by
-  simp only [initialSampler, roots, Set.mem_setOf_eq, add_sub_cancel_right]
+  simp only [initialSampler, roots, Set.mem_ofPred_eq, add_sub_cancel_right]
 
 /-- Equal translated partial colors give exactly equal least hitting times,
 including the genuine nonstopping case. -/
@@ -43,7 +43,7 @@ theorem hitTime_colors {st st' : SamplerState} (z : Site 2)
     hitTime st'.covered (x + z) w = hitTime st.covered x w := by
   have hm (n : ℕ) : position (x + z) w n ∈ st'.covered ↔
       position x w n ∈ st.covered := by
-    simp only [SamplerState.covered, Set.mem_setOf_eq, position_add, hc]
+    simp only [SamplerState.covered, Set.mem_ofPred_eq, position_add, hc]
   cases h : hitTime st.covered x w with
   | none =>
     apply (hitTime_eq_none_iff _ _ _).mpr
@@ -77,14 +77,14 @@ theorem step_success {st st' out : SamplerState} (z : Site 2)
     ∃ out', samplerStep st' (x + z) w = some out' ∧
       ∀ v, out'.colors (v + z) = out.colors v := by
   have hx : x + z ∈ st'.covered ↔ x ∈ st.covered := by
-    simp only [SamplerState.covered, Set.mem_setOf_eq, hc]
+    simp only [SamplerState.covered, Set.mem_ofPred_eq, hc]
   by_cases hcovered : x ∈ st.covered
   · have he : out = st := by
-      simpa only [samplerStep, if_pos hcovered, Option.some.injEq] using hout.symm
+      simpa only [samplerStep, ite_eq_left hcovered, Option.some.injEq] using hout.symm
     subst out
-    exact ⟨st', by rw [samplerStep, if_pos (hx.mpr hcovered)], hc⟩
-  · rw [samplerStep, if_neg hcovered] at hout
-    rw [samplerStep, if_neg (fun h => hcovered (hx.mp h)), hitTime_colors z hc]
+    exact ⟨st', by rw [samplerStep, ite_eq_left (hx.mpr hcovered)], hc⟩
+  · rw [samplerStep, ite_eq_right hcovered] at hout
+    rw [samplerStep, ite_eq_right (fun h => hcovered (hx.mp h)), hitTime_colors z hc]
     cases hT : hitTime st.covered x w with
     | none => simp only [hT] at hout; cases hout
     | some T =>

@@ -67,7 +67,7 @@ theorem field_one_root (R : RootPair) (N : ℕ)
     (hx : x ∈ R.one) (hbox : FiniteWired.inBox N x) : field R N F x = true := by
   have hc := finiteColors_zero (LocalColorSwap.roots R) N F
     (v := some (FiniteWired.activeOfSite N x hbox)) hx
-  rw [field_apply, wiredSite, dif_pos hbox, hc]
+  rw [field_apply, wiredSite, dite_eq_left hbox, hc]
   rfl
 
 theorem field_zero_root (R : RootPair) (N : ℕ)
@@ -76,7 +76,7 @@ theorem field_zero_root (R : RootPair) (N : ℕ)
   by_cases hbox : FiniteWired.inBox N x
   · have hc := finiteColors_one (LocalColorSwap.roots R) N F
       (v := some (FiniteWired.activeOfSite N x hbox)) hx
-    rw [field_apply, wiredSite, dif_pos hbox, hc]
+    rw [field_apply, wiredSite, dite_eq_left hbox, hc]
     rfl
   · exact field_exterior R N F hbox
 

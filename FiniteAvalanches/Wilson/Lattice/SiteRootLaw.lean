@@ -61,8 +61,9 @@ def forestLaw (Γ : Set (Site 2)) (N : ℕ) : Measure EdgeField :=
   Measure.map (fun F : Forest Γ N => forestField Γ F.val)
     (FiniteAvalanches.uniformMeasure (Forest Γ N))
 
-instance forestLaw_probability (Γ : Set (Site 2)) (N : ℕ) : IsProbabilityMeasure (forestLaw Γ N) :=
-  inferInstance
+instance forestLaw_probability (Γ : Set (Site 2)) (N : ℕ) : IsProbabilityMeasure (forestLaw Γ N) := by
+  unfold forestLaw
+  infer_instance
 
 theorem forestLaw_apply (Γ : Set (Site 2)) (N : ℕ) (A : Set EdgeField) (hA : MeasurableSet A) :
     forestLaw Γ N A =
@@ -88,7 +89,7 @@ theorem forestLaw_toReal_eq_sum (Γ : Set (Site 2)) (N : ℕ) (A : Set EdgeField
       ∑ F : Finset (FiniteWired.Edge N), Set.indicator {F | forestField Γ F ∈ A}
         ((WiredTrees.graph N).uniformRootedForestMass (roots Γ N).val ⟨none, trivial⟩
           (graph_reaches N)) F := by
-  rw [(WiredTrees.graph N).sum_uniformRootedForestMass_event, forestLaw_apply Γ N A hA,
+  erw [(WiredTrees.graph N).sum_uniformRootedForestMass_event, forestLaw_apply Γ N A hA,
     ENNReal.toReal_div, ENNReal.toReal_natCast, ENNReal.toReal_natCast]
   rfl
 
@@ -115,7 +116,7 @@ theorem forestLaw_allPresent_mono {Γ Γ' : Set (Site 2)} (hΓΓ' : Γ ⊆ Γ') 
       {F : Finset (FiniteWired.Edge N) | forestField S F ∈ allPresent Fl} = ev := by
     intro S hS
     ext F
-    simp only [Set.mem_setOf_eq, allPresent, forestField_eq_true, ev]
+    simp only [Set.mem_ofPred_eq, allPresent, forestField_eq_true, ev]
     exact forall₂_congr fun e he =>
       ⟨fun ⟨c, hc, hce, _⟩ => ⟨c, hc, hce⟩, fun ⟨c, hc, hce⟩ => ⟨c, hc, hce, hS e he⟩⟩
   have hinc : ∀ F ∈ ev, ∀ e, insert e F ∈ ev := by
