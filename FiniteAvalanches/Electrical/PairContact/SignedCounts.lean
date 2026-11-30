@@ -125,8 +125,8 @@ theorem signed_grove_difference (D : Drawing J) (x : Fin 6 → V)
     apply Finset.sum_congr rfl
     intro p _
     by_cases hn : triple_noncrossing (sourceLeft first) (sourceRight first) p
-    · rw [if_pos hn, ← Nat.card_congr (sourcePairingGroveEquiv J x first p)]
-    · rw [if_neg hn, D.card_pairing_grove_eq_zero_of_crossing x hvertices hedges horder
+    · rw [ite_eq_left hn, ← Nat.card_congr (sourcePairingGroveEquiv J x first p)]
+    · rw [ite_eq_right hn, D.card_pairing_grove_eq_zero_of_crossing x hvertices hedges horder
         (sourceLeft first) (sourceRight first) p hn]
       simp only [Nat.cast_zero,mul_zero]
   rw [show signedGroveSum J x triple124 triple356 = _ from he true,
