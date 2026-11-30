@@ -38,7 +38,7 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       Lattice-Probability (LatticeProb), a separate library shared by several
-      formalizations, pinned as a git dependency at commit 68722ce.
+      formalizations, pinned as a git dependency at commit 4813e84.
 
 automation:
   methods:

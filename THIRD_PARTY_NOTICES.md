@@ -7,7 +7,7 @@ The mathematical definitions use the following Mathlib source files from the pin
 - `Mathlib/Data/Finset/Erase.lean`
 - `Mathlib/Topology/Connected/Clopen.lean`
 
-These files are fetched through the dependency pin in `lake-manifest.json`. Mathlib retains its original copyright and author notices. Its source is [Mathlib](https://github.com/leanprover-community/mathlib4/tree/81a5d257c8e410db227a6665ed08f64fea08e997), distributed under [Apache License 2.0](LICENSES/Apache-2.0.txt).
+These files are fetched through the dependency pin in `lake-manifest.json`. Mathlib retains its original copyright and author notices. Its source is [Mathlib](https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55), distributed under [Apache License 2.0](LICENSES/Apache-2.0.txt).
 
 ## Copied source files
 
