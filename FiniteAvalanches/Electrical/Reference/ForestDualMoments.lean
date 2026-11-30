@@ -29,7 +29,7 @@ theorem source_forest_contacts_eq_path_sum
           (sourceForestDualEquiv FiniteAvalanches.External.finite_plane_tree_complement
             D P hD marked Q charts finiteFaces F)
           (vertices 0) (vertices (Fin.last m)) (copies i).val := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro m vertices copies hmarked F
   have hinj : Function.Injective (fun i => (copies i).val.val) := by
     intro i j h
@@ -52,8 +52,8 @@ theorem source_forest_contacts_eq_path_sum
       (copyB D P marked (copies i).val = alpha D P ∧
       copyA D P marked (copies i).val = x) := by
     by_cases ha : copyA D P marked (copies i).val = alpha D P
-    · exact Or.inl ⟨ha, (if_pos ha).symm⟩
-    · exact Or.inr ⟨(copies i).property.resolve_left ha, (if_neg ha).symm⟩
+    · exact Or.inl ⟨ha, (ite_eq_left ha).symm⟩
+    · exact Or.inr ⟨(copies i).property.resolve_left ha, (ite_eq_right ha).symm⟩
   have h := source_boundary_color_path FiniteAvalanches.External.finite_plane_tree_complement
     D P hD marked Q charts finiteFaces F (copies i).val x he
   rcases hmarked with ⟨ha, hb⟩ | ⟨hb, ha⟩
@@ -89,9 +89,9 @@ theorem source_forest_contact_law
         (∑ T : J.SpanningTree, f (∑ i : Fin m,
           J.pathIndicator T (vertices 0) (vertices (Fin.last m)) (copies i).val)) /
           (Fintype.card J.SpanningTree : ℝ) := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro J treeEnumeration
-  letI := treeEnumeration
+  let := treeEnumeration
   intro m vertices copies hmarked
   let forestDual := sourceForestDualEquiv FiniteAvalanches.External.finite_plane_tree_complement
     D P hD marked Q charts finiteFaces
@@ -138,9 +138,9 @@ theorem source_forest_variance_transport
       (∑ T : J.SpanningTree, ((∑ i : Fin m,
         J.pathIndicator T (vertices 0) (vertices (Fin.last m)) (copies i).val) - treeMean)^2) /
         (Fintype.card J.SpanningTree : ℝ) := by
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   intro J treeEnumeration
-  letI := treeEnumeration
+  let := treeEnumeration
   intro m vertices copies hmarked mean treeMean
   have hlaw := (source_forest_contact_law D P hD marked Q charts finiteFaces
     treeEnumeration m vertices copies hmarked).2.2

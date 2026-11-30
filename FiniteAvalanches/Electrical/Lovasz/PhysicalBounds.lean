@@ -98,7 +98,7 @@ theorem physical_stream_bounds_of_stream (J : CopiedGraph V E) (D : PlaneEmbeddi
     induction p with
     | nil => exact id
     | cons h p ih => exact fun hF => ih (step h hF)
-  letI : Nonempty (E ⊕ Unit) := ⟨.inr ()⟩
+  let : Nonempty (E ⊕ Unit) := ⟨.inr ()⟩
   have haug : (supportGraph (augmentedGraph J alpha beta).left
       (augmentedGraph J alpha beta).right).Preconnected := hc.mono (by
     intro x y h

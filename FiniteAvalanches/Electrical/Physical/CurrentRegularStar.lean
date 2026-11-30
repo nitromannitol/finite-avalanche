@@ -31,8 +31,8 @@ theorem augmented_regular_star (x : {x : D // x ∉ P.val}) :
       (augmentedGraph (sourceGraph D P marked) (alpha D P) (beta D P)).left e = .inr x ∨
       (augmentedGraph (sourceGraph D P marked) (alpha D P) (beta D P)).right e = .inr x) =
     (regularStar D P marked x).image Sum.inl := by
-  classical
   ext e
+  erw [Finset.mem_filter]
   cases e with
   | inl e => simp [augmentedGraph,regularStar]
   | inr e => cases e; simp [augmentedGraph,alpha,beta]
@@ -65,7 +65,7 @@ theorem source_without_regular_connected (x : {x : D // x ∉ P.val}) :
     ((supportGraph (copyA D P marked) (copyB D P marked)).induce
       {v : Vertex D P | v ≠ .inr x}).Connected := by
   have ha : alpha D P ≠ Sum.inr x := by simp [alpha]
-  letI : Nonempty ↥({v : Vertex D P | v ≠ .inr x} : Set (Vertex D P)) := ⟨⟨alpha D P,ha⟩⟩
+  let : Nonempty ↥({v : Vertex D P | v ≠ .inr x} : Set (Vertex D P)) := ⟨⟨alpha D P,ha⟩⟩
   refine ⟨?_⟩
   intro u v
   have hr := reaches_without_regular D P marked x u.val v.val u.property v.property

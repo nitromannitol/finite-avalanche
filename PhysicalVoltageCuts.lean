@@ -102,14 +102,14 @@ theorem physical_voltage_cut_path (J : CopiedGraph V E) (D : PlaneEmbedding J)
         (Finset.univ.filter fun z => (augmentedGraph J alpha beta).left z ∈ S ∧
           (augmentedGraph J alpha beta).right z ∈ S) x y := by
     intro x y hx hy
-    simpa only [hS,Set.mem_setOf_eq] using augmented_reaches_of_induce J alpha beta
+    simpa only [hS,Set.mem_ofPred_eq] using augmented_reaches_of_induce J alpha beta
       {x | phi x < t} hl.preconnected x y ((hS x).mp hx) ((hS y).mp hy)
   have outside : ∀ x y : V, x ∉ S → y ∉ S →
       (augmentedGraph J alpha beta).reaches
         (Finset.univ.filter fun z => (augmentedGraph J alpha beta).left z ∉ S ∧
           (augmentedGraph J alpha beta).right z ∉ S) x y := by
     intro x y hx hy
-    simpa only [hnS,Set.mem_setOf_eq] using augmented_reaches_of_induce J alpha beta
+    simpa only [hnS,Set.mem_ofPred_eq] using augmented_reaches_of_induce J alpha beta
       {x | t < phi x} hu.preconnected x y ((hnS x).mp hx) ((hnS y).mp hy)
   have hbattery :
       ((augmentedGraph J alpha beta).left (.inr ()) ∈ S ∧
@@ -143,7 +143,7 @@ theorem physical_stream_unique (J : CopiedGraph V E) (D : PlaneEmbedding J)
     (A : OuterArc D alpha beta) (phi : V → ℝ) (psi chi : A.embedding.Face → ℝ)
     (hpsi : stream_spec D alpha beta A phi psi) (hchi : stream_spec D alpha beta A phi chi) :
     psi = chi := by
-  letI : Nonempty (E ⊕ Unit) := ⟨.inr ()⟩
+  let : Nonempty (E ⊕ Unit) := ⟨.inr ()⟩
   have haug : (supportGraph (augmentedGraph J alpha beta).left
       (augmentedGraph J alpha beta).right).Preconnected :=
     hc.mono (by

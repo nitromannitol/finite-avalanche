@@ -90,7 +90,7 @@ theorem source_deleted_dual_path_of_bond_cycle
                     (sourceDualGraph D P Q charts).left (markedPrimal D P marked) = vertices (Fin.last m))) := by
   obtain ⟨q, hq, Q, hp, hc, charts, finiteFaces, hdual⟩ :=
     source_H_deleted_dual_realization D P hD hDc hP marked
-  letI : Fintype (Face Q) := finiteFaces
+  let : Fintype (Face Q) := finiteFaces
   obtain ⟨dualDrawing, dualCharts, vertexFaces, hpoint, hvertex, hcross,
     hparts, hlocal, horient, Hstar, hsp, hsc⟩ := hdual
   have hmark : ((primalGraph D P).left (markedPrimal D P marked) ∈
@@ -115,7 +115,14 @@ theorem source_deleted_dual_path_of_bond_cycle
       (by
         intro x y hx hy
         simp only [Finset.mem_singleton] at hx hy ⊢
-        exact primal_reaches_without_alpha D P hD x y hx hy)
+        have h := primal_reaches_without_alpha D P hD x y hx hy
+        have h2 : (primalGraph D P).reaches _ x y := h
+        convert h2
+        simp only [ne_eq]
+        refine Iff.of_eq ?_
+        congr 1
+        unfold Plane.SourceLattice.PrimalCopy Plane.SourceLattice.primalCopies
+        congr!)
       (markedPrimal D P marked) hmark
   simp only [Finset.mem_singleton] at hcard
   have hm : 3 ≤ m := by

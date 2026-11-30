@@ -23,7 +23,7 @@ theorem four_copy_bond_face_cover (J : CopiedGraph V E) (Q : Drawing J)
     F ∈ edgeFaces Q e ∨ ∃ q : E, q ≠ e ∧ (J.left q = x ∨ J.right q = x) ∧
       F ∈ edgeFaces Q q ∧ ∃ G : Face Q, G ∈ edgeFaces Q e ∩ edgeFaces Q q := by
   classical
-  letI : Nonempty E := ⟨e⟩
+  let : Nonempty E := ⟨e⟩
   have hcut (q : E) :
       ((J.left q ∈ ({x} : Finset V) ∧ J.right q ∉ ({x} : Finset V)) ∨
         (J.right q ∈ ({x} : Finset V) ∧ J.left q ∉ ({x} : Finset V))) ↔
