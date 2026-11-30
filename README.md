@@ -89,12 +89,15 @@ Proposition 5.1 and Lemma 6.2 are proved as one declaration, so that they share 
 as in the paper. [`CORRESPONDENCE.md`](CORRESPONDENCE.md) links each declaration to its file and to
 the lines of the paper it states.
 
-The proofs also use 24 results of other works. Among them are the existence of the law `μ`
-(Athreya and Járai), the one-ended uniform spanning tree of `ℤ²`, Wilson's algorithm and the
-Beurling estimate. All are proved in Lean, in [`FiniteAvalanches/External/`](FiniteAvalanches/External/).
+The proofs use 22 results of other works. Among them are the existence of the law `μ`
+(Athreya and Járai), the one-ended uniform spanning tree of `ℤ²` and the Beurling estimate.
+Two more registered results, Wilson's theorem on a finite network and ray-seeded Wilson sampling
+on `ℤ²`, are not used by the proofs. All 24 are proved in Lean, in
+[`FiniteAvalanches/External/`](FiniteAvalanches/External/).
 [`audit/trusted-inputs.json`](audit/trusted-inputs.json) records each with its source and the
-module that proves it. [`CORRESPONDENCE.md`](CORRESPONDENCE.md) notes where a proof takes a
-different route from the source.
+module that proves it, and marks the 22 that the proofs use.
+[`CORRESPONDENCE.md`](CORRESPONDENCE.md) notes where a proof takes a different route from the
+source.
 
 ## Scope
 
@@ -120,7 +123,7 @@ different route from the source.
 - **Standard axioms only.** [`PublicVerification/Axioms.lean`](PublicVerification/Axioms.lean)
   prints 76 axiom reports. [`scripts/check_public_axioms.py`](scripts/check_public_axioms.py)
   checks that Theorem 1.1 uses exactly `propext`, `Classical.choice` and `Quot.sound`, and that
-  the 24 results of other works and every other report use only these three.
+  the 24 registered results of other works and every other report use only these three.
 - **Independent check of the statement.** The challenge in
   [`FiniteAvalanchesAudit/MainOrigin/`](FiniteAvalanchesAudit/MainOrigin/) imports mathlib alone
   and rebuilds Theorem 1.1 and the definitions it uses from captured kernel data.
