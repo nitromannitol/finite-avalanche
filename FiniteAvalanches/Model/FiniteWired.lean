@@ -216,8 +216,8 @@ theorem zeroExtend_measurable (N : ℕ) : Measurable (zeroExtend N) :=
 def finiteFieldLaw (N : ℕ) : Measure (Site 2 → Fin 4) :=
   Measure.map (zeroExtend N) (law N)
 
-instance finiteFieldLawProbability (N : ℕ) : IsProbabilityMeasure (finiteFieldLaw N) :=
-  inferInstance
+instance finiteFieldLawProbability (N : ℕ) : IsProbabilityMeasure (finiteFieldLaw N) := by
+  unfold finiteFieldLaw; infer_instance
 
 
 

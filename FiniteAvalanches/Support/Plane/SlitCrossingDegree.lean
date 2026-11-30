@@ -103,7 +103,7 @@ theorem loopDeg_eq_one_of_slit_crossing (δ : C(unitInterval, ℂ)) (hδ : ∀ t
     rcases lt_trichotomy s t₀ with hs | hs | hs
     · have heq : (fun s => Complex.log (f s)) =ᶠ[𝓝 s] L' := by
         filter_upwards [Iio_mem_nhds hs] with u hu
-        simp only [L', if_neg (not_lt.mpr (le_of_lt (mem_Iio.mp hu))), add_zero]
+        simp only [L', ite_eq_right (not_lt.mpr (le_of_lt (mem_Iio.mp hu))), add_zero]
       exact (hlogf s hs.ne).congr heq
     · subst hs
       rw [continuousAt_iff_continuous_left_right]
@@ -126,8 +126,8 @@ theorem loopDeg_eq_one_of_slit_crossing (δ : C(unitInterval, ℂ)) (hδ : ∀ t
           (Ioi_mem_nhds (by linarith : (t₀ : ℝ) - η < t₀))).mp hlog
         apply hlog'.congr
         · intro u hu
-          simp only [L', if_neg (not_lt.mpr (mem_Iic.mp hu)), add_zero, Function.comp_apply]
-        · simp only [L', lt_irrefl, if_false, add_zero, Function.comp_apply]
+          simp only [L', ite_eq_right (not_lt.mpr (mem_Iic.mp hu)), add_zero, Function.comp_apply]
+        · simp only [L', lt_irrefl, ite_false, add_zero, Function.comp_apply]
       · rw [← continuousWithinAt_Ioi_iff_Ici]
         have hmaps : ∀ᶠ u in 𝓝[>] (t₀ : ℝ), f u ∈ {z : ℂ | z.im < 0} := by
           filter_upwards [Ioo_mem_nhdsGT (by linarith : (t₀ : ℝ) < t₀ + η)] with u hu
@@ -141,16 +141,16 @@ theorem loopDeg_eq_one_of_slit_crossing (δ : C(unitInterval, ℂ)) (hδ : ∀ t
           (by rw [hfI]; exact hre) (by rw [hfI]; exact him)).comp hfT
         have hsum := hlogT.add (tendsto_const_nhds (x := 2 * π * I))
         have hval : (Real.log ‖f t₀‖ : ℂ) - π * I + 2 * π * I = L' t₀ := by
-          simp only [L', lt_irrefl, if_false, add_zero]
+          simp only [L', lt_irrefl, ite_false, add_zero]
           rw [log_of_re_neg_of_im_zero (by rw [hfI]; exact hre) (by rw [hfI]; exact him)]
           ring
         rw [hval] at hsum
         apply hsum.congr'
         filter_upwards [self_mem_nhdsWithin] with u hu
-        simp only [L', Function.comp_apply, if_pos (show (t₀ : ℝ) < u from hu)]
+        simp only [L', Function.comp_apply, ite_eq_left (show (t₀ : ℝ) < u from hu)]
     · have heq : (fun s => Complex.log (f s) + 2 * π * I) =ᶠ[𝓝 s] L' := by
         filter_upwards [Ioi_mem_nhds hs] with u hu
-        simp only [L', if_pos (show (t₀ : ℝ) < u from hu)]
+        simp only [L', ite_eq_left (show (t₀ : ℝ) < u from hu)]
       exact ((hlogf s hs.ne').add continuousAt_const).congr heq
   apply loopDeg_unique δ hδ hc (L := fun t => L' t) (hcont.comp continuous_subtype_val)
   · intro t
@@ -160,8 +160,8 @@ theorem loopDeg_eq_one_of_slit_crossing (δ : C(unitInterval, ℂ)) (hδ : ∀ t
     · rw [add_zero, Complex.exp_log (hδ t)]
   · have hf1 : f 1 = δ 1 := by simpa only [Set.Icc.coe_one] using hfI 1
     have hf0 : f 0 = δ 0 := by simpa only [Set.Icc.coe_zero] using hfI 0
-    simp only [L', Set.Icc.coe_one, Set.Icc.coe_zero, if_pos ht₁,
-      if_neg (not_lt.mpr ht₀.le)]
+    simp only [L', Set.Icc.coe_one, Set.Icc.coe_zero, ite_eq_left ht₁,
+      ite_eq_right (not_lt.mpr ht₀.le)]
     rw [hf1, hf0, hc]
     push_cast
     ring

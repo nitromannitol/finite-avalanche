@@ -16,7 +16,7 @@ theorem integral_le_of_finite_equivalence_cond_bound {X : Type*} [Finite X]
     (B : ℝ) (hpos : ∀ x, μ {y | s.r x y} ≠ 0)
     (hbound : ∀ x, (∫ y, f y ∂ProbabilityTheory.cond μ {y | s.r x y}) ≤ B) :
     (∫ x, f x ∂μ) ≤ B := by
-  letI : Fintype (Quotient s) := Fintype.ofFinite _
+  let : Fintype (Quotient s) := Fintype.ofFinite _
   let P (q : Quotient s) : Set X := {x | s.r q.out x}
   have hmeas (q : Quotient s) : MeasurableSet (P q) :=
     (Set.toFinite _).measurableSet

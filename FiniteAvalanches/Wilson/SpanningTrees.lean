@@ -12,7 +12,7 @@ variable {V E I : Type} [Fintype V] [Fintype E] (G : Multigraph V E) (ι : E ↪
 theorem walk_vertex_has_time (x : V) (ω : Driver G) (n : ℕ) (v : ULift.{0} V)
     (hv : v ∈ @Path.vertices _ (pathQuiver G) _ _ (walkPath G x ω n)) :
     ∃ k ≤ n, position G x ω k = v.down := by
-  letI := pathQuiver G
+  let := pathQuiver G
   induction n with
   | zero =>
     have he : v = ULift.up x := by simpa [walkPath, Path.vertices] using hv
@@ -26,7 +26,7 @@ theorem walk_vertex_has_time (x : V) (ω : Driver G) (n : ℕ) (v : ULift.{0} V)
 theorem attach_is_tree (s : State (V := V) (E := E) (I := I)) (hs : G.is_tree s.roots s.edges)
     (x : V) (ω : Driver G) (h : hits G s.roots x ω) :
     G.is_tree (attachAt G ι s x ω (Nat.find h)).roots (attachAt G ι s x ω (Nat.find h)).edges := by
-  letI := pathQuiver G
+  let := pathQuiver G
   apply is_tree_attach_path G _ (loopErase_vertices_nodup _) s.roots s.edges hs (Nat.find_spec h)
   intro v hv hvr
   obtain ⟨k, hk, he⟩ := walk_vertex_has_time G x ω (Nat.find h) v
@@ -58,7 +58,7 @@ theorem query_roots_mono (s t : State (V := V) (E := E) (I := I)) (x : V) (ω : 
 
 theorem query_start_mem (s t : State (V := V) (E := E) (I := I)) (x : V) (ω : Driver G)
     (h : query G ι s x ω = some t) : x ∈ t.roots := by
-  letI := pathQuiver G
+  let := pathQuiver G
   unfold query at h
   split at h
   · cases h; assumption

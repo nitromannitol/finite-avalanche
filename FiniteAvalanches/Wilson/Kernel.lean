@@ -17,7 +17,7 @@ def unitCopyPMF (v : V) : PMF (Incident G v) := by
 
 theorem unitCopyPMF_apply (v : V) (e : Incident G v) :
     unitCopyPMF G hconn v e = (Fintype.card (Incident G v) : ℝ≥0∞)⁻¹ := by
-  letI := incident_nonempty G hconn v
+  let := incident_nonempty G hconn v
   exact PMF.uniformOfFintype_apply e
 
 def unitStepPMF (v : V) : PMF V := (unitCopyPMF G hconn v).map (other G v)

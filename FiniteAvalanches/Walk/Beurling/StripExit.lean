@@ -64,7 +64,7 @@ theorem measurableSet_verticalExit (n : ℕ) (y : ℤ) : MeasurableSet (vertical
 theorem verticalExit_zero (n : ℕ) : verticalExit n 0 = ∅ := by
   ext ω
   refine ⟨fun hω => absurd hω ?_, fun hω => absurd hω (Set.notMem_empty ω)⟩
-  simp only [verticalExit, Set.mem_setOf_eq, not_exists,
+  simp only [verticalExit, Set.mem_ofPred_eq, not_exists,
     not_and, not_forall]
   exact fun t _ => ⟨0, Nat.zero_le _, by simp [walkPos]⟩
 
@@ -120,7 +120,7 @@ theorem prob_firstStep (F : Dir 2 → Set (ℕ → Dir 2)) (hF : ∀ a, Measurab
     ext ω
     simp
   have hA : ∀ a, DependsOnFirst 1 {ω : ℕ → Dir 2 | ω 0 = a} := fun a ω ω' h => by
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [h 0 one_pos]
   have hm : ∀ a, MeasurableSet ({ω : ℕ → Dir 2 | ω 0 = a} ∩ shiftBy 1 ⁻¹' F a) := fun a =>
     (hA a).measurableSet.inter (measurable_shiftBy 1 (hF a))
@@ -232,7 +232,7 @@ theorem stripExitsBefore_axis_eq {n : ℕ} (hn : 1 ≤ n) :
     stripExitsBefore (n : ℝ) (axisSet Set.univ) 0 =
       {ω | shiftBy 1 ω ∈ verticalExit n (vstep (ω 0))} := by
   ext ω
-  rw [mem_stripExitsBefore_iff, Set.mem_setOf_eq]
+  rw [mem_stripExitsBefore_iff, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨t, ht, hs⟩
     obtain ⟨t', rfl⟩ : ∃ t', t = 1 + t' := by

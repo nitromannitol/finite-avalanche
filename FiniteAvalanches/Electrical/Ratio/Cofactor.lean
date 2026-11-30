@@ -15,7 +15,7 @@ theorem adjugate_diagonal_eq_deleted_det (A : Matrix N N ℝ) (i : N) :
     A.adjugate i i = (A.submatrix
       (fun x : {x : N // x ≠ i} => x.val)
       (fun x : {x : N // x ≠ i} => x.val)).det := by
-  letI : Nonempty N := ⟨i⟩
+  let : Nonempty N := ⟨i⟩
   have hpos : 0 < Fintype.card N := Fintype.card_pos_iff.mpr ⟨i⟩
   obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (ne_of_gt hpos)
   let e : Fin (k + 1) ≃ N := (Fintype.equivFinOfCardEq hk).symm

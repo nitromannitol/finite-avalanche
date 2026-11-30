@@ -65,8 +65,8 @@ omit [Nonempty (Letter G)] in
 omit [Countable I] in
 theorem measurable_position (x : V) (n : ℕ) :
     @Measurable _ _ _ (⊤ : MeasurableSpace V) (fun ω : Driver G => position G x ω n) := by
-  letI : MeasurableSpace V := ⊤
-  letI : MeasurableSingletonClass V := ⟨fun _ => trivial⟩
+  let : MeasurableSpace V := ⊤
+  let : MeasurableSingletonClass V := ⟨fun _ => trivial⟩
   induction n with
   | zero => exact measurable_const
   | succ n ih =>
@@ -76,7 +76,7 @@ theorem measurable_position (x : V) (n : ℕ) :
 omit [Nonempty (Letter G)] in
 omit [Countable I] in
 theorem measurableSet_hits (B : Set V) (x : V) : MeasurableSet {ω : Driver G | hits G B x ω} := by
-  letI : MeasurableSpace V := ⊤
+  let : MeasurableSpace V := ⊤
   have he : {ω : Driver G | hits G B x ω} = ⋃ n : ℕ, {ω | position G x ω n ∈ B} := by
     ext ω; simp [hits]
   rw [he]
@@ -85,7 +85,7 @@ theorem measurableSet_hits (B : Set V) (x : V) : MeasurableSet {ω : Driver G | 
 omit [Countable I] in
 theorem measurable_attach (s : State (V := V) (E := E) (I := I)) (x : V) :
     Measurable (fun ω : {ω : Driver G // hits G s.roots x ω} => attachAt G ι s x ω.val (Nat.find ω.property)) := by
-  letI : MeasurableSpace V := ⊤
+  let : MeasurableSpace V := ⊤
   exact Measurable.find (fun n => (measurable_attachAt G ι s x n).comp measurable_subtype_coe)
     (fun n => ((measurable_position G x n) (show MeasurableSet s.roots from trivial)).preimage
       measurable_subtype_coe) (fun ω => ω.property)
@@ -118,8 +118,9 @@ def explorationLaw (μ : Measure (Letter G)) (s : State (V := V) (E := E) (I := 
 
 instance explorationLaw_probability (μ : Measure (Letter G)) [IsProbabilityMeasure μ]
     (s : State (V := V) (E := E) (I := I)) (order : List V) : IsProbabilityMeasure (explorationLaw G ι μ s order) := by
-  letI : IsProbabilityMeasure (driversLaw G μ) := by unfold driversLaw; infer_instance
-  exact inferInstance
+  let : IsProbabilityMeasure (driversLaw G μ) := by unfold driversLaw; infer_instance
+  unfold explorationLaw
+  infer_instance
 
 end
 end FiniteAvalanches.Wilson.CopiedNetwork

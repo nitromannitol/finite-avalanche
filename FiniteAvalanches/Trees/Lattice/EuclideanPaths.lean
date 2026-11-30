@@ -152,8 +152,8 @@ private theorem leaves_iff_lattice_path (ω : EdgeField) (x y : Site 2) (r : ℝ
     have heq := (treePath_full_characterization ω hω x y
       (p.transfer (toGraph ω) hpres)).mpr (hp.transfer hpres)
     refine ⟨hω, z, ?_, hout⟩
-    rw [heq, SimpleGraph.Walk.support_transfer]
-    exact hz
+    rw [heq]
+    exact (SimpleGraph.Walk.support_transfer p hpres).symm ▸ hz
 
 theorem measurableSet_treePathLeavesEuclidean (x y : Site 2) (r : ℝ) :
     MeasurableSet (treePathLeavesEuclidean x y r) := by

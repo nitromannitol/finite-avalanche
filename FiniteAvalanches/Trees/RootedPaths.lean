@@ -196,7 +196,7 @@ theorem connectingSubtree_connected (S : Set V) (hS : S.Nonempty) :
     (T.induce (connectingSubtree hT S)).Connected := by
   have hconv := connectingSubtree_convex hT S hS
   obtain ⟨x, hx⟩ := hS
-  letI : Nonempty (connectingSubtree hT S) := ⟨⟨x, subset_connectingSubtree hT S hx⟩⟩
+  let : Nonempty (connectingSubtree hT S) := ⟨⟨x, subset_connectingSubtree hT S hx⟩⟩
   refine SimpleGraph.Connected.mk ?_
   intro x y
   exact ⟨((path hT x.val y.val).induce (connectingSubtree hT S)

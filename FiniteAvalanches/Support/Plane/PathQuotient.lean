@@ -23,7 +23,7 @@ theorem exists_injective_path_of_compact_quotient
     (hfiber : ∀ s ∈ F, ∀ t ∈ F, g s = g t ↔ p s = p t) :
     ∃ q : Path x y, Function.Injective q ∧ range q ⊆ range p := by
   have hcompact : IsCompact F := isCompact_univ.of_isClosed_subset hF (subset_univ F)
-  letI : CompactSpace F := isCompact_iff_compactSpace.mp hcompact
+  let : CompactSpace F := isCompact_iff_compactSpace.mp hcompact
   let G : F → unitInterval := fun t => g t.1
   have hG : Continuous G := hg.comp continuous_subtype_val
   have hGsurj : Function.Surjective G := by

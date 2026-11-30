@@ -20,8 +20,8 @@ theorem copied_edge_finset (G : FiniteAvalanches.Trees.Multigraph V E) (t : Fins
   ext a
   induction a using Sym2.ind with
   | h x y =>
-    simp only [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet,
-      FiniteAvalanches.Trees.Multigraph.toSimple, FiniteAvalanches.Trees.Multigraph.adjacent,
+    rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]
+    simp only [FiniteAvalanches.Trees.Multigraph.toSimple, FiniteAvalanches.Trees.Multigraph.adjacent,
       Finset.mem_image, FiniteAvalanches.Trees.Multigraph.edge, Sym2.eq_iff]
     constructor
     · rintro ⟨e, he, h | h⟩
@@ -59,7 +59,7 @@ theorem copied_forest_of_simple (G : FiniteAvalanches.Trees.Multigraph V E)
 theorem copied_tree_of_connected_card (G : FiniteAvalanches.Trees.Multigraph V E)
     (s : V) (t : Finset E) (hc : ∀ x y, G.reaches t x y)
     (ht : t.card + 1 = Fintype.card V) : G.is_tree Set.univ t := by
-  letI : Nonempty V := ⟨s⟩
+  let : Nonempty V := ⟨s⟩
   have hconn : (G.toSimple t).Connected :=
     SimpleGraph.Connected.mk fun x y => (G.toSimple_reachable t x y).mpr (hc x y)
   have hl := hconn.card_vert_le_card_edgeSet_add_one

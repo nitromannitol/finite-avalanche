@@ -105,7 +105,7 @@ theorem is_tree_attach_path {a b : ULift.{0} V}
     (S : Set V) (F : Finset E) (hF : G.is_tree S F) (hb : b.down ∈ S)
     (hmeet : ∀ v ∈ @Path.vertices _ (pathQuiver G) _ _ p, v.down ∈ S → v = b) :
     G.is_tree (S ∪ {v | ULift.up v ∈ @Path.vertices _ (pathQuiver G) _ _ p}) (F ∪ pathCopies G p) := by
-  letI := pathQuiver G
+  let := pathQuiver G
   induction p generalizing S F with
   | nil =>
     have he : S ∪ {v | ULift.up v ∈ (Path.nil : Path a a).vertices} = S := by

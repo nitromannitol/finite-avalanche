@@ -38,7 +38,7 @@ private theorem measurable_exitIdx (B : Finset (Site 2)) (w : Site 2) :
       {ω | (walkPos w ω n ∉ B ∧ ∀ k, k < n → walkPos w ω k ∈ B) ∨
         (n = 0 ∧ ∀ t, walkPos w ω t ∈ B)} := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_ofPred_eq]
     unfold exitIdx
     split_ifs with h
     · rw [Nat.find_eq_iff]

@@ -88,7 +88,7 @@ theorem divergence_eq_laplacian {V E : Type*} [Fintype E]
     (a b : E → V) (phi : V → ℝ) (x : V) :
     divergence a b phi x = FiniteAvalanches.Electrical.laplacian a b phi x := by
   simp only [divergence, Fintype.sum_prod_type, Fintype.sum_bool, current, head,
-    reverse, tail, Bool.false_eq_true, ↓reduceIte]
+    reverse, tail, Equiv.coe_fn_mk, Bool.false_eq_true, Bool.not_false, Bool.not_true, ↓reduceIte]
   unfold FiniteAvalanches.Electrical.laplacian
   apply Finset.sum_congr rfl
   intro e _

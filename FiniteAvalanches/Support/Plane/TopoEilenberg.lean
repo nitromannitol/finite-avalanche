@@ -121,7 +121,7 @@ theorem false_of_hasLogOn_of_isBounded {J : Set ℂ} {a b : ℂ} (hJ : IsClosed 
   have hab : a ≠ b := fun e => hbV (e ▸ haV)
   obtain ⟨L, hLc, hL⟩ := h
   obtain ⟨G, hG⟩ := ContinuousMap.exists_restrict_eq hJ
-    (⟨J.restrict L, continuousOn_iff_continuous_restrict.1 hLc⟩ : C(J, ℂ))
+    (⟨J.domRestrict L, continuousOn_iff_continuous_restrict.1 hLc⟩ : C(J, ℂ))
   have hGL : ∀ z ∈ J, G z = L z := fun z hz => by
     have := DFunLike.congr_fun hG ⟨z, hz⟩
     exact this.trans rfl

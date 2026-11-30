@@ -71,7 +71,7 @@ theorem toSimple_isAcyclic {t : Finset E} (ht : G.is_forest t) :
 theorem toSimple_isTree {t : Finset E} (ht : G.is_tree Set.univ t) :
     (G.toSimple t).IsTree := by
   have hne : Nonempty V := ⟨ht.1.choose⟩
-  letI : Nonempty V := hne
+  let : Nonempty V := hne
   refine ⟨SimpleGraph.Connected.mk ?_, G.toSimple_isAcyclic ht.2.2.2⟩
   intro x y
   exact (G.toSimple_reachable t x y).mpr (ht.2.2.1 x (Set.mem_univ _) y (Set.mem_univ _))

@@ -104,7 +104,7 @@ private theorem tsum_siteWalkLaw_stayPath (r : ℝ) (z w : Site 2) :
       {ω : ℕ → Dir 2 | (∀ s ≤ t, walkPos z ω s ∈ diskFinset r) ∧ walkPos z ω t = w}
         = (fun ω => walkPos z ω) ⁻¹' stayPath r w t := fun t => by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, stayPath, mem_diskFinset_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, stayPath, mem_diskFinset_iff]
   have hm : ∀ t, MeasurableSet ((fun ω : ℕ → Dir 2 => walkPos z ω) ⁻¹' stayPath r w t) :=
     fun t => (measurableSet_stayPath r w t).preimage (measurable_walkPath z)
   rw [green_eq_tsum_visits]
@@ -143,7 +143,7 @@ private theorem siteWalkLaw_lastPath (r : ℝ) (B : Set (Site 2)) (z w : Site 2)
   have hdep : DependsUpTo t H := by
     intro X Y hXY
     have hiff : X ∈ stayPath r w t ↔ Y ∈ stayPath r w t := by
-      simp only [stayPath, Set.mem_setOf_eq]
+      simp only [stayPath, Set.mem_ofPred_eq]
       constructor
       · rintro ⟨h₁, h₂⟩
         exact ⟨fun s hs => hXY s hs ▸ h₁ s hs, hXY t le_rfl ▸ h₂⟩
@@ -230,7 +230,7 @@ theorem hitsBefore_eq_sum_green_mul (r : ℝ) (B' : Finset (Site 2))
     have hnull : siteWalkLaw 2 z {X : ℕ → Site 2 | ∃ u, r ≤ euclidNorm (X u)}ᶜ = 0 := by
       have : {X : ℕ → Site 2 | ∃ u, r ≤ euclidNorm (X u)}ᶜ = {X | ∀ u, euclidNorm (X u) < r} := by
         ext X
-        simp only [Set.mem_compl_iff, Set.mem_setOf_eq, not_exists, not_le]
+        simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_exists, not_le]
       rw [this, siteWalkLaw_stays]
     refine le_antisymm ?_ (measure_mono (iUnion_lastPath_subset B r))
     rw [← measure_inter_conull hnull]

@@ -197,26 +197,17 @@ private theorem edge_onRay_count (x z : Site 2) (i : Fin 2) :
       (if IsRayEdge x s(z, z + unit 0) then 1 else 0) +
         (if IsRayEdge (x + unit 1) s(z, z + unit 0) then 1 else 0) +
         (if s(z, z + unit 0) = s(x - unit 0, x) then 1 else 0)
-    rw [if_neg (isRayEdge_horizontal x z), if_neg (isRayEdge_horizontal _ z)]
-    simp only [horizontal_eq_iff, OnRay, Pi.add_apply, unit_zero_apply_zero,
-      unit_zero_apply_one, add_zero]
-    by_cases h1 : z 1 = x 1
-    · by_cases h0 : x 0 ≤ z 0
-      · rw [if_pos ⟨h1, h0⟩, if_pos ⟨h1, by omega⟩, if_neg (by omega)]
-        decide
-      · by_cases h0' : x 0 ≤ z 0 + 1
-        · rw [if_neg (by tauto), if_pos ⟨h1, h0'⟩, if_pos ⟨h1, by omega⟩]
-        · rw [if_neg (by tauto), if_neg (by tauto), if_neg (by omega)]
-    · rw [if_neg (by tauto), if_neg (by tauto), if_neg (by tauto)]
+    rw [ite_eq_right (isRayEdge_horizontal x z), ite_eq_right (isRayEdge_horizontal _ z)]
+    split_ifs <;> (try simp only [horizontal_eq_iff, OnRay, Pi.add_apply, unit_zero_apply_zero,
+      unit_zero_apply_one, add_zero] at *) <;> first | rfl | decide | (exfalso; omega)
   · change ((if OnRay x z then 1 else 0) + (if OnRay x (z + unit 1) then 1 else 0) : ZMod 2) =
       (if IsRayEdge x s(z, z + unit 1) then 1 else 0) +
         (if IsRayEdge (x + unit 1) s(z, z + unit 1) then 1 else 0) +
         (if s(z, z + unit 1) = s(x - unit 0, x) then 1 else 0)
-    rw [if_neg (horizontal_ne_vertical x z)]
-    simp only [isRayEdge_vertical, OnRay, Pi.add_apply,
-      unit_one_apply_zero, unit_one_apply_one, add_zero, add_left_inj]
-    rw [add_comm]
-    split_ifs <;> rfl
+    rw [ite_eq_right (horizontal_ne_vertical x z)]
+    split_ifs <;> (try simp only [isRayEdge_vertical, OnRay, Pi.add_apply,
+      unit_one_apply_zero, unit_one_apply_one, add_zero] at *) <;>
+      first | rfl | decide | (exfalso; omega)
 
 /-- Summing the local counts over an even set: the vertical step of the ray parity. -/
 theorem rayParity_add_up (D : Finset (Sym2 (Site 2)))
@@ -294,8 +285,10 @@ theorem rayParity_add_of_adj (D : Finset (Sym2 (Site 2)))
     have he : ∀ hh : s(b + unit i, b) ∈ (lattice 2).edgeSet,
         (⟨s(b + unit i, b), hh⟩ : LatticeEdge) = baseEdge (b, i) :=
       fun _ => Subtype.ext Sym2.eq_swap
-    rw [he, add_comm]
-    exact key b i
+    have e : ∀ hh : s(b + unit i, b) ∈ (lattice 2).edgeSet,
+        (if ↑(dualEdgeOf (⟨s(b + unit i, b), hh⟩ : LatticeEdge)) ∈ D then (1 : ZMod 2) else 0) =
+          if ↑(dualEdgeOf (baseEdge (b, i))) ∈ D then 1 else 0 := fun hh => by rw [he hh]
+    exact (add_comm _ _).trans ((key b i).trans (e _).symm)
 
 /-- Only finitely many sites have odd ray parity. -/
 theorem rayParity_support_finite (D : Finset (Sym2 (Site 2)))
@@ -317,7 +310,7 @@ theorem rayParity_support_finite (D : Finset (Sym2 (Site 2)))
     by_contra hno
     push Not at hno
     apply hx
-    refine Finset.sum_eq_zero fun d hd => if_neg ?_
+    refine Finset.sum_eq_zero fun d hd => ite_eq_right ?_
     rintro ⟨z, h1, h0, rfl⟩
     exact (hno z (hmemV _ hd z (Sym2.mem_mk_right _ _)) h1).not_ge h0
   have hzero_high : ∀ x : Site 2, M < |x 1| → rayParity D x = 0 := by
@@ -341,7 +334,7 @@ theorem rayParity_support_finite (D : Finset (Sym2 (Site 2)))
         rw [abs_le] at this
         omega
       have hup := rayParity_add_up D hlat heven x
-      rw [if_neg hnot, add_zero] at hup
+      rw [ite_eq_right hnot, add_zero] at hup
       have heq : rayParity D x = rayParity D (x + unit 1) := by
         generalize rayParity D x = t at hup ⊢
         generalize rayParity D (x + unit 1) = t' at hup ⊢
@@ -382,7 +375,7 @@ theorem rayParity_support_bounded (D : Finset (Sym2 (Site 2)))
     by_contra hno
     push Not at hno
     apply hx
-    refine Finset.sum_eq_zero fun d hd => if_neg ?_
+    refine Finset.sum_eq_zero fun d hd => ite_eq_right ?_
     rintro ⟨z, h1, h0, rfl⟩
     exact (hno _ hd z (Sym2.mem_mk_right _ _) h1).not_ge h0
   have hzero_high : ∀ x : Site 2, M < |x 1| → rayParity D x = 0 := by
@@ -406,7 +399,7 @@ theorem rayParity_support_bounded (D : Finset (Sym2 (Site 2)))
         rw [abs_le] at this
         omega
       have hup := rayParity_add_up D hlat heven x
-      rw [if_neg hnot, add_zero] at hup
+      rw [ite_eq_right hnot, add_zero] at hup
       have heq : rayParity D x = rayParity D (x + unit 1) := by
         generalize rayParity D x = t at hup ⊢
         generalize rayParity D (x + unit 1) = t' at hup ⊢

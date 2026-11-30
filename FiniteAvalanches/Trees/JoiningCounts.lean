@@ -18,7 +18,8 @@ theorem existsUnique_component_path {C : Set V} (t : G.ComponentTree C) (x y : C
   obtain ⟨p, hp⟩ := hr.exists_isPath
   refine ⟨p, hp, ?_⟩
   intro q hq
-  exact Subtype.mk.inj ((G.toSimple_isAcyclic t.property.2.2.2).subsingleton_path ⟨q, hq⟩ ⟨p, hp⟩)
+  exact Subtype.mk.inj (((G.toSimple_isAcyclic t.property.2.2.2).subsingleton_path x.val y.val).elim
+    ⟨q, hq⟩ ⟨p, hp⟩)
 
 /-- The unique path in the actual induced component, retaining original vertices. -/
 noncomputable def componentPath {C : Set V} (t : G.ComponentTree C) (x y : C) :

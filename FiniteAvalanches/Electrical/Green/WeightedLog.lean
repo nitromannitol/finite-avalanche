@@ -53,7 +53,7 @@ theorem sum_mul_log_div_le {I : Type*} [Fintype I] (p : I → ℝ) (hp : ∀ i, 
   have hcard : (0 : ℝ) < Fintype.card I := by
     rcases Nat.eq_zero_or_pos (Fintype.card I) with h | h
     · exfalso
-      haveI : IsEmpty I := Fintype.card_eq_zero_iff.mp h
+      have : IsEmpty I := Fintype.card_eq_zero_iff.mp h
       have h0 : ∑ i, p i = 0 := Finset.sum_eq_zero fun i _ => (IsEmpty.false i).elim
       linarith
     · exact_mod_cast h
