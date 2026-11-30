@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "REVIEWED_CURRENT_PAIR",
+  "status": "PENDING_CURRENT_SOURCE_REVIEW",
   "target_export": "FiniteAvalanchesCurrent.RegisteredPast.Main.finite_avalanches_origin",
-  "independent": true,
+  "independent": false,
   "producer_role": "finite-wilson",
   "reviewer_role": "independent-pair-review",
-  "whole_integer_carrier": true,
-  "joint_constants_before_all_real_scales": true,
-  "source_characterizations_checked": true,
-  "exact_type_and_bodies_checked": true,
-  "source_inventory_sha256": "de61bba80a03c5dd94f7a85c1db515016aa0c546d25153554e0ef02310ac0e80",
+  "whole_integer_carrier": false,
+  "joint_constants_before_all_real_scales": false,
+  "source_characterizations_checked": false,
+  "exact_type_and_bodies_checked": false,
+  "source_inventory_sha256": "58cbd927fa7709dd182f2933cf86ad3c8f358dde4829c10890e639e45e440b0c",
   "bindings": [
     {
       "path": "FiniteAvalanchesAudit/MainOrigin/Challenge.lean",
@@ -61,13 +61,30 @@
   "independent_comments_only_projection_review_sha256": "d5e0627b4a1ecad635f15267d293bd96d9de6626ee5577e6fadeb5ef66a27df9",
   "previous_pair_actual_replay": {
     "status": "PASS_CI_COMPARATOR_LEAN_NANODA_AND_BOTH_FULL_ENVIRONMENT_QUERIES",
-    "commit": "c59803a9bd652aaa17be0bd59723934a0de52726",
+    "commit": "2514726091720d7e62f28718511ea6efd6bf33bb",
     "workflow": ".github/workflows/comparator.yml",
-    "run_id": 44894456394,
-    "completed_at": "2026-11-21T11:20:41Z",
-    "inventory_sha256": "9935c7dca836e694a40de1790ac12fc317a4830378349f1ac0d7f8931b164e46"
+    "run_id": 46154326690,
+    "completed_at": "2026-11-28T15:49:16Z",
+    "inventory_sha256": "de61bba80a03c5dd94f7a85c1db515016aa0c546d25153554e0ef02310ac0e80"
   },
   "earlier_pair_actual_replays": [
+    {
+      "status": "PASS_CI_COMPARATOR_LEAN_NANODA_AND_BOTH_FULL_ENVIRONMENT_QUERIES",
+      "commit": "c59803a9bd652aaa17be0bd59723934a0de52726",
+      "workflow": ".github/workflows/comparator.yml",
+      "run_id": 44894456394,
+      "completed_at": "2026-11-21T11:20:41Z",
+      "inventory_sha256": "9935c7dca836e694a40de1790ac12fc317a4830378349f1ac0d7f8931b164e46"
+    },
+    {
+      "status": "PASSED_CI_COMPARATOR_RUN",
+      "workflow": ".github/workflows/comparator.yml",
+      "run_id": 44959031261,
+      "commit": "df091b9f3ac98a1943b24d7d86e01b8e2c547adf",
+      "conclusion": "success",
+      "result": "Nanoda kernel accepts the solution; Lean default kernel accepts the solution; Your solution is okay!",
+      "inventory_sha256": "de61bba80a03c5dd94f7a85c1db515016aa0c546d25153554e0ef02310ac0e80"
+    },
     {
       "status": "PASS_CI_COMPARATOR_LEAN_NANODA_AND_BOTH_FULL_ENVIRONMENT_QUERIES",
       "commit": "ee38e05b7462158a6b014b9f8160101d7861f60b",
@@ -102,12 +119,24 @@
   ],
   "previous_pair_review": {
     "status": "REVIEWED_CURRENT_PAIR",
-    "source_inventory_sha256": "9935c7dca836e694a40de1790ac12fc317a4830378349f1ac0d7f8931b164e46",
+    "source_inventory_sha256": "de61bba80a03c5dd94f7a85c1db515016aa0c546d25153554e0ef02310ac0e80",
     "main_inputs": 0,
-    "pair_review_sha256": "4aadc216eb61d05e685112c73262fc427e8e81bf82b6769997bf32699f12e89a",
-    "source_review_sha256": "0134222deff5d1415cdbdfa75ce93f90a2ba4d4296354572a349defa069f723a"
+    "pair_review_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
+    "source_review_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
+    "unchanged_since_reviewed_pair": {
+      "commit": "c59803a9bd652aaa17be0bd59723934a0de52726",
+      "pair_review_sha256": "4aadc216eb61d05e685112c73262fc427e8e81bf82b6769997bf32699f12e89a",
+      "capture": "byte-identical semantic data, 4014 declarations, no retained axiom"
+    }
   },
   "earlier_pair_reviews": [
+    {
+      "status": "REVIEWED_CURRENT_PAIR",
+      "source_inventory_sha256": "9935c7dca836e694a40de1790ac12fc317a4830378349f1ac0d7f8931b164e46",
+      "main_inputs": 0,
+      "pair_review_sha256": "4aadc216eb61d05e685112c73262fc427e8e81bf82b6769997bf32699f12e89a",
+      "source_review_sha256": "0134222deff5d1415cdbdfa75ce93f90a2ba4d4296354572a349defa069f723a"
+    },
     {
       "status": "REVIEWED_CURRENT_PAIR",
       "source_inventory_sha256": "aa619434711affeb0ae68ae5b440ecfb7cdea6e3d8d6eb36a9cd62a4fd69f5c5",
@@ -134,19 +163,5 @@
       "status_only_metadata_transport_review_sha256": "d57476de54846efaf9498aa5a74526bc3fd8de232357d6cca9c8fc7ba42fa76c"
     }
   ],
-  "current_pair_actual_replay_status": "PASSED_CI_COMPARATOR_RUN",
-  "current_pair_actual_replay": {
-    "workflow": ".github/workflows/comparator.yml",
-    "run_id": 44959031261,
-    "commit": "df091b9f3ac98a1943b24d7d86e01b8e2c547adf",
-    "conclusion": "success",
-    "result": "Nanoda kernel accepts the solution; Lean default kernel accepts the solution; Your solution is okay!"
-  },
-  "current_pair_review_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
-  "current_source_review_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
-  "current_pair_unchanged_since_reviewed_pair": {
-    "commit": "c59803a9bd652aaa17be0bd59723934a0de52726",
-    "pair_review_sha256": "4aadc216eb61d05e685112c73262fc427e8e81bf82b6769997bf32699f12e89a",
-    "capture": "byte-identical semantic data, 4014 declarations, no retained axiom"
-  }
+  "current_pair_actual_replay_status": "PENDING_CI_COMPARATOR_RUN"
 }

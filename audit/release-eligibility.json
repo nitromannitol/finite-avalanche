@@ -1,63 +1,90 @@
 {
   "schema_version": 1,
-  "status": "REVIEWED_SOURCE_ELIGIBLE",
+  "status": "PENDING_CURRENT_SOURCE_REVIEW",
   "manuscript_revision": "2ff7e75e9b6d626dc6c6243fa3d25fd179b34cf2",
   "manuscript_sha256": "d2a875c154db9ff913ec6b25cf38e8da134ca977f6a24fd9c036cd8873b1082a",
-  "candidate_source_inventory_sha256": "de61bba80a03c5dd94f7a85c1db515016aa0c546d25153554e0ef02310ac0e80",
+  "candidate_source_inventory_sha256": "58cbd927fa7709dd182f2933cf86ad3c8f358dde4829c10890e639e45e440b0c",
   "final_statement_and_proof_review": {
-    "verdict": "PASS",
-    "independent": true,
-    "reviewer": "independent-statement-review",
-    "evidence_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
+    "verdict": "PENDING",
+    "independent": false,
+    "reviewer": "",
+    "evidence_sha256": "",
     "statement_count": 17,
     "complete_proof_block_count": 16,
     "scope": "Exact current statements, expanded binders, source meanings, characterization and consumed proof routes"
   },
   "final_source_meaning_and_input_review": {
-    "verdict": "PASS",
-    "independent": true,
-    "reviewer": "independent-input-review",
-    "evidence_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
+    "verdict": "PENDING",
+    "independent": false,
+    "reviewer": "",
+    "evidence_sha256": "",
     "registered_inputs": 24,
     "main_inputs": 0,
     "scope": "Actual current definitions, standard assumption applicability and all current consumers"
   },
   "projection_independent_review": {
-    "verdict": "PASS",
-    "independent": true,
-    "reviewer": "independent-projection-review",
-    "evidence_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
+    "verdict": "PENDING",
+    "independent": false,
+    "reviewer": "",
+    "evidence_sha256": "",
     "scope": "Exact current source projection, new exports, verification scripts and inventory"
   },
   "runtime_results_are_separate": true,
   "previous_review": {
     "status": "REVIEWED_SOURCE_ELIGIBLE",
-    "candidate_source_inventory_sha256": "9935c7dca836e694a40de1790ac12fc317a4830378349f1ac0d7f8931b164e46",
+    "candidate_source_inventory_sha256": "de61bba80a03c5dd94f7a85c1db515016aa0c546d25153554e0ef02310ac0e80",
     "main_inputs": 0,
     "final_statement_and_proof_review": {
       "verdict": "PASS",
       "reviewer": "independent-statement-review",
-      "evidence_sha256": "0134222deff5d1415cdbdfa75ce93f90a2ba4d4296354572a349defa069f723a"
+      "evidence_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220"
     },
     "final_source_meaning_and_input_review": {
       "verdict": "PASS",
       "reviewer": "independent-input-review",
-      "evidence_sha256": "0134222deff5d1415cdbdfa75ce93f90a2ba4d4296354572a349defa069f723a"
+      "evidence_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220"
     },
     "projection_independent_review": {
       "verdict": "PASS",
       "reviewer": "independent-projection-review",
-      "evidence_sha256": "4aadc216eb61d05e685112c73262fc427e8e81bf82b6769997bf32699f12e89a"
+      "evidence_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220"
     },
     "ci_build_run": {
       "status": "PASS",
-      "commit": "c59803a9bd652aaa17be0bd59723934a0de52726",
+      "commit": "2514726091720d7e62f28718511ea6efd6bf33bb",
       "workflow": ".github/workflows/build.yml",
-      "run_id": 44894456379,
-      "completed_at": "2026-11-21T11:04:52Z"
+      "run_id": 46154326675,
+      "completed_at": "2026-11-28T15:34:24Z"
     }
   },
   "earlier_reviews": [
+    {
+      "status": "REVIEWED_SOURCE_ELIGIBLE",
+      "candidate_source_inventory_sha256": "9935c7dca836e694a40de1790ac12fc317a4830378349f1ac0d7f8931b164e46",
+      "main_inputs": 0,
+      "final_statement_and_proof_review": {
+        "verdict": "PASS",
+        "reviewer": "independent-statement-review",
+        "evidence_sha256": "0134222deff5d1415cdbdfa75ce93f90a2ba4d4296354572a349defa069f723a"
+      },
+      "final_source_meaning_and_input_review": {
+        "verdict": "PASS",
+        "reviewer": "independent-input-review",
+        "evidence_sha256": "0134222deff5d1415cdbdfa75ce93f90a2ba4d4296354572a349defa069f723a"
+      },
+      "projection_independent_review": {
+        "verdict": "PASS",
+        "reviewer": "independent-projection-review",
+        "evidence_sha256": "4aadc216eb61d05e685112c73262fc427e8e81bf82b6769997bf32699f12e89a"
+      },
+      "ci_build_run": {
+        "status": "PASS",
+        "commit": "c59803a9bd652aaa17be0bd59723934a0de52726",
+        "workflow": ".github/workflows/build.yml",
+        "run_id": 44894456379,
+        "completed_at": "2026-11-21T11:04:52Z"
+      }
+    },
     {
       "status": "REVIEWED_SOURCE_ELIGIBLE",
       "candidate_source_inventory_sha256": "aa619434711affeb0ae68ae5b440ecfb7cdea6e3d8d6eb36a9cd62a4fd69f5c5",

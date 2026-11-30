@@ -14,7 +14,7 @@ What the checks of this repository establish, and how to run them.
 The continuous integration runs the first five checks on every push (`build.yml`) and the
 comparator in a separate workflow (`comparator.yml`).
 
-The inventory has 1549 Lean files: 1548 production modules and the axiom query
+The inventory has 1554 Lean files: 1553 production modules and the axiom query
 `PublicVerification/Axioms.lean`. The statement map covers the 17 numbered statements of the
 paper.
 
@@ -39,5 +39,5 @@ current source leaves that pair unchanged: the capture above, run on the current
 reproduces the six files exactly. The independent release review and comparator review of the
 current source and pair are recorded in `audit/release-eligibility.json` and
 `audit/comparator-review.json`, bound to the current source inventory. The comparator workflow
-runs the current pair in continuous integration, and `audit/comparator-review.json` records its
-passing run.
+runs the current pair in continuous integration. The recorded runs identify the commit and source
+inventory they checked.
