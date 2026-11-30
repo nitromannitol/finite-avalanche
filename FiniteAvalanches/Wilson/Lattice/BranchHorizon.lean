@@ -43,7 +43,7 @@ theorem exists_boundedWordHit_lt (head : V → FiniteWired.Direction → V) (R :
   obtain ⟨n, hn⟩ := h
   refine ⟨n + 1, ?_⟩
   have hex : ∃ i < n + 1, (wordState head x k w i).1 ∈ R := ⟨n, Nat.lt_succ_self n, hn⟩
-  simpa only [boundedWordHit, dif_pos hex] using (Nat.find_spec hex).1
+  simpa only [boundedWordHit, dite_eq_left hex] using (Nat.find_spec hex).1
 
 /-- If all recorded branches hit before `N`, increasing the horizon leaves the
 entire ordered branch history unchanged. -/
@@ -112,7 +112,7 @@ theorem exists_horizon_of_rawStackExplore (head : V → FiniteWired.Direction �
         simpa only [S', c', a, ← hT, ← hc] using hstep
       have hhit : ∃ i, (instructionTrace head (fun v j => σ (v, j)) c' (x n) i).1 ∈ S' := by
         by_contra hn
-        simp only [rawStackStep, dif_neg hn] at hstep'
+        simp only [rawStackStep, dite_eq_right hn] at hstep'
         cases hstep'
       let w := readingLetter head (x n) c' σ
       have hword : ∃ i, (wordState head (x n) c' w i).1 ∈ S' := by

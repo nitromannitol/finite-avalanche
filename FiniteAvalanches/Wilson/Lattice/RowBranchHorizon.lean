@@ -98,7 +98,7 @@ theorem measurableSet_of_countable_fibers {Ω α : Type*} [MeasurableSpace Ω] [
     MeasurableSet {ω | P (f ω)} := by
   have he : {ω | P (f ω)} = ⋃ a : {a : α // P a}, {ω | f ω = a.val} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · intro h
       exact ⟨⟨f ω, h⟩, rfl⟩
@@ -206,12 +206,12 @@ theorem directionStackLaw_completedBranchHistory_eq_wilsonRows [Fintype V]
       BranchHistory.HitsBefore N n (boundedBranchHistory head x R k N σ n) ∧
         P (boundedBranchHistory head x R k N σ n)} = ⋃ N, E N := by
     ext σ
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, E]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, E]
   have hf : {rows | ∃ N,
       BranchHistory.HitsBefore N n (rowBranchHistory head x R k N rows n) ∧
         P (rowBranchHistory head x R k N rows n)} = ⋃ N, F N := by
     ext rows
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, F]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, F]
   rw [he, hf]
   calc
     directionStackLaw V (⋃ N, E N) = ⨆ N, directionStackLaw V (E N) := hmE.measure_iUnion

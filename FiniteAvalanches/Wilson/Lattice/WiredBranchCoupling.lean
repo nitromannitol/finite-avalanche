@@ -49,11 +49,12 @@ theorem wired_historyTrace_loopErase_of_confined (B : ℕ) (x : Site 2)
     ((loopErase (historyTrace (wiredHead B) (wiredSite B x)
       (stoppedDirectionHistory (fun _ => t) w)).2).vertices.map (wiredVertexSite B)) =
         walkErase x w t := by
-  letI : Quiver (FiniteWired.Vertex B) := instructionQuiver (wiredHead B)
+  let : Quiver (FiniteWired.Vertex B) := instructionQuiver (wiredHead B)
   let p := stoppedDirectionHistory (fun _ => t) w
   have hp : ∀ i < t, p.extend i = w i := by
     intro i hi
-    simp only [p, stoppedDirectionHistory, DirectionHistory.extend, dif_pos hi]
+    simp only [p, stoppedDirectionHistory, DirectionHistory.extend]
+    exact dite_eq_left hi
   have he := wordTrace_eq_of_prefix (wiredHead B) (wiredSite B x) w p.extend t hp
   change (loopErase (wordTrace (wiredHead B) (wiredSite B x) p.extend t).2).vertices.map
     (wiredVertexSite B) = walkErase x w t
@@ -71,8 +72,8 @@ theorem wired_historyRoots_iff_of_confined (B : ℕ) (x : Site 2) (w : WalkDrive
       (wiredSite B z ∈ historyRoots (wiredHead B) (wiredSite B x) S
           (stoppedDirectionHistory (fun _ => t) w) ↔
        z ∈ historyRoots latticeDirectionHead x R (stoppedDirectionHistory (fun _ => t) w)) := by
-  letI : Quiver (FiniteWired.Vertex B) := instructionQuiver (wiredHead B)
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (FiniteWired.Vertex B) := instructionQuiver (wiredHead B)
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   let p := stoppedDirectionHistory (fun _ => t) w
   have hw := wired_historyTrace_loopErase_of_confined B x w k t hbox
   have hl := historyTrace_stopped_loopErase_vertices x w t

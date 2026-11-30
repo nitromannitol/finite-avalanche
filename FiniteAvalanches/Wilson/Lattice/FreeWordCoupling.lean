@@ -20,7 +20,7 @@ def freeSite (B : ℕ) (z : Site 2) : FiniteWired.Active B :=
 /-- On sites inside the box, the projection followed by the site map is the identity. -/
 theorem site_freeSite_of_inBox (B : ℕ) (z : Site 2) (hz : FiniteWired.inBox B z) :
     FiniteWired.site (freeSite B z) = z := by
-  simp only [freeSite, dif_pos hz, FiniteWired.site_activeOfSite]
+  simp only [freeSite, dite_eq_left hz, FiniteWired.site_activeOfSite]
 
 /-- Inside the box the free successor agrees with the original lattice step. -/
 theorem freeDirectionHead_freeSite_of_inBox (B : ℕ) (z : Site 2)
@@ -55,8 +55,8 @@ theorem freeWordTrace_loopErase_of_confined (B : ℕ) (x : Site 2) (w : WalkDriv
     letI : Quiver (FiniteWired.Active B) := instructionQuiver (freeDirectionHead B)
     ((loopErase (wordTrace (freeDirectionHead B) (freeSite B x) w n).2).vertices.map
       (FiniteWired.site : FiniteWired.Active B → Site 2)) = walkErase x w n := by
-  letI : Quiver (FiniteWired.Active B) := instructionQuiver (freeDirectionHead B)
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (FiniteWired.Active B) := instructionQuiver (freeDirectionHead B)
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   have h := wordTrace_loopErase_map_eq (freeDirectionHead B) latticeDirectionHead
     FiniteWired.site (FiniteWired.site_injective B) (freeSite B x) x w n ?_
   · rw [wordTrace_lattice_loopErase_vertices x w n] at h

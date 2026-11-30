@@ -23,13 +23,14 @@ theorem wordTrace_departures (head : V → FiniteWired.Direction → V)
     letI : Quiver V := instructionQuiver head
     ∀ n, departures (wordTrace head x w n).2 =
       (List.range n).map (fun i => (wordTrace head x w i).1) := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   intro n
   induction n with
   | zero => rfl
   | succ n ih =>
     change departures ((wordTrace head x w n).2.cons _) = _
-    rw [departures_cons, ih, List.range_succ, List.map_append]
+    refine (departures_cons _ _).trans ?_
+    rw [ih, List.range_succ, List.map_append]
     rfl
 
 /-- A stopped word records its full trace and all its loop-erased departures
@@ -42,12 +43,13 @@ theorem historyTrace_firstHit_of_boundedHit (head : V → FiniteWired.Direction 
     let p := stoppedDirectionHistory (fun _ => t) w
     (historyTrace head x p).1 ∈ R ∧
       ∀ v ∈ departures (loopErase (historyTrace head x p).2), v ∉ R := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   let t := boundedWordHit head R x k N w
   let p := stoppedDirectionHistory (fun _ => t) w
   have hp : ∀ i < t, p.extend i = w i := by
     intro i hi
-    simp only [p, stoppedDirectionHistory, DirectionHistory.extend, dif_pos hi]
+    simp only [p, stoppedDirectionHistory, DirectionHistory.extend]
+    exact dite_eq_left hi
   have ht : historyTrace head x p = wordTrace head x w t :=
     wordTrace_eq_of_prefix head x w p.extend t hp
   change (historyTrace head x p).1 ∈ R ∧

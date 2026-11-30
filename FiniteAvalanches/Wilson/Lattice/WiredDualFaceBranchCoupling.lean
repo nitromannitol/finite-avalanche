@@ -64,7 +64,8 @@ theorem wiredDualFace_historyRoots_iff_of_confined (B : ℕ)
   let p := stoppedDirectionHistory (fun _ => t) w
   have hp : ∀ i < t, p.extend i = w i := by
     intro i hi
-    simp only [p, stoppedDirectionHistory, DirectionHistory.extend, dif_pos hi]
+    simp only [p, stoppedDirectionHistory, DirectionHistory.extend]
+    exact dite_eq_left hi
   have hf := wordTrace_eq_of_prefix (freeDirectionHead (B + 1)) x w p.extend t hp
   have hd := wordTrace_eq_of_prefix (wiredDualFaceDirectionHead (B + 1))
     (wiredDualFaceInnerVertex (B + 1) x) w p.extend t hp

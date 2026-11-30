@@ -57,8 +57,8 @@ theorem forward_outflow_sum_le_held_sum {N : ℕ} (o : FiniteWired.Active N)
   by_cases hg : S ⊆ core g.val ∧ ¬S ⊆ core (forward g).val
   · have hh : S ⊆ core g.val ∧ ¬S ⊆ heldInterior g.val (coreShape g.val) :=
       ⟨hg.1, fun hs => hg.2 (hs.trans (held_interior_subset_core_forward g _))⟩
-    rw [if_pos hg, if_pos hh]
-  · rw [if_neg hg]
+    rw [ite_eq_left hg, ite_eq_left hh]
+  · rw [ite_eq_right hg]
     split_ifs <;> norm_num
 
 /-- Exact current outflow statement on the original punctured and wired-tree carriers. -/

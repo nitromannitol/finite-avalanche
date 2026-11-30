@@ -25,7 +25,8 @@ theorem wired_historyTrace_endpoint_of_confined (B : ℕ) (x : Site 2)
   let p := stoppedDirectionHistory (fun _ => t) w
   have hp : ∀ i < t, p.extend i = w i := by
     intro i hi
-    simp only [p, stoppedDirectionHistory, DirectionHistory.extend, dif_pos hi]
+    simp only [p, stoppedDirectionHistory, DirectionHistory.extend]
+    exact dite_eq_left hi
   have he := wordTrace_eq_of_prefix (wiredHead B) (wiredSite B x) w p.extend t hp
   change (wordTrace (wiredHead B) (wiredSite B x) p.extend t).1 = _
   rw [he, wordTrace_fst_eq_wordState (wiredHead B) (wiredSite B x) k w]

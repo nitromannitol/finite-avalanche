@@ -60,7 +60,8 @@ theorem rowBranchHistory_wiredDualFace_compatible_of_confined (B N : ℕ)
           (wiredDualFaceInnerVertex (B + 1) (x n)) p).2).vertices := by
       have hp : ∀ i < t, p.extend i = (rows n) i := by
         intro i hi
-        simp only [p, stoppedDirectionHistory, DirectionHistory.extend, dif_pos hi]
+        simp only [p, stoppedDirectionHistory, DirectionHistory.extend]
+        exact dite_eq_left hi
       have hf := wordTrace_eq_of_prefix (freeDirectionHead (B + 1)) (x n) (rows n) p.extend t hp
       have hd := wordTrace_eq_of_prefix (wiredDualFaceDirectionHead (B + 1))
         (wiredDualFaceInnerVertex (B + 1) (x n)) (rows n) p.extend t hp

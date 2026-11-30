@@ -17,7 +17,7 @@ theorem mem_branchHistoryRoots_of_query {V : Type*} [DecidableEq V]
     (head : V → FiniteWired.Direction → V) (x : ℕ → V) (R : Set V)
     (n : ℕ) (h : BranchHistory n) {i : ℕ} (hi : i < n) :
     x i ∈ branchHistoryRoots head x R n h := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   induction n with
   | zero => omega
   | succ n ih =>

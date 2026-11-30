@@ -29,7 +29,8 @@ theorem historyTrace_stopped_fst (head : V → FiniteWired.Direction → V)
   let p := stoppedDirectionHistory (fun _ => t) w
   have hp : ∀ i < t, p.extend i = w i := by
     intro i hi
-    simp only [p, stoppedDirectionHistory, DirectionHistory.extend, dif_pos hi]
+    simp only [p, stoppedDirectionHistory, DirectionHistory.extend]
+    exact dite_eq_left hi
   have he := wordTrace_eq_of_prefix head x w p.extend t hp
   change (wordTrace head x p.extend t).1 = (wordState head x k w t).1
   rw [he, wordTrace_fst_eq_wordState head x k w]
