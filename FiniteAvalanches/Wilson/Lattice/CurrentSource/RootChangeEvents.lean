@@ -19,9 +19,9 @@ private theorem completeOneBackground_mono (Q : RootPair) (W : Finset (Site 2))
       completeOneBackground Q W q x = true := by
   intro x hx
   by_cases hxW : x ∈ W
-  · simpa only [completeOneBackground, dif_pos hxW] using
-      hpq ⟨x, hxW⟩ (by simpa only [completeOneBackground, dif_pos hxW] using hx)
-  · simpa only [completeOneBackground, dif_neg hxW] using hx
+  · simpa only [completeOneBackground, dite_eq_left hxW] using
+      hpq ⟨x, hxW⟩ (by simpa only [completeOneBackground, dite_eq_left hxW] using hx)
+  · simpa only [completeOneBackground, dite_eq_right hxW] using hx
 
 private theorem color_real_eq_joint_real (R : RootPair)
     (E : Set ColorField) (hE : MeasurableSet E) :
@@ -59,12 +59,12 @@ theorem color_event_mono_cofinite (R Q : RootPair)
     have heq : completeOneBackground Q W (fun x : W => ω.2 x.val) = ω.2 := by
       funext x
       by_cases hxW : x ∈ W
-      · simp only [completeOneBackground, dif_pos hxW]
+      · simp only [completeOneBackground, dite_eq_left hxW]
       · by_cases hxone : x ∈ Q.one
-        · simp only [completeOneBackground, dif_neg hxW,
+        · simp only [completeOneBackground, dite_eq_right hxW,
             decide_eq_true hxone, hω.1 x hxone]
         · have hxzero : x ∈ Q.zero := (hQoutside x hxW).resolve_right hxone
-          simp only [completeOneBackground, dif_neg hxW,
+          simp only [completeOneBackground, dite_eq_right hxW,
             decide_eq_false hxone, hω.2 x hxzero]
     apply propext
     change ω.2 ∈ E ↔ completeOneBackground Q W (fun x : W => ω.2 x.val) ∈ E
@@ -77,9 +77,9 @@ theorem color_event_mono_cofinite (R Q : RootPair)
     apply hup _ hωH ω.2
     intro x hxtrue
     by_cases hxW : x ∈ W
-    · simpa only [completeOneBackground, dif_pos hxW] using hxtrue
+    · simpa only [completeOneBackground, dite_eq_left hxW] using hxtrue
     · have hxone : x ∈ Q.one := of_decide_eq_true
-        (by simpa only [completeOneBackground, dif_neg hxW] using hxtrue)
+        (by simpa only [completeOneBackground, dite_eq_right hxW] using hxtrue)
       exact hω.1 x (hone hxone)
   have hRle : (wilsonColorLaw R).real (windowColorEvent W H) ≤
       (wilsonColorLaw R).real E := by

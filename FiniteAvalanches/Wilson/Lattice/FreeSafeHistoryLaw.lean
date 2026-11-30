@@ -36,7 +36,7 @@ theorem measurableSet_freeSafeRowEvent (B : ℕ) (x : ℕ → Site 2)
           (rowBranchHistory (freeDirectionHead (B + 1)) (fun i => freeSite (B + 1) (x i))
             (freeOriginAndBoundary B) k N rows n)} := by
     ext rows
-    simp only [freeSafeRowEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [freeSafeRowEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [he]
   apply MeasurableSet.iUnion
   intro N

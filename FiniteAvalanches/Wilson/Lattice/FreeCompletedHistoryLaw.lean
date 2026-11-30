@@ -36,7 +36,7 @@ theorem measurableSet_freeCompletedStackHistoryEvent (B : ℕ) (x : ℕ → Site
         P (boundedBranchHistory (freeDirectionHead (B + 1)) (fun i => freeSite (B + 1) (x i))
           (freeOriginAndBoundary B) k N σ n)} := by
     ext σ
-    simp only [freeCompletedStackHistoryEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [freeCompletedStackHistoryEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [he]
   apply MeasurableSet.iUnion
   intro N
@@ -91,12 +91,12 @@ theorem freeCompletedStackHistoryEvent_pad_iff (B : ℕ) (x : ℕ → Site 2)
     apply freeCompletedStackHistoryEvent_of_agree_interior B x k hk n P
       (padFreeInteriorStacks B (freeInteriorProjection B σ)) σ ?_ h
     intro v hv i
-    simp only [padFreeInteriorStacks, dif_pos hv, freeInteriorProjection]
+    simp only [padFreeInteriorStacks, dite_eq_left hv, freeInteriorProjection]
   · intro h
     apply freeCompletedStackHistoryEvent_of_agree_interior B x k hk n P σ
       (padFreeInteriorStacks B (freeInteriorProjection B σ)) ?_ h
     intro v hv i
-    simp only [padFreeInteriorStacks, dif_pos hv, freeInteriorProjection]
+    simp only [padFreeInteriorStacks, dite_eq_left hv, freeInteriorProjection]
 
 /-- Free incident stacks and independent rows give the same completed-history law. -/
 theorem variableStackLaw_freeCompletedHistory_eq_wilsonRows (B : ℕ) (x : ℕ → Site 2)

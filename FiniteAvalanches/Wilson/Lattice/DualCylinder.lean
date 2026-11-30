@@ -42,7 +42,7 @@ def crossingPattern (E : Finset LatticeEdge) (p : E → Bool) : crossingEdges E 
 theorem dualField_preimage_cylinder (E : Finset LatticeEdge) (p : E → Bool) :
     dualField ⁻¹' cylinder E p = cylinder (crossingEdges E) (crossingPattern E p) := by
   ext ω
-  simp only [Set.mem_preimage, FiniteAvalanches.Trees.Lattice.cylinder, Set.mem_setOf_eq, Finset.restrict_def, funext_iff]
+  simp only [Set.mem_preimage, FiniteAvalanches.Trees.Lattice.cylinder, Set.mem_ofPred_eq, Finset.restrict_def, funext_iff]
   constructor
   · intro h e
     have he := h ⟨crossingEdgeEquiv.symm e.val, by
@@ -72,7 +72,7 @@ theorem wiredLimit_dual_of_cylinder_limits (ν : ProbabilityMeasure EdgeField)
       Tendsto (fun N => finiteLaw N (cylinder (crossingEdges E) (crossingPattern E p)))
         atTop (nhds ((ν : Measure EdgeField) (cylinder E p)))) :
     (ν : Measure EdgeField).map dualField = (ν : Measure EdgeField) := by
-  let νdual := ν.map measurable_dualField.aemeasurable
+  let νdual := ν.map dualField
   apply congrArg (fun μ : ProbabilityMeasure EdgeField => (μ : Measure EdgeField))
     (probabilityMeasure_edgeField_eq_of_cylinder νdual ν ?_)
   intro E p
@@ -82,7 +82,7 @@ theorem wiredLimit_dual_of_cylinder_limits (ν : ProbabilityMeasure EdgeField)
     hweak (E := cylinder E p) (by
       rw [(isClopen_cylinder E p).frontier_eq]
       exact measure_empty)
-  have heq : (fun N => ((finiteProbability N).map continuous_dualField.measurable.aemeasurable :
+  have heq : (fun N => ((finiteProbability N).map dualField :
       Measure EdgeField) (cylinder E p)) =
       (fun N => finiteLaw N (cylinder (crossingEdges E) (crossingPattern E p))) := by
     funext N
@@ -100,7 +100,7 @@ theorem wiredLimit_dual_of_inclusion_limits (ν : ProbabilityMeasure EdgeField)
         (cylinder (crossingEdges E) (crossingPattern E (fun _ => true))))
         atTop (nhds ((ν : Measure EdgeField) (edgeInclusionEvent E)))) :
     (ν : Measure EdgeField).map dualField = (ν : Measure EdgeField) := by
-  let νdual := ν.map measurable_dualField.aemeasurable
+  let νdual := ν.map dualField
   apply congrArg (fun μ : ProbabilityMeasure EdgeField => (μ : Measure EdgeField))
     (probabilityMeasure_edgeField_eq_of_inclusion νdual ν ?_)
   intro E
@@ -111,7 +111,7 @@ theorem wiredLimit_dual_of_inclusion_limits (ν : ProbabilityMeasure EdgeField)
     hweak (E := FiniteAvalanches.Trees.Lattice.cylinder E (fun _ => true)) (by
       rw [(isClopen_cylinder E (fun _ => true)).frontier_eq]
       exact measure_empty)
-  have heq : (fun N => ((finiteProbability N).map continuous_dualField.measurable.aemeasurable :
+  have heq : (fun N => ((finiteProbability N).map dualField :
       Measure EdgeField) (FiniteAvalanches.Trees.Lattice.cylinder E (fun _ => true))) =
       (fun N => finiteLaw N (cylinder (crossingEdges E) (crossingPattern E (fun _ => true)))) := by
     funext N

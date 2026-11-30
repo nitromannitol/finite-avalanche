@@ -44,7 +44,7 @@ theorem history_contact_success_mass_restricted (R : RootPair) (L Q : List (Site
         continuationContactEvent (initialSampler R) (L ++ Q) F t) := by
   let D := contactSites F
   let P := {p : D → Bool // ∃ σ ∈ contactEvent F t, ∀ d : D, σ d.val = p d}
-  letI : Fintype P := Fintype.ofFinite P
+  let : Fintype P := Fintype.ofFinite P
   let representative (p : P) : ColorField := Classical.choose p.property
   have hrep (p : P) : representative p ∈ contactEvent F t ∧
       ∀ d : D, representative p d.val = p.val d := Classical.choose_spec p.property
@@ -105,7 +105,7 @@ theorem history_contact_success_mass_restricted (R : RootPair) (L Q : List (Site
   have hBm (p : P) : MeasurableSet (B p) := by
     have he : B p = ⋂ d ∈ D, {σ : ColorField | σ d = representative p d} := by
       ext σ
-      simp only [B, Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [B, Set.mem_ofPred_eq, Set.mem_iInter]
     rw [he]
     exact Finset.measurableSet_biInter D (fun d _ =>
       (isClosed_eq (continuous_apply d : Continuous (fun σ : ColorField => σ d))

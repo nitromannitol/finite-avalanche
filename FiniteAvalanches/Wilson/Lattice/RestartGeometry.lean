@@ -14,14 +14,14 @@ theorem samplerStep_history_subset (st out : SamplerState) (x : Site 2)
     st.history ⊆ out.history := by
   by_cases hx : x ∈ st.covered
   · have he : st = out := Option.some.inj (by
-      simpa only [samplerStep, if_pos hx] using hs)
+      simpa only [samplerStep, ite_eq_left hx] using hs)
     subst out
     exact List.Subset.refl _
   · cases hT : hitTime st.covered x w with
-    | none => simp only [samplerStep, if_neg hx, hT] at hs; cases hs
+    | none => simp only [samplerStep, ite_eq_right hx, hT] at hs; cases hs
     | some T =>
       have he := Option.some.inj (by
-        simpa only [samplerStep, if_neg hx, hT] using hs)
+        simpa only [samplerStep, ite_eq_right hx, hT] using hs)
       rw [← he]
       exact fun p hp => List.mem_append.mpr (Or.inl hp)
 
@@ -31,19 +31,19 @@ theorem samplerStep_colors_eq_or_visited (st out : SamplerState) (x : Site 2)
       ∃ p ∈ out.history, ∃ j : Fin (p.length + 1), p.vertex j = v := by
   by_cases hx : x ∈ st.covered
   · have he : st = out := Option.some.inj (by
-      simpa only [samplerStep, if_pos hx] using hs)
+      simpa only [samplerStep, ite_eq_left hx] using hs)
     exact Or.inl (he ▸ rfl)
   · cases hT : hitTime st.covered x w with
-    | none => simp only [samplerStep, if_neg hx, hT] at hs; cases hs
+    | none => simp only [samplerStep, ite_eq_right hx, hT] at hs; cases hs
     | some T =>
       have he := Option.some.inj (by
-        simpa only [samplerStep, if_neg hx, hT] using hs)
+        simpa only [samplerStep, ite_eq_right hx, hT] using hs)
       rw [← he]
       by_cases hv : v ∈ (walkErase x w T).dropLast
       · obtain ⟨n, hn, hnv⟩ := walkErase_mem_visited x w T v (List.mem_of_mem_dropLast hv)
         refine Or.inr ⟨dirWalkFinite x w T, ?_, ⟨n, by change n < T + 1; omega⟩, hnv⟩
         exact List.mem_append.mpr (Or.inr (List.mem_singleton.mpr rfl))
-      · exact Or.inl (if_neg hv)
+      · exact Or.inl (ite_eq_right hv)
 
 theorem samplerRun_history_subset (st out : SamplerState) (L : List (Site 2))
     (ξ : ℕ → WalkDriver) (hs : samplerRun st L ξ = some out) :
@@ -93,7 +93,7 @@ theorem original_roots_subset_restarted (R : RootPair) (L : List (Site 2))
   constructor
   · intro v hv
     have hc : (initialSampler R).colors v = some false := by
-      simp only [initialSampler, if_pos hv]
+      simp only [initialSampler, ite_eq_left hv]
     exact (samplerRun_preserves_covered_colors _ out L ξ hs v (by
       change (initialSampler R).colors v ≠ none
       rw [hc]
@@ -101,7 +101,7 @@ theorem original_roots_subset_restarted (R : RootPair) (L : List (Site 2))
   · intro v hv
     have hz : v ∉ R.zero := fun h => Set.disjoint_left.mp R.disjoint h hv
     have hc : (initialSampler R).colors v = some true := by
-      simp only [initialSampler, if_neg hz, if_pos hv]
+      simp only [initialSampler, ite_eq_right hz, ite_eq_left hv]
     exact (samplerRun_preserves_covered_colors _ out L ξ hs v (by
       change (initialSampler R).colors v ≠ none
       rw [hc]
@@ -121,8 +121,8 @@ theorem restarted_zero_subset_of_history (R : RootPair) (L : List (Site 2))
     rw [hc] at hv'
     by_contra hz
     by_cases ho : v ∈ R.one
-    · simp only [initialSampler, if_neg hz, if_pos ho] at hv'; cases hv'
-    · simp only [initialSampler, if_neg hz, if_neg ho] at hv'; cases hv'
+    · simp only [initialSampler, ite_eq_right hz, ite_eq_left ho] at hv'; cases hv'
+    · simp only [initialSampler, ite_eq_right hz, ite_eq_right ho] at hv'; cases hv'
   · obtain ⟨p, hp, j, hj⟩ := hc
     exact Or.inr (hj ▸ hstay p hp j)
 

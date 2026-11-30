@@ -22,7 +22,7 @@ def appendWalkBranch (st : SamplerState) (x : Site 2) (w : WalkDriver) (T : ℕ)
 theorem samplerStep_eq_appendWalkBranch (st : SamplerState) (x : Site 2)
     (w : WalkDriver) (T : ℕ) (hx : x ∉ st.covered) (hT : hitTime st.covered x w = some T) :
     samplerStep st x w = some (appendWalkBranch st x w T) := by
-  simp only [samplerStep, if_neg hx, hT, appendWalkBranch]
+  simp only [samplerStep, ite_eq_right hx, hT, appendWalkBranch]
 
 /-- A genuine successful step preserves pointwise local agreement. Root membership
 is stabilized on the FULL finite stopped word before identifying the first hit. -/
@@ -42,8 +42,8 @@ theorem samplerStep_local_colors (stj : ℕ → SamplerState) (st out : SamplerS
     refine ⟨stj, ?_, hc, he, hh⟩
     filter_upwards [hc x] with j hj
     have hxj : x ∈ (stj j).covered := by
-      simpa only [SamplerState.covered, Set.mem_setOf_eq, hj] using hx
-    simp only [samplerStep, if_pos hxj]
+      simpa only [SamplerState.covered, Set.mem_ofPred_eq, hj] using hx
+    simp only [samplerStep, ite_eq_left hxj]
   · cases hT : hitTime st.covered x w with
     | none => simp [samplerStep, hx, hT] at hs
     | some T =>
@@ -58,7 +58,7 @@ theorem samplerStep_local_colors (stj : ℕ → SamplerState) (st out : SamplerS
         filter_upwards [hfinite] with j hj
         have hcover (n : ℕ) (hn : n ≤ T) :
             position x w n ∈ (stj j).covered ↔ position x w n ∈ st.covered := by
-          simp only [SamplerState.covered, Set.mem_setOf_eq, hj ⟨n, Nat.lt_succ_of_le hn⟩]
+          simp only [SamplerState.covered, Set.mem_ofPred_eq, hj ⟨n, Nat.lt_succ_of_le hn⟩]
         have hxj : x ∉ (stj j).covered := by
           simpa only [position_zero] using (hcover 0 (Nat.zero_le T)).not.mpr hx
         have hTj : hitTime (stj j).covered x w = some T := by

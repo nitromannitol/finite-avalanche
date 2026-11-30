@@ -61,9 +61,9 @@ theorem samplerStep_preserves_covered_colors (st out : SamplerState) (x : Site 2
     | none => simp [samplerStep, hx, hT] at hs
     | some T =>
       have hb := covered_not_mem_retained_branch st x w T hT v hv
-      have he := Option.some.inj (by simpa only [samplerStep, if_neg hx, hT] using hs)
+      have he := Option.some.inj (by simpa only [samplerStep, ite_eq_right hx, hT] using hs)
       rw [← he]
-      exact if_neg hb
+      exact ite_eq_right hb
 
 /-- Successful finite batches preserve every original colored vertex. -/
 theorem samplerRun_preserves_covered_colors (st out : SamplerState)
@@ -141,7 +141,7 @@ theorem samplerStep_map_colors_eq (st st' : SamplerState) (x : Site 2) (w : Walk
   · have hx' : x ∈ st'.covered := hcov ▸ hx
     simp [samplerStep, hx, hx', hc]
   · have hx' : x ∉ st'.covered := hcov ▸ hx
-    simp only [samplerStep, hcov, if_neg hx']
+    simp only [samplerStep, hcov, ite_eq_right hx']
     cases hT : hitTime st'.covered x w <;> simp [hc]
 
 /-- Complete successful/failing continuations have the same full partial color field. -/

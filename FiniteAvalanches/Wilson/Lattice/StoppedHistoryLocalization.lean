@@ -20,7 +20,7 @@ theorem measurableSet_full_stopped_exit (K : Set (Site 2)) (x : Site 2) (h : ℕ
         h < FiniteAvalanches.siteRadius 0 (position x w t) ∧
         ∀ s < t, position x w s ∉ K} := by
     ext w
-    simp only [Set.mem_setOf_eq, prefix_avoidance_iff]
+    simp only [Set.mem_ofPred_eq, prefix_avoidance_iff]
   rw [he]
   have hout (t : ℕ) : MeasurableSet {w : WalkDriver |
       h < FiniteAvalanches.siteRadius 0 (position x w t)} :=
@@ -28,7 +28,7 @@ theorem measurableSet_full_stopped_exit (K : Set (Site 2)) (x : Site 2) (h : ℕ
       (Set.to_countable {z : Site 2 | h < FiniteAvalanches.siteRadius 0 z}).measurableSet
   have hav (s : ℕ) : MeasurableSet {w : WalkDriver | position x w s ∉ K} :=
     ((measurable_position x s) (Set.to_countable K).measurableSet).compl
-  simp only [Set.setOf_exists, Set.setOf_and, Set.setOf_forall]
+  simp only [Set.ofPred_exists, Set.ofPred_and, Set.ofPred_forall]
   exact MeasurableSet.iUnion (fun t => (hout t).inter
     (MeasurableSet.iInter (fun s => MeasurableSet.iInter (fun _ => hav s))))
 

@@ -20,7 +20,7 @@ theorem branchHistoryRoots_mem_iff_of_roots_mem_iff {V : Type*} [DecidableEq V]
   induction n with
   | zero => exact hz
   | succ n ih =>
-    simp only [branchHistoryRoots, historyRoots, Set.mem_union, Set.mem_setOf_eq]
+    simp only [branchHistoryRoots, historyRoots, Set.mem_union, Set.mem_ofPred_eq]
     exact or_congr (ih h.1) Iff.rfl
 
 /-- The first bounded lattice hit is unchanged if root membership agrees on

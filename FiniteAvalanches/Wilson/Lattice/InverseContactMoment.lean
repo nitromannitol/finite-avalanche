@@ -82,7 +82,7 @@ theorem observedPattern_eq (st : SamplerState) (L : List (Site 2))
 theorem measurable_fieldPatternEvent (F : Finset (Site 2))
     (p : contactSites F → Bool) : MeasurableSet (fieldPatternEvent F p) := by
   have he : fieldPatternEvent F p = ⋂ d : contactSites F, {σ | σ d.val = p d} := by
-    ext σ; simp only [fieldPatternEvent, Set.mem_setOf_eq, Set.mem_iInter]
+    ext σ; simp only [fieldPatternEvent, Set.mem_ofPred_eq, Set.mem_iInter]
   rw [he]
   exact MeasurableSet.iInter (fun d =>
     (isClosed_eq (continuous_apply d.val : Continuous (fun σ : ColorField => σ d.val))
@@ -93,7 +93,7 @@ theorem measurable_observedPattern (st : SamplerState) (L : List (Site 2))
     MeasurableSet (observedPattern st L F p) := by
   let pc : Site 2 → Bool := fun d => if hd : d ∈ contactSites F then p ⟨d, hd⟩ else false
   have hpc : ∀ d : contactSites F, pc d.val = p d := by
-    intro d; exact dif_pos d.property
+    intro d; exact dite_eq_left d.property
   rw [observedPattern_eq st L F p pc hpc]
   exact measurable_continuationPattern st L (contactSites F) pc
 
@@ -234,7 +234,7 @@ theorem conditional_observed_pattern_known (R : RootPair) (L Q : List (Site 2))
       (wilsonColorLaw (restartedRoots R L ξ₀ out hs)).real (fieldPatternEvent F p) := by
   let pc : Site 2 → Bool := fun d => if hd : d ∈ contactSites F then p ⟨d, hd⟩ else false
   have hpc : ∀ d : contactSites F, pc d.val = p d := by
-    intro d; exact dif_pos d.property
+    intro d; exact dite_eq_left d.property
   rw [observedPattern_eq _ _ F p pc hpc, fieldPatternEvent_eq F p pc hpc]
   exact conditional_continuation_color_law_known R L Q ξ₀ out hs (contactSites F) pc hD
 

@@ -23,7 +23,7 @@ theorem freeOriginAndBoundary_eq_union (B : ℕ) :
     freeOriginAndBoundary B = freeOriginRoot B ∪ freeOuterBoundary B := by
   ext x
   simp only [freeOriginAndBoundary, freeOriginRoot, Set.mem_union, Set.mem_singleton_iff,
-    Set.mem_setOf_eq]
+    Set.mem_ofPred_eq]
   have h : FiniteWired.site (wiredOrigin (B + 1)) = (0 : Site 2) := rfl
   constructor
   · rintro (hx | hx)

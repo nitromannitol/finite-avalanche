@@ -19,14 +19,14 @@ def edgeInclusionEvent (E : Finset LatticeEdge) : Set EdgeField :=
 theorem edgeInclusionEvent_eq_cylinder (E : Finset LatticeEdge) :
     edgeInclusionEvent E = FiniteAvalanches.Trees.Lattice.cylinder E (fun _ => true) := by
   ext ω
-  simp only [edgeInclusionEvent, Set.mem_setOf_eq, FiniteAvalanches.Trees.Lattice.cylinder,
+  simp only [edgeInclusionEvent, Set.mem_ofPred_eq, FiniteAvalanches.Trees.Lattice.cylinder,
     Finset.restrict_def, funext_iff, Subtype.forall]
 
 /-- Intersections of inclusion events correspond to unions of edge families. -/
 theorem edgeInclusionEvent_union (E F : Finset LatticeEdge) :
     edgeInclusionEvent (E ∪ F) = edgeInclusionEvent E ∩ edgeInclusionEvent F := by
   ext ω
-  simp only [edgeInclusionEvent, Set.mem_setOf_eq, Finset.mem_union, Set.mem_inter_iff]
+  simp only [edgeInclusionEvent, Set.mem_ofPred_eq, Finset.mem_union, Set.mem_inter_iff]
   exact ⟨fun h => ⟨fun e he => h e (Or.inl he), fun e he => h e (Or.inr he)⟩,
     fun h e he => he.elim (h.1 e) (h.2 e)⟩
 
@@ -59,7 +59,7 @@ theorem edgeInclusionEvent_generateFrom :
       have he : (Function.eval e ⁻¹' A : Set EdgeField) = (edgeInclusionEvent {e})ᶜ := by
         ext ω
         simp only [hA, Set.mem_preimage, Function.eval, Set.mem_singleton_iff,
-          Set.mem_compl_iff, edgeInclusionEvent, Set.mem_setOf_eq, Finset.mem_singleton,
+          Set.mem_compl_iff, edgeInclusionEvent, Set.mem_ofPred_eq, Finset.mem_singleton,
           forall_eq]
         cases h : ω e <;> simp
       rw [he]

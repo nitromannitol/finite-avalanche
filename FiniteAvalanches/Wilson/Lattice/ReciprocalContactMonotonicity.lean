@@ -104,7 +104,7 @@ private theorem contacts_extend_restrict (K : Finset (Site 2)) (σ : ColorField)
     contacts K (extendContactPattern K (fun y => σ y.val)) = contacts K σ := by
   apply contacts_of_agree
   intro y hy
-  simp only [extendContactPattern, dif_pos hy]
+  simp only [extendContactPattern, dite_eq_left hy]
 
 private theorem reciprocalComplement_tail_mono (R Q : RootPair)
     (hz : Q.zero = R.zero) (ho : Q.one ⊆ R.one) (K : Finset (Site 2)) (t : ℝ) :
@@ -121,7 +121,7 @@ private theorem reciprocalComplement_tail_mono (R Q : RootPair)
     apply reciprocalComplement_mono
     apply contacts_mono_on_contactSites
     intro y hy hpy
-    simp only [extendContactPattern, dif_pos hy] at hpy ⊢
+    simp only [extendContactPattern, dite_eq_left hy] at hpy ⊢
     exact hpq ⟨y, hy⟩ hpy
   have he : windowColorEvent (contactSites K) H =
       {σ | t < reciprocalComplement (contacts K σ)} := by

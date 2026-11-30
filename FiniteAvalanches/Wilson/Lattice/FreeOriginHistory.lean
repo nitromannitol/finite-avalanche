@@ -30,7 +30,7 @@ theorem freeOriginAndBoundary_freeSite_iff (N : ℕ) (z : Site 2)
     (hz : FiniteWired.inBox (N + 1) z) :
     freeSite (N + 1) z ∈ freeOriginAndBoundary N ↔ z ∈ latticeOriginAndExterior N := by
   simp only [freeOriginAndBoundary, freeOuterBoundary, latticeOriginAndExterior,
-    Set.mem_union, Set.mem_setOf_eq, site_freeSite_of_inBox (N + 1) z hz]
+    Set.mem_union, Set.mem_ofPred_eq, site_freeSite_of_inBox (N + 1) z hz]
 
 /-- The additional lattice exterior roots do not change the origin root inside the box. -/
 theorem latticeOriginAndExterior_iff_of_inBox (N : ℕ) (z : Site 2)

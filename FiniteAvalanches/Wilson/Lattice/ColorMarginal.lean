@@ -98,7 +98,7 @@ theorem single_sampler_true_iff (R : RootPair) (x : Site 2) (ξ : ℕ → WalkDr
       simp [samplerStep, SamplerState.covered, initialSampler, h0, h1]
     · have hx : x ∉ (initialSampler R).covered := by
         rw [initialSampler_covered]; exact fun h => h.elim h0 h1
-      rw [samplerStep, if_neg hx, initialSampler_covered, hitBefore_iff_union_hit]
+      rw [samplerStep, ite_eq_right hx, initialSampler_covered, hitBefore_iff_union_hit]
       cases hT : hitTime (R.zero ∪ R.one) x (ξ 0) with
       | none => simp
       | some T =>
@@ -110,7 +110,7 @@ theorem single_sampler_true_iff (R : RootPair) (x : Site 2) (ξ : ℕ → WalkDr
         have hm := walkErase_start_mem_dropLast x (ξ 0) T hne
         simp only [Option.some.injEq]
         simp
-        rw [if_pos hm, initialSampler_true]
+        rw [ite_eq_left hm, initialSampler_true]
 
 /-- Single-vertex color marginal of the actual Wilson law, for arbitrary roots. -/
 theorem wilsonColorLaw_single_vertex (R : RootPair) (x : Site 2) :

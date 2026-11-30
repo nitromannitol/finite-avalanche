@@ -49,7 +49,7 @@ theorem component_complement_connected (U : Finset (Site 2)) (b : U)
 
 theorem boxSites_eq_box (N : ℕ) : (boxSites N : Set (Site 2)) = box 2 N := by
   ext x
-  simp only [Finset.mem_coe, mem_box_sites, FiniteWired.inBox, box, Set.mem_setOf_eq, abs_le]
+  simp only [Finset.mem_coe, mem_box_sites, FiniteWired.inBox, box, Set.mem_ofPred_eq, abs_le]
 
 /-- The zero roots meet the exterior, so their union is the actual connected blocker. -/
 theorem blocker_connected (r : ℕ) (hr : 1 ≤ r) (A : Set (Site 2))

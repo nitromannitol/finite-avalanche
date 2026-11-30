@@ -38,7 +38,7 @@ theorem samplerStep_origin_reaches_zero (x : Site 2) (w : WalkDriver)
       exact ⟨t, (wordState_lattice_position x k w t).symm ▸ ht⟩
     obtain ⟨N, hN⟩ := exists_boundedWordHit_lt latticeDirectionHead st.covered x k w hword
     let t := boundedWordHit latticeDirectionHead st.covered x k N w
-    letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+    let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
     let p := historyTrace latticeDirectionHead x (stoppedDirectionHistory (fun _ => t) w)
     have hend : p.1 ∈ st.covered :=
       (historyTrace_firstHit_of_boundedHit latticeDirectionHead st.covered x k N w hN).1

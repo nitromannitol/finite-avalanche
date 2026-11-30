@@ -18,12 +18,12 @@ theorem samplerStep_color_eq_of_not_retained (st out : SamplerState)
     (hv : v ∉ (walkErase x w T).dropLast) : out.colors v = st.colors v := by
   by_cases hx : x ∈ st.covered
   · have he : st = out := Option.some.inj (by
-      simpa only [samplerStep, if_pos hx] using hs)
+      simpa only [samplerStep, ite_eq_left hx] using hs)
     exact he ▸ rfl
   · have he := Option.some.inj (by
-      simpa only [samplerStep, if_neg hx, hT] using hs)
+      simpa only [samplerStep, ite_eq_right hx, hT] using hs)
     rw [← he]
-    exact if_neg hv
+    exact ite_eq_right hv
 
 /-- Every newly colored site is retained and was visited by the original driver
 strictly before its genuine first hit. The recorded walk still includes that hit. -/
@@ -35,14 +35,14 @@ theorem samplerStep_new_color_visited (st out : SamplerState) (x v : Site 2)
       ∃ n : ℕ, n < T ∧ position x w n = v := by
   by_cases hx : x ∈ st.covered
   · have he : st = out := Option.some.inj (by
-      simpa only [samplerStep, if_pos hx] using hs)
+      simpa only [samplerStep, ite_eq_left hx] using hs)
     rw [← he, hnew] at hc
     cases hc
   · cases hT : hitTime st.covered x w with
-    | none => simp only [samplerStep, if_neg hx, hT] at hs; cases hs
+    | none => simp only [samplerStep, ite_eq_right hx, hT] at hs; cases hs
     | some T =>
       have he := Option.some.inj (by
-        simpa only [samplerStep, if_neg hx, hT] using hs)
+        simpa only [samplerStep, ite_eq_right hx, hT] using hs)
       have hv : v ∈ (walkErase x w T).dropLast := by
         by_contra hv
         rw [samplerStep_color_eq_of_not_retained st out x v w T hs hT hv, hnew] at hc
@@ -79,7 +79,7 @@ theorem restarted_roots_of_confined_history (R : RootPair) (L : List (Site 2))
       R.one ⊆ (restartedRoots R L ξ out hs).one := by
   refine ⟨?_, ?_, ?_⟩
   · intro v hv
-    have h0 : (initialSampler R).colors v = some false := if_pos hv
+    have h0 : (initialSampler R).colors v = some false := ite_eq_left hv
     exact (samplerRun_preserves_covered_colors _ out L ξ hs v (by
       change (initialSampler R).colors v ≠ none
       rw [h0]
@@ -92,14 +92,14 @@ theorem restarted_roots_of_confined_history (R : RootPair) (L : List (Site 2))
       rw [hsame] at h0
       by_contra hz
       by_cases ho : v ∈ R.one
-      · simp only [initialSampler, if_neg hz, if_pos ho] at h0; cases h0
-      · simp only [initialSampler, if_neg hz, if_neg ho] at h0; cases h0
+      · simp only [initialSampler, ite_eq_right hz, ite_eq_left ho] at h0; cases h0
+      · simp only [initialSampler, ite_eq_right hz, ite_eq_right ho] at h0; cases h0
     · obtain ⟨p, hp, t, ht⟩ := hvisit
       exact Or.inr (ht ▸ hc p hp t)
   · intro v hv
     have hz : v ∉ R.zero := fun h0 => Set.disjoint_left.mp R.disjoint h0 hv
     have h1 : (initialSampler R).colors v = some true := by
-      simp only [initialSampler, if_neg hz, if_pos hv]
+      simp only [initialSampler, ite_eq_right hz, ite_eq_left hv]
     exact (samplerRun_preserves_covered_colors _ out L ξ hs v (by
       change (initialSampler R).colors v ≠ none
       rw [h1]

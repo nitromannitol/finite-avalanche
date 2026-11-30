@@ -47,10 +47,10 @@ theorem wiredLimit_cycle_measure_zero (ν : ProbabilityMeasure EdgeField)
       (fun e => if h : e ∈ E then (fun _ : E => true) ⟨e, h⟩ else false) =
       originSamplerEvent ((List.range n).map q) E (fun _ => true) := by
     ext rows
-    simp only [originSamplerEvent, Set.mem_setOf_eq]
+    simp only [originSamplerEvent, Set.mem_ofPred_eq]
     constructor <;> rintro ⟨out, hout, he⟩ <;> refine ⟨out, hout, ?_⟩ <;> intro e heE
-    · simpa only [dif_pos heE] using he e heE
-    · simpa only [dif_pos heE] using he e heE
+    · simpa only [dite_eq_left heE] using he e heE
+    · simpa only [dite_eq_left heE] using he e heE
   rw [hevent, hsample] at heq
   exact heq
 

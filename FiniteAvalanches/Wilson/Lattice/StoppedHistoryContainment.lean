@@ -20,13 +20,13 @@ theorem samplerStep_history_exit (K : Set (Site 2)) (st out : SamplerState)
       (t : WithTop ℕ) ≤ firstHit K (position x w) := by
   by_cases hx : x ∈ st.covered
   · have he : st = out := Option.some.inj (by
-      simpa only [samplerStep, if_pos hx] using hs)
+      simpa only [samplerStep, ite_eq_left hx] using hs)
     exact Or.inl (he ▸ hex)
   · cases hT : hitTime st.covered x w with
-    | none => simp only [samplerStep, if_neg hx, hT] at hs; cases hs
+    | none => simp only [samplerStep, ite_eq_right hx, hT] at hs; cases hs
     | some T =>
       have he := Option.some.inj (by
-        simpa only [samplerStep, if_neg hx, hT] using hs)
+        simpa only [samplerStep, ite_eq_right hx, hT] using hs)
       rw [← he] at hex
       obtain ⟨p, hp, j, hj⟩ := hex
       change p ∈ st.history ++ [dirWalkFinite x w T] at hp
@@ -95,7 +95,7 @@ theorem actual_history_exit_subset (K : Set (Site 2)) (R : RootPair)
   have hK : K ⊆ (initialSampler R).covered := by
     intro v hv
     change (initialSampler R).colors v ≠ none
-    simp only [initialSampler, if_pos (hKR hv), ne_eq, Option.some_ne_none, not_false_eq_true]
+    simp only [initialSampler, ite_eq_left (hKR hv), ne_eq, Option.some_ne_none, not_false_eq_true]
   rcases samplerRun_history_exit K (initialSampler R) out L ξ h hK hs hex with
       hold | hrow
   · obtain ⟨p, hp, _⟩ := hold

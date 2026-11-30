@@ -29,7 +29,7 @@ theorem measurableSet_freeSafeStackHistoryEvent (B : ℕ) (x : ℕ → Site 2)
           (boundedBranchHistory (freeDirectionHead (B + 1)) (fun i => freeSite (B + 1) (x i))
             (freeOriginAndBoundary B) k N σ n)} := by
     ext σ
-    simp only [freeSafeStackHistoryEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [freeSafeStackHistoryEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [he]
   apply MeasurableSet.iUnion
   intro N
@@ -84,12 +84,12 @@ theorem freeSafeStackHistoryEvent_pad_iff (B : ℕ) (x : ℕ → Site 2)
     apply freeSafeStackHistoryEvent_of_agree_interior B x k hk n
       (padFreeInteriorStacks B (freeInteriorProjection B σ)) σ ?_ h
     intro v hv i
-    simp only [padFreeInteriorStacks, dif_pos hv, freeInteriorProjection]
+    simp only [padFreeInteriorStacks, dite_eq_left hv, freeInteriorProjection]
   · intro h
     apply freeSafeStackHistoryEvent_of_agree_interior B x k hk n σ
       (padFreeInteriorStacks B (freeInteriorProjection B σ)) ?_ h
     intro v hv i
-    simp only [padFreeInteriorStacks, dif_pos hv, freeInteriorProjection]
+    simp only [padFreeInteriorStacks, dite_eq_left hv, freeInteriorProjection]
 
 /-- A boundary-insensitive direction event has the same probability under
 free incident stacks and ordinary direction stacks. -/
@@ -160,7 +160,7 @@ theorem freeSafeIncidentStackEvent_avoids_boundary (B : ℕ) (x : ℕ → Site 2
   have hin : FiniteWired.inBox B (FiniteWired.site v) := by
     by_contra hn
     exact hv (Set.mem_union_right _ hn)
-  simp only [τ, padFreeInteriorStacks, dif_pos hin, freeInteriorDirectionStacks]
+  simp only [τ, padFreeInteriorStacks, dite_eq_left hin, freeInteriorDirectionStacks]
   have h := freeInteriorDirection_head_eq B v hin ((freeInteriorDirectionEquiv B v hin).symm (σ (v, i)))
   simpa only [Equiv.apply_symm_apply] using h.symm
 

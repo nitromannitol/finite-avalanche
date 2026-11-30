@@ -173,11 +173,11 @@ theorem samplerStep_covers_query (st out : SamplerState) (x : Site 2) (w : WalkD
       have hne : x ≠ position x w T := fun he => hx (he.symm ▸ hhit)
       have hstart := walkErase_start_mem_dropLast x w T hne
       have he := Option.some.inj
-        (by simpa only [samplerStep, if_neg hx, hT] using hs)
+        (by simpa only [samplerStep, ite_eq_right hx, hT] using hs)
       rw [← he]
       change (if x ∈ (walkErase x w T).dropLast then
         st.colors (position x w T) else st.colors x) ≠ none
-      rw [if_pos hstart]
+      rw [ite_eq_left hstart]
       exact hhit
 
 /-- Every requested site is actually known after a successful complete finite run. -/
@@ -253,10 +253,10 @@ theorem completed_prefix_extension (R : RootPair) (K : Finset (Site 2))
     Classical.choose (hknown d hd) else σ₀ d
   refine ⟨σ, ?_, ?_⟩
   · intro d hd
-    simp only [σ, dif_pos hd]
+    simp only [σ, dite_eq_left hd]
     exact Classical.choose_spec (hknown d hd)
   · intro d hd
-    exact dif_neg hd
+    exact dite_eq_right hd
 
 theorem contact_event_on_completed_fiber (R : RootPair) (L : List (Site 2))
     (F : Finset (Site 2)) (t : ℝ) (ξ : Rows) (out : SamplerState)
@@ -311,7 +311,7 @@ theorem contact_law_eq_sampler (R : RootPair) (L : List (Site 2))
       wilsonRows (continuationContactEvent (initialSampler R) L F t) := by
   let D := contactSites F
   let P := {p : D → Bool // ∃ σ ∈ contactEvent F t, ∀ d : D, σ d.val = p d}
-  letI : Fintype P := Fintype.ofFinite P
+  let : Fintype P := Fintype.ofFinite P
   let representative (p : P) : ColorField := Classical.choose p.property
   have hrep (p : P) : representative p ∈ contactEvent F t ∧
       ∀ d : D, representative p d.val = p.val d := Classical.choose_spec p.property
@@ -369,7 +369,7 @@ theorem contact_law_eq_sampler (R : RootPair) (L : List (Site 2))
   have hBm (p : P) : MeasurableSet (B p) := by
     have he : B p = ⋂ d ∈ D, {σ : ColorField | σ d = representative p d} := by
       ext σ
-      simp only [B, Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [B, Set.mem_ofPred_eq, Set.mem_iInter]
     rw [he]
     exact Finset.measurableSet_biInter D (fun d _ =>
       (isClosed_eq (continuous_apply d : Continuous (fun σ : ColorField => σ d))

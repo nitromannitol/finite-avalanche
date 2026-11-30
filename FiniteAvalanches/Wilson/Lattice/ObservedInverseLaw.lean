@@ -20,7 +20,7 @@ theorem observed_pattern_mass (R : RootPair) (L : List (Site 2)) (F : Finset (Si
   let pc : Site 2 → Bool := fun d => if hd : d ∈ contactSites F then p ⟨d, hd⟩ else false
   have hp : ∀ d : contactSites F, pc d.val = p d := by
     intro d
-    exact dif_pos d.property
+    exact dite_eq_left d.property
   rw [observedPattern_eq _ _ F p pc hp, fieldPatternEvent_eq F p pc hp]
   exact (wilsonColorLaw_apply_sampler R L (contactSites F) pc hD).symm
 

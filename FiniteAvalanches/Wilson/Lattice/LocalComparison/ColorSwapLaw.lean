@@ -42,7 +42,7 @@ theorem pattern_probability (R : RootPair) (D : Finset (Site 2)) (p : Site 2 →
   have he : {σ : ColorField | ∀ d ∈ D, colors σ d = p d} =
       {σ | ∀ d ∈ D, σ d = !(p d)} := by
     ext σ
-    simp only [Set.mem_setOf_eq, colors, not_eq]
+    simp only [Set.mem_ofPred_eq, colors, not_eq]
   rw [he, wilsonColorLaw_apply_sampler _ D.toList D p (by simp),
     wilsonColorLaw_apply_sampler _ D.toList D (fun d => !(p d)) (by simp)]
   congr 1
@@ -57,7 +57,7 @@ theorem law_map (R : RootPair) :
   have hm : MeasurableSet {σ : ColorField | ∀ d ∈ D, σ d = p d} := by
     have he : {σ : ColorField | ∀ d ∈ D, σ d = p d} = ⋂ d ∈ D, {σ | σ d = p d} := by
       ext σ
-      simp only [Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     rw [he]
     exact Finset.measurableSet_biInter D (fun d _ =>
       (isClosed_eq (continuous_apply d : Continuous (fun σ : ColorField => σ d))

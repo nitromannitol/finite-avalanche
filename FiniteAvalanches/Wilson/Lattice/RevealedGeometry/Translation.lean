@@ -11,7 +11,7 @@ theorem connected_shift (S : Set (Site 2)) (z : Site 2)
     (h : ((lattice 2).induce S).Connected) :
     ((lattice 2).induce {x | x-z ∈ S}).Connected := by
   let f : (lattice 2).induce S →g (lattice 2).induce {x | x-z ∈ S} :=
-    { toFun := fun x => ⟨x.val+z,by simpa only [Set.mem_setOf_eq,add_sub_cancel_right] using x.property⟩
+    { toFun := fun x => ⟨x.val+z,by simpa only [Set.mem_ofPred_eq,add_sub_cancel_right] using x.property⟩
       map_rel' := fun h => (Translation.adjacency_add _ _ z).mpr h }
   apply h.map f
   intro x
@@ -42,7 +42,7 @@ theorem local_contact_set_shift (R : RootPair) (w : Site 2) (r : ℕ) :
   ext x
   rw [Translation.mem_finiteSet]
   simp only [Finset.mem_filter,mem_window,sub_neg_eq_add,radius_unshift_center,Translation.roots,
-    Set.mem_setOf_eq]
+    Set.mem_ofPred_eq]
 
 theorem local_contacts_shift (R : RootPair) (w : Site 2) (r : ℕ) (σ : ColorField) :
     localContacts (Translation.roots R (-w)).zero 0 r (Translation.colors (-w) σ) =

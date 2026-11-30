@@ -15,7 +15,7 @@ theorem box_finite (N : ℕ) : (box 2 N).Finite := by
 
 theorem box_radius (x : Site 2) (N : ℕ) : x ∈ box 2 N ↔ siteRadius 0 x ≤ N := by
   rw [siteRadius_le_iff]
-  simp only [box, Set.mem_setOf_eq, Pi.zero_apply, sub_zero]
+  simp only [box, Set.mem_ofPred_eq, Pi.zero_apply, sub_zero]
 
 /-- A cofinite component is constructed from an exterior-square anchor. -/
 theorem exists_cofinite_component (γ : Set (Site 2)) (hf : γᶜ.Finite) (n : ℕ) :

@@ -30,7 +30,7 @@ theorem contact_expectation_eq_hitting (R : RootPair) (F : Finset (Site 2)) :
   calc
     (∫⁻ σ, if σ y = true then (1 : ℝ≥0∞) else 0 ∂wilsonColorLaw R) =
         wilsonColorLaw R {σ | σ y = true} := by
-      simpa only [Set.indicator, Set.mem_setOf_eq, Pi.one_apply] using
+      simpa only [Set.indicator, Set.mem_ofPred_eq, Pi.one_apply] using
         (lintegral_indicator_one (μ := wilsonColorLaw R) (measurable_color_one y))
     _ = walkLaw (hitBefore R.zero R.one y) := wilsonColorLaw_single_vertex R y
 

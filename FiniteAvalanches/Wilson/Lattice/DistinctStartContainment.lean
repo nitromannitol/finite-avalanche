@@ -18,17 +18,17 @@ theorem samplerStep_start_covered (st out : SamplerState) (x : Site 2)
     rw [samplerStep_preserves_covered_colors st out x w hs x hx]
     exact hx
   · cases hT : hitTime st.covered x w with
-    | none => simp only [samplerStep, if_neg hx, hT] at hs; cases hs
+    | none => simp only [samplerStep, ite_eq_right hx, hT] at hs; cases hs
     | some T =>
       have hhit := ((hitTime_eq_some_iff _ _ _ _).mp hT).1
       have hne : x ≠ position x w T := fun he => hx (he ▸ hhit)
       have hb := walkErase_start_mem_dropLast x w T hne
       have he := Option.some.inj (by
-        simpa only [samplerStep, if_neg hx, hT] using hs)
+        simpa only [samplerStep, ite_eq_right hx, hT] using hs)
       rw [← he]
       change (if x ∈ (walkErase x w T).dropLast then
         st.colors (position x w T) else st.colors x) ≠ none
-      rw [if_pos hb]
+      rw [ite_eq_left hb]
       exact hhit
 
 /-- Any new recorded escape uses the deterministic first occurrence row of a
@@ -58,7 +58,7 @@ theorem samplerRun_history_exit_first (K : Set (Site 2)) (st out : SamplerState)
       rcases ih mid (fun i => ξ (i + 1)) (fun v hv => hpersist v (hK hv)) htail with hold | hrow
       · by_cases hx : x ∈ st.covered
         · have he : st = mid := Option.some.inj (by
-            simpa only [samplerStep, if_pos hx] using hstep)
+            simpa only [samplerStep, ite_eq_left hx] using hstep)
           exact Or.inl (he ▸ hold)
         · rcases samplerStep_history_exit K st mid x (ξ 0) h hK hstep hold with hold | hrow
           · exact Or.inl hold
@@ -70,8 +70,8 @@ theorem samplerRun_history_exit_first (K : Set (Site 2)) (st out : SamplerState)
           subst y
           exact hfresh (samplerStep_start_covered st mid x (ξ 0) hstep)
         refine Or.inr ⟨y, List.mem_cons_of_mem x hy, fun hv => hfresh (hpersist y hv), t, ?_, ?_⟩
-        · simpa only [List.idxOf_cons, beq_iff_eq, cond_eq_ite, if_neg hyx] using ht
-        · simpa only [List.idxOf_cons, beq_iff_eq, cond_eq_ite, if_neg hyx] using hav
+        · simpa only [List.idxOf_cons, beq_iff_eq, cond_eq_ite, ite_eq_right hyx] using ht
+        · simpa only [List.idxOf_cons, beq_iff_eq, cond_eq_ite, ite_eq_right hyx] using hav
 
 /-- Union only over distinct starts, with their original fixed first-index rows. -/
 theorem actual_history_exit_subset_distinct (K : Set (Site 2)) (R : RootPair)
