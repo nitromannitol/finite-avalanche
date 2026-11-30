@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "status": "REVIEWED_CURRENT_PAIR",
+  "status": "PENDING_CURRENT_SOURCE_REVIEW",
   "target_export": "FiniteAvalanchesCurrent.RegisteredPast.Main.finite_avalanches_origin",
-  "independent": true,
+  "independent": false,
   "producer_role": "finite-wilson",
   "reviewer_role": "independent-pair-review",
-  "whole_integer_carrier": true,
-  "joint_constants_before_all_real_scales": true,
-  "source_characterizations_checked": true,
-  "exact_type_and_bodies_checked": true,
+  "whole_integer_carrier": false,
+  "joint_constants_before_all_real_scales": false,
+  "source_characterizations_checked": false,
+  "exact_type_and_bodies_checked": false,
   "source_inventory_sha256": "ad2759f664524cd8e17513988a81a3bd265f426002e74eff05018b4e2c04809f",
   "bindings": [
     {
@@ -119,17 +119,29 @@
   ],
   "previous_pair_review": {
     "status": "REVIEWED_CURRENT_PAIR",
-    "source_inventory_sha256": "de61bba80a03c5dd94f7a85c1db515016aa0c546d25153554e0ef02310ac0e80",
+    "source_inventory_sha256": "58cbd927fa7709dd182f2933cf86ad3c8f358dde4829c10890e639e45e440b0c",
     "main_inputs": 0,
-    "pair_review_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
-    "source_review_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
+    "pair_review_sha256": "fc50108cf81dd708372f4876cc3b54ec0a315d5f7a5fe6070e77a533852ee944",
+    "source_review_sha256": "fc50108cf81dd708372f4876cc3b54ec0a315d5f7a5fe6070e77a533852ee944",
     "unchanged_since_reviewed_pair": {
-      "commit": "c59803a9bd652aaa17be0bd59723934a0de52726",
-      "pair_review_sha256": "4aadc216eb61d05e685112c73262fc427e8e81bf82b6769997bf32699f12e89a",
-      "capture": "byte-identical semantic data, 4014 declarations, no retained axiom"
+      "commit": "2514726091720d7e62f28718511ea6efd6bf33bb",
+      "pair_review_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
+      "capture": "shipped pair and semantic data byte-identical, 4014 declarations, no retained axiom"
     }
   },
   "earlier_pair_reviews": [
+    {
+      "status": "REVIEWED_CURRENT_PAIR",
+      "source_inventory_sha256": "de61bba80a03c5dd94f7a85c1db515016aa0c546d25153554e0ef02310ac0e80",
+      "main_inputs": 0,
+      "pair_review_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
+      "source_review_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
+      "unchanged_since_reviewed_pair": {
+        "commit": "c59803a9bd652aaa17be0bd59723934a0de52726",
+        "pair_review_sha256": "4aadc216eb61d05e685112c73262fc427e8e81bf82b6769997bf32699f12e89a",
+        "capture": "byte-identical semantic data, 4014 declarations, no retained axiom"
+      }
+    },
     {
       "status": "REVIEWED_CURRENT_PAIR",
       "source_inventory_sha256": "9935c7dca836e694a40de1790ac12fc317a4830378349f1ac0d7f8931b164e46",
@@ -164,8 +176,6 @@
     }
   ],
   "current_pair_actual_replay_status": "PENDING_CI_COMPARATOR_RUN",
-  "current_pair_review_sha256": "fc50108cf81dd708372f4876cc3b54ec0a315d5f7a5fe6070e77a533852ee944",
-  "current_source_review_sha256": "fc50108cf81dd708372f4876cc3b54ec0a315d5f7a5fe6070e77a533852ee944",
   "current_pair_recapture": {
     "reason": "toolchain port to Lean v4.35.0-rc2 (Mathlib 065356127b, Lattice-Probability 4813e841); the snapshot captured under the earlier Mathlib and Lattice-Probability no longer replays",
     "tool": "scripts/capture_main_origin.py unchanged, then --normalize",
