@@ -42,7 +42,7 @@ theorem measurableSet_wiredDualFaceBoundaryRowEdgeEvent (B : ℕ) (x : ℕ → S
           (rowBranchHistory (wiredDualFaceDirectionHead (B + 1)) y
             (wiredDualFaceOriginAndBoundary B) k N rows n) e = p e} := by
     ext rows
-    simp only [wiredDualFaceBoundaryRowEdgeEvent, Set.mem_setOf_eq, Set.mem_iUnion, y]
+    simp only [wiredDualFaceBoundaryRowEdgeEvent, Set.mem_ofPred_eq, Set.mem_iUnion, y]
   rw [he]
   apply MeasurableSet.iUnion
   intro N

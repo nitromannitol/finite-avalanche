@@ -16,7 +16,7 @@ one infinite component. -/
 theorem tree_exists_infinite_componentCompl (ω : EdgeField) (hT : IsTree ω)
     (K : Finset (Site 2)) :
     ∃ C : (toGraph ω).ComponentCompl (K : Set (Site 2)), C.supp.Infinite := by
-  haveI : Fact (toGraph ω).Preconnected := ⟨hT.connected.preconnected⟩
+  have : Fact (toGraph ω).Preconnected := ⟨hT.connected.preconnected⟩
   obtain ⟨e, he⟩ := SimpleGraph.nonempty_ends_of_infinite (toGraph ω)
   exact ⟨e (Opposite.op K),
     SimpleGraph.end_componentCompl_infinite (toGraph ω) ⟨e, he⟩ (Opposite.op K)⟩

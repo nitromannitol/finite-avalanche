@@ -31,7 +31,7 @@ theorem wiredDualFace_paddedIncident_successor (B : ℕ)
     exact hin
   have he : wiredDualFaceInnerVertex (B + 1) x = v :=
     wiredDualFaceInnerVertex_interiorVertex B v hin
-  simp only [padWiredDualFaceInteriorStacks, dif_pos hin, wiredDualFaceInteriorDirectionStacks]
+  simp only [padWiredDualFaceInteriorStacks, dite_eq_left hin, wiredDualFaceInteriorDirectionStacks]
   change incidentCopyHead (wiredDualFaceGraph (B + 1)) v (σ (v, i)) =
     wiredDualFaceDirectionHead (B + 1) v
       ((wiredDualFaceInteriorDirectionEquiv B x hx).symm

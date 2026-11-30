@@ -40,7 +40,7 @@ theorem measurableSet_wiredDualFaceIncidentStackEdgeEvent (B : ℕ) (R : Set (Wi
         terminalOutputEvent R (incidentCopyHead (wiredDualFaceGraph (B + 1))) k
           (fun v i σ => σ (v, i)) a.val := by
     ext σ
-    simp only [wiredDualFaceIncidentStackEdgeEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [wiredDualFaceIncidentStackEdgeEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · rintro ⟨a, ha, hσ⟩
       exact ⟨⟨a, ha⟩, hσ⟩

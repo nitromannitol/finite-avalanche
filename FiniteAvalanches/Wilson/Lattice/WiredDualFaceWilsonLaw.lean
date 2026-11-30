@@ -49,7 +49,7 @@ theorem variableStackLaw_wiredDualFaceField_event_eq (B : ℕ)
   change _ = FiniteAvalanches.uniformMeasure (wiredDualFaceGraph B).SpanningTree
     {t | wiredDualFaceField t ∈ A}
   rw [FiniteAvalanches.uniformMeasure_apply]
-  simpa only [Nat.card_eq_fintype_card (α := (wiredDualFaceGraph B).SpanningTree), Set.mem_setOf_eq] using h
+  simpa only [Nat.card_eq_fintype_card (α := (wiredDualFaceGraph B).SpanningTree), Set.mem_ofPred_eq] using h
 
 end
 end FiniteAvalanches.Wilson.Lattice

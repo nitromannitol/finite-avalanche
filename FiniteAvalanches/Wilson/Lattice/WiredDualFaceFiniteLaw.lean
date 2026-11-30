@@ -31,7 +31,7 @@ theorem variableStackLaw_wiredDualFaceOriginEdgeEvent_eq_law (B : ℕ)
   rw [← variableStackLaw_wiredDualFaceField_event_eq (B + 1) k (cylinder E p) (measurableSet_cylinder E p)]
   congr 1
   ext σ
-  simp only [wiredDualFaceIncidentStackEdgeEvent, Set.mem_setOf_eq]
+  simp only [wiredDualFaceIncidentStackEdgeEvent, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨a, ha, hσ⟩
     refine ⟨a, ?_, hσ⟩
@@ -40,7 +40,7 @@ theorem variableStackLaw_wiredDualFaceOriginEdgeEvent_eq_law (B : ℕ)
     funext e
     rw [← wiredDualFaceIncidentArrowEdgeField_eq_wiredDualFaceField]
     change wiredDualFaceIncidentArrowEdgeField B (({wiredDualFaceOrigin (B + 1)} : Set (WiredDualFace (B + 1)))) a e.val = p e
-    simpa only [dif_pos e.property] using ha e.val e.property
+    simpa only [dite_eq_left e.property] using ha e.val e.property
   · rintro ⟨a, ha, hσ⟩
     refine ⟨a, ?_, hσ⟩
     intro e he
@@ -49,7 +49,7 @@ theorem variableStackLaw_wiredDualFaceOriginEdgeEvent_eq_law (B : ℕ)
       (wiredDualFaceOrigin (B + 1)) (incidentArrowForest (wiredDualFaceGraph (B + 1)) (({wiredDualFaceOrigin (B + 1)} : Set (WiredDualFace (B + 1)))) a)) e =
         p ⟨e, he⟩ at heq
     rw [← wiredDualFaceIncidentArrowEdgeField_eq_wiredDualFaceField] at heq
-    simpa only [dif_pos he] using heq
+    simpa only [dite_eq_left he] using heq
 
 end
 end FiniteAvalanches.Wilson.Lattice
