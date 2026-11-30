@@ -28,13 +28,13 @@ theorem finiteExtendedContacts_of_ne (N : ℕ) (S : Set (FiniteWired.Vertex N))
       (((graph N).admissibleEdges
         ((graph N).past t none ((graph N).ancestorOf t none S hS) hne)
         ((graph N).span t S)).card : ℝ≥0∞) := by
-  rw [finiteExtendedContacts, dif_pos hne]
+  rw [finiteExtendedContacts, dite_eq_left hne]
 
 theorem finiteExtendedContacts_of_sink (N : ℕ) (S : Set (FiniteWired.Vertex N))
     (hS : S.Nonempty) (t : (graph N).SpanningTree)
     (hsink : (graph N).ancestorOf t none S hS = none) :
     finiteExtendedContacts N S hS t = ⊤ := by
-  rw [finiteExtendedContacts, dif_neg (not_not.mpr hsink)]
+  rw [finiteExtendedContacts, dite_eq_right (not_not.mpr hsink)]
 
 /-- Both prescribed branches determine the source random variable uniquely. -/
 theorem finiteExtendedContacts_unique (N : ℕ) (S : Set (FiniteWired.Vertex N))
