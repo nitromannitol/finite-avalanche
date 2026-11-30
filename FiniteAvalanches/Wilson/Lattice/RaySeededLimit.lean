@@ -30,7 +30,7 @@ def distantSite (o : Site 2) (n : ℕ) : Site 2 := fun i => if i = 0 then o 0 + 
 theorem distantSite_ne (o : Site 2) (n : ℕ) : o ≠ distantSite o n := by
   intro h
   have h0 := congrFun h 0
-  simp only [distantSite, if_true] at h0
+  simp only [distantSite, ite_true] at h0
   omega
 
 theorem eventually_distantSite_not_mem (o : Site 2) {S : Set (Site 2)} (hS : S.Finite) :
@@ -40,7 +40,7 @@ theorem eventually_distantSite_not_mem (o : Site 2) {S : Set (Site 2)} (hS : S.F
   refine eventually_atTop.mpr ⟨2 * K, fun n hn hs => ?_⟩
   have h := (hK _ (Finset.mem_insert_of_mem (hS.mem_toFinset.mpr hs)) 0).2
   have h' := (ho 0).1
-  simp only [distantSite, if_true] at h
+  simp only [distantSite, ite_true] at h
   have : ((2 * K : ℕ) : ℤ) ≤ n := by exact_mod_cast hn
   push_cast at this
   omega
@@ -77,7 +77,7 @@ theorem measurableSet_branchPath_pred (o : Site 2) (n : ℕ) (P : List (Site 2) 
       ⋃ p : LPath o (distantSite o n), ⋃ (_ : P p.val.support),
         (Subtype.val : EndedTree → EdgeField) ⁻¹' Present p.val := by
     ext T
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_preimage, exists_prop]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_preimage, exists_prop]
     constructor
     · intro h
       exact ⟨branchLPath o n T, by rwa [branchLPath_support], branchLPath_present o n T⟩
@@ -181,7 +181,7 @@ theorem branch_identity (o : Site 2) (L : List (Site 2)) (E : Finset LatticeEdge
           have hset : piece p ∩ {T | prefixOf k (branchPath o n T) ∈ R ∧ T.val ∈ A} =
               (Subtype.val : EndedTree → EdgeField) ⁻¹' (Present p.val ∩ A) := by
             ext T
-            simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage]
+            simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_preimage]
             constructor
             · rintro ⟨hT, -, hTA⟩
               exact ⟨hT, hTA⟩
@@ -192,7 +192,7 @@ theorem branch_identity (o : Site 2) (L : List (Site 2)) (E : Finset LatticeEdge
         · rw [Set.indicator_of_notMem (show p ∉ {p : LPath o z | prefixOf k p.val.support ∈ R} from hR)]
           have hset : piece p ∩ {T | prefixOf k (branchPath o n T) ∈ R ∧ T.val ∈ A} = ∅ := by
             ext T
-            simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+            simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
             rintro ⟨hT, hTR, -⟩
             rw [hpath p T hT] at hTR
             exact hR hTR
@@ -210,7 +210,7 @@ theorem branch_identity (o : Site 2) (L : List (Site 2)) (E : Finset LatticeEdge
           · rw [Set.indicator_of_notMem (show p ∉ {p : LPath o z | prefixOf k p.val.support ∈ R} from hR),
               Set.indicator_of_notMem (show p ∉ {p : LPath o z | prefixOf k p.val.support ∈ R} from hR),
               zero_mul]
-        · simp only [Set.indicator, Set.mem_setOf_eq, hpath p T hT]
+        · simp only [Set.indicator, Set.mem_ofPred_eq, hpath p T hT]
     _ = ∫⁻ T, {T : EndedTree | prefixOf k (branchPath o n T) ∈ R}.indicator
           (fun T => pathTail L E pE (branchPath o n T)) T ∂endedUST := by
         rw [← lintegral_iUnion hpiece hdisj, hcover, Measure.restrict_univ]
