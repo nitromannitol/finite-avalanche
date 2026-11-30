@@ -112,8 +112,8 @@ def prepare(root, destination=None):
     require(summary.get('schema') == 'main-comparator-full-constantinfo-dag-v1' and
             name(summary['main_name']) == MAIN and summary.get('main_levels') == [] and
             summary.get('main_proof_serialized') is False, 'Wrong current complete constant-info capture')
-    require(summary.get('owned_constants') == 4014 and summary.get('whole_types_roundtripped') == 4014,
-            'Captured constant-info/type count differs from the reviewed 4014')
+    require(summary.get('owned_constants') == 4036 and summary.get('whole_types_roundtripped') == 4036,
+            'Captured constant-info/type count differs from the reviewed 4036')
     require(summary.get('retained_count') == 0 and len(summary['retained_targets']) == 0 and
             {e['display_name'] for e in summary['retained_targets']} == contents['main_inputs'] and
             set(summary['owned_axioms']) == contents['main_inputs'], 'Retained assumptions are not exactly none')

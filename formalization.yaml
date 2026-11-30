@@ -12,8 +12,9 @@ project:
     Theorem 1.1 depends only on propext, Classical.choice and Quot.sound. The
     library declares no axiom. The comparator pair FiniteAvalanchesAudit/MainOrigin/ passed the
     comparator check for the earlier sources with 19 and 8 literature inputs and
-    for the previous source without literature inputs. The same pair ships with
-    the current source. Its comparator check runs in continuous integration.
+    for the previous source without literature inputs. The pair was captured again
+    for the port to Lean v4.35.0-rc2 with the main theorem source unchanged. Its
+    comparator check runs in continuous integration.
   authors:
     - "Ahmed Bou-Rabee"
   license: "Apache-2.0"

@@ -166,9 +166,37 @@
   "current_pair_actual_replay_status": "PENDING_CI_COMPARATOR_RUN",
   "current_pair_review_sha256": "fc50108cf81dd708372f4876cc3b54ec0a315d5f7a5fe6070e77a533852ee944",
   "current_source_review_sha256": "fc50108cf81dd708372f4876cc3b54ec0a315d5f7a5fe6070e77a533852ee944",
-  "current_pair_unchanged_since_reviewed_pair": {
-    "commit": "2514726091720d7e62f28718511ea6efd6bf33bb",
-    "pair_review_sha256": "003532a40e35e77799de22ae91a4dc9e4365c8777c4d25285e8ed42212fc8220",
-    "capture": "shipped pair and semantic data byte-identical, 4014 declarations, no retained axiom"
+  "current_pair_recapture": {
+    "reason": "toolchain port to Lean v4.35.0-rc2 (Mathlib 065356127b, Lattice-Probability 4813e841); the snapshot captured under the earlier Mathlib and Lattice-Probability no longer replays",
+    "tool": "scripts/capture_main_origin.py unchanged, then --normalize",
+    "permission": "repository author, 2026-11-30: recapture allowed for the port with the main theorem source byte-identical",
+    "main_theorem_source": "FiniteAvalanchesCurrent/RegisteredPast/Main.lean sha256 2a76713afb80a7f5234fcc6e1abd5a65fd01fa7db1e38cbdbb61281980052f90, identical to 28cc6e32; Challenge.lean, Solution.lean, VerifyChallenge.lean, VerifySolution.lean and comparator.json unchanged",
+    "parent_commit": "28cc6e327d69b70adb86c3e01720e80eecc3f1f7",
+    "main_type_semantic_data": "differs only by Mathlib's renaming of setOf to Set.ofPred (same type and value; one node of 195; structural type hash 1692459699609864914)",
+    "owned_constants": {
+      "before": 4014,
+      "after": 4036
+    },
+    "boundary_constants": {
+      "before": 3851,
+      "after": 3851
+    },
+    "report": "owned constants 4014 to 4036 (35 added, 13 removed, 917 type changed, 1918 value changed, 263 module changed; 4 more statements edited in the port); boundary constants 3851 to 3851 (47 added, 47 removed, 346 module changed, 290 type hash changed)",
+    "previous_semantic_data_sha256": {
+      "SUMMARY.json": "036b66406a2cbf1c699f1ca4a103863842edcc46bfaf175ba04828dd552e04b6",
+      "boundary.json": "6bc3a334c1c86e69a4ebb73ab09f2428f14d46a00ccb3cb791d74dbcb530e879",
+      "declarations.jsonl": "652d40f598cc52c56f4142ecfb04fec43de5bd8c9424cec5955aff1bfe4fed7c",
+      "main-type-nodes.jsonl": "7bb3b4eff6ed63be8e16198e58c1af3f9fac3753408be67aafd934d7f385a445",
+      "main-type.json": "560f178cce8d530f519f246fa66553d61fc792e050ecd62e18f2b9cb4229be79",
+      "nodes.jsonl": "ac55e8246f06b0937219c53adb420e26955c75a9ad1b457a6150e08f174371b9"
+    },
+    "new_semantic_data_sha256": {
+      "SUMMARY.json": "d26b9ab48165202083eff6ff787b3ddab5a709d94299d2af64bcc1997e02cf13",
+      "boundary.json": "d59a8aa871730f8b60aca359f00036a780189e39809138377695e2fbc1d2872a",
+      "declarations.jsonl": "fc1e4cf67592679f146bb11c9857f20a1642874fbe8092711964af7f40269386",
+      "main-type-nodes.jsonl": "b74405c0526f804ed71752db075989191a2e26b81b8090aa5106b1e975918634",
+      "main-type.json": "560f178cce8d530f519f246fa66553d61fc792e050ecd62e18f2b9cb4229be79",
+      "nodes.jsonl": "3cfb29fc5e4a0141cd9aff5217f11419c2ecb70507655eb75a8e7be03e56e941"
+    }
   }
 }

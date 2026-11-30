@@ -105,7 +105,7 @@
 ["app",103,55]
 ["app",104,63]
 ["app",105,78]
-["const",["str",["anonymous"],"setOf"],[["zero"]]]
+["const",["str",["str",["anonymous"],"Set"],"ofPred"],[["zero"]]]
 ["app",107,55]
 ["const",["str",["anonymous"],"ENNReal"],[]]
 ["app",84,109]

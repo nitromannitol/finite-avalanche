@@ -29,13 +29,16 @@ The comparator pair `FiniteAvalanchesAudit/MainOrigin/` is captured with
 `python3 scripts/capture_main_origin.py .lake/CaptureMainOrigin.lean`, run it with
 `lake env lean .lake/CaptureMainOrigin.lean`, normalize the output with
 `python3 scripts/capture_main_origin.py --normalize .lake/main-origin-capture`, and copy the six
-files into `FiniteAvalanchesAudit/MainOrigin/semantic-data/`. The current capture has 4014
-declarations, no retained axiom and the unchanged type of Theorem 1.1; the comparator permits
+files into `FiniteAvalanchesAudit/MainOrigin/semantic-data/`. The current capture has 4036
+declarations, no retained axiom and the type of Theorem 1.1, which differs from the earlier capture only
+by Mathlib's renaming of `setOf` to `Set.ofPred`; the comparator permits
 exactly `propext`, `Classical.choice` and `Quot.sound`.
 
 The pairs for the earlier sources with 19 and 8 literature inputs, and the pair for the previous
 source without literature inputs, passed the comparator workflow in continuous integration. The
-current source ships the same pair. To check reproducibility, compare the six files of a new capture
+pair was captured again for the port to Lean v4.35.0-rc2 (Mathlib 065356127b, Lattice-Probability
+4813e841), with the main theorem source unchanged; `audit/comparator-review.json` records the recapture
+and its reason. To check reproducibility, compare the six files of a new capture
 with `FiniteAvalanchesAudit/MainOrigin/semantic-data/`. See `audit/release-eligibility.json` and
 `audit/comparator-review.json` for independent review status tied to the exact source inventory.
 The comparator workflow runs the pair in continuous integration. The recorded runs identify the

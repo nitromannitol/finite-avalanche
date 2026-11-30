@@ -94,7 +94,7 @@ if not (result['status'] == expected_status and result['mode'] == mode.upper()
         and result['full_main_type_equal'] is True
         and result['universe_parameters_equal'] is True
         and result['exact_retained_assertion_types'] == 0
-        and result['whole_constantinfo_comparisons'] == 4014
+        and result['whole_constantinfo_comparisons'] == 4036
         and result['comparator_pass'] is False
         and set(result['actual_semantic_axioms']) == set(capture['semantic_actual_axioms'])):
     raise SystemExit('Incomplete or mismatching whole-environment query')
