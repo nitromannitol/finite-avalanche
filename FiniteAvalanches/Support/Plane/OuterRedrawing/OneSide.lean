@@ -217,7 +217,7 @@ theorem exists_arc_to_path_vertex (h : StraightPath D m path copies) (A : Finset
       refine ⟨⟨2 * t, by constructor <;> nlinarith [t.2.1]⟩, by
         show (0 : ℝ) < 2 * t; linarith, by
         show 2 * (t : ℝ) < τ₀; have := min_le_left (τ₀ / 2) (1 / 2); linarith, ?_⟩
-      rw [Path.trans_apply, dif_pos ht2]
+      rw [Path.trans_apply, dite_eq_left ht2]
 
 /-- The edge leaves its initial vertex above the horizontal line. -/
 def StartsAbove (D : Drawing J) (e : E) : Prop :=

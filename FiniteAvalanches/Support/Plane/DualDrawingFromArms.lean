@@ -88,7 +88,17 @@ theorem exists_geometric_dual_of_separated_arms {V E : Type}
   · exact fun e => havoid (e, false)
   · exact fun e => havoid (e, true)
   · intro e f hef z hz
-    rw [Path.trans_range, Path.trans_range, Path.symm_range, Path.symm_range] at hz
+    have hz1 : z ∈ range (p e) ∪ range (q e) := by
+      have h := Path.trans_range (p e) (q e).symm
+      rw [Path.symm_range] at h
+      rw [← h]
+      exact hz.1
+    have hz2 : z ∈ range (p f) ∪ range (q f) := by
+      have h := Path.trans_range (p f) (q f).symm
+      rw [Path.symm_range] at h
+      rw [← h]
+      exact hz.2
+    replace hz : z ∈ (range (p e) ∪ range (q e)) ∩ (range (p f) ∪ range (q f)) := ⟨hz1, hz2⟩
     rcases hz.1 with hp | hq <;> rcases hz.2 with hp' | hq'
     all_goals
       first

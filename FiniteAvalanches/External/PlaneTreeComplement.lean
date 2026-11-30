@@ -37,9 +37,9 @@ theorem finite_plane_tree_complement : (∀ {V E : Type} [Fintype V] [Fintype E]
   apply FiniteAvalanches.Electrical.StatementGeometry.tree_complement_iff_of_edge_path_duality
     G Q charts hV hG finiteFaces
   by_cases hE : Nonempty E
-  · letI : Nonempty E := hE
+  · let : Nonempty E := hE
     exact FiniteAvalanches.Electrical.StatementGeometry.edge_path_duality Q charts
-  · letI : IsEmpty E := not_nonempty_iff.mp hE
+  · let : IsEmpty E := not_nonempty_iff.mp hE
     intro A e
     exact isEmptyElim e
 

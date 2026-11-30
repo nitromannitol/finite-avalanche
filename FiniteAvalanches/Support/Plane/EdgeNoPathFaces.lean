@@ -67,7 +67,7 @@ theorem chart_faces_eq_of_not_reaches {V E : Type} [Fintype V] [Fintype E]
     rw [drawingTrace_edgeSetDrawing]
     rw [union_assoc, ← htraceA, drawingTrace_edgeSetDrawing]
     ext z
-    simp only [Drawing.trace, mem_union, mem_image, mem_univ, true_and, mem_setOf_eq,
+    simp only [Drawing.trace, mem_union, mem_image, mem_univ, true_and, mem_ofPred_eq,
       Finset.mem_insert, mem_range]
     constructor
     · rintro (h | ⟨f, hf | hf, t, ht⟩)
@@ -85,7 +85,7 @@ theorem chart_faces_eq_of_not_reaches {V E : Type} [Fintype V] [Fintype E]
       drawingTrace (edgeSetDrawing D A) := by
     apply midpoint_off_restrictDrawing D Subtype.val Subtype.val_injective
       (fun _ => rfl) (fun _ => rfl) e
-    simpa only [Subtype.range_val_subtype, mem_setOf_eq] using he
+    simpa only [Subtype.range_val_subtype, mem_ofPred_eq] using he
   obtain ⟨B, hpos, hneg⟩ := chart_faces_merge_of_midpoint_off_trace D
     (edgeSetDrawing D A) (edgeSetDrawing_trace_subset D A) e c hoff
   have hxB := hpos hx

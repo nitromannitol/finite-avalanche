@@ -160,35 +160,35 @@ theorem exists_fundamental_winding {B : CopiedGraph V E} (D : Drawing B)
     apply EdgeCrossingSign.trans
     · by_cases h : e' = e
       · subst h
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         exact D.edgePath_crossingSign_self _
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         exact D.edgePath_crossingSign_of_ne (Ne.symm h)
     · exact (EdgeCrossingSign.concat p piece _ (hpiece e')
         (fun k k' hkk' => by
           by_cases hk : copies k = e'
           · right
-            rw [if_neg]
+            rw [ite_eq_right]
             intro hk'
             exact hkk' (hcinj (hk.trans hk'.symm))
           · left
-            rw [if_neg hk])
+            rw [ite_eq_right hk])
         (fun k => D.avoids e' halfParameter (by norm_num [halfParameter])
           (by norm_num [halfParameter]) _ ∘ Eq.symm)).cast _ _
     · by_cases h : e' = e
       · right
         apply Finset.sum_eq_zero
         intro k _
-        rw [if_neg (fun hk => hne k (hk.trans h))]
+        rw [ite_eq_right (fun hk => hne k (hk.trans h))]
       · left
-        rw [if_neg h]
+        rw [ite_eq_right h]
   refine ⟨c, faceWinding D γ hγrange, fun e' =>
     faceWinding_chart_sides D γ hγrange e' (charts e') (hcross e'), ?_, ?_⟩
   · intro e' he'
     simp only [c]
     rw [Finset.sum_eq_zero, add_zero]
     intro k _
-    rw [if_neg (fun (hk : copies k = e') => he' (hk ▸ hcopies k))]
+    rw [ite_eq_right (fun (hk : copies k = e') => he' (hk ▸ hcopies k))]
   · intro q
     have hsplit : ∀ e', (c e' : ℝ) * (q (B.left e') - q (B.right e')) =
         (if e' = e then (q (B.left e') - q (B.right e')) else 0) +
@@ -202,9 +202,9 @@ theorem exists_fundamental_winding {B : CopiedGraph V E} (D : Drawing B)
       · apply Finset.sum_congr rfl
         intro k _
         split_ifs <;> simp
-    simp only [hsplit, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [hsplit, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [Finset.sum_comm]
-    simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     have hstep : ∀ k, (sign k : ℝ) * (q (B.left (copies k)) - q (B.right (copies k))) =
         q (vertices k.castSucc) - q (vertices k.succ) := by
       intro k
@@ -264,11 +264,11 @@ theorem copyBoundary_chartFaces_gradient_eq_zero {B : CopiedGraph V E} (D : Draw
     intro e' he'
     have hsum : ∑ e ∈ Tᶜ, a e * (c e e' : ℝ) = a e' := by
       rw [Finset.sum_eq_single e']
-      · rw [((hcW e') (Finset.mem_compl.mp he')).2.1 e' (Finset.mem_compl.mp he'), if_pos rfl]
+      · rw [((hcW e') (Finset.mem_compl.mp he')).2.1 e' (Finset.mem_compl.mp he'), ite_eq_left rfl]
         simp
       · intro e he hne
         rw [((hcW e) (Finset.mem_compl.mp he)).2.1 e' (Finset.mem_compl.mp he'),
-          if_neg (Ne.symm hne)]
+          ite_eq_right (Ne.symm hne)]
         simp
       · intro h
         exact (h he').elim

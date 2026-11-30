@@ -39,10 +39,10 @@ theorem tree_complement_iff_of_edge_path_duality
           fun e => positiveChartFace D e (charts e)⟩ : CopiedGraph (Face D) E).reaches
           (Sᶜ.erase e) (negativeChartFace D e (charts e))
           (positiveChartFace D e (charts e))) := by
-  letI : Fintype (Face D) := finiteFaces
+  let : Fintype (Face D) := finiteFaces
   intro S
   by_cases hE : Nonempty E
-  · letI : Nonempty E := hE
+  · let : Nonempty E := hE
     let K : CopiedGraph (Face D) E := ⟨fun e => negativeChartFace D e (charts e),
       fun e => positiveChartFace D e (charts e)⟩
     have hKgraph : (supportGraph K.left K.right).Preconnected :=
@@ -50,7 +50,7 @@ theorem tree_complement_iff_of_edge_path_duality
     have hK : ∀ x y, K.reaches Finset.univ x y := fun x y =>
       K.reaches_univ_of_supportGraph_reachable (hKgraph x y)
     exact G.spanningTree_compl_iff_of_edge_path_duality K hV (face_nonempty D) hG hK hdual S
-  · letI : IsEmpty E := not_nonempty_iff.mp hE
+  · let : IsEmpty E := not_nonempty_iff.mp hE
     exact tree_complement_iff_of_isEmpty G D charts hV hG finiteFaces S
 
 end FiniteAvalanches.Electrical.StatementGeometry

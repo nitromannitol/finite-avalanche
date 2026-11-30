@@ -37,8 +37,8 @@ theorem two_pole_topology_of_face_boundary {J : CopiedGraph V E} (D : PlaneEmbed
           (copyGradient (augmentedGraph J alpha beta).left
             (augmentedGraph J alpha beta).right q) F = 0) := by
   classical
-  letI : Nonempty (E ⊕ Unit) := ⟨Sum.inr ()⟩
-  letI : Finite A.embedding.Face := finite_faces_of_drawing A.embedding.drawing
+  let : Nonempty (E ⊕ Unit) := ⟨Sum.inr ()⟩
+  let : Finite A.embedding.Face := finite_faces_of_drawing A.embedding.drawing
   let finiteFaces := Fintype.ofFinite A.embedding.Face
   exact ⟨finiteFaces, polarGround_ne_polarSource D hconn alpha beta A,
     polarDual_preconnected D hconn alpha beta hne A,

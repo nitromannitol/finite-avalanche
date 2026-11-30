@@ -75,7 +75,7 @@ theorem dual_path_contains_all_bond_edges {J : CopiedGraph V E} (D : Drawing J)
         (negativeChartFace D marked (charts marked)) (positiveChartFace D marked (charts marked))) :
     ∀ f : E, f ≠ marked → J.Crosses A f → f ∈ S := by
   classical
-  letI : Nonempty E := ⟨marked⟩
+  let : Nonempty E := ⟨marked⟩
   intro f hfm hf
   by_contra hfS
   let T : Finset E := Sᶜ.erase marked

@@ -29,7 +29,7 @@ theorem exists_distinct_faces_at_jordan {V E : Type} [Fintype V] [Fintype E] [No
   let H := euclideanPlaneHomeomorph
   let T := H '' drawingTrace D
   let U : Face D → Set Schoenflies.Plane := fun F => H '' faceRegion D F
-  letI : Finite (Face D) := (finite_faces_and_card_le D charts).1
+  let : Finite (Face D) := (finite_faces_and_card_le D charts).1
   have hdense0 : Dense (drawingTrace D)ᶜ :=
     interior_eq_empty_iff_dense_compl.mp (drawingTrace_interior_eq_empty D)
   have hdense : Dense Tᶜ := by

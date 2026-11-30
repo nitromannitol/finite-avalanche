@@ -105,10 +105,10 @@ theorem not_mem_closure_upperPart_of_vertex (S : Set V) (T : Finset E) {p q : �
     refine ⟨D.curve e '' A, hA.isCompact.image (D.continuous e), ?_, ?_⟩
     · rintro ⟨t, ⟨ht1, ht2⟩, hte⟩
       rcases (D.curve_vertex_iff e t _).mp hte with ⟨ht0, hl⟩ | ⟨ht0, hr⟩
-      · have : τ₁' = τ₁ := by rw [hτ₁', if_pos hl]
+      · have : τ₁' = τ₁ := by rw [hτ₁', ite_eq_left hl]
         rw [this, ht0] at ht1
         linarith
-      · have : τ₂' = τ₂ := by rw [hτ₂', if_pos hr]
+      · have : τ₂' = τ₂ := by rw [hτ₂', ite_eq_left hr]
         rw [this, ht0] at ht2
         linarith
     · intro t ht
@@ -116,24 +116,24 @@ theorem not_mem_closure_upperPart_of_vertex (S : Set V) (T : Finset E) {p q : �
       · by_contra hlt
         push Not at hlt
         by_cases hl : J.left e = path ⟨a, by omega⟩
-        · rw [hτ₁', if_pos hl] at hlt
+        · rw [hτ₁', ite_eq_left hl] at hlt
           rcases eq_or_lt_of_le t.2.1 with h0 | h0
           · have : t = zeroParam := Subtype.ext h0.symm
             rw [this, D.start, hl, ← hva, hva2] at ht
             exact lt_irrefl 0 ht
           · exact lt_asymm ht (hs₁ hl t h0 hlt)
-        · rw [hτ₁', if_neg hl] at hlt
+        · rw [hτ₁', ite_eq_right hl] at hlt
           exact absurd t.2.1 (not_le.mpr hlt)
       · by_contra hlt
         push Not at hlt
         by_cases hr : J.right e = path ⟨a, by omega⟩
-        · rw [hτ₂', if_pos hr] at hlt
+        · rw [hτ₂', ite_eq_left hr] at hlt
           rcases eq_or_lt_of_le t.2.2 with h1 | h1
           · have : t = oneParam := Subtype.ext h1
             rw [this, D.finish, hr, ← hva, hva2] at ht
             exact lt_irrefl 0 ht
           · exact lt_asymm ht (hs₂ hr t hlt h1)
-        · rw [hτ₂', if_neg hr, sub_zero] at hlt
+        · rw [hτ₂', ite_eq_right hr, sub_zero] at hlt
           exact absurd t.2.2 (not_le.mpr hlt)
   choose! C hCc hCva hCmem using hpiece
   let CV : Set (ℝ × ℝ) := D.point '' (S \ {path ⟨a, by omega⟩})

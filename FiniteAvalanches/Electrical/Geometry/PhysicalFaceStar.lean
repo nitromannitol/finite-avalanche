@@ -37,7 +37,7 @@ theorem physical_original_face_star {V E : Type} [Fintype V] [Fintype E]
         (fun B C : A.embedding.Face => ∃ e : E, (J.left e=x.val ∨ J.right e=x.val) ∧
           B ∈ edgeFaces A.embedding.drawing (.inl e) ∧
           C ∈ edgeFaces A.embedding.drawing (.inl e)) F G) := by
-  letI : Nonempty (E ⊕ Unit) := ⟨Sum.inr ()⟩
+  let : Nonempty (E ⊕ Unit) := ⟨Sum.inr ()⟩
   have h := FiniteAvalanches.External.plane_vertex_face_star V (E ⊕ Unit)
     (Source.augmentedGraph J alpha beta) A.embedding.drawing
     (augmented_reaches J hc alpha beta) x.val

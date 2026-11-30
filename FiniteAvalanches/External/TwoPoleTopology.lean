@@ -33,9 +33,9 @@ theorem finite_plane_two_pole_topology :
   intro V E _ _ J D hc alpha beta hne A
   apply two_pole_topology_of_face_boundary D hc alpha beta hne A
   intro q F
-  letI : Nonempty (E ⊕ Unit) := ⟨Sum.inr ()⟩
-  letI : Finite A.embedding.Face := finite_faces_of_drawing A.embedding.drawing
-  letI : Fintype (BSST.Face A.embedding.drawing) := Fintype.ofFinite _
+  let : Nonempty (E ⊕ Unit) := ⟨Sum.inr ()⟩
+  let : Finite A.embedding.Face := finite_faces_of_drawing A.embedding.drawing
+  let : Fintype (BSST.Face A.embedding.drawing) := Fintype.ofFinite _
   have hB : ∀ x y, (augmentedGraph J alpha beta).reaches Finset.univ x y := by
     intro x y
     exact (augmentedGraph J alpha beta).reaches_mono (Finset.subset_univ _)

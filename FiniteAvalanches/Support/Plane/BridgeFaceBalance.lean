@@ -143,7 +143,7 @@ theorem chartFaces_eq_of_bridge {J : CopiedGraph V E} (D : Drawing J)
     (hbridge : ¬ J.reaches (Finset.univ.erase e) (J.left e) (J.right e)) :
     negativeChartFace D e (charts e) = positiveChartFace D e (charts e) := by
   classical
-  letI : Nonempty E := ⟨e⟩
+  let : Nonempty E := ⟨e⟩
   have h := not_not.mp (mt (edge_path_duality D charts (Finset.univ.erase e) e
     (Finset.notMem_erase _ _)).mpr hbridge)
   have hs : (Finset.univ.erase e)ᶜ.erase e = (∅ : Finset E) := by
@@ -161,7 +161,7 @@ theorem bridge_iff_chartFaces_eq {J : CopiedGraph V E} (D : Drawing J)
   constructor
   · exact chartFaces_eq_of_bridge D charts e
   · intro hface hreach
-    letI : Nonempty E := ⟨e⟩
+    let : Nonempty E := ⟨e⟩
     have hnot := (edge_path_duality D charts (Finset.univ.erase e) e
       (Finset.notMem_erase _ _)).mp hreach
     apply hnot
@@ -233,9 +233,9 @@ theorem indicator_face_boundary_eq_zero_of_incident_bridges {J : CopiedGraph V E
   · have heq := chartFaces_eq_of_bridge D charts e (hbridge e he)
     by_cases hn : negativeChartFace D e (charts e) = F
     · have hp : positiveChartFace D e (charts e) = F := heq.symm.trans hn
-      simp only [hn, hp, if_true, sub_self]
+      simp only [hn, hp, ite_true, sub_self]
     · have hp : positiveChartFace D e (charts e) ≠ F := fun h => hn (heq.trans h)
-      simp only [hn, hp, if_false, sub_self]
+      simp only [hn, hp, ite_false, sub_self]
   · have hl : v ≠ J.left e := fun h => he (Or.inl h.symm)
     have hr : v ≠ J.right e := fun h => he (Or.inr h.symm)
     simp [copyGradient, hl, hr]

@@ -49,7 +49,7 @@ theorem edge_dual_reaches_iff_projected_faces_eq
       f ∉ range (Subtype.val : {f : E // f ∈ insert e A} → E) := by
     intro f
     rw [Subtype.range_val_subtype]
-    simp only [mem_setOf_eq, Finset.mem_erase, Finset.mem_compl, Finset.mem_insert, not_or]
+    simp only [mem_ofPred_eq, Finset.mem_erase, Finset.mem_compl, Finset.mem_insert, not_or]
 
   exact (faceProjection_eq_iff_dual_reaches_of_restrictDrawing D charts
     (Subtype.val : {f : E // f ∈ insert e A} → E) Subtype.val_injective

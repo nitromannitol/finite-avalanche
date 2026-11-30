@@ -241,9 +241,9 @@ theorem exists_squareRealization_of_endsBelow (S : Set V) (T : Finset E) {p q : 
     intro i
     by_cases hi : (i : ℕ) < q
     · left
-      simp only [dirOf, hi, if_true]
+      simp only [dirOf, hi, ite_true]
     · right
-      simp only [dirOf, hi, if_false]
+      simp only [dirOf, hi, ite_false]
   have hdir_ne : ∀ i, dirOf i ≠ 0 := by
     intro i
     rcases hdir i with hd | hd <;> rw [hd]
@@ -256,15 +256,15 @@ theorem exists_squareRealization_of_endsBelow (S : Set V) (T : Finset E) {p q : 
     have hδu : dirOf i * u ≤ δ ∧ -δ ≤ dirOf i * u := by
       rcases hdir i with hd | hd <;> rw [hd] <;> constructor <;> nlinarith
     by_cases hiq : (i : ℕ) < q
-    · have he : ((edgeOf i : ℕ) : ℝ) = (i : ℝ) := by simp only [edgeOf, hiq, dif_pos]
-      have hd : dirOf i = δ := by simp only [dirOf, hiq, if_true]
+    · have he : ((edgeOf i : ℕ) : ℝ) = (i : ℝ) := by simp only [edgeOf, hiq, dite_eq_left]
+      have hd : dirOf i = δ := by simp only [dirOf, hiq, ite_true]
       rw [he, hd, add_div]
       constructor <;> nlinarith
     · have hiq' : (i : ℕ) = q := by omega
       have he : ((edgeOf i : ℕ) : ℝ) = (i : ℝ) - 1 := by
-        simp only [edgeOf, hiq, dif_neg, not_false_eq_true]
+        simp only [edgeOf, hiq, dite_eq_right, not_false_eq_true]
         rw [hiq', Nat.cast_sub hq1, Nat.cast_one]
-      have hd : dirOf i = -δ := by simp only [dirOf, hiq, if_false]
+      have hd : dirOf i = -δ := by simp only [dirOf, hiq, ite_false]
       rw [he, hd, sub_add_cancel, sub_div]
       constructor <;> nlinarith
   have hcusp_zero : ∀ i : Fin (m + 1), cuspAt i 0 = D.point (path i) := by

@@ -133,7 +133,7 @@ theorem source_primal_realization (D : Finset (Site 2)) (P : OneSet D)
       exact hv ▸ Relation.ReflTransGen.refl
   obtain ⟨q, hq, Q, hp, hc⟩ := connected_quotient (finiteLatticeGraph U)
     (finiteLatticeDrawing U) p hsurj hconn
-  letI : Fintype {f : ↥(latticeCopies U) //
+  let : Fintype {f : ↥(latticeCopies U) //
       p ((finiteLatticeGraph U).left f) ≠ p ((finiteLatticeGraph U).right f)} :=
     @Subtype.fintype ↥(latticeCopies U)
       (fun f => p ((finiteLatticeGraph U).left f) ≠ p ((finiteLatticeGraph U).right f))

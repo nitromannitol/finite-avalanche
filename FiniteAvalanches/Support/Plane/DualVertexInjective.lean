@@ -32,10 +32,10 @@ theorem vertexFace_injective_of_dual_drawing {V E : Type} [Fintype V] [Fintype E
     fun e => positiveChartFace D e (charts e)⟩
   let H : CopiedGraph (Face Q) E := ⟨fun e => negativeChartFace Q e (dualCharts e),
     fun e => positiveChartFace Q e (dualCharts e)⟩
-  letI : Finite (Face Q) := (finite_faces_and_card_le Q dualCharts).1
-  letI : Fintype (Face Q) := Fintype.ofFinite (Face Q)
+  let : Finite (Face Q) := (finite_faces_and_card_le Q dualCharts).1
+  let : Fintype (Face Q) := Fintype.ofFinite (Face Q)
   have hV : Nonempty V := ⟨J.left (Classical.choice ‹Nonempty E›)⟩
-  letI : Nonempty V := hV
+  let : Nonempty V := hV
   have hJ : ∀ x y, J.reaches Finset.univ x y := fun x y =>
     J.reaches_univ_of_supportGraph_reachable (hconn x y)
   obtain ⟨T⟩ := J.nonempty_spanningTree_of_reaches hJ

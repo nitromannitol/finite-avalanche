@@ -27,8 +27,8 @@ theorem augmented_spanningTree_compl_iff {J : CopiedGraph V E} (D : PlaneEmbeddi
       (∃ t : (augmentedGraph J alpha beta).SpanningTree, t.val = T) ↔
       (∃ t : (augmentedDual A).SpanningTree, t.val = Finset.univ \ T) := by
   classical
-  letI : DecidableEq (E ⊕ Unit) := Classical.decEq _
-  letI : Fintype A.embedding.Face := finiteFaces
+  let : DecidableEq (E ⊕ Unit) := Classical.decEq _
+  let : Fintype A.embedding.Face := finiteFaces
   let B := augmentedGraph J alpha beta
   let K := augmentedDual A
   have hB : ∀ x y, B.reaches Finset.univ x y := by

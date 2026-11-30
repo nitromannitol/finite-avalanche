@@ -143,10 +143,10 @@ theorem exists_collar_point (i : Fin m) {r : ℝ} (hr : 0 < r) (hrm : r ≤ 1 / 
   have hr2 : r / 2 < 1 / m := by linarith
   have hx0 : (i : ℝ) / m < x := by
     have h1 : ((i : ℝ) + 1) / m = (i : ℝ) / m + 1 / m := by ring
-    cases right <;> simp only [hx, Bool.false_eq_true, if_false, if_true] <;> linarith
+    cases right <;> simp only [hx, Bool.false_eq_true, ite_false, ite_true] <;> linarith
   have hx1 : x < ((i : ℝ) + 1) / m := by
     have h1 : ((i : ℝ) + 1) / m = (i : ℝ) / m + 1 / m := by ring
-    cases right <;> simp only [hx, Bool.false_eq_true, if_false, if_true] <;> linarith
+    cases right <;> simp only [hx, Bool.false_eq_true, ite_false, ite_true] <;> linarith
   have hg := h.gap_pos i hx0 hx1
   set y : ℝ := min (gap D copies i x) r / 2 with hy
   have hy0 : 0 < y := by positivity
@@ -161,7 +161,7 @@ theorem exists_collar_point (i : Fin m) {r : ℝ} (hr : 0 < r) (hrm : r ≤ 1 / 
     intro z hz
     rw [mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero]
     refine max_lt ?_ hz
-    cases right <;> simp only [hx, Bool.false_eq_true, if_false, if_true] <;>
+    cases right <;> simp only [hx, Bool.false_eq_true, ite_false, ite_true] <;>
       rw [abs_lt] <;> constructor <;> linarith
   cases up
   · refine ⟨(x, -y), mem_lowerCollar_of hx0 hx1 (by linarith) (by linarith), hball _ ?_, ?_⟩
@@ -372,7 +372,7 @@ theorem not_reaches_of_opposite_collars {U : Set (ℝ × ℝ)} (hU : OuterFace D
       h.exists_collar_point ⟨a - 1, by omega⟩ hrpos hr1 true true
     obtain ⟨w₂, hw₂, hw₂b, hw₂s⟩ :=
       h.exists_collar_point ⟨a, ham⟩ hrpos hr1 false false
-    simp only [if_true, Bool.false_eq_true, if_false] at hw₁ hw₁b hw₁s hw₂ hw₂b hw₂s
+    simp only [ite_true, Bool.false_eq_true, ite_false] at hw₁ hw₁b hw₁s hw₂ hw₂b hw₂s
     rw [hcl] at hw₁b
     rw [hcr] at hw₂b
     exact not_preconnected_meets_upper_lower hJ hrpos hloc hU.preconnected hUC
@@ -381,7 +381,7 @@ theorem not_reaches_of_opposite_collars {U : Set (ℝ × ℝ)} (hU : OuterFace D
       h.exists_collar_point ⟨a, ham⟩ hrpos hr1 true false
     obtain ⟨w₂, hw₂, hw₂b, hw₂s⟩ :=
       h.exists_collar_point ⟨a - 1, by omega⟩ hrpos hr1 false true
-    simp only [if_true, Bool.false_eq_true, if_false] at hw₁ hw₁b hw₁s hw₂ hw₂b hw₂s
+    simp only [ite_true, Bool.false_eq_true, ite_false] at hw₁ hw₁b hw₁s hw₂ hw₂b hw₂s
     rw [hcr] at hw₁b
     rw [hcl] at hw₂b
     exact not_preconnected_meets_upper_lower hJ hrpos hloc hU.preconnected hUC

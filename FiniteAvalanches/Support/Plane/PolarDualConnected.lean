@@ -33,7 +33,7 @@ theorem polarDual_preconnected {J : CopiedGraph V E} (D : PlaneEmbedding J)
     (alpha beta : V) (hne : alpha ≠ beta) (A : OuterArc D alpha beta) :
     (supportGraph (polarDual A).left (polarDual A).right).Preconnected := by
   classical
-  letI : DecidableEq (E ⊕ Unit) := Classical.decEq _
+  let : DecidableEq (E ⊕ Unit) := Classical.decEq _
   let B := augmentedGraph J alpha beta
   let K := augmentedDual A
   let m : E ⊕ Unit := Sum.inr ()

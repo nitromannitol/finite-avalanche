@@ -321,7 +321,7 @@ theorem exists_squareRealization {U : Set (ℝ × ℝ)} (hU : OuterFace D U)
         · exact Or.inr ⟨hx, hxL⟩
     have hTe : ((TM : Set E) ∪ (TY : Set E)) = (T : Set E) := by
       ext e
-      simp only [TM, TY, Finset.coe_filter, mem_union, mem_setOf_eq]
+      simp only [TM, TY, Finset.coe_filter, mem_union, mem_ofPred_eq]
       tauto
     rw [hSe, hTe] at hres
     exact hres

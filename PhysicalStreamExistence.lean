@@ -35,8 +35,8 @@ theorem existsUnique_physical_stream (J : CopiedGraph V E) (D : PlaneEmbedding J
     ∃! psi : A.embedding.Face → ℝ, stream_spec D alpha beta A phi psi := by
   obtain ⟨finiteFaces,_hpoles,hpolar,hcomp,hcycles⟩ :=
     FiniteAvalanches.External.finite_plane_two_pole_topology J D hc alpha beta hne A
-  letI : Fintype A.embedding.Face := finiteFaces
-  letI : DecidableEq (E ⊕ Unit) := Classical.decEq _
+  let : Fintype A.embedding.Face := finiteFaces
+  let : DecidableEq (E ⊕ Unit) := Classical.decEq _
   have haug : (supportGraph (augmentedGraph J alpha beta).left
       (augmentedGraph J alpha beta).right).Preconnected := hc.mono (by
     intro x y h

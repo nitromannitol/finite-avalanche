@@ -51,7 +51,7 @@ theorem dual_reaches_other_cut_edges {J : CopiedGraph V E} (D : Drawing J)
       ⟨fun f => negativeChartFace D f (charts f), fun f => positiveChartFace D f (charts f)⟩
     K.reaches ((Finset.univ.filter fun f => J.Crosses A f).erase e) (K.left e) (K.right e) := by
   classical
-  letI : Nonempty E := ⟨e⟩
+  let : Nonempty E := ⟨e⟩
   let S : Finset E := Finset.univ.filter (fun f => ¬ J.Crosses A f)
   have heS : e ∉ S := by simpa only [S, Finset.mem_filter, Finset.mem_univ, true_and, not_not]
   have hnot : ¬ J.reaches S (J.left e) (J.right e) := by
