@@ -41,7 +41,7 @@ theorem measurableSet_wiredDualFaceSafeRowEvent (B : ℕ) (x : ℕ → Site 2)
           (rowBranchHistory (wiredDualFaceDirectionHead (B + 1)) y
             (wiredDualFaceOriginAndBoundary B) k N rows n)} := by
     ext rows
-    simp only [wiredDualFaceSafeRowEvent, Set.mem_setOf_eq, Set.mem_iUnion, y]
+    simp only [wiredDualFaceSafeRowEvent, Set.mem_ofPred_eq, Set.mem_iUnion, y]
   rw [he]
   apply MeasurableSet.iUnion
   intro N

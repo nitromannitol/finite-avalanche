@@ -59,8 +59,8 @@ theorem wiredDualFace_historyRoots_iff_of_confined (B : ℕ)
           (stoppedDirectionHistory (fun _ => t) w) ↔
       z ∈ historyRoots (freeDirectionHead (B + 1)) x S
           (stoppedDirectionHistory (fun _ => t) w) := by
-  letI : Quiver (FiniteWired.Active (B + 1)) := instructionQuiver (freeDirectionHead (B + 1))
-  letI : Quiver (WiredDualFace (B + 1)) := instructionQuiver (wiredDualFaceDirectionHead (B + 1))
+  let : Quiver (FiniteWired.Active (B + 1)) := instructionQuiver (freeDirectionHead (B + 1))
+  let : Quiver (WiredDualFace (B + 1)) := instructionQuiver (wiredDualFaceDirectionHead (B + 1))
   let p := stoppedDirectionHistory (fun _ => t) w
   have hp : ∀ i < t, p.extend i = w i := by
     intro i hi

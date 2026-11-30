@@ -43,7 +43,7 @@ theorem measurableSet_wiredDualFaceSafeStackHistoryEvent (B : ℕ) (x : ℕ → 
           (boundedBranchHistory (wiredDualFaceDirectionHead (B + 1)) y
             (wiredDualFaceOriginAndBoundary B) k N σ n)} := by
     ext σ
-    simp only [wiredDualFaceSafeStackHistoryEvent, Set.mem_setOf_eq, Set.mem_iUnion, y]
+    simp only [wiredDualFaceSafeStackHistoryEvent, Set.mem_ofPred_eq, Set.mem_iUnion, y]
   rw [he]
   apply MeasurableSet.iUnion
   intro N
@@ -100,13 +100,13 @@ theorem wiredDualFaceSafeStackHistoryEvent_pad_iff (B : ℕ) (x : ℕ → Site 2
     apply wiredDualFaceSafeStackHistoryEvent_of_agree_interior B x k hk n
       (padWiredDualFaceInteriorStacks B (wiredDualFaceInteriorProjection B σ)) σ ?_ h
     intro v hv i
-    simp only [padWiredDualFaceInteriorStacks, dif_pos hv, wiredDualFaceInteriorProjection,
+    simp only [padWiredDualFaceInteriorStacks, dite_eq_left hv, wiredDualFaceInteriorProjection,
       wiredDualFaceInnerVertex_interiorVertex]
   · intro h
     apply wiredDualFaceSafeStackHistoryEvent_of_agree_interior B x k hk n σ
       (padWiredDualFaceInteriorStacks B (wiredDualFaceInteriorProjection B σ)) ?_ h
     intro v hv i
-    simp only [padWiredDualFaceInteriorStacks, dif_pos hv, wiredDualFaceInteriorProjection,
+    simp only [padWiredDualFaceInteriorStacks, dite_eq_left hv, wiredDualFaceInteriorProjection,
       wiredDualFaceInnerVertex_interiorVertex]
 
 /-- A boundary-insensitive direction event has the same probability under

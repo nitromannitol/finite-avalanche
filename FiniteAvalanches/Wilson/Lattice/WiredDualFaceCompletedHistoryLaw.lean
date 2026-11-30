@@ -36,7 +36,7 @@ theorem measurableSet_wiredDualFaceCompletedStackHistoryEvent (B : ℕ) (x : ℕ
         P (boundedBranchHistory (wiredDualFaceDirectionHead (B + 1)) (fun i => wiredDualFaceInnerVertex (B + 1) (freeSite (B + 1) (x i)))
           (wiredDualFaceOriginAndBoundary B) k N σ n)} := by
     ext σ
-    simp only [wiredDualFaceCompletedStackHistoryEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [wiredDualFaceCompletedStackHistoryEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [he]
   apply MeasurableSet.iUnion
   intro N
@@ -91,13 +91,13 @@ theorem wiredDualFaceCompletedStackHistoryEvent_pad_iff (B : ℕ) (x : ℕ → S
     apply wiredDualFaceCompletedStackHistoryEvent_of_agree_interior B x k hk n P
       (padWiredDualFaceInteriorStacks B (wiredDualFaceInteriorProjection B σ)) σ ?_ h
     intro v hv i
-    simp only [padWiredDualFaceInteriorStacks, dif_pos hv, wiredDualFaceInteriorProjection,
+    simp only [padWiredDualFaceInteriorStacks, dite_eq_left hv, wiredDualFaceInteriorProjection,
       wiredDualFaceInnerVertex_interiorVertex]
   · intro h
     apply wiredDualFaceCompletedStackHistoryEvent_of_agree_interior B x k hk n P σ
       (padWiredDualFaceInteriorStacks B (wiredDualFaceInteriorProjection B σ)) ?_ h
     intro v hv i
-    simp only [padWiredDualFaceInteriorStacks, dif_pos hv, wiredDualFaceInteriorProjection,
+    simp only [padWiredDualFaceInteriorStacks, dite_eq_left hv, wiredDualFaceInteriorProjection,
       wiredDualFaceInnerVertex_interiorVertex]
 
 /-- Face incident stacks and independent rows give the same completed-history law. -/

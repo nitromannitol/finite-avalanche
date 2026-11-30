@@ -69,9 +69,9 @@ theorem measurable_padWiredDualFaceInteriorStacks (B : ℕ) :
   apply measurable_pi_iff.mpr
   rintro ⟨v, i⟩
   by_cases hv : FiniteWired.inBox B (wiredDualFaceSite v)
-  · simp only [padWiredDualFaceInteriorStacks, dif_pos hv]
+  · simp only [padWiredDualFaceInteriorStacks, dite_eq_left hv]
     exact measurable_pi_apply _
-  · simp only [padWiredDualFaceInteriorStacks, dif_neg hv]
+  · simp only [padWiredDualFaceInteriorStacks, dite_eq_right hv]
     exact measurable_const
 
 /-- Incident-copy and padded-direction explorations agree when all outer
@@ -95,7 +95,7 @@ theorem wiredDualFaceIncidentStackExplore_eq_paddedDirections (B : ℕ)
     exact hin
   have he : wiredDualFaceInnerVertex (B + 1) x = v :=
     wiredDualFaceInnerVertex_interiorVertex B v hin
-  simp only [padWiredDualFaceInteriorStacks, dif_pos hin, wiredDualFaceInteriorDirectionStacks]
+  simp only [padWiredDualFaceInteriorStacks, dite_eq_left hin, wiredDualFaceInteriorDirectionStacks]
   change incidentCopyHead (wiredDualFaceGraph (B + 1)) v (σ (v, i)) =
     wiredDualFaceDirectionHead (B + 1) v
       ((wiredDualFaceInteriorDirectionEquiv B x hx).symm
@@ -128,7 +128,7 @@ theorem wiredDualFaceDirectionStackExplore_eq_pad (B : ℕ)
   have hin : FiniteWired.inBox B (wiredDualFaceSite v) := by
     by_contra hn
     exact hv (hR v hn)
-  simp only [padWiredDualFaceInteriorStacks, dif_pos hin, wiredDualFaceInteriorProjection,
+  simp only [padWiredDualFaceInteriorStacks, dite_eq_left hin, wiredDualFaceInteriorProjection,
     wiredDualFaceInnerVertex_interiorVertex]
 
 /-- Measurable events of stopped face explorations have the direction-stack law. -/

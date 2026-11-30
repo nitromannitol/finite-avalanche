@@ -28,8 +28,8 @@ theorem rowBranchHistory_wiredDualFace_compatible_of_confined (B N : ℕ)
       x (fun i => wiredDualFaceInnerVertex (B + 1) (x i))
       (wiredDualFaceInnerVertex (B + 1)) Set.univ n
       (rowBranchHistory (freeDirectionHead (B + 1)) x S k N rows n) := by
-  letI : Quiver (FiniteWired.Active (B + 1)) := instructionQuiver (freeDirectionHead (B + 1))
-  letI : Quiver (WiredDualFace (B + 1)) := instructionQuiver (wiredDualFaceDirectionHead (B + 1))
+  let : Quiver (FiniteWired.Active (B + 1)) := instructionQuiver (freeDirectionHead (B + 1))
+  let : Quiver (WiredDualFace (B + 1)) := instructionQuiver (wiredDualFaceDirectionHead (B + 1))
   induction n with
   | zero => trivial
   | succ n ih =>

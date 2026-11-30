@@ -26,7 +26,7 @@ theorem freeIncident_paddedDirections_successors (B : ℕ)
   have hin : FiniteWired.inBox B (FiniteWired.site v) := by
     by_contra hn
     exact hv (Set.mem_union_right _ hn)
-  simp only [padFreeInteriorStacks, dif_pos hin, freeInteriorDirectionStacks]
+  simp only [padFreeInteriorStacks, dite_eq_left hin, freeInteriorDirectionStacks]
   have h := freeInteriorDirection_head_eq B v hin ((freeInteriorDirectionEquiv B v hin).symm (σ (v, i)))
   simpa only [Equiv.apply_symm_apply] using h
 

@@ -40,7 +40,7 @@ theorem measurableSet_freeBoundaryRowEdgeEvent (B : ℕ) (x : ℕ → Site 2)
           (rowBranchHistory (freeDirectionHead (B + 1)) (fun i => freeSite (B + 1) (x i))
             (freeOriginAndBoundary B) k N rows n) e = p e} := by
     ext rows
-    simp only [freeBoundaryRowEdgeEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [freeBoundaryRowEdgeEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [he]
   apply MeasurableSet.iUnion
   intro N

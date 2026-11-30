@@ -45,7 +45,7 @@ theorem wiredDualFaceOriginAndBoundary_inner_iff (B : ℕ) (x : FiniteWired.Acti
     wiredDualFaceInnerVertex (B + 1) x ∈ wiredDualFaceOriginAndBoundary B ↔
       x ∈ freeOriginAndBoundary B := by
   simp only [wiredDualFaceOriginAndBoundary, freeOriginAndBoundary, freeOuterBoundary,
-    Set.mem_union, Set.mem_setOf_eq, wiredDualFaceSite_innerVertex]
+    Set.mem_union, Set.mem_ofPred_eq, wiredDualFaceSite_innerVertex]
 
 /-- For every finite query family, the face and lattice origin-rooted histories
 coincide almost surely in all sufficiently large squares. -/
