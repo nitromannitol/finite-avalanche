@@ -38,7 +38,7 @@ theorem Drawing.exists_simple_path_of_reaches (D : Drawing G) (A : Finset E) {u 
   obtain ⟨f, hcont, hinj, him, hf0, hf1⟩ :=
     (D.selectedGraph_isDrawing A).path_isArcBetween hP hPne
   let q : Path (D.point u) (D.point v) :=
-    ⟨⟨fun t => H.symm (f t), H.symm.continuous.comp (continuousOn_iff_continuous_restrict.mp hcont)⟩,
+    ⟨⟨fun t => H.symm (f t), H.symm.continuous.comp (continuousOn_iff_continuous_domRestrict.mp hcont)⟩,
       by simpa [F, H] using congrArg H.symm hf0,
       by simpa [F, H] using congrArg H.symm hf1⟩
   refine ⟨q, ?_, ?_⟩
