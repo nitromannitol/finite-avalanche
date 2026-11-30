@@ -134,8 +134,8 @@ theorem inner_disconnected_zero {N : ℕ} {o : FiniteWired.Active N} (C : Compon
   have ht : IsEmpty ((inducedGraph (insideSupport C)).SpanningTree) := ⟨fun t => by
     exact hv ((inducedGraph (insideSupport C)).reaches_mono (Finset.subset_univ _)
       (t.property.2.2.1 v (Set.mem_univ _) (innerRoot C) (Set.mem_univ _)))⟩
-  letI : IsEmpty (InnerTrees C) := ⟨fun t => ht.false ((innerInducedTreeEquiv C).symm t)⟩
-  letI : IsEmpty (InnerAllowed o C) :=
+  let : IsEmpty (InnerTrees C) := ⟨fun t => ht.false ((innerInducedTreeEquiv C).symm t)⟩
+  let : IsEmpty (InnerAllowed o C) :=
     ⟨fun r => isEmptyElim (innerAllowedTreeEquiv C r)⟩
   refine ⟨Nat.card_of_isEmpty, Nat.card_of_isEmpty, ?_⟩
   rw [card_source_field_pairs C, (Nat.card_of_isEmpty (α := InnerAllowed o C)), zero_mul]
@@ -148,8 +148,8 @@ theorem outer_disconnected_zero {N : ℕ} {o : FiniteWired.Active N} (C : Compon
   have ht : IsEmpty ((inducedGraph (outsideSupport C)).SpanningTree) := ⟨fun t => by
     exact hv ((inducedGraph (outsideSupport C)).reaches_mono (Finset.subset_univ _)
       (t.property.2.2.1 v (Set.mem_univ _) (outerRoot C) (Set.mem_univ _)))⟩
-  letI : IsEmpty (OuterTrees C) := ⟨fun t => ht.false ((outerInducedTreeEquiv C).symm t)⟩
-  letI : IsEmpty (OuterAllowed C) := ⟨fun r => isEmptyElim (outerAllowedTreeEquiv C r)⟩
+  let : IsEmpty (OuterTrees C) := ⟨fun t => ht.false ((outerInducedTreeEquiv C).symm t)⟩
+  let : IsEmpty (OuterAllowed C) := ⟨fun r => isEmptyElim (outerAllowedTreeEquiv C r)⟩
   refine ⟨Nat.card_of_isEmpty, Nat.card_of_isEmpty, ?_⟩
   rw [card_source_field_pairs C, (Nat.card_of_isEmpty (α := OuterAllowed C)), mul_zero]
 

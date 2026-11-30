@@ -19,16 +19,16 @@ def extend {Γ : Finset Site2} (η : Field Γ) (x : Site2) : ℤ :=
   if hx : x ∈ Γ then η ⟨x, hx⟩ else 0
 
 theorem extend_site {Γ : Finset Site2} (η : Field Γ) (x : Γ) : extend η x.val = η x := by
-  simp only [extend, dif_pos x.property]
+  simp only [extend, dite_eq_left x.property]
 
 theorem no_fsc_iff_allowed {Γ : Finset Site2} (η : Field Γ) :
     NoFSC η ↔ Waves.allowed Γ (extend η) := by
   constructor <;> intro h A hA hf <;> apply h A hA
   · exact ⟨hf.1, fun x hx => by
       have ht := hf.2 x hx
-      simpa only [extend, dif_pos (hA hx)] using ht⟩
+      simpa only [extend, dite_eq_left (hA hx)] using ht⟩
   · exact ⟨hf.1, fun x hx => by
-      simpa only [extend, dif_pos (hA hx)] using hf.2 x hx⟩
+      simpa only [extend, dite_eq_left (hA hx)] using hf.2 x hx⟩
 
 theorem no_fsc_nonnegative {Γ : Finset Site2} {η : Field Γ} (h : NoFSC η) :
     ∀ x, 0 ≤ η x := by
@@ -71,12 +71,12 @@ def allowedEmbedding {Γ : Finset Site2} (η : AllowedState Γ) : StableField :=
 
 theorem allowed_embedding_value {Γ : Finset Site2} (η : AllowedState Γ) (x : Γ) :
     ((allowedEmbedding η x.val).val : ℤ) = η.val.val x := by
-  simp only [allowedEmbedding, dif_pos x.property]
+  simp only [allowedEmbedding, dite_eq_left x.property]
   exact bounded_heights_value _ _ x
 
 theorem allowed_embedding_mem {Γ : Finset Site2} (η : AllowedState Γ) :
     allowedEmbedding η ∈ FiniteAvalanches.External.SandpileLimit.allowedFields Γ := by
-  refine ⟨fun x hx => by simp only [allowedEmbedding, dif_neg hx], ?_⟩
+  refine ⟨fun x hx => by simp only [allowedEmbedding, dite_eq_right hx], ?_⟩
   apply (Waves.allowed_congr (h := extend η.val.val) ?_).mp
     ((no_fsc_iff_allowed η.val.val).mp η.property)
   intro x hx
@@ -111,7 +111,7 @@ def allowedFieldEquiv (Γ : Finset Site2) :
       change (allowedEmbedding (allowedRestriction Γ ζ) x).val = (ζ.val x).val
       exact_mod_cast he
     · exact (show allowedEmbedding (allowedRestriction Γ ζ) x = 0 from by
-        simp only [allowedEmbedding, dif_neg hx]).trans (ζ.property.1 x hx).symm
+        simp only [allowedEmbedding, dite_eq_right hx]).trans (ζ.property.1 x hx).symm
 
 instance (Γ : Finset Site2) : Fintype (AllowedState Γ) :=
   Fintype.ofEquiv _ (allowedFieldEquiv Γ).symm

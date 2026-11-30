@@ -65,8 +65,8 @@ theorem copies_to_site {Γ : Finset Site2} (x o : Γ) :
   rw [hd]
   unfold Waves.degree
   by_cases ho : o.val ∈ LatticeProb.nbrFinset x.val
-  · rw [Finset.inter_singleton_of_mem ho, Finset.card_singleton, if_pos ho]
-  · rw [Finset.inter_singleton_of_notMem ho, Finset.card_empty, if_neg ho]
+  · rw [Finset.inter_singleton_of_mem ho, Finset.card_singleton, ite_eq_left ho]
+  · rw [Finset.inter_singleton_of_notMem ho, Finset.card_empty, ite_eq_right ho]
 
 theorem grain_transport {Γ : Finset Site2} (η : RawInteger.Field Γ) (o : Γ) :
     fieldEquiv Γ (RawInteger.addGrain η o) =
@@ -89,13 +89,13 @@ theorem topple_transport {Γ : Finset Site2} (η : RawInteger.Field Γ) (o : Γ)
   rw [field_equiv_value]
   by_cases hx : x = o
   · subst x
-    rw [if_pos (Eq.refl (vertexEquiv Γ o)), field_equiv_value, degree_four]
+    rw [ite_eq_left (Eq.refl (vertexEquiv Γ o)), field_equiv_value, degree_four]
     change η o + lap (dirac o.val) o.val = η o - 4
     rw [lap_dirac_self]
     omega
   · have hv : vertexEquiv Γ x ≠ vertexEquiv Γ o := fun he => hx ((vertexEquiv Γ).injective he)
     have hv' : x.val ≠ o.val := fun he => hx (Subtype.ext he)
-    rw [if_neg hv, field_equiv_value, copies_to_site]
+    rw [ite_eq_right hv, field_equiv_value, copies_to_site]
     simp only [RawInteger.topple, Waves.lap_dirac_off o.val x.val hv']
     split_ifs <;> norm_num
 

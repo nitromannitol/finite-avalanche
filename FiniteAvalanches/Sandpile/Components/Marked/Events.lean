@@ -20,9 +20,9 @@ theorem core_shape_marked_omission {N : ℕ} {o : FiniteWired.Active N}
     (inducedGraph (insideSupport C)).treeLaw
       {t | ∃ b ∈ boundaryVertices C,
         b.val ∈ (inducedGraph (insideSupport C)).span t (markedVertices C S)} := by
-  letI : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
-  letI : Nonempty (CoreField o C.val) := nonempty_core_of_mass_ne_zero C hc
-  letI := inner_tree_nonempty_of_core C
+  let : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
+  let : Nonempty (CoreField o C.val) := nonempty_core_of_mass_ne_zero C hc
+  let := inner_tree_nonempty_of_core C
   simpa only [decide_eq_true_eq] using core_shape_marked_event C hc S hS
     (hN (Finset.mem_insert_self _ _)) true
 
@@ -38,9 +38,9 @@ theorem core_shape_marked_containment {N : ℕ} {o : FiniteWired.Active N}
     (inducedGraph (insideSupport C)).treeLaw
       {t | ¬ ∃ b ∈ boundaryVertices C,
         b.val ∈ (inducedGraph (insideSupport C)).span t (markedVertices C S)} := by
-  letI : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
-  letI : Nonempty (CoreField o C.val) := nonempty_core_of_mass_ne_zero C hc
-  letI := inner_tree_nonempty_of_core C
+  let : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
+  let : Nonempty (CoreField o C.val) := nonempty_core_of_mass_ne_zero C hc
+  let := inner_tree_nonempty_of_core C
   simpa only [decide_eq_false_iff_not, not_not] using core_shape_marked_event C hc S hS
     (hN (Finset.mem_insert_self _ _)) false
 

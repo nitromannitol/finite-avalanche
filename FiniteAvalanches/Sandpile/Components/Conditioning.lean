@@ -66,7 +66,7 @@ theorem core_shape_conditioning {N : ℕ} {o : FiniteWired.Active N}
     simp only [div_eq_mul_inv, one_mul]
     rw [mul_comm (Fintype.card (FiniteWired.Recurrent N) : ℝ≥0∞),
       ENNReal.mul_inv_cancel_right hn (ENNReal.natCast_ne_top _)]
-  · letI : IsEmpty {g : CoreField o C.val // g.val = h} :=
+  · let : IsEmpty {g : CoreField o C.val // g.val = h} :=
       ⟨fun g => hh (g.property ▸ g.val.property)⟩
     have he : coreEvent C ∩ {h} = ∅ := by
       ext g

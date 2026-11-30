@@ -40,12 +40,12 @@ theorem stackRun_terminal (σ : CopyStacks G) (R0 : Set V) (t : Cursor V) (L : L
     intro s k hR0 hrun ht he
     by_cases hx : x ∈ s.roots
     · obtain ⟨s', hs', hsub, hcov, he'⟩ := ih s k hR0 hrun ht he
-      refine ⟨s', by simp only [stackRun, if_pos hx]; exact hs', hsub, ?_, he'⟩
+      refine ⟨s', by simp only [stackRun, ite_eq_left hx]; exact hs', hsub, ?_, he'⟩
       intro v hv
       rcases List.mem_cons.mp hv with rfl | hv
       · exact hsub hx
       · exact hcov v hv
-    · letI : Quiver V := instructionQuiver (incidentCopyHead G)
+    · let : Quiver V := instructionQuiver (incidentCopyHead G)
       obtain ⟨n, hn, hfirst, _, _, hcont, hterm⟩ := terminal_after_firstHit_branch s.roots
         (incidentCopyHead G) (fun v i => σ (v, i)) k t hrun ht x
       obtain ⟨n', hn', hfirst', hsel⟩ := terminal_selects_firstHit_erasure s.roots
@@ -83,7 +83,7 @@ theorem stackRun_terminal (σ : CopyStacks G) (R0 : Set V) (t : Cursor V) (L : L
         ext e
         simp only [terminalCopies, Finset.mem_union, Finset.mem_image, Finset.mem_filter,
           Finset.mem_univ, true_and, List.mem_toFinset, List.mem_map, Set.mem_union,
-          Set.mem_setOf_eq]
+          Set.mem_ofPred_eq]
         constructor
         · rintro (⟨v, ⟨h1, h2⟩, rfl⟩ | ⟨v, hv, rfl⟩)
           · exact ⟨v, ⟨Or.inl h1, h2⟩, rfl⟩
@@ -106,7 +106,7 @@ theorem stackRun_terminal (σ : CopyStacks G) (R0 : Set V) (t : Cursor V) (L : L
       obtain ⟨s', hs', hsub, hcov, he'⟩ :=
         ih s1 (erasedCursor k (stackTrace G σ k x n').2) (hR0.trans hsub1) hcont1 hterm1 he1
       refine ⟨s', ?_, hsub1.trans hsub, ?_, he'⟩
-      · simp only [stackRun, if_neg hx]
+      · simp only [stackRun, ite_eq_right hx]
         rw [hq, Option.bind_some, hc]
         exact hs'
       · intro v hv

@@ -49,7 +49,7 @@ theorem variableStackLaw_stackCyl_inter (s : State (V := V) (E := E) (I := I)) (
       intro i hi
       exact h _ (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ (Finset.mem_range.mpr hi)))
     · intro σ σ' h
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       rw [stackRun_congr G ι xs _ _ σ σ' (fun v j hv hj => h (v, j) ⟨hv, hj⟩)]
   · rw [Set.not_nonempty_iff_eq_empty.mp hne, Set.empty_inter, measure_empty, zero_mul]
 
@@ -62,25 +62,25 @@ theorem stackRun_law (L : List V) : ∀ (s : State (V := V) (E := E) (I := I)) (
     MeasurableSet {σ : CopyStacks G | stackRun G ι σ s k L ∈ B} ∧
       variableStackLaw (IncidentCopy G) {σ | stackRun G ι σ s k L ∈ B} =
         driversLaw G (uniformLetterLaw G hconn) {ω | classicalExplore G ι s L ω ∈ B} := by
-  letI : Nonempty (Letter G) := ⟨fun v => @Classical.ofNonempty _ (incident_nonempty G hconn v)⟩
+  let : Nonempty (Letter G) := ⟨fun v => @Classical.ofNonempty _ (incident_nonempty G hconn v)⟩
   induction L with
   | nil =>
     intro s k B
     by_cases hs : some s ∈ B
     · have h1 : {σ : CopyStacks G | stackRun G ι σ s k [] ∈ B} = Set.univ := by
         ext σ
-        simp only [stackRun, Set.mem_setOf_eq, hs, Set.mem_univ]
+        simp only [stackRun, Set.mem_ofPred_eq, hs, Set.mem_univ]
       have h2 : {ω : ℕ → Driver G | classicalExplore G ι s [] ω ∈ B} = Set.univ := by
         ext ω
-        simp only [classicalExplore, Set.mem_setOf_eq, hs, Set.mem_univ]
+        simp only [classicalExplore, Set.mem_ofPred_eq, hs, Set.mem_univ]
       rw [h1, h2]
       exact ⟨MeasurableSet.univ, by rw [measure_univ, measure_univ]⟩
     · have h1 : {σ : CopyStacks G | stackRun G ι σ s k [] ∈ B} = ∅ := by
         ext σ
-        simp only [stackRun, Set.mem_setOf_eq, hs, Set.mem_empty_iff_false]
+        simp only [stackRun, Set.mem_ofPred_eq, hs, Set.mem_empty_iff_false]
       have h2 : {ω : ℕ → Driver G | classicalExplore G ι s [] ω ∈ B} = ∅ := by
         ext ω
-        simp only [classicalExplore, Set.mem_setOf_eq, hs, Set.mem_empty_iff_false]
+        simp only [classicalExplore, Set.mem_ofPred_eq, hs, Set.mem_empty_iff_false]
       rw [h1, h2]
       exact ⟨MeasurableSet.empty, by rw [measure_empty, measure_empty]⟩
   | cons x xs ih =>
@@ -89,11 +89,11 @@ theorem stackRun_law (L : List V) : ∀ (s : State (V := V) (E := E) (I := I)) (
     · have h1 : {σ : CopyStacks G | stackRun G ι σ s k (x :: xs) ∈ B} =
           {σ | stackRun G ι σ s k xs ∈ B} := by
         ext σ
-        simp only [Set.mem_setOf_eq, stackRun, if_pos hx]
+        simp only [Set.mem_ofPred_eq, stackRun, ite_eq_left hx]
       have h2 : {ω : ℕ → Driver G | classicalExplore G ι s (x :: xs) ω ∈ B} =
           {ω | classicalExplore G ι s xs ω ∈ B} := by
         ext ω
-        simp only [Set.mem_setOf_eq, classicalExplore, if_pos hx]
+        simp only [Set.mem_ofPred_eq, classicalExplore, ite_eq_left hx]
       rw [h1, h2]
       exact ih s k B
     · let R := s.roots
@@ -111,7 +111,7 @@ theorem stackRun_law (L : List V) : ∀ (s : State (V := V) (E := E) (I := I)) (
       have hS : {σ : CopyStacks G | stackRun G ι σ s k (x :: xs) ∈ B} =
           (⋃ L, A L ∩ C L) ∪ ((⋃ L, A L)ᶜ ∩ {_σ | none ∈ B}) := by
         ext σ
-        simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff,
+        simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff,
           Set.mem_compl_iff, not_exists, A, C]
         by_cases hh : hits G R x (stackDriver G σ k x)
         · obtain ⟨L, hL⟩ := (hits_iff_exists_rowCyl G R x _).mp hh
@@ -138,7 +138,7 @@ theorem stackRun_law (L : List V) : ∀ (s : State (V := V) (E := E) (I := I)) (
       have hS' : {ω : ℕ → Driver G | classicalExplore G ι s (x :: xs) ω ∈ B} =
           (⋃ L, A' L ∩ C' L) ∪ ((⋃ L, A' L)ᶜ ∩ {_ω | none ∈ B}) := by
         ext ω
-        simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff,
+        simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff,
           Set.mem_compl_iff, not_exists, A', C', D]
         by_cases hh : hits G R x (ω 0)
         · obtain ⟨L, hL⟩ := (hits_iff_exists_rowCyl G R x _).mp hh

@@ -73,7 +73,7 @@ theorem graph_connected (Γ : Finset Site2) :
 theorem degree_four {Γ : Finset Site2} (x : Γ) :
     Burning.degree (graph Γ) (vertexEquiv Γ x).val = 4 := by
   change Burning.degree (Burning.heldGraph _ _ _ _ _ _) (some (activeEquiv Γ x)) = 4
-  rw [Burning.degree_held_graph, if_pos (activeEquiv Γ x).property]
+  rw [Burning.degree_held_graph, ite_eq_left (activeEquiv Γ x).property]
   exact Components.wired_graph_degree _
 
 end

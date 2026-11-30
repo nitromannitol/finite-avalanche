@@ -25,14 +25,14 @@ theorem finite_forest_color_monotonicity {V E : Type} [Fintype V] [Fintype E]
           Nat.card (G.RootedForest (A' ∪ C)) ≤
         (Nat.card {F : G.RootedForest (A ∪ C) | G.oneVertices F.val C ∈ H} : ℝ) /
           Nat.card (G.RootedForest (A ∪ C))) := by
-  letI : Fintype {v : V // v ∈ A ∪ C} :=
+  let : Fintype {v : V // v ∈ A ∪ C} :=
       @Subtype.fintype V (fun v => v ∈ A ∪ C)
         (fun v => Classical.propDecidable (v ∈ A ∪ C)) inferInstance
   have hc := G.supportGraph_preconnected_of_reaches _hconn
   have hRold : (A ∪ C).Nonempty := _hA.mono Set.subset_union_left
   constructor
   · intro C' hCC' _hC' H hH
-    letI : Fintype {v : V // v ∈ A ∪ C'} :=
+    let : Fintype {v : V // v ∈ A ∪ C'} :=
       @Subtype.fintype V (fun v => v ∈ A ∪ C')
         (fun v => Classical.propDecidable (v ∈ A ∪ C')) inferInstance
     have hRnew : (A ∪ C').Nonempty := _hA.mono Set.subset_union_left
@@ -65,7 +65,7 @@ theorem finite_forest_color_monotonicity {V E : Type} [Fintype V] [Fintype E]
         Nat.card (G.RootedForest (A ∪ C))
     linarith only [h]
   · intro A' hAA' _hA'C H hH
-    letI : Fintype {v : V // v ∈ A' ∪ C} :=
+    let : Fintype {v : V // v ∈ A' ∪ C} :=
       @Subtype.fintype V (fun v => v ∈ A' ∪ C)
         (fun v => Classical.propDecidable (v ∈ A' ∪ C)) inferInstance
     have hRmore : (A' ∪ C).Nonempty := (_hA.mono hAA').mono Set.subset_union_left

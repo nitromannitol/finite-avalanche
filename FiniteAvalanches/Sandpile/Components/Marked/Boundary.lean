@@ -18,8 +18,8 @@ theorem source_degree_four_of_marked_neighbors {N : ℕ} {o : FiniteWired.Active
     hS (hN (Finset.mem_insert_of_mem (Finset.mem_biUnion.mpr
       ⟨i, Finset.mem_univ _, Finset.mem_insert_of_mem (Finset.mem_singleton_self _)⟩)))
   have he := degree_eq_sum C.val (FiniteWired.site o)
-  simp only [nbrSumZ, Fin.sum_univ_two, if_pos (hp 0), if_pos (hp 1),
-    if_pos (hm 0), if_pos (hm 1)] at he
+  simp only [nbrSumZ, Fin.sum_univ_two, ite_eq_left (hp 0), ite_eq_left (hp 1),
+    ite_eq_left (hm 0), ite_eq_left (hm 1)] at he
   omega
 
 theorem marked_root_degree_four {N : ℕ} {o : FiniteWired.Active N}
@@ -65,7 +65,7 @@ theorem marked_boundary_contact_iff {N : ℕ} {o : FiniteWired.Active N}
         b.val ∈ (inducedGraph (insideSupport C)).span t (markedVertices C S)) ↔
       ∃ v : insideSupport C, Burning.degree (inducedGraph (insideSupport C)) v < 4 ∧
         v ∈ (inducedGraph (insideSupport C)).span t (markedVertices C S) := by
-  letI : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
+  let : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
   intro t
   constructor
   · rintro ⟨b, hb, hspan⟩

@@ -67,10 +67,10 @@ theorem step_preserves_no_fsc {Γ : Finset Site2} {η ζ : Field Γ}
     have hn := step_preserves_nonnegative (no_fsc_nonnegative ha) (Step.fire η o hu)
     have hb : Waves.allowed Γ (fun x => extend η x + lap (dirac o.val) x) :=
       Waves.allowed_topple ((no_fsc_iff_allowed η).mp ha) (fun x hx => by
-        simpa only [extend, dif_pos hx, topple] using hn ⟨x, hx⟩)
+        simpa only [extend, dite_eq_left hx, topple] using hn ⟨x, hx⟩)
     apply (no_fsc_iff_allowed _).mpr
     exact (Waves.allowed_congr (fun x hx => by
-      simp only [extend, dif_pos hx, topple])).mp hb
+      simp only [extend, dite_eq_left hx, topple])).mp hb
 
 theorem reach_preserves_no_fsc {Γ : Finset Site2} {η ζ : Field Γ}
     (ha : NoFSC η) (h : Reach η ζ) : NoFSC ζ := by

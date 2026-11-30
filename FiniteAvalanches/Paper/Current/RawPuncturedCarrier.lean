@@ -51,7 +51,7 @@ theorem extension_source {N : ℕ} {o : FiniteWired.Active N} (a : ℤ) (η : St
 
 theorem extension_site {N : ℕ} {o : FiniteWired.Active N} (a : ℤ) (η : State o)
     (x : volume o) : extension a η x.val = η.val.val x := by
-  rw [extension, if_neg (Finset.mem_erase.mp x.property).1, RawInteger.extend_site]
+  rw [extension, ite_eq_right (Finset.mem_erase.mp x.property).1, RawInteger.extend_site]
 
 theorem extension_eq_wired {N : ℕ} {o : FiniteWired.Active N} (a : ℤ) (η : State o) :
     extension a η = wiredHeight a (encode η) := by
@@ -65,10 +65,10 @@ theorem extension_eq_wired {N : ℕ} {o : FiniteWired.Active N} (a : ℤ) (η : 
       rw [he]
       change η.val.val y = wiredHeight a (encode η) (FiniteWired.site (volumeOff y).val)
       rw [wired_height_site, active_height_off, encode_value, off_site_volume_off]
-    · simp only [extension, if_neg hx, RawInteger.extend, wiredHeight, dif_neg hb]
+    · simp only [extension, ite_eq_right hx, RawInteger.extend, wiredHeight, dite_eq_right hb]
       have hm : x ∉ volume o := fun hm => hb ((mem_box_sites N x).mp
         (Finset.mem_erase.mp hm).2)
-      rw [dif_neg hm]
+      rw [dite_eq_right hm]
 
 theorem encode_allowed {N : ℕ} {o : FiniteWired.Active N} (η : State o) :
     punctured_allowed (encode η) := by
@@ -77,7 +77,7 @@ theorem encode_allowed {N : ℕ} {o : FiniteWired.Active N} (η : State o) :
   apply (allowed_congr (V := volume o) (h := RawInteger.extend η.val.val) ?_).mp h
   intro x hx
   rw [← extension_eq_wired]
-  simp only [extension, if_neg (Finset.mem_erase.mp hx).1]
+  simp only [extension, ite_eq_right (Finset.mem_erase.mp hx).1]
 
 def toOld {N : ℕ} {o : FiniteWired.Active N} (η : State o) : Punctured N o :=
   ⟨encode η, encode_allowed η⟩
@@ -91,7 +91,7 @@ def fromOld {N : ℕ} {o : FiniteWired.Active N} (h : Punctured N o) : State o :
       omega⟩,
     (RawInteger.no_fsc_iff_accessible _).mp ((RawInteger.no_fsc_iff_allowed _).mpr
       ((allowed_congr (V := volume o) (h := wiredHeight (-1) h.val)
-        (fun x hx => by simp only [RawInteger.extend, dif_pos hx])).mp h.property))⟩
+        (fun x hx => by simp only [RawInteger.extend, dite_eq_left hx])).mp h.property))⟩
 
 theorem to_old_from_old {N : ℕ} {o : FiniteWired.Active N} (h : Punctured N o) :
     toOld (fromOld h) = h := by

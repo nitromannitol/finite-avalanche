@@ -16,10 +16,10 @@ private theorem nested_original_forest_coupling {V E : Type} [Fintype V] [Fintyp
       (∑ S, ∑ T, q S T) = 1 ∧
       (∀ S T, q S T ≠ 0 →
         G.is_rooted_forest R' S ∧ G.is_rooted_forest R T ∧ S ⊆ T) := by
-  letI : Fintype {v : V // v ∈ R} :=
+  let : Fintype {v : V // v ∈ R} :=
     @Subtype.fintype V (fun v => v ∈ R)
       (fun v => Classical.propDecidable (v ∈ R)) inferInstance
-  letI : Fintype {v : V // v ∈ R'} :=
+  let : Fintype {v : V // v ∈ R'} :=
     @Subtype.fintype V (fun v => v ∈ R')
       (fun v => Classical.propDecidable (v ∈ R')) inferInstance
   have hc := G.supportGraph_preconnected_of_reaches hconn
@@ -51,11 +51,11 @@ private theorem nested_original_forest_coupling {V E : Type} [Fintype V] [Fintyp
     exact Finset.single_le_sum (fun U _ => hq U T) (Finset.mem_univ S)
   have hS : G.is_rooted_forest R' S := by
     by_contra hn
-    simp only [uniformRootedForestMass, if_neg hn] at hr
+    simp only [uniformRootedForestMass, ite_eq_right hn] at hr
     exact (not_lt_of_ge hr) hpos
   have hT : G.is_rooted_forest R T := by
     by_contra hn
-    simp only [uniformRootedForestMass, if_neg hn] at hc'
+    simp only [uniformRootedForestMass, ite_eq_right hn] at hc'
     exact (not_lt_of_ge hc') hpos
   exact ⟨hS, hT, by by_contra hn; exact hne (hsupport S T hn)⟩
 

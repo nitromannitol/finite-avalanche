@@ -17,7 +17,7 @@ theorem inner_tree_nonempty_of_core {N : ℕ} {o : FiniteWired.Active N}
     [LinearOrder (InducedEdge (insideSupport C))] :
     letI : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
     Nonempty (inducedGraph (insideSupport C)).SpanningTree := by
-  letI : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
+  let : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
   change Nonempty (Burning.copiedTreeGraph
     (Burning.originalGraph (inducedGraph (insideSupport C)))).SpanningTree
   have hf : Nonempty (Burning.AllowedField
@@ -42,8 +42,8 @@ theorem core_shape_held_past_law {N : ℕ} {o : FiniteWired.Active N}
       Measure.map (fun t : (inducedGraph (insideSupport C)).SpanningTree =>
         Burning.canonicalPastUnion (inducedGraph (insideSupport C)) (innerRoot C) t B)
         (inducedGraph (insideSupport C)).treeLaw := by
-  letI : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
-  letI := inner_tree_nonempty_of_core C
+  let : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
+  let := inner_tree_nonempty_of_core C
   have h := congrArg (Measure.map (fun r : InnerGraphAllowed C =>
     (Burning.heldBurning (inducedGraph (insideSupport C)) (Finset.univ.erase (innerRoot C))
       r.val B).image Subtype.val)) (core_shape_inner_uniform C)

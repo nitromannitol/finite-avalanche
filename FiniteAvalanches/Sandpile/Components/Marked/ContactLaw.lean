@@ -22,18 +22,18 @@ theorem core_fiber_omission_eq_component_contact {N : ℕ} {o : FiniteWired.Acti
       ((WiredTrees.graph N).insideContact
         (positiveSupportEquiv S (source_mem_of_marked_neighbors S hN) C)) := by
   let dE : DecidableEq (InducedEdge (insideSupport C.val)) := inferInstance
-  letI : Nonempty (InnerTrees C.val) := Fintype.card_pos_iff.mp C.property.2.1
+  let : Nonempty (InnerTrees C.val) := Fintype.card_pos_iff.mp C.property.2.1
   let nf : Nonempty (@FiniteAvalanches.Trees.Multigraph.SpanningTree
       (insideSupport C.val) (InducedEdge (insideSupport C.val)) _ _ dE
       (inducedGraph (insideSupport C.val))) :=
     Nonempty.map (innerInducedTreeEquiv C.val).symm inferInstance
-  letI : Nonempty (CoreField o C.val.val) :=
+  let : Nonempty (CoreField o C.val.val) :=
     (core_nonempty_iff_tree_cards C.val).mpr C.property.2
-  letI : LinearOrder (InducedEdge (insideSupport C.val)) :=
+  let : LinearOrder (InducedEdge (insideSupport C.val)) :=
     LinearOrder.lift' (Fintype.equivFin (InducedEdge (insideSupport C.val)))
       (Fintype.equivFin (InducedEdge (insideSupport C.val))).injective
-  letI : DecidableEq (InducedEdge (insideSupport C.val)) := LinearOrder.toDecidableEq
-  letI := inner_tree_nonempty_of_core C.val
+  let : DecidableEq (InducedEdge (insideSupport C.val)) := LinearOrder.toDecidableEq
+  let := inner_tree_nonempty_of_core C.val
   change FiniteAvalanches.uniformMeasure (CoreField o C.val.val)
     {g | ¬ markedSites S ⊆ heldInterior g.val.val C.val} = _
   have he := core_uniform_marked_event C.val (markedSites S) C.property.1
@@ -73,7 +73,7 @@ theorem core_fiber_omission_eq_component_contact {N : ℕ} {o : FiniteWired.Acti
   have ht := congrArg (fun μ => μ ((WiredTrees.graph N).insideContact
     (positiveSupportEquiv S (source_mem_of_marked_neighbors S hN) C)))
     (inner_induced_tree_law S (source_mem_of_marked_neighbors S hN) C)
-  rw [Measure.map_apply (measurable_of_finite _) (by trivial),
+  erw [Measure.map_apply (measurable_of_finite _) (by trivial),
     inside_contact_preimage S (source_mem_of_marked_neighbors S hN) C] at ht
   exact he.trans (hp.trans ht)
 

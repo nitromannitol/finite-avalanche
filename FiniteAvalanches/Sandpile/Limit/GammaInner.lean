@@ -178,7 +178,7 @@ theorem toLattice_mem_iff
     have hxB : (innerVertex hSΓ x).val ∉ vertexSet Γ B := by
       rw [innerVertex_val, mem_vertexSet]
       exact hx
-    exact lt_of_lt_of_eq h ((if_neg hxB).trans (by
+    exact lt_of_lt_of_eq h ((ite_eq_right hxB).trans (by
       rw [innerVertex_val, activeDegree_vertexSet hSΓ]))
   simp only [latticeInner, Finset.mem_filter, Finset.mem_univ, true_and]
   refine ⟨fun ha => ⟨hcond1, fun T hTS hT => ?_⟩, fun ⟨_, h2⟩ H hHA hf => ?_⟩

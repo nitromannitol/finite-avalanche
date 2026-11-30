@@ -42,7 +42,8 @@ def colors (R : RootPair) (f : RootedForest R) : ColorField :=
 
 theorem colors_eq_true_iff (R : RootPair) (f : RootedForest R) (x : Site 2) :
     colors R f x = true ↔ ∃ r ∈ R.one, (toGraph f.val).Reachable x r := by
-  simp only [colors, decide_eq_true_eq, oneVertices, Set.mem_ofPred_eq]
+  simp only [colors, oneVertices, Set.mem_ofPred_eq]
+  exact decide_eq_true_iff
 
 theorem colors_of_one_root (R : RootPair) (f : RootedForest R) {x : Site 2}
     (hx : x ∈ R.one) : colors R f x = true :=

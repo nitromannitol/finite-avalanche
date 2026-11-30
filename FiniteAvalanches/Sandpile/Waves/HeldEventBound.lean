@@ -30,7 +30,6 @@ theorem finite_avalanche_leaves_probability_le_held {N : ℕ} (o : FiniteWired.A
            simp only [Finset.mem_univ]
          · intro g _
            split_ifs <;> rfl)
-      | rfl
   · exact le_refl _
 
 end

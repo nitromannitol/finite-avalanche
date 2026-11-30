@@ -21,9 +21,9 @@ theorem core_shape_full_boundary_contact {N : ℕ} {o : FiniteWired.Active N}
     (inducedGraph (insideSupport C)).treeLaw
       {t | ∃ v : insideSupport C, Burning.degree (inducedGraph (insideSupport C)) v < 4 ∧
         v ∈ (inducedGraph (insideSupport C)).span t (markedVertices C S)} := by
-  letI : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
-  letI : Nonempty (CoreField o C.val) := nonempty_core_of_mass_ne_zero C hc
-  letI := inner_tree_nonempty_of_core C
+  let : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
+  let : Nonempty (CoreField o C.val) := nonempty_core_of_mass_ne_zero C hc
+  let := inner_tree_nonempty_of_core C
   have he : {t : (inducedGraph (insideSupport C)).SpanningTree |
       ∃ b ∈ boundaryVertices C,
         b.val ∈ (inducedGraph (insideSupport C)).span t (markedVertices C S)} =

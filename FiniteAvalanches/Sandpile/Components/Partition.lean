@@ -39,17 +39,17 @@ theorem sum_held_omissions_by_core {N : ℕ} (o : FiniteWired.Active N)
   apply Finset.sum_congr rfl
   intro C _
   by_cases hSC : S ⊆ C.val
-  · rw [if_pos hSC]
+  · rw [ite_eq_left hSC]
     apply Finset.sum_congr rfl
     intro g _
     have he : coreShape g.val.val = C := Subtype.ext g.property
     rw [he, g.property]
     simp only [hSC, true_and]
-  · rw [if_neg hSC]
+  · rw [ite_eq_right hSC]
     apply Finset.sum_eq_zero
     intro g _
     rw [g.property]
-    simp only [hSC, false_and, if_false]
+    simp only [hSC, false_and, ite_false]
 
 end
 end FiniteAvalanches.Sandpile.Components

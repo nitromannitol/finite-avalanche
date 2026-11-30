@@ -16,8 +16,8 @@ theorem inner_induced_tree_law {N : ℕ} {o : FiniteWired.Active N}
       Nonempty.map (innerInducedTreeEquiv C.val).symm inferInstance
     ((inducedGraph (insideSupport C.val)).treeLaw).map (innerInducedTreeEquiv C.val) =
       (WiredTrees.graph N).componentLaw (positiveSupportEquiv S ho C) := by
-  letI : Nonempty (InnerTrees C.val) := Fintype.card_pos_iff.mp C.property.2.1
-  letI : Nonempty (inducedGraph (insideSupport C.val)).SpanningTree :=
+  let : Nonempty (InnerTrees C.val) := Fintype.card_pos_iff.mp C.property.2.1
+  let : Nonempty (inducedGraph (insideSupport C.val)).SpanningTree :=
     Nonempty.map (innerInducedTreeEquiv C.val).symm inferInstance
   change (FiniteAvalanches.uniformMeasure _).map (innerInducedTreeEquiv C.val) =
     FiniteAvalanches.uniformMeasure _

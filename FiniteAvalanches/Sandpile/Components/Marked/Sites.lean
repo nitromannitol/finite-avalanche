@@ -93,7 +93,7 @@ theorem past_meets_marked_iff_boundary_span {N : ℕ} {o : FiniteWired.Active N}
     ∀ t : (inducedGraph (insideSupport C)).SpanningTree, (∃ v ∈ markedVertices C S, v ∈ Burning.canonicalPastUnion
       (inducedGraph (insideSupport C)) (innerRoot C) t (boundaryVertices C)) ↔
     ∃ b ∈ boundaryVertices C, b.val ∈ (inducedGraph (insideSupport C)).span t (markedVertices C S) := by
-  letI : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
+  let : DecidableEq (InducedEdge (insideSupport C)) := LinearOrder.toDecidableEq
   intro t
   have he := (inducedGraph (insideSupport C)).past_union_meets_iff_span t (innerRoot C)
     (markedVertices C S : Set (insideSupport C)) (marked_root_mem C S ho)

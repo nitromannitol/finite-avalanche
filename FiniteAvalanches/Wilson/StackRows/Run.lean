@@ -61,12 +61,12 @@ theorem stackTrace_eq_of_agree (σ σ' : CopyStacks G) (k : Cursor V) (x : V) (n
       traceStep (stackTrace G σ' k x n)
         (σ' ((stackTrace G σ' k x n).1, traceCursor G σ' k x n (stackTrace G σ' k x n).1))
     rw [h n (Nat.lt_succ_self n)]
-    letI : Quiver V := instructionQuiver (incidentCopyHead G)
+    let : Quiver V := instructionQuiver (incidentCopyHead G)
     exact congrArg (fun t : Σ y : V, Quiver.Path x y => traceStep t (σ' (t.1, consume k t.2 t.1))) ih'
 
 theorem traceCursor_ge (σ : CopyStacks G) (k : Cursor V) (x : V) (n : ℕ) :
     k ≤ traceCursor G σ k x n := by
-  letI : Quiver V := instructionQuiver (incidentCopyHead G)
+  let : Quiver V := instructionQuiver (incidentCopyHead G)
   intro v
   change k v ≤ consume k (stackTrace G σ k x n).2 v
   rw [consume_apply]
@@ -84,7 +84,7 @@ theorem stackTrace_eq_of_agree_off (σ σ' : CopyStacks G) (R : Set V) (k : Curs
 /-- The cursor after a hit consumes at least the initial cursor. -/
 theorem stackCursor_ge (σ : CopyStacks G) (R : Set V) (k : Cursor V) (x : V) :
     k ≤ stackCursor G σ R k x := by
-  letI : Quiver V := instructionQuiver (incidentCopyHead G)
+  let : Quiver V := instructionQuiver (incidentCopyHead G)
   unfold stackCursor
   split_ifs with h
   · obtain ⟨hrun, _, _⟩ := instructionTrace_erasure R (incidentCopyHead G) (fun v i => σ (v, i))
@@ -108,7 +108,7 @@ theorem query_stackDriver_of_hit (s : State (V := V) (E := E) (I := I)) (σ : Co
     refine ⟨by rw [position_stackDriver]; exact hN, fun i hi => ?_⟩
     rw [position_stackDriver]
     exact hmin i hi
-  rw [query, if_neg hx, dif_pos hh, hf]
+  rw [query, ite_eq_right hx, dite_eq_left hh, hf]
 
 /-- A stack walk which never hits fails. -/
 theorem query_stackDriver_of_not_hit (s : State (V := V) (E := E) (I := I)) (σ : CopyStacks G)
@@ -128,7 +128,7 @@ theorem stackCursor_of_hit (σ : CopyStacks G) (R : Set V) (k : Cursor V) (x : V
   have hh : ∃ n, (stackTrace G σ k x n).1 ∈ R := ⟨N, hN⟩
   have hf : Nat.find hh = N := (Nat.find_eq_iff hh).mpr ⟨hN, hmin⟩
   unfold stackCursor
-  rw [dif_pos hh, hf]
+  rw [dite_eq_left hh, hf]
 
 theorem traceCursor_congr (σ σ' : CopyStacks G) (k : Cursor V) (x : V) (n : ℕ)
     (h : stackTrace G σ k x n = stackTrace G σ' k x n) :
@@ -146,9 +146,9 @@ theorem stackRun_congr (L : List V) : ∀ (s : State (V := V) (E := E) (I := I))
   | cons x xs ih =>
     intro s k σ σ' hσ
     by_cases hx : x ∈ s.roots
-    · simp only [stackRun, if_pos hx]
+    · simp only [stackRun, ite_eq_left hx]
       exact ih s k σ σ' hσ
-    · simp only [stackRun, if_neg hx]
+    · simp only [stackRun, ite_eq_right hx]
       by_cases hh : ∃ n, (stackTrace G σ k x n).1 ∈ s.roots
       · let N := Nat.find hh
         have hNm : (stackTrace G σ k x N).1 ∈ s.roots := Nat.find_spec hh
@@ -231,7 +231,7 @@ theorem stackCursor_eq_wordCursor (σ : CopyStacks G) (R : Set V) (k : Cursor V)
   have h₀ : stackDriver G hne.some k x ∈ rowCyl G R x L := hne.some_mem
   obtain ⟨hN, hmin⟩ := stackTrace_hit_of_mem G σ R k x L hσ
   obtain ⟨hN₀, hmin₀⟩ := stackTrace_hit_of_mem G hne.some R k x L h₀
-  rw [wordCursor, dif_pos hne, stackCursor_of_hit G σ R k x L.length hN hmin,
+  rw [wordCursor, dite_eq_left hne, stackCursor_of_hit G σ R k x L.length hN hmin,
     stackCursor_of_hit G hne.some R k x L.length hN₀ hmin₀,
     stackTrace_eq_of_mem G σ hne.some R k x L hσ h₀]
 
@@ -241,7 +241,7 @@ theorem stackRun_cons_of_mem (s : State (V := V) (E := E) (I := I)) (k : Cursor 
     (hσ : stackDriver G σ k x ∈ rowCyl G s.roots x L) :
     stackRun G ι σ s k (x :: xs) =
       stackRun G ι σ (wordAttach G ι s x L) (wordCursor G s.roots k x L) xs := by
-  simp only [stackRun, if_neg hx]
+  simp only [stackRun, ite_eq_right hx]
   rw [query_eq_wordAttach G ι s x hx L _ hσ, Option.bind_some,
     stackCursor_eq_wordCursor G σ s.roots k x L hσ]
 
@@ -250,7 +250,7 @@ theorem stackRun_cons_of_not_hits (s : State (V := V) (E := E) (I := I)) (k : Cu
     (x : V) (xs : List V) (hx : x ∉ s.roots) (σ : CopyStacks G)
     (hh : ¬ hits G s.roots x (stackDriver G σ k x)) :
     stackRun G ι σ s k (x :: xs) = none := by
-  simp only [stackRun, if_neg hx]
+  simp only [stackRun, ite_eq_right hx]
   rw [query_of_not_hits G ι s x hx _ hh]
   rfl
 
@@ -261,7 +261,7 @@ theorem classicalExplore_cons_of_mem (s : State (V := V) (E := E) (I := I)) (x :
     (hω : ω 0 ∈ rowCyl G s.roots x L) :
     classicalExplore G ι s (x :: xs) ω =
       classicalExplore G ι (wordAttach G ι s x L) xs (fun i => ω (i + 1)) := by
-  simp only [classicalExplore, if_neg hx]
+  simp only [classicalExplore, ite_eq_right hx]
   rw [query_eq_wordAttach G ι s x hx L _ hω, Option.bind_some]
 
 /-- Without a hit of the first row the classical protocol fails. -/
@@ -269,7 +269,7 @@ theorem classicalExplore_cons_of_not_hits (s : State (V := V) (E := E) (I := I))
     (xs : List V) (hx : x ∉ s.roots) (ω : ℕ → Driver G)
     (hh : ¬ hits G s.roots x (ω 0)) :
     classicalExplore G ι s (x :: xs) ω = none := by
-  simp only [classicalExplore, if_neg hx]
+  simp only [classicalExplore, ite_eq_right hx]
   rw [query_of_not_hits G ι s x hx _ hh]
   rfl
 
@@ -278,8 +278,8 @@ theorem walkPath_vertices_stackDriver (σ : CopyStacks G) (k : Cursor V) (x : V)
     @Quiver.Path.vertices (ULift.{0} V) (pathQuiver G) _ _ (walkPath G x (stackDriver G σ k x) n) =
       (@Quiver.Path.vertices V (instructionQuiver (incidentCopyHead G)) _ _
         (stackTrace G σ k x n).2).map ULift.up := by
-  letI : Quiver V := instructionQuiver (incidentCopyHead G)
-  letI : Quiver (ULift.{0} V) := pathQuiver G
+  let : Quiver V := instructionQuiver (incidentCopyHead G)
+  let : Quiver (ULift.{0} V) := pathQuiver G
   induction n with
   | zero => rfl
   | succ n ih =>
@@ -297,8 +297,8 @@ theorem wordAddr_root_or_lt (s : State (V := V) (E := E) (I := I)) (k : Cursor V
     (hσ : stackDriver G σ k x ∈ rowCyl G s.roots x L) (i : ℕ) (hi : i < L.length) :
     (wordAddr G x k L i).1 ∈ (wordAttach G ι s x L).roots ∨
       (wordAddr G x k L i).2 < wordCursor G s.roots k x L (wordAddr G x k L i).1 := by
-  letI : Quiver V := instructionQuiver (incidentCopyHead G)
-  letI : Quiver (ULift.{0} V) := pathQuiver G
+  let : Quiver V := instructionQuiver (incidentCopyHead G)
+  let : Quiver (ULift.{0} V) := pathQuiver G
   obtain ⟨hN, hmin⟩ := stackTrace_hit_of_mem G σ s.roots k x L hσ
   have hattach : wordAttach G ι s x L = attachAt G ι s x (stackDriver G σ k x) L.length := by
     have h := (query_eq_wordAttach G ι s x hx L _ hσ).symm.trans
@@ -345,7 +345,7 @@ theorem measurableSet_rowCyl (R : Set V) (x : V) (L : List E) :
       {_ω | ValidWord G R x L} ∩ ⋂ i ∈ Finset.range L.length,
         (fun ω : Driver G => ω i) ⁻¹' {a | L[i]? = some (a (wordPos G x L i)).val} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Finset.mem_range,
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter, Finset.mem_range,
       Set.mem_preimage]
   rw [he]
   exact (MeasurableSet.const _).inter

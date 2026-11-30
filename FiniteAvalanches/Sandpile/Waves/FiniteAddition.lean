@@ -202,7 +202,7 @@ theorem finite_addition_preserves_law {N : ℕ} (o : FiniteWired.Active N) :
   rw [MeasureTheory.Measure.map_apply (measurable_of_finite _) (measurableSet_singleton _)]
   have he : (finiteAdditionEquiv o) ⁻¹' {η} = {(finiteAdditionEquiv o).symm η} := by
     ext x
-    exact (finiteAdditionEquiv o).eq_symm_apply
+    exact (finiteAdditionEquiv o).eq_symm_apply.symm
   rw [he, FiniteWired.law_singleton, FiniteWired.law_singleton]
 
 end

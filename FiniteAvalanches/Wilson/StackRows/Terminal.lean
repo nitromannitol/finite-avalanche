@@ -78,7 +78,7 @@ theorem loopErase_mapPath {a b : V} (p : Path a b) :
         exact hF hyc ▸ hy
       · exact List.mem_map_of_mem
     by_cases hc : c ∈ (loopErase p).vertices
-    · rw [dif_pos (hmem.mpr hc), dif_pos hc]
+    · rw [dite_eq_left (hmem.mpr hc), dite_eq_left hc]
       have key : ∀ (q : Path a b) (hq : loopErase (F.mapPath p) = F.mapPath q)
           (h : F.obj c ∈ (loopErase (F.mapPath p)).vertices) (h' : c ∈ q.vertices),
           prefixTo (loopErase (F.mapPath p)) (F.obj c) h = F.mapPath (prefixTo q c h') := by
@@ -88,7 +88,7 @@ theorem loopErase_mapPath {a b : V} (p : Path a b) :
         intro h
         exact prefixTo_mapPath F hF q c h' h
       exact key _ ih _ hc
-    · rw [dif_neg (fun h => hc (hmem.mp h)), dif_neg hc, ih]
+    · rw [dite_eq_right (fun h => hc (hmem.mp h)), dite_eq_right hc, ih]
       rfl
 
 end Naturality
@@ -116,8 +116,8 @@ theorem packedPath_stackDriver (σ : CopyStacks G) (k : Cursor V) (x : V) (n : �
     letI : Quiver (ULift.{0} V) := pathQuiver G
     packedPath G x (stackDriver G σ k x) n =
       ⟨(stackTrace G σ k x n).1, (instructionPrefunctor G).mapPath (stackTrace G σ k x n).2⟩ := by
-  letI : Quiver V := instructionQuiver (incidentCopyHead G)
-  letI : Quiver (ULift.{0} V) := pathQuiver G
+  let : Quiver V := instructionQuiver (incidentCopyHead G)
+  let : Quiver (ULift.{0} V) := pathQuiver G
   induction n with
   | zero => rfl
   | succ n ih =>
@@ -138,8 +138,8 @@ theorem attachAt_stackDriver_edges (s : State (V := V) (E := E) (I := I)) (σ : 
     (attachAt G ι s x (stackDriver G σ k x) n).edges =
       s.edges ∪ pathCopies G ((instructionPrefunctor G).mapPath
         (loopErase (stackTrace G σ k x n).2)) := by
-  letI : Quiver V := instructionQuiver (incidentCopyHead G)
-  letI : Quiver (ULift.{0} V) := pathQuiver G
+  let : Quiver V := instructionQuiver (incidentCopyHead G)
+  let : Quiver (ULift.{0} V) := pathQuiver G
   change s.edges ∪ pathCopies G (loopErase (packedPath G x (stackDriver G σ k x) n).2) = _
   rw [packedPath_stackDriver]
   change s.edges ∪ pathCopies G (loopErase ((instructionPrefunctor G).mapPath
@@ -153,15 +153,15 @@ theorem attachAt_stackDriver_roots (s : State (V := V) (E := E) (I := I)) (σ : 
     letI : Quiver V := instructionQuiver (incidentCopyHead G)
     (attachAt G ι s x (stackDriver G σ k x) n).roots =
       s.roots ∪ {v | v ∈ (loopErase (stackTrace G σ k x n).2).vertices} := by
-  letI : Quiver V := instructionQuiver (incidentCopyHead G)
-  letI : Quiver (ULift.{0} V) := pathQuiver G
+  let : Quiver V := instructionQuiver (incidentCopyHead G)
+  let : Quiver (ULift.{0} V) := pathQuiver G
   change s.roots ∪ {v | ULift.up v ∈ (loopErase (packedPath G x (stackDriver G σ k x) n).2).vertices} = _
   rw [packedPath_stackDriver]
   change s.roots ∪ {v | ULift.up v ∈ (loopErase ((instructionPrefunctor G).mapPath
     (stackTrace G σ k x n).2)).vertices} = _
   rw [loopErase_mapPath (instructionPrefunctor G) ULift.up_injective, mapPath_vertices]
   ext v
-  simp only [Set.mem_union, Set.mem_setOf_eq]
+  simp only [Set.mem_union, Set.mem_ofPred_eq]
   constructor
   · rintro (h | h)
     · exact Or.inl h
@@ -180,8 +180,8 @@ theorem pathCopies_mapPath_of_selected (σ : CopyStacks G) (t : Cursor V) {x y :
     selected (instructionArrowStacks (incidentCopyHead G) (fun v i => σ (v, i))) t p →
       pathCopies G ((instructionPrefunctor G).mapPath p) =
         ((departures p).map (fun v => (σ (v, t v)).val)).toFinset := by
-  letI : Quiver V := instructionQuiver (incidentCopyHead G)
-  letI : Quiver (ULift.{0} V) := pathQuiver G
+  let : Quiver V := instructionQuiver (incidentCopyHead G)
+  let : Quiver (ULift.{0} V) := pathQuiver G
   induction p with
   | nil => intro _; rfl
   | @cons b c p e ih =>

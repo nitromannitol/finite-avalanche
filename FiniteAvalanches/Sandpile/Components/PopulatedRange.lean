@@ -55,9 +55,9 @@ theorem normalized_held_omissions_eq_marked_fibers (o : FiniteWired.Active N)
   rw [normalized_held_omissions_eq_core_probabilities]
   apply Finset.sum_congr_set {C : PopulatedCoreShape o | markedSites S ⊆ C.val.val}
   · intro C hC
-    exact if_pos (show markedSites S ⊆ C.val.val from hC)
+    exact ite_eq_left (show markedSites S ⊆ C.val.val from hC)
   · intro C hC
-    exact if_neg (show ¬markedSites S ⊆ C.val.val from hC)
+    exact ite_eq_right (show ¬markedSites S ⊆ C.val.val from hC)
 
 /-- The normalized actual omission sum has exactly the manuscript's positive tree-count range.
 The probability inside each summand still denotes a whole actual field fiber. -/
@@ -78,7 +78,7 @@ theorem normalized_held_omissions_eq_positive_tree_range (o : FiniteWired.Active
 theorem core_event_zero_of_empty_component (C : ComponentShape o)
     (h : Fintype.card (InnerTrees C) = 0 ∨ Fintype.card (OuterTrees C) = 0) :
     puncturedCountingMeasure o (coreEvent C) = 0 := by
-  letI := (core_empty_iff_tree_card_zero C).mpr h
+  let := (core_empty_iff_tree_card_zero C).mpr h
   rw [punctured_counting_apply]
   change (Nat.card (CoreField o C.val) : ℝ≥0∞) / _ = 0
   rw [Nat.card_of_isEmpty, Nat.cast_zero, ENNReal.zero_div]

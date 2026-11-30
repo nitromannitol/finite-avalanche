@@ -122,7 +122,7 @@ theorem positive_source_edge_eq_horizontal {N r : ℕ} (hr : 2 ≤ r) (hrN : r �
   have hb : FiniteWired.inBox N (FiniteWired.site (origin N) + unit 0) := by
     rw [site_origin, ← axisSite_zero, ← axisSite_succ]
     exact axisSite_inBox (by omega)
-  rw [FiniteWired.directionEdge, dif_pos hb]
+  rw [FiniteWired.directionEdge, dite_eq_left hb]
   apply congrArg Sum.inl
   apply Subtype.ext
   apply Prod.ext
@@ -157,10 +157,10 @@ theorem neighbor_reaches {N r : ℕ} (hr : 2 ≤ r) (hrN : r ≤ N)
     refine ⟨FiniteWired.directionEdge (origin N) (i, true),
       directionEdge_mem_sourceEdges hr hrN _, Or.inl ⟨?_, ?_⟩⟩
     · change (FiniteWired.endpoints _).1 = _
-      rw [FiniteWired.directionEdge, dif_pos hb]
+      rw [FiniteWired.directionEdge, dite_eq_left hb]
       rfl
     · change (FiniteWired.endpoints _).2 = _
-      rw [FiniteWired.directionEdge, dif_pos hb]
+      rw [FiniteWired.directionEdge, dite_eq_left hb]
       exact congrArg some he
   · have hs : FiniteWired.site (origin N) - unit i = FiniteWired.site y := by
       rw [site_origin, hi]
@@ -174,10 +174,10 @@ theorem neighbor_reaches {N r : ℕ} (hr : 2 ≤ r) (hrN : r ≤ N)
     refine ⟨FiniteWired.directionEdge (origin N) (i, false),
       directionEdge_mem_sourceEdges hr hrN _, Or.inr ⟨?_, ?_⟩⟩
     · change (FiniteWired.endpoints _).2 = _
-      rw [FiniteWired.directionEdge, dif_pos hb]
+      rw [FiniteWired.directionEdge, dite_eq_left hb]
       rfl
     · change (FiniteWired.endpoints _).1 = _
-      rw [FiniteWired.directionEdge, dif_pos hb]
+      rw [FiniteWired.directionEdge, dite_eq_left hb]
       exact congrArg some he
 
 theorem sourceEdges_reaches_marks {N r : ℕ} (hr : 2 ≤ r) (hrN : r ≤ N)

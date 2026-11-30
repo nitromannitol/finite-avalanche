@@ -48,7 +48,7 @@ theorem subset_site_degree {N : ℕ} {D : Finset Site2} (hD : D ⊆ boxSites N)
     ext e
     simp only [Burning.incidentInto, inducedIncidentCopies, incident,
       Finset.mem_filter, Finset.mem_univ, true_and, WiredTrees.graph,
-      FiniteAvalanches.Trees.Multigraph.ofEndpoints, Set.mem_setOf_eq, hm]
+      FiniteAvalanches.Trees.Multigraph.ofEndpoints, Set.mem_ofPred_eq, hm]
     constructor
     · rintro (⟨hl, hr⟩ | ⟨hr, hl⟩)
       · exact ⟨Or.inl hl, hl ▸ hxa, hr⟩

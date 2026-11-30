@@ -22,23 +22,21 @@ theorem positive_endpoints {N : ℕ} (hN : 1 ≤ N) (i : Fin 2) :
     FiniteWired.endpoints (FiniteWired.directionEdge (origin N) (i, true)) =
       (some (origin N), some (FiniteWired.activeOfSite N (unit i) (unit_inBox hN i))) := by
   rw [FiniteWired.directionEdge]
-  simp only [site_origin, zero_add]
-  rw [dif_pos (unit_inBox hN i)]
+  rw [dite_eq_left (show FiniteWired.inBox N (FiniteWired.site (origin N) + unit i) by
+    rw [site_origin, zero_add]; exact unit_inBox hN i)]
   simp only [FiniteWired.endpoints, Prod.mk.injEq, Option.some.injEq, true_and]
   apply FiniteWired.site_injective N
-  change 0 + unit i = unit i
-  exact zero_add _
+  rw [FiniteWired.site_activeOfSite, FiniteWired.site_activeOfSite, site_origin, zero_add]
 
 theorem negative_endpoints {N : ℕ} (hN : 1 ≤ N) (i : Fin 2) :
     FiniteWired.endpoints (FiniteWired.directionEdge (origin N) (i, false)) =
       (some (FiniteWired.activeOfSite N (-unit i) (neg_unit_inBox hN i)), some (origin N)) := by
   rw [FiniteWired.directionEdge]
-  simp only [site_origin, zero_sub]
-  rw [dif_pos (neg_unit_inBox hN i)]
+  rw [dite_eq_left (show FiniteWired.inBox N (FiniteWired.site (origin N) - unit i) by
+    rw [site_origin, zero_sub]; exact neg_unit_inBox hN i)]
   simp only [FiniteWired.endpoints, Prod.mk.injEq, Option.some.injEq, and_true]
   apply FiniteWired.site_injective N
-  change 0 - unit i = -unit i
-  exact zero_sub _
+  rw [FiniteWired.site_activeOfSite, FiniteWired.site_activeOfSite, site_origin, zero_sub]
 
 theorem horizontalEdge_injective {N r : ℕ} (hrN : r ≤ N) :
     Function.Injective (horizontalEdge N r hrN) := by
@@ -101,8 +99,9 @@ theorem horizontalPath_disjoint_otherSourceEdges {N r : ℕ} (hr : 2 ≤ r) (hrN
   · have hs := congrArg (fun e => (FiniteWired.endpoints e).1) he
     rw [hl, negative_endpoints hN 0] at hs
     have hx := congrArg (fun x => FiniteWired.site x 0) (Option.some.inj hs)
-    simp only [FiniteWired.site_activeOfSite, axisVertex, axisSite, ite_true,
-      Pi.neg_apply, unit, Pi.single_eq_same] at hx
+    rw [FiniteWired.site_activeOfSite] at hx
+    simp only [axisVertex, FiniteWired.site_activeOfSite, axisSite, ite_true, Pi.neg_apply, unit,
+      Pi.single_eq_same] at hx
     omega
   · have hs := congrArg (fun e => (FiniteWired.endpoints e).1) he
     rw [hl, negative_endpoints hN 1] at hs
