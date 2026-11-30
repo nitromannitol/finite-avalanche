@@ -20,7 +20,7 @@ theorem tendsto_cylinder_of_tendsto_boxes (μ : ProbabilityMeasure StableField)
   have hE : ∀ η η' : StableField, (∀ x ∈ F, η' x = η x) →
       (η' ∈ {η : StableField | ∀ x ∈ F, η x = ζ x} ↔ η ∈ {η : StableField | ∀ x ∈ F, η x = ζ x}) := by
     intro η η' h
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     exact forall₂_congr (fun x hx => by rw [h x hx])
   exact MeasureTheory.ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto' hμ
     (by rw [(isClopen_finite_coordinate_event F _ hE).frontier_eq]; exact measure_empty)

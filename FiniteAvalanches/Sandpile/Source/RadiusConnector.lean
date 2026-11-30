@@ -44,19 +44,20 @@ theorem original_connector_copy {N r : ℕ} (hr : 2 ≤ r) (hrN : r ≤ N)
         rw [site_origin, zero_sub]
         exact neg_unit_inBox (by omega) i
       change originalCopyEdge (FiniteWired.directionEdge (origin N) (i, false)) = _
-      rw [FiniteWired.directionEdge, dif_pos hb]
+      rw [FiniteWired.directionEdge, dite_eq_left hb]
       apply Subtype.ext
-      simpa only [connectorEdge, originalCopyEdge, interiorEdge, site_origin, FiniteWired.site_activeOfSite,
-        FiniteWired.step, Bool.false_eq_true, ite_false, zero_sub] using
-        (Sym2.eq_swap : s((-unit i : Site2), 0) = s(0, -unit i))
+      simp only [connectorEdge, originalCopyEdge, interiorEdge, site_origin,
+        FiniteWired.step, Bool.false_eq_true, ite_false]
+      exact (by rw [zero_sub]; exact Sym2.eq_swap : s((0 - unit i : Site2), 0) = s(0, -unit i))
     · have hb : FiniteWired.inBox N (FiniteWired.site (origin N) + unit i) := by
         rw [site_origin, zero_add]
         exact unit_inBox (by omega) i
       change originalCopyEdge (FiniteWired.directionEdge (origin N) (i, true)) = _
-      rw [FiniteWired.directionEdge, dif_pos hb]
+      rw [FiniteWired.directionEdge, dite_eq_left hb]
       apply Subtype.ext
       simp only [connectorEdge, originalCopyEdge, interiorEdge, site_origin,
-        FiniteWired.site_activeOfSite, FiniteWired.step, ite_true, zero_add]
+        FiniteWired.step, ite_true]
+      exact (by rw [zero_add] : s((0 : Site2), 0 + unit i) = s(0, unit i))
 
 theorem sourceEdges_subset_connector_copies {N r : ℕ} (hrN : r ≤ N) :
     sourceEdges N r hrN ⊆ Finset.univ.image (connectorCopy N r hrN) := by
@@ -84,7 +85,8 @@ theorem finite_reciprocal_eq_finiteZN {N r : ℕ} (hr : 2 ≤ r) (hrN : r ≤ N)
     WiredTrees.reciprocal N (markedVertices (activeMarks N r))
         (marked_vertices_nonempty _ (source_mem_activeMarks N r)) t =
       finiteZN N (sourceMarks r) (Finset.insert_nonempty _ _) t := by
-  rw [finiteZN, dif_pos (fun _ hx => sourceMarks_inBox hr hrN hx)]
+  unfold finiteZN
+  rw [dite_eq_left (fun _ hx => sourceMarks_inBox hr hrN hx)]
   congr 1
   exact finite_marks_eq N r
 

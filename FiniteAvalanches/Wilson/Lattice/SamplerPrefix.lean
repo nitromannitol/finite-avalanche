@@ -95,13 +95,13 @@ theorem samplerStep_edge_of_covered {st out : SamplerState} {x : Site 2} {w : Wa
     (h : samplerStep st x w = some out) (e : Sym2 (Site 2))
     (he : ∀ v ∈ e, v ∈ st.covered) : e ∈ out.edges ↔ e ∈ st.edges := by
   by_cases hx : x ∈ st.covered
-  · simp only [samplerStep, if_pos hx, Option.some.injEq] at h
+  · simp only [samplerStep, ite_eq_left hx, Option.some.injEq] at h
     subst out
     rfl
   · cases hT : hitTime st.covered x w with
     | none => simp [samplerStep, hx, hT] at h
     | some T =>
-      simp only [samplerStep, if_neg hx, hT, Option.some.injEq] at h
+      simp only [samplerStep, ite_eq_right hx, hT, Option.some.injEq] at h
       subst out
       simp only [Finset.mem_union, or_iff_left_iff_imp]
       intro hb
@@ -130,11 +130,11 @@ theorem covered_appendWalkBranch (st : SamplerState) (x : Site 2) (w : WalkDrive
     (hT : position x w T ∈ st.covered) :
     (appendWalkBranch st x w T).covered = {v | v ∈ (walkErase x w T).dropLast} ∪ st.covered := by
   ext v
-  simp only [SamplerState.covered, appendWalkBranch, Set.mem_setOf_eq, Set.mem_union]
+  simp only [SamplerState.covered, appendWalkBranch, Set.mem_ofPred_eq, Set.mem_union]
   by_cases hv : v ∈ (walkErase x w T).dropLast
-  · simp only [hv, if_true, true_or, iff_true]
+  · simp only [hv, ite_true, true_or, iff_true]
     exact hT
-  · simp only [hv, if_false, false_or]
+  · simp only [hv, ite_false, false_or]
 
 /-- Two states with the same covered set make the same hits and add the same edges. -/
 theorem samplerStep_congr {st st' out : SamplerState} (hc : st.covered = st'.covered)
@@ -142,9 +142,9 @@ theorem samplerStep_congr {st st' out : SamplerState} (hc : st.covered = st'.cov
     ∃ out', samplerStep st' x w = some out' ∧ out'.covered = out.covered ∧
       ∃ N, out.edges = st.edges ∪ N ∧ out'.edges = st'.edges ∪ N := by
   by_cases hx : x ∈ st.covered
-  · simp only [samplerStep, if_pos hx, Option.some.injEq] at h
+  · simp only [samplerStep, ite_eq_left hx, Option.some.injEq] at h
     subst out
-    refine ⟨st', by rw [samplerStep, if_pos (hc ▸ hx)], hc.symm, ∅, by simp, by simp⟩
+    refine ⟨st', by rw [samplerStep, ite_eq_left (hc ▸ hx)], hc.symm, ∅, by simp, by simp⟩
   · cases hT : hitTime st.covered x w with
     | none => simp [samplerStep, hx, hT] at h
     | some T =>
@@ -227,7 +227,7 @@ theorem wilsonRows_head_tail (A : Set WalkDriver) (C : Set (ℕ → WalkDriver))
       (fun _ => measurable_id)).iIndep
   have hd : Disjoint ({0} : Set ℕ) {i : ℕ | 1 ≤ i} :=
     Set.disjoint_left.mpr (fun i hi hj => by
-      simp only [Set.mem_singleton_iff, Set.mem_setOf_eq] at hi hj; omega)
+      simp only [Set.mem_singleton_iff, Set.mem_ofPred_eq] at hi hj; omega)
   have h := indep_iSup_of_disjoint hm hi hd
   have hind : IndepFun (fun ξ : ℕ → WalkDriver => ξ 0) tail wilsonRows := by
     change Indep ((inferInstance : MeasurableSpace WalkDriver).comap (fun ξ => ξ 0))
@@ -260,7 +260,8 @@ theorem chainWalk_support : ∀ (u : Site 2) (l : List (Site 2))
     (h : List.IsChain (lattice 2).Adj (u :: l)), (chainWalk u l h).support = u :: l
   | _, [], _ => rfl
   | u, v :: l, h => by
-    rw [chainWalk, SimpleGraph.Walk.support_cons]
+    rw [chainWalk]
+    erw [SimpleGraph.Walk.support_cons]
     exact congrArg (List.cons u) (chainWalk_support v l _)
 
 /-- A chain of distinct adjacent sites from `o` to `z` is the support of a lattice path. -/

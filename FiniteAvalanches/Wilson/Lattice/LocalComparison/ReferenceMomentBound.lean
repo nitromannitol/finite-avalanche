@@ -81,7 +81,7 @@ theorem conditional_local_second_moment
   refine ⟨D,P,hD,marked,b,y,q,hb,hadj,hDc,hP,hPQ,hq,hy,hqroots,hqfirst,hmark,
     hbD,h0D,hZD,hDB,hexit,?_⟩
   dsimp only at hbounds ⊢
-  letI : Nonempty (ReferenceMoment.Forest D P marked) := Repair8.forest_nonempty D P hD marked
+  let : Nonempty (ReferenceMoment.Forest D P marked) := Repair8.forest_nonempty D P hD marked
   have hmom := hC D P hD hDc hP marked
   dsimp only at hmom
   have hmean :

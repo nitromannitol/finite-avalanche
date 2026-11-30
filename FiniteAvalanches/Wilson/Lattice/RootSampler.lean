@@ -53,14 +53,14 @@ theorem samplerStep_shift {st st' out : SamplerState} (z : Site 2)
       (∀ v, out'.colors (v + z) = out.colors v) ∧
       out'.edges = out.edges.image (Sym2.map (· + z)) := by
   have hx : x + z ∈ st'.covered ↔ x ∈ st.covered := by
-    simp only [SamplerState.covered, Set.mem_setOf_eq, hc]
+    simp only [SamplerState.covered, Set.mem_ofPred_eq, hc]
   by_cases hcovered : x ∈ st.covered
   · have heq : out = st := by
-      simpa only [samplerStep, if_pos hcovered, Option.some.injEq] using hout.symm
+      simpa only [samplerStep, ite_eq_left hcovered, Option.some.injEq] using hout.symm
     subst out
-    exact ⟨st', by rw [samplerStep, if_pos (hx.mpr hcovered)], hc, he⟩
-  · rw [samplerStep, if_neg hcovered] at hout
-    rw [samplerStep, if_neg (fun h => hcovered (hx.mp h)), Translation.hitTime_colors z hc]
+    exact ⟨st', by rw [samplerStep, ite_eq_left (hx.mpr hcovered)], hc, he⟩
+  · rw [samplerStep, ite_eq_right hcovered] at hout
+    rw [samplerStep, ite_eq_right (fun h => hcovered (hx.mp h)), Translation.hitTime_colors z hc]
     cases hT : hitTime st.covered x w with
     | none => simp only [hT] at hout; cases hout
     | some T =>
@@ -146,7 +146,7 @@ theorem squareLatticeUST_edgeEvent_eq_rootSampler (z : Site 2) (q : ℕ → Site
         rw [Measure.map_apply (SiteRoots.measurable_shiftField z) hA]
         congr 1
         ext ω
-        simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_singleton_iff, SiteRoots.shiftField]
+        simp only [Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_singleton_iff, SiteRoots.shiftField]
         constructor
         · intro h
           funext e

@@ -17,8 +17,8 @@ open scoped Classical ENNReal
 noncomputable section
 
 instance sourceState_pseudoMetrizable : TopologicalSpace.PseudoMetrizableSpace SourceState := by
-  letI : Encodable Site2 := Encodable.ofCountable Site2
-  letI : PseudoEMetricSpace Field := PiCountable.pseudoEMetricSpace
+  let : Encodable Site2 := Encodable.ofCountable Site2
+  let : PseudoEMetricSpace Field := PiCountable.pseudoEMetricSpace
   infer_instance
 
 theorem continuous_nnEmbedding : Continuous nnEmbedding := by
@@ -31,7 +31,7 @@ theorem continuous_nnEmbedding : Continuous nnEmbedding := by
 theorem measurable_nnEmbedding : Measurable nnEmbedding := continuous_nnEmbedding.measurable
 
 theorem measurableSet_nonnegative : MeasurableSet {η : SourceState | Nonnegative η} := by
-  simp only [Nonnegative, Set.setOf_forall]
+  simp only [Nonnegative, Set.ofPred_forall]
   exact MeasurableSet.iInter fun x => measurableSet_height_test x (fun a => 0 ≤ a)
 
 /-- The prescribed raw finite-box field agrees with the integer input inside

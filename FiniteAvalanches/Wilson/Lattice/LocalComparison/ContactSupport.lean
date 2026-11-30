@@ -18,7 +18,7 @@ theorem full_eq_exterior (D : Finset (Site 2)) (A : Set (Site 2))
       (if x ∈ A then ∑ y ∈ nbrFinset x,
         if σ y = true then (1 : ℝ≥0∞) else 0 else 0) = 0 := by
     by_cases hxA : x ∈ A
-    · rw [if_pos hxA]
+    · rw [ite_eq_left hxA]
       apply Finset.sum_eq_zero
       intro y hy
       have hyD : y ∉ D := by
@@ -29,13 +29,13 @@ theorem full_eq_exterior (D : Finset (Site 2)) (A : Set (Site 2))
           (FiniteWired.mem_neighbors_iff y x).mpr ((FiniteWired.mem_neighbors_iff x y).mp hy).symm⟩
       rw [hσ y hyD]
       rfl
-    · exact if_neg hxA
+    · exact ite_eq_right hxA
   rw [LocalFullContacts.full, tsum_eq_sum hz]
   change (∑ x ∈ K, _) = (contacts K σ : ℝ≥0∞)
   rw [LocalFullContacts.cast_contacts]
   apply Finset.sum_congr rfl
   intro x hx
-  rw [if_pos (Finset.mem_filter.mp hx).2]
+  rw [ite_eq_left (Finset.mem_filter.mp hx).2]
 
 theorem exterior_eq_window (r : ℕ) (hr : 1 ≤ r) (D : Finset (Site 2))
     (hDB : (D : Set (Site 2)) ⊆ (boxSites (2*r-1) : Set (Site 2)))

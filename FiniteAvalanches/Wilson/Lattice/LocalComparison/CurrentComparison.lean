@@ -58,7 +58,7 @@ theorem conditional_local_comparison
     LocalSourceLoss.exists_local_loss_bound_twelve r hr R hcofinite h0 hneigh hZero hfar hOne hmeet
   have hr1 : 1 ≤ r := (by norm_num : 1 ≤ 10^30).trans hr
   have hr100 : 100 ≤ r := (by norm_num : 100 ≤ 10^30).trans hr
-  letI : Nonempty (ReferenceMoment.Forest D P marked) := Repair8.forest_nonempty D P hD marked
+  let : Nonempty (ReferenceMoment.Forest D P marked) := Repair8.forest_nonempty D P hD marked
   let Y := ReferenceMoment.boundaryContacts D P marked
   let M := energy (copyA D P marked) (copyB D P marked) (Repair8.voltage D P hD marked)
   let X : ReferenceMoment.Forest D P marked → ℝ := fun f =>
