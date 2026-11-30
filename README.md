@@ -153,9 +153,9 @@ axiom reports of `PublicVerification/Axioms.lean`, and checks them
 (`scripts/check_public_axioms.py`). `lake build` alone builds the library. Further notes are in
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-The toolchain is Lean `v4.32.0`, with mathlib at `81a5d257c8e410db227a6665ed08f64fea08e997` and
+The toolchain is Lean `v4.35.0-rc2`, with mathlib at `065356127b1dc0016f66b7283ce0ce2c4055aa55` and
 [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) at
-`68722ce2d464119e90b373829d2761624b1f6a75`, recorded in [`lake-manifest.json`](lake-manifest.json).
+`4813e841be22ce80bb1ad2d24ba606a63eb98b8a`, recorded in [`lake-manifest.json`](lake-manifest.json).
 
 ## Running the comparator
 

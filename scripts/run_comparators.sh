@@ -6,7 +6,7 @@ cd "$root"
 mkdir -p .lake/comparator-logs
 python3 -B scripts/prepare_public_comparators.py --check \
   2>&1 | tee .lake/comparator-logs/preflight.log
-test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.32.0'
+test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.35.0-rc2'
 test "$(id -u)" -ne 0
 : "${COMPARATOR_TOOLS:?Set COMPARATOR_TOOLS to the reviewed freshly built tools directory}"
 python3 -B scripts/check_comparator_tools.py "$COMPARATOR_TOOLS" \
@@ -51,7 +51,7 @@ while IFS=$'\t' read -r source_config protected_config; do
     -E "COMPARATOR_NANODA=$COMPARATOR_NANODA" \
     -- lake env "$comparator" "$protected_config" 2>&1 | tee "$log"
   grep -Fxq 'Your solution is okay!' "$log"
-  grep -Fxq 'Nanoda kernel accepts the solution' "$log"
+  grep -Fxq 'nanoda kernel accepts the solution' "$log"
   python3 -B - "$log" <<'PY'
 from pathlib import Path
 import re

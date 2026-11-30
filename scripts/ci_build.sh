@@ -5,7 +5,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
 unset LEAN_PATH
 mkdir -p .lake/verification-logs
-test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.32.0'
+test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.35.0-rc2'
 if grep -Eq 'maxHeartbeats|warn\.classDefReducibility' lakefile.lean; then
   echo 'Unsupported resource or diagnostic override in Lakefile.' >&2
   exit 1

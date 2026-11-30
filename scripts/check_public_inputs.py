@@ -161,10 +161,10 @@ def inspect_contents(root, dependencies=False):
             'Proved replacements/providers/consumers must be separate from assumptions')
     manifest = read_json(regular(root, 'lake-manifest.json'))
     packages = {p['name'].strip('«»'): p['rev'] for p in manifest['packages']}
-    require(packages['lattice-probability'] == '68722ce2d464119e90b373829d2761624b1f6a75' and
-            packages['mathlib'] == '81a5d257c8e410db227a6665ed08f64fea08e997', 'Dependency revision differs')
-    require(regular(root,'lean-toolchain').read_bytes() == b'leanprover/lean4:v4.32.0\n', 'Toolchain differs')
-    require('68722ce2d464119e90b373829d2761624b1f6a75' in regular(root,'lakefile.lean').read_text(), 'Lakefile dependency differs')
+    require(packages['lattice-probability'] == '4813e841be22ce80bb1ad2d24ba606a63eb98b8a' and
+            packages['mathlib'] == '065356127b1dc0016f66b7283ce0ce2c4055aa55', 'Dependency revision differs')
+    require(regular(root,'lean-toolchain').read_bytes() == b'leanprover/lean4:v4.35.0-rc2\n', 'Toolchain differs')
+    require('4813e841be22ce80bb1ad2d24ba606a63eb98b8a' in regular(root,'lakefile.lean').read_text(), 'Lakefile dependency differs')
     if dependencies:
         for name, rev in packages.items():
             directory = root / '.lake/packages' / name

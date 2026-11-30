@@ -1,13 +1,13 @@
 {
-  "lean_toolchain": "leanprover/lean4:v4.32.0",
+  "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
   "tools": {
     "comparator": {
       "url": "https://github.com/leanprover/comparator",
-      "commit": "07bc4ea40f2266dcb861820a2ec1fa3244ed307f"
+      "commit": "32bd61da1d68fbaa310234964e9b820b03a0f82f"
     },
     "lean4export": {
       "url": "https://github.com/leanprover/lean4export",
-      "commit": "4e7915201d3f9f04470d9eae002fa695f7cdc589"
+      "commit": "6cea97789dc088ea47fcea15692db85685aedac5"
     },
     "nanoda": {
       "url": "https://github.com/ammkrn/nanoda_lib",
