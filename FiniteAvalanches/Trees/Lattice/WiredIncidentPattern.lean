@@ -25,7 +25,7 @@ theorem originalCopyEdge_directionEdge_val {N : ℕ} (x : FiniteWired.Active N)
   · simp only [FiniteWired.directionEdge]
     split_ifs
     · simpa only [originalCopyEdge, interiorEdge, FiniteWired.site_activeOfSite,
-        FiniteWired.step, Bool.false_eq_true, if_false, ← sub_eq_add_neg] using
+        FiniteWired.step, Bool.false_eq_true, ite_false, ← sub_eq_add_neg] using
         (Sym2.eq_swap : s(FiniteWired.site x - unit i, FiniteWired.site x) =
           s(FiniteWired.site x, FiniteWired.site x - unit i))
     · rfl
@@ -38,9 +38,9 @@ theorem lattice_adj_step (x : Site 2) (d : FiniteWired.Direction) :
   rcases d with ⟨i, b⟩
   cases b
   · refine ⟨i, Or.inr ?_⟩
-    simp only [FiniteWired.step, Bool.false_eq_true, if_false]
+    simp only [FiniteWired.step, Bool.false_eq_true, ite_false]
     abel
-  · exact ⟨i, Or.inl (by simp only [FiniteWired.step, if_true])⟩
+  · exact ⟨i, Or.inl (by simp only [FiniteWired.step, ite_true])⟩
 
 /-- All raw incident coordinates have genuine wired representatives, including exits. -/
 theorem exists_incident_copy_of_coordinate (N : ℕ) (F : Finset (Site 2))
@@ -71,7 +71,7 @@ theorem exists_incident_copy_of_coordinate (N : ℕ) (F : Finset (Site 2))
     · apply Subtype.ext
       rw [originalCopyEdge_directionEdge_val]
       change s(x, x + FiniteWired.step (i, true)) = s(x, y.val)
-      simpa only [FiniteWired.step, if_true] using congrArg (fun z => s(x, z)) hxy.symm
+      simpa only [FiniteWired.step, ite_true] using congrArg (fun z => s(x, z)) hxy.symm
   · let a := FiniteWired.activeOfSite N x (hbox x hx)
     refine ⟨FiniteWired.directionEdge a (i, false), ?_, ?_⟩
     · have hinc := Components.direction_edge_incident a (i, false)
@@ -94,7 +94,7 @@ theorem exists_incident_copy_of_coordinate (N : ℕ) (F : Finset (Site 2))
           x - unit i = (y.val + unit i) - unit i :=
             congrArg (fun z : Site 2 => z - unit i) hxy
           _ = y.val := by abel
-      simpa only [FiniteWired.step, Bool.false_eq_true, if_false, ← sub_eq_add_neg] using
+      simpa only [FiniteWired.step, Bool.false_eq_true, ite_false, ← sub_eq_add_neg] using
         congrArg (fun z => s(x, z)) hy
 
 /-- Conversely, every incident copied edge is an incident original coordinate. -/

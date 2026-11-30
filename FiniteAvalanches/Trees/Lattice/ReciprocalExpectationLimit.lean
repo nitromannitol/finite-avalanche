@@ -61,7 +61,9 @@ theorem actual_reciprocal_expectation_limit (S : Finset (Site 2)) (hS : S.Nonemp
       have hFin : ∀ N ≥ R, ∀ t : (WiredTrees.graph N).SpanningTree,
           wiredField t ∈ cylinder F p → finiteZN N S hS t ∈ U := by
         intro N hN t hp
-        obtain ⟨_,_,_,_,_,_,_,_,_,hZ⟩ := hFR N hN t (fun f hf => congrFun hp ⟨f,hf⟩)
+        obtain ⟨_,_,_,_,_,_,_,_,_,hZ⟩ := hFR N hN t (fun f hf => by
+          have h := congrFun hp ⟨f,hf⟩
+          simpa only [p, Finset.restrict] using h)
         rw [hZ]
         exact hT
       apply Set.mem_iUnion.mpr

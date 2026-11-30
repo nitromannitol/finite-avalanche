@@ -17,7 +17,7 @@ theorem observationRootPair_zero_eq_activeSites (N : ℕ)
   · intro hy
     have hbox := observationRootPair_zero_inBox N S hS t₀ hne₀ hy
     change wiredSite N y ∈ (graph N).span t₀ S at hy
-    rw [wiredSite, dif_pos hbox] at hy
+    rw [wiredSite, dite_eq_left hbox] at hy
     exact (site_mem_activeSites N _ (FiniteWired.activeOfSite N y hbox)).mpr hy
   · intro hy
     obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hy

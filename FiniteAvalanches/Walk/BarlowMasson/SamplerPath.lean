@@ -69,7 +69,7 @@ theorem joinedIn_of_isChain (ω : EdgeField) (S : Set (Site 2)) :
   | b :: l, a, hc, hS => by
     obtain ⟨p, hp⟩ := joinedIn_of_isChain ω S l b hc.tail fun z hz => hS z (by simp [hz])
     refine ⟨SimpleGraph.Walk.cons hc.rel p, fun z hz => ?_⟩
-    rw [SimpleGraph.Walk.support_cons, List.mem_cons] at hz
+    erw [SimpleGraph.Walk.support_cons, List.mem_cons] at hz
     rcases hz with rfl | hz
     · exact hS z (by simp)
     · exact hp z hz
@@ -129,15 +129,15 @@ theorem samplerStep_eq_some {st st' : SamplerState} {x : Site 2} {w : WalkDriver
   cases hT : hitTime st.covered x w with
   | none => simp [samplerStep, hx, hT] at h
   | some T =>
-    simp only [samplerStep, if_neg hx, hT, Option.some.injEq] at h
+    simp only [samplerStep, ite_eq_right hx, hT, Option.some.injEq] at h
     subst h
     refine ⟨T, rfl, rfl, fun v => ?_⟩
     have hTc := ((hitTime_eq_some_iff _ x w T).1 hT).1
-    simp only [SamplerState.covered, Set.mem_setOf_eq] at hTc ⊢
+    simp only [SamplerState.covered, Set.mem_ofPred_eq] at hTc ⊢
     by_cases hv : v ∈ (walkErase x w T).dropLast
-    · simp only [hv, if_true, or_true, iff_true]
+    · simp only [hv, ite_true, or_true, iff_true]
       exact hTc
-    · simp only [hv, if_false, or_false]
+    · simp only [hv, ite_false, or_false]
 
 theorem euclidNorm_sub_of_adj {x y : Site 2} (h : (lattice 2).Adj x y) :
     euclidNorm (y - x) = 1 := by
@@ -203,7 +203,7 @@ theorem isExitPrefix_take {k : ℕ} (L : List (Site 2)) (hL : ∃ l, L = 0 :: l)
     simp only [List.length_dropLast, List.length_take] at hm
     rw [List.getElem_dropLast, List.getElem_take]
     exact hmin m (by omega)
-  · rw [List.getLast_eq_getElem]
+  · erw [List.getLast_eq_getElem]
     simp only [List.getElem_take, List.length_take]
     convert hk using 3
     omega

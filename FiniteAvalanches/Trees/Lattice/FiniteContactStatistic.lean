@@ -49,7 +49,7 @@ def forestZeroSites (R : RootPair) (N : ℕ) (F : FiniteForest R N) : Finset (Si
 theorem finiteColors_true_iff_oneVertices (R : RootPair) (N : ℕ)
     (F : FiniteForest R N) (v : FiniteWired.Vertex N) :
     finiteColors R N F v = true ↔ v ∈ (graph N).oneVertices F.val (wiredOne R N) := by
-  simp only [finiteColors, decide_eq_true_eq, Multigraph.oneVertices, Set.mem_setOf_eq]
+  simp only [finiteColors, decide_eq_true_eq, Multigraph.oneVertices, Set.mem_ofPred_eq]
 
 theorem forestZeroSites_activeLift (R : RootPair) (N : ℕ) (F : FiniteForest R N) :
     activeLift N (forestZeroSites R N F : Set (Site 2)) =
@@ -77,7 +77,7 @@ theorem finiteForestField_complement_zeroSites (R : RootPair) (N : ℕ)
       rw [← hx]
       exact site_mem_activeSites N _ x
     change finiteColors R N F (wiredSite N y) = _
-    rw [wiredSite, dif_pos hy]
+    rw [wiredSite, dite_eq_left hy]
     cases hcol : finiteColors R N F (some x) <;> simp only [hcol, Bool.true_eq_false, iff_false, iff_true] at hm
     · simp only [hm, not_true_eq_false, decide_false]
     · simp only [hm, not_false_eq_true, decide_true]

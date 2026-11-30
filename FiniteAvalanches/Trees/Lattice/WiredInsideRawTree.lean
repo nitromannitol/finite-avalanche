@@ -240,7 +240,7 @@ theorem copied_tree_iff_raw_tree (N : ℕ) (F : Finset (Site 2))
     have hconn : (((WiredTrees.graph N).toSimple H).induce
         (activeLift N (F : Set (Site 2)))).Connected := by
       obtain ⟨v, hv⟩ := ht.1
-      letI : Nonempty (activeLift N (F : Set (Site 2))) := ⟨⟨v, hv⟩⟩
+      let : Nonempty (activeLift N (F : Set (Site 2))) := ⟨⟨v, hv⟩⟩
       apply SimpleGraph.Connected.mk
       intro x y
       exact (reaches_induced_iff F H hs x y).mp

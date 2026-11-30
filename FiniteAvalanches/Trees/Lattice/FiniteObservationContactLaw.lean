@@ -30,7 +30,7 @@ theorem finite_whole_observation_contact_forest_law (N : ℕ)
       {F | contacts (activeSites N ((graph N).span t₀ S))
         (finiteForestField (observationRootPair N S hS t₀ hne₀) N F).2 ∈ D} := by
     ext F
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [observation_forest_contact_count]
   exact (finite_whole_observation_uniform_forest_law N S hS t₀ hne₀ D).trans
     (congrArg (fun A => finiteUniformLaw (observationRootPair N S hS t₀ hne₀) N A) he)

@@ -73,7 +73,7 @@ theorem reciprocal_finite_certificate (T : EndedTree) (S : Finset (Site 2))
     simpa only [hC.mem_toFinset] using h
   refine ⟨hN,hcN,hne,hspan,hanc,hdesc,hpast.trans hdesc,hcount,
     sourceBoundaryCount_ge_one T.val T.property.1 T.property.2 S hS,?_⟩
-  rw [finiteZN_inside N S hS hN t, if_pos hne, hcount, one_div]
+  rw [finiteZN_inside N S hS hN t, ite_eq_left hne, hcount, one_div]
   rfl
 
 /-- Deterministic local convergence of actual finite wired trees gives eventual

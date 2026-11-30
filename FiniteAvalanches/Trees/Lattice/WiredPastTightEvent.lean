@@ -21,11 +21,11 @@ private theorem wiredSiteVertex_site {N : ℕ} (a : FiniteWired.Active N) :
     wiredSiteVertex N (FiniteWired.site a) = some a := by
   unfold wiredSiteVertex
   let ha : FiniteWired.inBox N (FiniteWired.site a) := fun i => (a i).property
-  exact (dif_pos ha).trans (congrArg some (FiniteWired.site_injective N rfl))
+  exact (dite_eq_left ha).trans (congrArg some (FiniteWired.site_injective N rfl))
 
 private theorem wiredSiteVertex_active {N : ℕ} {z : Site 2}
     (hz : FiniteWired.inBox N z) :
-    wiredSiteVertex N z = some (FiniteWired.activeOfSite N z hz) := dif_pos hz
+    wiredSiteVertex N z = some (FiniteWired.activeOfSite N z hz) := dite_eq_left hz
 
 private theorem wiredTreeLink_box (N : ℕ) (t : (WiredTrees.graph N).SpanningTree) :
     WiredTreeLink (T := (WiredTrees.graph N).toSimple t.val) none

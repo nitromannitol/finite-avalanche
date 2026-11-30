@@ -71,8 +71,8 @@ theorem insideVertex_eq_activeLift (N : ℕ) (W : Finset (Site 2)) :
     {v : FiniteWired.Vertex N | insideVertex W v} = activeLift N (W : Set (Site 2)) := by
   ext v
   cases v with
-  | none => simp only [insideVertex, Set.mem_setOf_eq, sink_not_mem_activeLift]
-  | some a => simp only [insideVertex, Set.mem_setOf_eq, some_mem_activeLift, Finset.mem_coe]
+  | none => simp only [insideVertex, Set.mem_ofPred_eq, sink_not_mem_activeLift]
+  | some a => simp only [insideVertex, Set.mem_ofPred_eq, some_mem_activeLift, Finset.mem_coe]
 
 /-- Escape of the origin-side cut component implies escape of this same tail's past. -/
 theorem cut_escape_implies_tail_escape (N M : ℕ)
@@ -138,7 +138,7 @@ theorem source_edge_error_sum_le_vertex_past_sum (N r M : ℕ)
       ((finitePastEvent x (boxSites M) N)ᶜ)
   exact CurrentUniformEventCounts.uniform_event_sum_le _ _ _ _ _
     (fun t => by
-      simpa only [Set.mem_setOf_eq, Set.mem_compl_iff] using
+      simpa only [Set.mem_ofPred_eq, Set.mem_compl_iff] using
         source_error_count_le_vertex_count N r M hr hrN t)
 
 end

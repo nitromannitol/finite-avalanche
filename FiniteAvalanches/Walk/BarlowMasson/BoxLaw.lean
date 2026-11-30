@@ -73,7 +73,7 @@ theorem finiteForestLaw_window_eq {N M : ℕ} (hNM : N ≤ M) (R : RootPair)
       finiteForestField R N F ∈ jointEvent E ∅ pe pc ↔
         finiteForestField R M (finiteForestEquiv hNM R hext F) ∈
           jointEvent E ∅ pe pc := by
-    simp only [jointEvent, Set.mem_setOf_eq, Finset.notMem_empty, IsEmpty.forall_iff,
+    simp only [jointEvent, Set.mem_ofPred_eq, Finset.notMem_empty, IsEmpty.forall_iff,
       implies_true, and_true, finiteForestField]
     constructor
     · intro h e heE
@@ -178,7 +178,7 @@ theorem finiteLaw_cylinder_eq_sampler (N : ℕ) (x : ℕ → Site 2) (n : ℕ)
   have hevent (F : FiniteForest (sinkRoots N) N) :
       finiteForestField (sinkRoots N) N F ∈ jointEvent E ∅ pe (fun _ => false) ↔
         wiredField (sinkForestEquiv N F) ∈ Lattice.cylinder E p := by
-    simp only [jointEvent, Set.mem_setOf_eq, Finset.notMem_empty, IsEmpty.forall_iff,
+    simp only [jointEvent, Set.mem_ofPred_eq, Finset.notMem_empty, IsEmpty.forall_iff,
       implies_true, and_true, finiteForestField, Lattice.cylinder, finiteEdgeField_sinkRoots]
     constructor
     · intro h

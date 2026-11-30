@@ -55,7 +55,7 @@ theorem rawPastEvent_eq_finite_union (x : Site 2) (W : Finset (Site 2)) :
         ∃ y : Site 2, e.val = s(x, y) ∧ y ∉ F ∧
           ∀ f ∈ incidentCoordinates F, ω f = decide (f ∈ insert e H)} := by
   ext ω
-  simp only [rawPastEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+  simp only [rawPastEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
   constructor
   · rintro ⟨F, hFW, hx, H, ht, hs, e, y, hp, hy, hb⟩
     exact ⟨F, Finset.mem_powerset.mpr hFW, H,
