@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "status": "PENDING_CURRENT_SOURCE_REVIEW",
+  "status": "REVIEWED_CURRENT_PAIR",
   "target_export": "FiniteAvalanchesCurrent.RegisteredPast.Main.finite_avalanches_origin",
-  "independent": false,
+  "independent": true,
   "producer_role": "finite-wilson",
   "reviewer_role": "independent-pair-review",
-  "whole_integer_carrier": false,
-  "joint_constants_before_all_real_scales": false,
-  "source_characterizations_checked": false,
-  "exact_type_and_bodies_checked": false,
+  "whole_integer_carrier": true,
+  "joint_constants_before_all_real_scales": true,
+  "source_characterizations_checked": true,
+  "exact_type_and_bodies_checked": true,
   "source_inventory_sha256": "ad2759f664524cd8e17513988a81a3bd265f426002e74eff05018b4e2c04809f",
   "bindings": [
     {
@@ -176,6 +176,8 @@
     }
   ],
   "current_pair_actual_replay_status": "PENDING_CI_COMPARATOR_RUN",
+  "current_pair_review_sha256": "ca04c541a9a2ef1922a37ee84bcfda4258cb043a687f81cd5f951048bfefb02d",
+  "current_source_review_sha256": "ca04c541a9a2ef1922a37ee84bcfda4258cb043a687f81cd5f951048bfefb02d",
   "current_pair_recapture": {
     "reason": "toolchain port to Lean v4.35.0-rc2 (Mathlib 065356127b, Lattice-Probability 4813e841); the snapshot captured under the earlier Mathlib and Lattice-Probability no longer replays",
     "tool": "scripts/capture_main_origin.py unchanged, then --normalize",
