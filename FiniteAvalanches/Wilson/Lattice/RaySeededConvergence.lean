@@ -148,7 +148,7 @@ theorem tendsto_pathTail (o : Site 2) (L : List (Site 2)) (E : Finset LatticeEdg
       (coverState (seed o T).vertices).colors v := by
     intro v
     filter_upwards [eventually_mem_branchPath o T v] with n hn
-    simp only [coverState, Set.mem_setOf_eq, hn]
+    simp only [coverState, Set.mem_ofPred_eq, hn]
   obtain ⟨outj, hrun, -, hedges, -⟩ := samplerRun_local_colors
     (fun n => coverState {v | v ∈ branchPath o n T}) _ out hc
     (Eventually.of_forall fun _ => rfl) (Eventually.of_forall fun _ => rfl) L ξ hout
@@ -206,7 +206,7 @@ theorem ray_seeded_cylinder (o : Site 2) (L : List (Site 2)) (E : Finset Lattice
     have he : F n = fun T => (fun l => if prefixOf k l ∈ R then pathTail L E pE l else 0)
         (branchPath o n T) := by
       funext T
-      simp only [F, Set.indicator, Set.mem_setOf_eq]
+      simp only [F, Set.indicator, Set.mem_ofPred_eq]
     rw [he]
     exact measurable_branchPath_comp o n
       (fun l => if prefixOf k l ∈ R then pathTail L E pE l else 0)
@@ -223,14 +223,14 @@ theorem ray_seeded_cylinder (o : Site 2) (L : List (Site 2)) (E : Finset Lattice
     · simp
     · refine ae_of_all _ fun T => ?_
       by_cases hT : rayPrefix k (seed o T) ∈ R
-      · simp only [Set.indicator, Set.mem_setOf_eq, hT, if_true]
+      · simp only [Set.indicator, Set.mem_ofPred_eq, hT, ite_true]
         apply (tendsto_pathTail o L E pE T).congr'
         filter_upwards [eventually_prefix o T k] with n hn
-        simp only [F, Set.indicator, Set.mem_setOf_eq, hn, hT, if_true]
-      · simp only [Set.indicator, Set.mem_setOf_eq, hT, if_false]
+        simp only [F, Set.indicator, Set.mem_ofPred_eq, hn, hT, ite_true]
+      · simp only [Set.indicator, Set.mem_ofPred_eq, hT, ite_false]
         apply tendsto_const_nhds.congr'
         filter_upwards [eventually_prefix o T k] with n hn
-        simp only [F, Set.indicator, Set.mem_setOf_eq, hn, hT, if_false]
+        simp only [F, Set.indicator, Set.mem_ofPred_eq, hn, hT, ite_false]
   have h3 : ∀ n, endedUST {T | prefixOf k (branchPath o n T) ∈ R ∧ T.val ∈ A} =
       ∫⁻ T, F n T ∂endedUST := fun n => branch_identity o L E hE pE k R n
   exact tendsto_nhds_unique h1 (h2.congr fun n => (h3 n).symm)

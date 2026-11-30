@@ -48,7 +48,7 @@ theorem sourceContactCount_of_nonsink (N : ℕ) (S : Finset (Site 2))
       (finiteMarks_nonempty N S hS hN) ≠ none) :
     sourceContactCount N S hS hN t =
       ((sourceContactCopies N S hS hN t).card : ℝ≥0∞) := by
-  rw [sourceContactCount, if_pos hne]
+  rw [sourceContactCount, ite_eq_left hne]
 
 theorem sourceContactCount_of_sink (N : ℕ) (S : Finset (Site 2))
     (hS : S.Nonempty) (hN : ∀ x ∈ S, FiniteWired.inBox N x)
@@ -56,7 +56,7 @@ theorem sourceContactCount_of_sink (N : ℕ) (S : Finset (Site 2))
     (hsink : (WiredTrees.graph N).ancestorOf t none (finiteMarks N S)
       (finiteMarks_nonempty N S hS hN) = none) :
     sourceContactCount N S hS hN t = ⊤ := by
-  simp only [sourceContactCount, hsink, ne_eq, not_true_eq_false, if_false]
+  simp only [sourceContactCount, hsink, ne_eq, not_true_eq_false, ite_false]
 
 theorem sourceContactCount_eq_top_iff (N : ℕ) (S : Finset (Site 2))
     (hS : S.Nonempty) (hN : ∀ x ∈ S, FiniteWired.inBox N x)
@@ -80,7 +80,7 @@ theorem sourceContactCount_ge_one (N : ℕ) (S : Finset (Site 2))
       Finset.one_le_card.mpr ((WiredTrees.graph N).admissibleEdges_nonempty_of_ancestor_ne_root
         none (finiteMarks N S) (finiteMarks_nonempty N S hS hN) t hne)
     exact_mod_cast hc
-  · simp only [sourceContactCount, hne, if_false, le_top]
+  · simp only [sourceContactCount, hne, ite_false, le_top]
 
 /-- On the nonsink branch the counted region is exactly the actual ancestor past. -/
 theorem sourceContactCopies_eq_past (N : ℕ) (S : Finset (Site 2))
@@ -129,7 +129,7 @@ theorem sourceFiniteReciprocal_eq_auxiliary (N : ℕ) (S : Finset (Site 2))
     (hS : S.Nonempty) (hN : ∀ x ∈ S, FiniteWired.inBox N x)
     (t : (WiredTrees.graph N).SpanningTree) :
     sourceFiniteReciprocal N S hS hN t = finiteZN N S hS t := by
-  rw [sourceFiniteReciprocal_eq_wired, finiteZN, dif_pos hN]
+  rw [sourceFiniteReciprocal_eq_wired, finiteZN, dite_eq_left hN]
 
 theorem sourceFiniteReciprocal_bounds (N : ℕ) (S : Finset (Site 2))
     (hS : S.Nonempty) (hN : ∀ x ∈ S, FiniteWired.inBox N x)

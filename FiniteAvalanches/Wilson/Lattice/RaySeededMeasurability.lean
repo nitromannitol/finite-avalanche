@@ -61,7 +61,7 @@ theorem samplerRun_local (L : List (Site 2)) :
       obtain ⟨F1, N1, h1⟩ := ih mid out _ htail
       by_cases hx : x ∈ st.covered
       · have hmid : mid = st := by
-          simpa only [samplerStep, if_pos hx, Option.some.injEq] using hstep.symm
+          simpa only [samplerStep, ite_eq_left hx, Option.some.injEq] using hstep.symm
         subst hmid
         refine ⟨insert x F1, N1, fun st' ξ' he hc hξ => ?_⟩
         have hx' : x ∈ st'.covered := (hc x (Finset.mem_insert_self _ _)).mpr hx
@@ -69,7 +69,7 @@ theorem samplerRun_local (L : List (Site 2)) :
           (fun v hv => hc v (Finset.mem_insert_of_mem hv))
           (fun i hi j hj => hξ (i + 1) (by simp; omega) j hj)
         refine ⟨out', ?_, he'⟩
-        simpa only [samplerRun, samplerStep, if_pos hx', Option.bind_some] using h'
+        simpa only [samplerRun, samplerStep, ite_eq_left hx', Option.bind_some] using h'
       · cases hT : hitTime st.covered x (ξ 0) with
         | none => simp [samplerStep, hx, hT] at hstep
         | some T =>
@@ -100,7 +100,7 @@ theorem samplerRun_local (L : List (Site 2)) :
             intro v hv
             rw [covered_appendWalkBranch st' x (ξ' 0) T ((hitTime_eq_some_iff _ _ _ _).mp hT').1,
               covered_appendWalkBranch st x (ξ 0) T hTc, hβ]
-            simp only [Set.mem_union, Set.mem_setOf_eq,
+            simp only [Set.mem_union, Set.mem_ofPred_eq,
               hc v (Finset.mem_union_right _ hv)]
           have hmide : (appendWalkBranch st' x (ξ' 0) T).edges =
               (appendWalkBranch st x (ξ 0) T).edges := by
@@ -120,7 +120,7 @@ theorem isOpen_indicatorRun (L : List (Site 2)) (P : Finset (Sym2 (Site 2)) → 
   rintro ⟨c, ξ⟩ ⟨out, hout, hP⟩
   obtain ⟨F, N, hloc⟩ := samplerRun_local L _ out ξ hout
   have h1 : {c' : Site 2 → Bool | ∀ v ∈ F, c' v = c v} ∈ 𝓝 c := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact (Filter.biInter_finset_mem F).mpr fun v _ =>
       (continuous_apply v).continuousAt.preimage_mem_nhds
         ((isOpen_discrete {c v}).mem_nhds rfl)
@@ -137,7 +137,7 @@ theorem isOpen_indicatorRun (L : List (Site 2)) (P : Finset (Sym2 (Site 2)) → 
   filter_upwards [prod_mem_nhds h1 h2] with q hq
   obtain ⟨out', h', he'⟩ := hloc (indicatorState q.1) q.2 rfl
     (fun v hv => by
-      simp only [indicatorState, coverState_covered, Set.mem_setOf_eq, hq.1 v hv])
+      simp only [indicatorState, coverState_covered, Set.mem_ofPred_eq, hq.1 v hv])
     hq.2
   exact ⟨out', h', he' ▸ hP⟩
 
@@ -171,9 +171,9 @@ theorem measurableSet_rayRun (L : List (Site 2)) (P : Finset (Sym2 (Site 2)) →
     have hs : {v | rayIndicator q.1 v = true} = q.1.vertices := by
       ext v
       simp [rayIndicator]
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, indicatorState, hs]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, indicatorState, hs]
   rw [he]
-  haveI : SecondCountableTopology Bool := DiscreteTopology.secondCountableTopology_of_countable
+  have : SecondCountableTopology Bool := DiscreteTopology.secondCountableTopology_of_countable
   exact ((measurable_rayIndicator.comp measurable_fst).prodMk measurable_snd)
     (isOpen_indicatorRun L P).measurableSet
 
@@ -203,7 +203,7 @@ theorem measurableSet_seedTailEvent (L : List (Site 2)) (E : Finset LatticeEdge)
         {q | ∃ out, samplerRun (coverState q.1.vertices) L q.2 = some out ∧
           ∀ e ∈ E, decide (e.val ∈ out.edges ∨ e ∈ D) = pE e}) := by
     ext q
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, Finset.mem_powerset,
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff, Finset.mem_powerset,
       exists_prop]
     constructor
     · rintro ⟨out, hout, hp⟩

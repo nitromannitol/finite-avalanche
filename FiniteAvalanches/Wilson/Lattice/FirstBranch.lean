@@ -60,7 +60,7 @@ theorem squareLatticeUST_edgeEvent_eq_rootSampler_list (z : Site 2) (L : List (S
 theorem samplerStep_query_mem_covered {st out : SamplerState} {x : Site 2} {w : WalkDriver}
     (h : samplerStep st x w = some out) : x ∈ out.covered := by
   by_cases hx : x ∈ st.covered
-  · simp only [samplerStep, if_pos hx, Option.some.injEq] at h
+  · simp only [samplerStep, ite_eq_left hx, Option.some.injEq] at h
     subst out
     exact hx
   · cases hT : hitTime st.covered x w with
@@ -161,7 +161,7 @@ theorem existsUnique_present {ω : EdgeField} (hω : IsTree ω) (o z : Site 2) :
     exact r.val.edges_subset_edgeSet he
   · rintro ⟨p, hp⟩ hpres
     have hpres' := (present_iff_toGraph p ω).mp hpres
-    have hu := hω.isAcyclic.path_unique ⟨p.transfer (toGraph ω) hpres', hp.transfer hpres'⟩ r
+    have hu := hω.isAcyclic.subsingleton_path ⟨p.transfer (toGraph ω) hpres', hp.transfer hpres'⟩ r
     apply Subtype.ext
     apply SimpleGraph.Walk.support_injective
     have hs := congrArg (fun s : (toGraph ω).Path o z => s.val.support) hu
@@ -192,7 +192,7 @@ theorem measurableSet_walkErase_eq (x : Site 2) (T : ℕ) (l : List (Site 2)) :
     ((List.finRange (T + 1)).map a).foldl eraseStep []
   have he : {w : WalkDriver | walkErase x w T = l} = ps ⁻¹' {a | g a = l} := by
     ext w
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, g, ps, walkErase]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, g, ps, walkErase]
     rw [← List.foldl_map]
     have hm : (List.range (T + 1)).map (position x w) =
         (List.finRange (T + 1)).map (fun n : Fin (T + 1) => position x w n) := by
@@ -279,7 +279,7 @@ theorem firstIs_inter_rootSamplerEvent {o z : Site 2} (hoz : o ≠ z) (L : List 
     {ξ : ℕ → WalkDriver | ξ 0 ∈ FirstIs p} ∩ rootSamplerEvent z (o :: L) E pE =
       {ξ | ξ 0 ∈ FirstIs p} ∩ {ξ | (fun i => ξ (i + 1)) ∈ tailEvent o z L E pE p} := by
   ext ξ
-  simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [Set.mem_inter_iff, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hf, out, hout, hpat⟩
     refine ⟨hf, ?_⟩
@@ -352,21 +352,21 @@ theorem wilsonRows_firstIs_inter_le {o z : Site 2} (hoz : o ≠ z) (L : List (Si
     have hset : Present p ∩ {ω | ∀ e ∈ E, ω e = pE e} =
         {ω | ∀ e ∈ E ∪ pathEdges p, ω e = P e} := by
       ext ω
-      simp only [Present, Set.mem_inter_iff, Set.mem_setOf_eq, Finset.mem_union, P]
+      simp only [Present, Set.mem_inter_iff, Set.mem_ofPred_eq, Finset.mem_union, P]
       constructor
       · rintro ⟨h1, h2⟩ e he
         by_cases hp : e ∈ pathEdges p
-        · rw [if_pos hp]
+        · rw [ite_eq_left hp]
           exact h1 e hp
-        · rw [if_neg hp]
+        · rw [ite_eq_right hp]
           exact h2 e (he.resolve_right hp)
       · intro h
         refine ⟨fun e he => by simpa [he] using h e (Or.inr he), fun e he => ?_⟩
         have h' := h e (Or.inl he)
         by_cases hp : e ∈ pathEdges p
-        · rw [if_pos hp] at h'
+        · rw [ite_eq_left hp] at h'
           rw [h', hcons e he hp]
-        · rwa [if_neg hp] at h'
+        · rwa [ite_eq_right hp] at h'
     have hM : ∀ e ∈ E ∪ pathEdges p, ∀ x ∈ e.val, x ∈ M := by
       intro e he x hx
       rcases Finset.mem_union.mp he with he | he
@@ -384,9 +384,9 @@ theorem wilsonRows_firstIs_inter_le {o z : Site 2} (hoz : o ≠ z) (L : List (Si
     have hret := firstIs_edges_retained hoz L p ξ hf out hout
     simp only [P]
     by_cases hp : e ∈ pathEdges p
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       exact decide_eq_true (samplerRun_edges_subset hout2 (hret e hp))
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       have heE : e ∈ E := (Finset.mem_union.mp he).resolve_right hp
       have hcov := samplerRun_edge_of_covered hout2 e.val (fun v hv =>
         samplerRun_query_mem_covered hout v (List.mem_cons_of_mem _ (hE e heE v hv)))
@@ -396,7 +396,7 @@ theorem wilsonRows_firstIs_inter_le {o z : Site 2} (hoz : o ≠ z) (L : List (Si
     obtain ⟨e, heE, hep, hfalse⟩ := hcons
     have hempty : {ξ : ℕ → WalkDriver | ξ 0 ∈ FirstIs p} ∩ rootSamplerEvent z (o :: L) E pE = ∅ := by
       ext ξ
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨hf, out, hout, hpat⟩
       have h := hpat e heE
       rw [decide_eq_true (firstIs_edges_retained hoz L p ξ hf out hout e hep)] at h
@@ -447,7 +447,7 @@ theorem ust_present_inter_eq {o z : Site 2} (hoz : o ≠ z) (L : List (Site 2))
     filter_upwards [wilsonRows_ae_hits_all] with ξ hhit
     apply propext
     show ξ ∈ (⋃ q : LPath o z, {ξ : ℕ → WalkDriver | ξ 0 ∈ FirstIs q.val} ∩ H) ↔ ξ ∈ H
-    simp only [Set.mem_iUnion, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_inter_iff, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨q, -, hH⟩
       exact hH
@@ -455,7 +455,7 @@ theorem ust_present_inter_eq {o z : Site 2} (hoz : o ≠ z) (L : List (Site 2))
       obtain ⟨n, hn⟩ := hhit 0 o z
       have hT : ∃ T, hitTime {z} o (ξ 0) = some T := by
         unfold hitTime
-        rw [dif_pos ⟨n, hn⟩]
+        rw [dite_eq_left ⟨n, hn⟩]
         exact ⟨_, rfl⟩
       obtain ⟨T, hT⟩ := hT
       obtain ⟨q, hq⟩ := exists_firstIs (ξ 0) T hT

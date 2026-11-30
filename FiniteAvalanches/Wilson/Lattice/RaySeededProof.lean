@@ -58,7 +58,7 @@ theorem measurableSet_edgePresent (order : ℕ → Site 2) (e : LatticeEdge) :
         ∃ out, samplerRun (coverState q.1.vertices) ((List.range n).map order) q.2 = some out ∧
           e.val ∈ out.edges} := by
     ext q
-    simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_preimage, Set.mem_iUnion, EdgePresent,
+    simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_preimage, Set.mem_iUnion, EdgePresent,
       seedEdges]
     apply or_congr Iff.rfl
     apply exists_congr
@@ -86,7 +86,7 @@ theorem measurableSet_successful (order : ℕ → Site 2) :
         ∃ out, samplerRun (coverState q.1.vertices) ((List.range n).map order) q.2 = some out ∧
           True} := by
     ext q
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Successful]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, Successful]
     apply forall_congr'
     intro n
     have := prefixRun_iff q.1 order q.2 n (fun _ => True)
@@ -209,7 +209,7 @@ theorem isPiSystem_cylinders : IsPiSystem cylinders := by
   refine ⟨k1 + k2, {a | (fun i : Fin (k1 + 1) => a ⟨i, by omega⟩) ∈ R1 ∧
       (fun i : Fin (k2 + 1) => a ⟨i, by omega⟩) ∈ R2}, E1 ∪ E2, q0.2, ?_⟩
   ext q
-  simp only [cyl, Set.mem_inter_iff, Set.mem_setOf_eq, Finset.mem_union]
+  simp only [cyl, Set.mem_inter_iff, Set.mem_ofPred_eq, Finset.mem_union]
   have hr1 : (fun i : Fin (k1 + 1) => rayPrefix (k1 + k2) q.1 ⟨i, by omega⟩) = rayPrefix k1 q.1 := rfl
   have hr2 : (fun i : Fin (k2 + 1) => rayPrefix (k1 + k2) q.1 ⟨i, by omega⟩) = rayPrefix k2 q.1 := rfl
   rw [hr1, hr2]
@@ -274,7 +274,7 @@ theorem square_lattice_ray_seeded_wilson_proof :
   let μ : Measure (SimpleRay × Rows) := (rayLaw o).prod wilsonRows
   let g : SimpleRay × Rows → (SimpleRay × Rows) × EdgeField := fun p => (p, completion order p)
   have hg : Measurable g := measurable_id.prodMk (measurable_completion order)
-  haveI : IsProbabilityMeasure (μ.map g) := inferInstance
+  have : IsProbabilityMeasure (μ.map g) := inferInstance
   refine ⟨⟨μ.map g, inferInstance⟩, ?_, ?_, ?_⟩
   · change (μ.map g).map Prod.fst = μ
     rw [Measure.map_map measurable_fst hg]
@@ -286,7 +286,7 @@ theorem square_lattice_ray_seeded_wilson_proof :
             ⋂ e : LatticeEdge, {p : (SimpleRay × Rows) × EdgeField |
               p.2 e = completion order p.1 e} := by
         ext p
-        simp only [Completes, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage,
+        simp only [Completes, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_preimage,
           Set.mem_iInter, completion]
         apply and_congr Iff.rfl
         apply forall_congr'
@@ -304,9 +304,9 @@ theorem square_lattice_ray_seeded_wilson_proof :
   · change (μ.map g).map (fun p => (p.1.1, p.2)) = _
     rw [Measure.map_map (measurable_fst.fst.prodMk measurable_snd) hg]
     have hseed := measurable_seed_tree o
-    haveI : IsProbabilityMeasure (endedUST.map (fun T => (seed o T, T.val))) :=
+    have : IsProbabilityMeasure (endedUST.map (fun T => (seed o T, T.val))) :=
       inferInstance
-    haveI : IsProbabilityMeasure (μ.map ((fun p : (SimpleRay × Rows) × EdgeField => (p.1.1, p.2)) ∘ g)) :=
+    have : IsProbabilityMeasure (μ.map ((fun p : (SimpleRay × Rows) × EdgeField => (p.1.1, p.2)) ∘ g)) :=
       inferInstance
     apply ext_of_generate_finite cylinders generateFrom_cylinders isPiSystem_cylinders
     · rintro S ⟨k, R, E, pE, rfl⟩

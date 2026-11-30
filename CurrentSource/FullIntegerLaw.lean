@@ -13,8 +13,8 @@ open scoped Classical ENNReal
 noncomputable section
 
 instance field_pseudoMetrizable : TopologicalSpace.PseudoMetrizableSpace Field := by
-  letI : Encodable Site2 := Encodable.ofCountable Site2
-  letI : PseudoEMetricSpace Field := PiCountable.pseudoEMetricSpace
+  let : Encodable Site2 := Encodable.ofCountable Site2
+  let : PseudoEMetricSpace Field := PiCountable.pseudoEMetricSpace
   infer_instance
 
 theorem continuous_stableCoe : Continuous (Subtype.val : RawFull.SourceState → Field) :=
@@ -80,8 +80,9 @@ theorem existsUnique_boxEmbedding {N : ℕ} (η : RawInteger.RecurrentState N) :
 def boxLaw (N : ℕ) : Measure Field :=
   (RawInteger.integerRecurrentLaw N).map (boxEmbedding N)
 
-instance boxLaw_probability (N : ℕ) : IsProbabilityMeasure (boxLaw N) :=
-  inferInstance
+instance boxLaw_probability (N : ℕ) : IsProbabilityMeasure (boxLaw N) := by
+  unfold boxLaw
+  infer_instance
 
 def boxProbability (N : ℕ) : ProbabilityMeasure Field := ⟨boxLaw N, inferInstance⟩
 
@@ -143,11 +144,11 @@ def Nonnegative (η : Field) : Prop := ∀ x, 0 ≤ η x
 def UpperStable (η : Field) : Prop := ∀ x, η x < 4
 
 theorem measurableSet_nonnegative : MeasurableSet {η : Field | Nonnegative η} := by
-  simp only [Nonnegative, Set.setOf_forall]
+  simp only [Nonnegative, Set.ofPred_forall]
   exact MeasurableSet.iInter fun x => measurableSet_height_test x (fun a => 0 ≤ a)
 
 theorem measurableSet_upperStable : MeasurableSet {η : Field | UpperStable η} := by
-  simp only [UpperStable, Set.setOf_forall]
+  simp only [UpperStable, Set.ofPred_forall]
   exact MeasurableSet.iInter fun x => measurableSet_height_test x (fun a => a < 4)
 
 theorem sourceLaw_nonnegative_ae : ∀ᵐ η ∂(sourceLaw : Measure Field), Nonnegative η := by
