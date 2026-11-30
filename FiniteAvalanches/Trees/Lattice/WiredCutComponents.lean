@@ -58,6 +58,13 @@ private theorem wired_internal_adj {N : ℕ} (t : (WiredTrees.graph N).SpanningT
         (FiniteWired.site_injective N h.2), congrArg some
         (FiniteWired.site_injective N h.1)⟩⟩
 
+/-- The interior adjacency of a copied wired tree is the adjacency of its lattice field. -/
+theorem wiredTree_adj_iff_wiredField {N : ℕ} (t : (WiredTrees.graph N).SpanningTree)
+    (x y : FiniteWired.Active N) :
+    ((WiredTrees.graph N).toSimple t.val).Adj (some x) (some y) ↔
+      (toGraph (wiredField t)).Adj (FiniteWired.site x) (FiniteWired.site y) :=
+  wired_internal_adj t x y
+
 private theorem wired_cut_internal_adj {N : ℕ}
     (t : (WiredTrees.graph N).SpanningTree) (i : FiniteWired.InteriorEdge N)
     (hi : Sum.inl i ∈ t.val) (x y : FiniteWired.Active N) :
