@@ -24,7 +24,7 @@ theorem wilsonColorLaw_ae_root_colors (R : RootPair) :
         MeasurableSet.iInter (fun (_ : x ∈ R.one) =>
           (measurable_pi_apply x : Measurable (fun σ : ColorField => σ x))
             (measurableSet_singleton true)))
-      convert h using 1
+      refine h.congr ?_
       ext σ
       simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff]
       rfl
@@ -32,7 +32,7 @@ theorem wilsonColorLaw_ae_root_colors (R : RootPair) :
         MeasurableSet.iInter (fun (_ : x ∈ R.zero) =>
           (measurable_pi_apply x : Measurable (fun σ : ColorField => σ x))
             (measurableSet_singleton false)))
-      convert h using 1
+      refine h.congr ?_
       ext σ
       simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff]
       rfl
@@ -74,7 +74,6 @@ theorem finite_conditional_unordered_contact_law {N r : ℕ}
     (observationRootPair N _ _ t₀ hne₀) (activeSites N ((graph N).span t₀ _))
     (by rw [observationRootPair_zero_eq_activeSites])] with σ hσ
   apply propext
-  change (contacts _ σ : ℝ≥0∞) ∈ D ↔ unorderedContacts _ σ ∈ D
   rw [hσ]
 
 /-- A probability-one root dictionary also gives equality of the full count pushforward laws. -/
