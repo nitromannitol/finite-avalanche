@@ -17,7 +17,7 @@ noncomputable section
 theorem historyTrace_stopped_lattice_endpoint (x : Site 2) (w : WalkDriver) (t : ℕ) :
     (historyTrace latticeDirectionHead x (stoppedDirectionHistory (fun _ => t) w)).1 =
       position x w t := by
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   let p := stoppedDirectionHistory (fun _ => t) w
   have hp : ∀ i < t, p.extend i = w i := by
     intro i hi
@@ -37,7 +37,7 @@ theorem samplerStep_colors_eq_history (st out : SamplerState) (x : Site 2)
     let t := boundedWordHit latticeDirectionHead st.covered x k N w
     let p := historyTrace latticeDirectionHead x (stoppedDirectionHistory (fun _ => t) w)
     out.colors = fun v => if v ∈ departures (loopErase p.2) then st.colors p.1 else st.colors v := by
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   let t := boundedWordHit latticeDirectionHead st.covered x k N w
   let p := historyTrace latticeDirectionHead x (stoppedDirectionHistory (fun _ => t) w)
   have ht : hitTime st.covered x w = some t := hitTime_eq_boundedWordHit st.covered x k N w h
@@ -54,12 +54,12 @@ theorem samplerStep_colors_eq_history (st out : SamplerState) (x : Site 2)
       apply (hitTime_eq_some_iff _ _ _ _).mpr
       exact ⟨by simpa only [position_zero] using hx, by simp⟩
     have heq : t = 0 := Option.some.inj (ht.symm.trans ht0)
-    have hout : out = st := by simpa only [samplerStep, if_pos hx, Option.some.injEq] using hs.symm
+    have hout : out = st := by simpa only [samplerStep, ite_eq_left hx, Option.some.injEq] using hs.symm
     subst out
     rw [heq]
     funext v
     simp [walkErase, eraseStep]
-  · simp only [samplerStep, if_neg hx, ht, Option.some.injEq] at hs
+  · simp only [samplerStep, ite_eq_right hx, ht, Option.some.injEq] at hs
     subst out
     rfl
 
@@ -99,7 +99,7 @@ theorem samplerRun_colors_eq_branchHistoryColor (st : SamplerState) (x : ℕ →
         cases hs
       | some s => simpa only [he, Option.bind_some] using hs
     have hcolor := samplerStep_colors_eq_history mid out (x n) c N (rows n) hhit hstep
-    letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+    let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
     let p := historyTrace latticeDirectionHead (x n) (stoppedDirectionHistory (fun _ => t) (rows n))
     change out.colors = fun v => if v ∈ departures (loopErase p.2) then mid.colors p.1 else mid.colors v at hcolor
     have he : boundedWordHit latticeDirectionHead

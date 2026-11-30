@@ -34,7 +34,7 @@ theorem measurableSet_wiredObservationRowEvent (R : RootPair) (B : ℕ) (x : ℕ
   have he : wiredObservationRowEvent R B x k n E D pe pc = ⋃ N : ℕ,
       {rows | P N (rowBranchHistory (wiredHead B) bx (wiredRoots R B).val k N rows n)} := by
     ext rows
-    simp only [wiredObservationRowEvent, Set.mem_setOf_eq, Set.mem_iUnion, P, bx]
+    simp only [wiredObservationRowEvent, Set.mem_ofPred_eq, Set.mem_iUnion, P, bx]
   rw [he]
   apply MeasurableSet.iUnion
   intro N

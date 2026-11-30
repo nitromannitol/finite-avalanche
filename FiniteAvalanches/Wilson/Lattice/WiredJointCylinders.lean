@@ -25,7 +25,7 @@ theorem isClopen_jointEvent (E : Finset LatticeEdge) (D : Finset (Site 2))
       (⋂ e ∈ E, {ω : ForestField | ω.1 e = pe e}) ∩
       (⋂ z ∈ D, {ω : ForestField | ω.2 z = pc z}) := by
     ext ω
-    simp only [jointEvent, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter]
+    simp only [jointEvent, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter]
   rw [hs]
   exact he.inter hd
 

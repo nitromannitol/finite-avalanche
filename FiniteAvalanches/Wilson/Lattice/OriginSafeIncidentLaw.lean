@@ -26,7 +26,7 @@ theorem measurableSet_originSafeStackHistoryEvent (B : ℕ) (x : ℕ → Site 2)
           (boundedBranchHistory (wiredHead B) (fun i => wiredSite B (x i)) (wiredOriginAndSink B)
             k N σ n)} := by
     ext σ
-    simp only [originSafeStackHistoryEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [originSafeStackHistoryEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [he]
   apply MeasurableSet.iUnion
   intro N

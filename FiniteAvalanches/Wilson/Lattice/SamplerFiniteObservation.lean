@@ -34,7 +34,7 @@ theorem measurable_samplerEdgeObservation (R : RootPair) (L : List (Site 2))
   have he : (fun rows => samplerEdgeObservation R L E rows e) ⁻¹' {true} =
       samplerEvent R L {e.val} ∅ (fun _ => true) (fun _ => false) := by
     ext rows
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, samplerEvent, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, samplerEvent, Set.mem_ofPred_eq]
     cases hs : samplerRun (initialSampler R) L rows with
     | none => simp [samplerEdgeObservation, hs]
     | some st =>
@@ -67,17 +67,17 @@ theorem IsWilsonCylinderLaw.map_restrictEdgeField (R : RootPair)
   let pe : LatticeEdge → Bool := fun e => if he : e ∈ E then p ⟨e, he⟩ else false
   have hfield : restrictEdgeField E ⁻¹' {p} = jointEvent E ∅ pe (fun _ => false) := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, jointEvent, Set.mem_setOf_eq,
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, jointEvent, Set.mem_ofPred_eq,
       Finset.notMem_empty, IsEmpty.forall_iff]
     constructor
     · intro h
       refine ⟨?_, by simp⟩
       intro e he
       have hh := congrFun h ⟨e, he⟩
-      simpa only [restrictEdgeField, pe, dif_pos he] using hh
+      simpa only [restrictEdgeField, pe, dite_eq_left he] using hh
     · intro h
       funext e
-      exact (h.1 e.val e.property).trans (by simp only [pe, dif_pos e.property])
+      exact (h.1 e.val e.property).trans (by simp only [pe, dite_eq_left e.property])
   rw [hfield, hν q n E ∅ pe (fun _ => false) hE (by simp)]
   apply measure_congr
   filter_upwards [samplerRun_ae_success R L] with rows hsuccess
@@ -97,12 +97,12 @@ theorem IsWilsonCylinderLaw.map_restrictEdgeField (R : RootPair)
     refine ⟨st, hs, ?_, by simp⟩
     intro e he
     have hh := congrFun h ⟨e, he⟩
-    simpa only [samplerEdgeField, pe, dif_pos he] using hh
+    simpa only [samplerEdgeField, pe, dite_eq_left he] using hh
   · rintro ⟨st', hs', he, _⟩
     have hst : st = st' := Option.some.inj (hs.symm.trans hs')
     subst st'
     funext e
-    simpa only [samplerEdgeField, pe, dif_pos e.property] using he e.val e.property
+    simpa only [samplerEdgeField, pe, dite_eq_left e.property] using he e.val e.property
 
 end
 end FiniteAvalanches.Wilson.Lattice

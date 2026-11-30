@@ -21,7 +21,7 @@ theorem wired_historyTrace_endpoint_of_confined (B : ℕ) (x : Site 2)
     (hbox : ∀ i ≤ t, FiniteWired.inBox B (position x w i)) :
     (historyTrace (wiredHead B) (wiredSite B x) (stoppedDirectionHistory (fun _ => t) w)).1 =
       wiredSite B (position x w t) := by
-  letI : Quiver (FiniteWired.Vertex B) := instructionQuiver (wiredHead B)
+  let : Quiver (FiniteWired.Vertex B) := instructionQuiver (wiredHead B)
   let p := stoppedDirectionHistory (fun _ => t) w
   have hp : ∀ i < t, p.extend i = w i := by
     intro i hi
@@ -41,8 +41,8 @@ theorem rowBranchHistory_colorCompatible_of_confined (B N : ℕ) (x : ℕ → Si
     BranchHistory.ColorCompatible (wiredHead B) latticeDirectionHead
       (fun i => wiredSite B (x i)) x (wiredVertexSite B) {v | v ≠ none} n
       (rowBranchHistory latticeDirectionHead x R ka N rows n) := by
-  letI : Quiver (FiniteWired.Vertex B) := instructionQuiver (wiredHead B)
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (FiniteWired.Vertex B) := instructionQuiver (wiredHead B)
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   induction n with
   | zero => trivial
   | succ n ih =>
@@ -68,7 +68,7 @@ theorem rowBranchHistory_colorCompatible_of_confined (B N : ℕ) (x : ℕ → Si
       (loopErase (historyTrace (wiredHead B) (wiredSite B (x n)) p).2).vertices.map (wiredVertexSite B) =
         (loopErase (historyTrace latticeDirectionHead (x n) p).2).vertices
     refine ⟨ih hpast, ?_, ?_, hw.trans hl.symm⟩
-    · rw [he, wiredSite, dif_pos (hconf t le_rfl)]
+    · rw [he, wiredSite, dite_eq_left (hconf t le_rfl)]
       exact Option.some_ne_none _
     · rw [he, ha, wiredVertexSite_wiredSite B _ (hconf t le_rfl)]
 
@@ -86,9 +86,9 @@ theorem wiredInitialColor_root (R : RootPair) (B : ℕ) (v : FiniteWired.Vertex 
     wiredInitialColor R B v = some (decide (v ∈ wiredOne R B)) := by
   rcases hv with hv | hv
   · have hn : v ∉ wiredOne R B := fun ho => Set.disjoint_left.mp (wired_roots_disjoint R B) hv ho
-    simp only [wiredInitialColor, if_pos hv, hn, decide_false]
+    simp only [wiredInitialColor, ite_eq_left hv, hn, decide_false]
   · have hn : v ∉ wiredZero R B := fun hz => Set.disjoint_left.mp (wired_roots_disjoint R B) hz hv
-    simp only [wiredInitialColor, if_neg hn, hv, if_true, decide_true]
+    simp only [wiredInitialColor, ite_eq_right hn, hv, ite_true, decide_true]
 
 /-- On a confined successful exploration, every compatible wired forest has
 the same colors as the lattice sampler at the covered sites inside the box. -/
@@ -160,7 +160,7 @@ theorem samplerRun_colors_eq_wiredForest_of_confined (R : RootPair) (B N : ℕ)
     rw [he.1] at hr
     exact hr.mpr hzroots
   have hv : wiredSite B z ≠ none := by
-    rw [wiredSite, dif_pos hz]
+    rw [wiredSite, dite_eq_left hz]
     exact Option.some_ne_none _
   have hrel := hmap (wiredSite B z) hv
   rw [wiredVertexSite_wiredSite B z hz] at hrel

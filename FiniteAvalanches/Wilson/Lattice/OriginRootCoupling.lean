@@ -49,7 +49,7 @@ theorem wiredSite_zero (B : ℕ) : wiredSite B 0 = some (wiredOrigin B) := by
     intro i
     simp only [Pi.zero_apply]
     constructor <;> omega
-  rw [wiredSite, dif_pos hz]
+  rw [wiredSite, dite_eq_left hz]
   congr 1
 
 /-- An in-box site belongs to the origin-and-sink set precisely at the origin. -/

@@ -56,7 +56,7 @@ theorem branchEdges_eq_pathUndirectedEdges {a b : Site 2}
     (p : letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead; Quiver.Path a b) :
     letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
     branchEdges p.vertices = pathUndirectedEdges p := by
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   exact (pathUndirectedEdges_eq_vertexListEdges p).symm
 
 /-- A successful sampler step adds exactly the edges of its recorded erased branch. -/
@@ -68,7 +68,7 @@ theorem samplerStep_edges_eq_history (st out : SamplerState) (x : Site 2)
     let t := boundedWordHit latticeDirectionHead st.covered x k N w
     let p := historyTrace latticeDirectionHead x (stoppedDirectionHistory (fun _ => t) w)
     out.edges = st.edges ∪ pathUndirectedEdges (loopErase p.2) := by
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   let t := boundedWordHit latticeDirectionHead st.covered x k N w
   let p := historyTrace latticeDirectionHead x (stoppedDirectionHistory (fun _ => t) w)
   have ht : hitTime st.covered x w = some t := hitTime_eq_boundedWordHit st.covered x k N w h
@@ -83,11 +83,11 @@ theorem samplerStep_edges_eq_history (st out : SamplerState) (x : Site 2)
       apply (hitTime_eq_some_iff _ _ _ _).mpr
       exact ⟨by simpa only [position_zero] using hx, by simp⟩
     have ht' : t = 0 := Option.some.inj (ht.symm.trans ht0)
-    have hout : out = st := by simpa only [samplerStep, if_pos hx, Option.some.injEq] using hs.symm
+    have hout : out = st := by simpa only [samplerStep, ite_eq_left hx, Option.some.injEq] using hs.symm
     subst out
     rw [ht']
     simp [walkErase, eraseStep, branchEdges]
-  · simp only [samplerStep, if_neg hx, ht, Option.some.injEq] at hs
+  · simp only [samplerStep, ite_eq_right hx, ht, Option.some.injEq] at hs
     subst out
     rfl
 
@@ -127,7 +127,7 @@ theorem samplerRun_edges_eq_branchHistoryEdgeSet (st : SamplerState) (x : ℕ �
         cases hs
       | some s => simpa only [he, Option.bind_some] using hs
     have hed := samplerStep_edges_eq_history mid out (x n) c N (rows n) hhit hstep
-    letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+    let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
     let p := historyTrace latticeDirectionHead (x n) (stoppedDirectionHistory (fun _ => t) (rows n))
     change out.edges = mid.edges ∪ pathUndirectedEdges (loopErase p.2) at hed
     have he : boundedWordHit latticeDirectionHead

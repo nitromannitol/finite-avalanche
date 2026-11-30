@@ -32,8 +32,8 @@ theorem rowBranchHistory_free_compatible_of_confined (B N : ℕ) (x : ℕ → Si
     BranchHistory.ColorCompatible (freeDirectionHead B) latticeDirectionHead
       (fun i => freeSite B (x i)) x FiniteWired.site Set.univ n
       (rowBranchHistory latticeDirectionHead x R ka N rows n) := by
-  letI : Quiver (FiniteWired.Active B) := instructionQuiver (freeDirectionHead B)
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (FiniteWired.Active B) := instructionQuiver (freeDirectionHead B)
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   induction n with
   | zero => trivial
   | succ n ih =>

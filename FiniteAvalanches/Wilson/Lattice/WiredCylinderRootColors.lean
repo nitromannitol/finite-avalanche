@@ -28,7 +28,7 @@ theorem IsWilsonCylinderLaw.ae_zero_root_color (R : RootPair)
     simp [SamplerState.covered, initialSampler, hr]
   have hevent : samplerEvent R [r] ∅ {r} pe pc = Set.univ := by
     ext rows
-    simp only [Set.mem_univ, iff_true, samplerEvent, Set.mem_setOf_eq]
+    simp only [Set.mem_univ, iff_true, samplerEvent, Set.mem_ofPred_eq]
     refine ⟨initialSampler R, ?_, ?_, ?_⟩
     · exact samplerRun_of_covered _ _ (by simpa using hroot) rows
     · simp
@@ -62,7 +62,7 @@ theorem IsWilsonCylinderLaw.ae_one_root_color (R : RootPair)
     simp [SamplerState.covered, initialSampler, hz, hr]
   have hevent : samplerEvent R [r] ∅ {r} pe pc = Set.univ := by
     ext rows
-    simp only [Set.mem_univ, iff_true, samplerEvent, Set.mem_setOf_eq]
+    simp only [Set.mem_univ, iff_true, samplerEvent, Set.mem_ofPred_eq]
     refine ⟨initialSampler R, ?_, ?_, ?_⟩
     · exact samplerRun_of_covered _ _ (by simpa using hroot) rows
     · simp

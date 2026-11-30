@@ -36,8 +36,8 @@ theorem branchHistoryEdgeSet_map_eq (head : V → FiniteWired.Direction → V)
     (f : V → W) (T : Set V) (n : ℕ) (h : BranchHistory n)
     (hc : BranchHistory.ColorCompatible head head' x y f T n h) :
     (branchHistoryEdgeSet head x n h).image (Sym2.map f) = branchHistoryEdgeSet head' y n h := by
-  letI : Quiver V := instructionQuiver head
-  letI : Quiver W := instructionQuiver head'
+  let : Quiver V := instructionQuiver head
+  let : Quiver W := instructionQuiver head'
   induction n with
   | zero => simp only [branchHistoryEdgeSet, Finset.image_empty]
   | succ n ih =>

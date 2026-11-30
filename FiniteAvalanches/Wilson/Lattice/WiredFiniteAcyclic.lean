@@ -57,7 +57,7 @@ theorem finiteEdgeField_isAcyclic (R : RootPair) (B : ℕ) (F : FiniteForest R B
     change wiredSite B x.val = wiredSite B y.val at he
     have hx : FiniteWired.inBox B x.val := x.property
     have hy : FiniteWired.inBox B y.val := y.property
-    rw [wiredSite, dif_pos hx, wiredSite, dif_pos hy] at he
+    rw [wiredSite, dite_eq_left hx, wiredSite, dite_eq_left hy] at he
     apply Subtype.ext
     exact congrArg FiniteWired.site (Option.some.inj he)
   have ha : (G.induce S).IsAcyclic :=

@@ -62,7 +62,7 @@ theorem mem_branchHistoryEdgeSet_iff (head : V → FiniteWired.Direction → V)
     (ha : BranchHistory.Realizes head x a n h) (e : Sym2 V) :
     e ∈ branchHistoryEdgeSet head x n h ↔
       ∃ v ∈ branchHistoryRoots head x R n h, v ∉ R ∧ e = s(v, head v (a v)) := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   induction n with
   | zero =>
     simp only [branchHistoryEdgeSet, Finset.notMem_empty, branchHistoryRoots]

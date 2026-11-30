@@ -34,7 +34,7 @@ theorem measurableSet_originSafeRowEvent (B : ℕ) (x : ℕ → Site 2)
           (rowBranchHistory (wiredHead B) (fun i => wiredSite B (x i)) (wiredOriginAndSink B)
             k N rows n)} := by
     ext rows
-    simp only [originSafeRowEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [originSafeRowEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [he]
   apply MeasurableSet.iUnion
   intro N

@@ -30,9 +30,9 @@ theorem wiredObservationCylinder_opposite_edge_eq_empty (R : RootPair) (B : ℕ)
   intro h
   have he : finiteEdgeField R B F ⟨s(x, y), hxy⟩ = true := h.1 _ (Finset.mem_singleton_self _)
   have hx : finiteColors R B F (wiredSite B x) = c := by
-    simpa only [oppositeEndpointColors, if_true] using h.2 x (Finset.mem_insert_self _ _)
+    simpa only [oppositeEndpointColors, ite_true] using h.2 x (Finset.mem_insert_self _ _)
   have hy : finiteColors R B F (wiredSite B y) = !c := by
-    simpa only [oppositeEndpointColors, if_neg hne] using h.2 y (Finset.mem_insert_of_mem (Finset.mem_singleton_self y))
+    simpa only [oppositeEndpointColors, ite_eq_right hne] using h.2 y (Finset.mem_insert_of_mem (Finset.mem_singleton_self y))
   have hc := finiteForestField_edge_colors_eq R B F x y hxy he
   rw [hx, hy] at hc
   cases c <;> cases hc
@@ -64,9 +64,9 @@ theorem IsWilsonCylinderLaw.opposite_edge_measure_zero (R : RootPair)
     change z ∈ s(x, y) at hz
     rcases Sym2.mem_iff.mp hz with hz | hz
     · refine ⟨0, by omega, ?_⟩
-      simpa only [q, if_true] using hz.symm
+      simpa only [q, ite_true] using hz.symm
     · refine ⟨1, by omega, ?_⟩
-      simpa only [q, one_ne_zero, if_false] using hz.symm
+      simpa only [q, one_ne_zero, ite_false] using hz.symm
   have hD : ∀ z ∈ D, ∃ i < 2, q i = z := by
     intro z hz
     simp only [D, Finset.mem_insert, Finset.mem_singleton] at hz

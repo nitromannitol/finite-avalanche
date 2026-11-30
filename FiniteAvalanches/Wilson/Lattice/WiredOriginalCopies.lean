@@ -17,7 +17,7 @@ theorem lattice_adj_direction_step (x : Site 2) (d : FiniteWired.Direction) :
   rcases d with ⟨i, b⟩
   cases b
   · refine ⟨i, Or.inr ?_⟩
-    simp only [FiniteWired.step, Bool.false_eq_true, if_false]
+    simp only [FiniteWired.step, Bool.false_eq_true, ite_false]
     abel
   · exact ⟨i, Or.inl (by simp [FiniteWired.step])⟩
 
@@ -88,18 +88,18 @@ theorem wiredCopyLatticeEdge_directionEdge {B : ℕ} (x : FiniteWired.Active B)
   cases b
   · by_cases h : FiniteWired.inBox B (FiniteWired.site x - unit i)
     · apply Subtype.ext
-      simp only [FiniteWired.directionEdge, dif_pos h, wiredCopyLatticeEdge, interiorEdge,
-        FiniteWired.site_activeOfSite, FiniteWired.step, Bool.false_eq_true, if_false,
+      simp only [FiniteWired.directionEdge, dite_eq_left h, wiredCopyLatticeEdge, interiorEdge,
+        FiniteWired.site_activeOfSite, FiniteWired.step, Bool.false_eq_true, ite_false,
         ← sub_eq_add_neg]
       exact Sym2.eq_swap
     · apply Subtype.ext
-      simp only [FiniteWired.directionEdge, dif_neg h, wiredCopyLatticeEdge]
+      simp only [FiniteWired.directionEdge, dite_eq_right h, wiredCopyLatticeEdge]
   · by_cases h : FiniteWired.inBox B (FiniteWired.site x + unit i)
     · apply Subtype.ext
-      simp only [FiniteWired.directionEdge, dif_pos h, wiredCopyLatticeEdge, interiorEdge,
-        FiniteWired.site_activeOfSite, FiniteWired.step, if_true]
+      simp only [FiniteWired.directionEdge, dite_eq_left h, wiredCopyLatticeEdge, interiorEdge,
+        FiniteWired.site_activeOfSite, FiniteWired.step, ite_true]
     · apply Subtype.ext
-      simp only [FiniteWired.directionEdge, dif_neg h, wiredCopyLatticeEdge]
+      simp only [FiniteWired.directionEdge, dite_eq_right h, wiredCopyLatticeEdge]
 
 /-- Every lattice edge incident to the box is represented by a wired copy. -/
 theorem exists_wiredCopy_of_endpoint_inBox (B : ℕ) (e : LatticeEdge)
@@ -120,13 +120,13 @@ theorem exists_wiredCopy_of_endpoint_inBox (B : ℕ) (e : LatticeEdge)
       · let a := FiniteWired.activeOfSite B u hu
         refine ⟨FiniteWired.directionEdge a (i, true), ?_⟩
         rw [wiredCopyLatticeEdge_directionEdge]
-        simp only [FiniteWired.step, if_true]
+        simp only [FiniteWired.step, ite_true]
         change s(u, u + unit i) = s(u, v)
         rw [hi]
       · let a := FiniteWired.activeOfSite B u hu
         refine ⟨FiniteWired.directionEdge a (i, false), ?_⟩
         rw [wiredCopyLatticeEdge_directionEdge]
-        simp only [FiniteWired.step, Bool.false_eq_true, if_false, ← sub_eq_add_neg]
+        simp only [FiniteWired.step, Bool.false_eq_true, ite_false, ← sub_eq_add_neg]
         change s(u, u - unit i) = s(u, v)
         have hv : u - unit i = v := by rw [hi]; abel
         rw [hv]

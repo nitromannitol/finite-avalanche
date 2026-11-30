@@ -50,17 +50,17 @@ theorem finiteForest_roots_not_reachable (R : RootPair) (B : ℕ) (F : FiniteFor
   have hw : (WiredTrees.graph B).reaches F.val (wiredSite B r) (wiredSite B s) :=
     finiteForest_reaches_of_reachable R B F h
   have hwr : wiredSite B r ∈ (wiredRoots R B).val := by
-    rw [wiredSite, dif_pos hbr]
+    rw [wiredSite, dite_eq_left hbr]
     change FiniteWired.site (FiniteWired.activeOfSite B r hbr) ∈ R.zero ∪ R.one
     simpa only [FiniteWired.site_activeOfSite] using hr
   have hws : wiredSite B s ∈ (wiredRoots R B).val := by
-    rw [wiredSite, dif_pos hbs]
+    rw [wiredSite, dite_eq_left hbs]
     change FiniteWired.site (FiniteWired.activeOfSite B s hbs) ∈ R.zero ∪ R.one
     simpa only [FiniteWired.site_activeOfSite] using hs
   obtain ⟨u, _, _, hu⟩ := F.property.2 (wiredSite B r)
   have heq : wiredSite B r = wiredSite B s :=
     (hu _ hwr Relation.ReflTransGen.refl).trans (hu _ hws hw).symm
-  rw [wiredSite, dif_pos hbr, wiredSite, dif_pos hbs] at heq
+  rw [wiredSite, dite_eq_left hbr, wiredSite, dite_eq_left hbs] at heq
   apply hne
   exact congrArg FiniteWired.site (Option.some.inj heq)
 

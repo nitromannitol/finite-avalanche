@@ -31,7 +31,7 @@ theorem measurableSet_wiredRowRealizationEvent (R : RootPair) (B : ℕ)
   have he : wiredRowRealizationEvent R B x k n = ⋃ N : ℕ,
       {rows | P N (rowBranchHistory (wiredHead B) x (wiredRoots R B).val k N rows n)} := by
     ext rows
-    simp only [wiredRowRealizationEvent, Set.mem_setOf_eq, Set.mem_iUnion, P]
+    simp only [wiredRowRealizationEvent, Set.mem_ofPred_eq, Set.mem_iUnion, P]
   rw [he]
   apply MeasurableSet.iUnion
   intro N
@@ -54,7 +54,7 @@ theorem wilsonRows_ae_wiredRowRealization (R : RootPair) (B : ℕ)
         (rowBranchHistory (wiredHead B) x (wiredRoots R B).val k N rows n)} =
       wiredRowRealizationEvent R B x k n := by
     ext rows
-    simp only [wiredRowRealizationEvent, BranchHistory.WiredForestEvent, Set.mem_setOf_eq,
+    simp only [wiredRowRealizationEvent, BranchHistory.WiredForestEvent, Set.mem_ofPred_eq,
       Set.mem_univ, and_true]
   rw [he] at hm
   simpa only [measure_univ] using hm

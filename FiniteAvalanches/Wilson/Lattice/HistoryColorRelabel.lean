@@ -37,8 +37,8 @@ theorem branchHistoryColor_map_eq (head : V → FiniteWired.Direction → V)
     (hseed : ∀ v ∈ T, seed v = seed' (f v)) (n : ℕ) (h : BranchHistory n)
     (hc : BranchHistory.ColorCompatible head head' x y f T n h) :
     ∀ v ∈ T, branchHistoryColor head x seed n h v = branchHistoryColor head' y seed' n h (f v) := by
-  letI : Quiver V := instructionQuiver head
-  letI : Quiver W := instructionQuiver head'
+  let : Quiver V := instructionQuiver head
+  let : Quiver W := instructionQuiver head'
   induction n with
   | zero => exact hseed
   | succ n ih =>
@@ -63,9 +63,9 @@ theorem branchHistoryColor_map_eq (head : V → FiniteWired.Direction → V)
       (if f v ∈ departures (loopErase q.2) then branchHistoryColor head' y seed' n h.1 q.1
       else branchHistoryColor head' y seed' n h.1 (f v))
     by_cases hmem : v ∈ departures (loopErase p.2)
-    · rw [if_pos hmem, if_pos (hm.mp hmem), ← he]
+    · rw [ite_eq_left hmem, ite_eq_left (hm.mp hmem), ← he]
       exact ih h.1 hc.1 p.1 hp
-    · rw [if_neg hmem, if_neg (hm.not.mp hmem)]
+    · rw [ite_eq_right hmem, ite_eq_right (hm.not.mp hmem)]
       exact ih h.1 hc.1 v hv
 
 end

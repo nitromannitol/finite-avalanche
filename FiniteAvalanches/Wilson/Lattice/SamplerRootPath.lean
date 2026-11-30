@@ -28,7 +28,7 @@ theorem instructionPath_reachable {x y : Site 2}
     (he : letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
       pathUndirectedEdges p ⊆ st.edges) :
     (toGraph (samplerEdgeField st)).Reachable x y := by
-  letI : Quiver (Site 2) := instructionQuiver latticeDirectionHead
+  let : Quiver (Site 2) := instructionQuiver latticeDirectionHead
   induction p with
   | nil => exact SimpleGraph.Reachable.refl _
   | @cons b c p e ih =>
@@ -46,13 +46,13 @@ theorem instructionPath_reachable {x y : Site 2}
 theorem samplerStep_edges_subset {st out : SamplerState} {x : Site 2} {w : WalkDriver}
     (h : samplerStep st x w = some out) : st.edges ⊆ out.edges := by
   by_cases hx : x ∈ st.covered
-  · simp only [samplerStep, if_pos hx, Option.some.injEq] at h
+  · simp only [samplerStep, ite_eq_left hx, Option.some.injEq] at h
     subst out
     exact Finset.Subset.rfl
   · cases ht : hitTime st.covered x w with
     | none => simp [samplerStep, hx, ht] at h
     | some t =>
-      simp only [samplerStep, if_neg hx, ht, Option.some.injEq] at h
+      simp only [samplerStep, ite_eq_right hx, ht, Option.some.injEq] at h
       subst out
       exact Finset.subset_union_left
 

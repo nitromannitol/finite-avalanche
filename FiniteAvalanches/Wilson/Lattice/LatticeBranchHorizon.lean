@@ -131,7 +131,7 @@ theorem eventually_walkSegments_inBox (x : ℕ → Site 2) (rows : ℕ → WalkD
 theorem wiredRoots_wiredSite_iff (R : RootPair) (B : ℕ) (z : Site 2)
     (hz : FiniteWired.inBox B z) :
     wiredSite B z ∈ (wiredRoots R B).val ↔ z ∈ R.zero ∪ R.one := by
-  rw [wiredSite, dif_pos hz]
+  rw [wiredSite, dite_eq_left hz]
   change (FiniteWired.site (FiniteWired.activeOfSite B z hz) ∈ R.zero ∨
     FiniteWired.site (FiniteWired.activeOfSite B z hz) ∈ R.one) ↔ z ∈ R.zero ∪ R.one
   rw [FiniteWired.site_activeOfSite]

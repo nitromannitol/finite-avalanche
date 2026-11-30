@@ -38,7 +38,7 @@ theorem isOpen_rootConnectionEvent (R : RootPair) (x : Site 2) :
       ⋃ p : (lattice 2).Walk x r,
         jointEvent (walkLatticeEdges p) ∅ (fun _ => true) (fun _ => false) := by
     ext ω
-    simp only [rootConnectionEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [rootConnectionEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · rintro ⟨r, hr, ⟨p⟩⟩
       let q := p.mapLe (toGraph_le_lattice ω.1)

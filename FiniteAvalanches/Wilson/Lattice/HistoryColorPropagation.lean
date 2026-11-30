@@ -38,7 +38,7 @@ theorem branchHistoryColor_eq_firstRoot (head : V → FiniteWired.Direction → 
     ∀ v ∈ branchHistoryRoots head x R n h,
       branchHistoryColor head x seed n h v =
         some (color (firstRoot R (fun v => head v (a v)) hhit v)) := by
-  letI : Quiver V := instructionQuiver head
+  let : Quiver V := instructionQuiver head
   induction n with
   | zero =>
     intro v hv
@@ -64,7 +64,7 @@ theorem branchHistoryColor_eq_firstRoot (head : V → FiniteWired.Direction → 
         (historyTrace head (x n) h.2).1 else branchHistoryColor head x seed n h.1 v) = _
     by_cases hvS : v ∈ S
     · have hvdep : v ∉ departures q := fun hd => hfirst.2.2 v hd hvS
-      rw [if_neg hvdep]
+      rw [ite_eq_right hvdep]
       exact ih h.1 hfirst.1 ha.1 v hvS
     · have hvq : v ∈ q.vertices := hv.resolve_left hvS
       have hvdep : v ∈ departures q := by
@@ -73,7 +73,7 @@ theorem branchHistoryColor_eq_firstRoot (head : V → FiniteWired.Direction → 
         rcases List.mem_append.mp hm with hm | hm
         · exact hm
         · exact (hvS ((List.mem_singleton.mp hm) ▸ hend)).elim
-      rw [if_pos hvdep, ih h.1 hfirst.1 ha.1 _ hend, hroot v hvq]
+      rw [ite_eq_left hvdep, ih h.1 hfirst.1 ha.1 _ hend, hroot v hvq]
 
 end
 end FiniteAvalanches.Wilson.Lattice

@@ -37,7 +37,7 @@ theorem measurableSet_incidentStackEdgeEvent (B : ℕ) (R : Set (FiniteWired.Ver
         terminalOutputEvent R (incidentCopyHead (WiredTrees.graph B)) k
           (fun v i σ => σ (v, i)) a.val := by
     ext σ
-    simp only [incidentStackEdgeEvent, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [incidentStackEdgeEvent, Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · rintro ⟨a, ha, hσ⟩
       exact ⟨⟨a, ha⟩, hσ⟩
@@ -92,6 +92,7 @@ theorem originWiredCouplingEvent_edgeEvent_iff (B : ℕ) (x : ℕ → Site 2)
   · rw [← h e heE]
     exact Bool.decide_congr (he e heE).symm
   · rw [← h e heE]
+    simp only [incidentArrowEdgeField]
     exact Bool.decide_congr (he e heE)
 
 end
