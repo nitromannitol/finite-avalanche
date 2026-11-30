@@ -3,7 +3,7 @@
   "status": "REVIEWED_SOURCE_ELIGIBLE",
   "manuscript_revision": "2ff7e75e9b6d626dc6c6243fa3d25fd179b34cf2",
   "manuscript_sha256": "d2a875c154db9ff913ec6b25cf38e8da134ca977f6a24fd9c036cd8873b1082a",
-  "candidate_source_inventory_sha256": "58cbd927fa7709dd182f2933cf86ad3c8f358dde4829c10890e639e45e440b0c",
+  "candidate_source_inventory_sha256": "ad2759f664524cd8e17513988a81a3bd265f426002e74eff05018b4e2c04809f",
   "final_statement_and_proof_review": {
     "verdict": "PASS",
     "independent": true,

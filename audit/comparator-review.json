@@ -9,7 +9,7 @@
   "joint_constants_before_all_real_scales": true,
   "source_characterizations_checked": true,
   "exact_type_and_bodies_checked": true,
-  "source_inventory_sha256": "58cbd927fa7709dd182f2933cf86ad3c8f358dde4829c10890e639e45e440b0c",
+  "source_inventory_sha256": "ad2759f664524cd8e17513988a81a3bd265f426002e74eff05018b4e2c04809f",
   "bindings": [
     {
       "path": "FiniteAvalanchesAudit/MainOrigin/Challenge.lean",
@@ -33,19 +33,19 @@
     },
     {
       "path": "FiniteAvalanchesAudit/MainOrigin/semantic-data/SUMMARY.json",
-      "sha256": "036b66406a2cbf1c699f1ca4a103863842edcc46bfaf175ba04828dd552e04b6"
+      "sha256": "d26b9ab48165202083eff6ff787b3ddab5a709d94299d2af64bcc1997e02cf13"
     },
     {
       "path": "FiniteAvalanchesAudit/MainOrigin/semantic-data/boundary.json",
-      "sha256": "6bc3a334c1c86e69a4ebb73ab09f2428f14d46a00ccb3cb791d74dbcb530e879"
+      "sha256": "d59a8aa871730f8b60aca359f00036a780189e39809138377695e2fbc1d2872a"
     },
     {
       "path": "FiniteAvalanchesAudit/MainOrigin/semantic-data/declarations.jsonl",
-      "sha256": "652d40f598cc52c56f4142ecfb04fec43de5bd8c9424cec5955aff1bfe4fed7c"
+      "sha256": "fc1e4cf67592679f146bb11c9857f20a1642874fbe8092711964af7f40269386"
     },
     {
       "path": "FiniteAvalanchesAudit/MainOrigin/semantic-data/main-type-nodes.jsonl",
-      "sha256": "7bb3b4eff6ed63be8e16198e58c1af3f9fac3753408be67aafd934d7f385a445"
+      "sha256": "b74405c0526f804ed71752db075989191a2e26b81b8090aa5106b1e975918634"
     },
     {
       "path": "FiniteAvalanchesAudit/MainOrigin/semantic-data/main-type.json",
@@ -53,7 +53,7 @@
     },
     {
       "path": "FiniteAvalanchesAudit/MainOrigin/semantic-data/nodes.jsonl",
-      "sha256": "ac55e8246f06b0937219c53adb420e26955c75a9ad1b457a6150e08f174371b9"
+      "sha256": "3cfb29fc5e4a0141cd9aff5217f11419c2ecb70507655eb75a8e7be03e56e941"
     }
   ],
   "manuscript_revision": "2ff7e75e9b6d626dc6c6243fa3d25fd179b34cf2",

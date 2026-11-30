@@ -209,8 +209,8 @@
         770
       ],
       "declaration_path": "CurrentSource/ReferenceMomentCurrent.lean",
-      "declaration_sha256": "715aa94973221da9020feda7e167b071fcca07c2851cfe533f7eea99e143e23c",
-      "declaration_code_sha256": "97416fd48999c875300693b8550699168e909581c7168573de404c11af6c2e54",
+      "declaration_sha256": "c30004bef91c9cc507a6b70d602117cf0d396f5d7016108f4739e11f6a45c51e",
+      "declaration_code_sha256": "652a1a66cb975af75999a60eddc4c02f2ee78755a7131d336a0df6bbfa3e97b3",
       "final_statement_and_proof_review": "PASS"
     },
     {
@@ -266,8 +266,8 @@
         579
       ],
       "declaration_path": "FiniteAvalanches/Electrical/Reference/BoundaryMeans.lean",
-      "declaration_sha256": "680f06b56f7c85c4c1501930a5da86a0de37f02e53bf239778715b19d2ba684a",
-      "declaration_code_sha256": "7a80415eb58fb1a060f9ba5e4f1d5a3339ea49adfe4ee641754021058c77faa6",
+      "declaration_sha256": "9206f5e728bd079ec2bb7d91bc0c436fbcd9197b3dd5d21ebc413cc404bb512c",
+      "declaration_code_sha256": "e7fb0d4d81470e29128de881d3a976fe93f46d6dd0f65157bf7f644d184dfab0",
       "final_statement_and_proof_review": "PASS",
       "semantic_unit_companion": {
         "module": "FiniteAvalanches.Electrical.Reference.ConjugateMeans",
@@ -310,8 +310,8 @@
         658
       ],
       "declaration_path": "FiniteAvalanchesCurrent/ArcMomentExpectations.lean",
-      "declaration_sha256": "6ba682bb31a9010794074fd520963aa5bbd7ec0b5bae6df3efc0bae70ec68081",
-      "declaration_code_sha256": "d1f1b2d4e334429dca0a2a2c365e0c75ab3ef9f0114d7c0fc4b89ceb06486108",
+      "declaration_sha256": "cbea947c7fc45fa9070f693207c0b19e7234c04a0263e1e6248ca5a7d0f2d0bd",
+      "declaration_code_sha256": "1752726eb2f00aa56faa688a1a3ddbdcab558cac33c4900daa3311781640cb74",
       "final_statement_and_proof_review": "PASS"
     },
     {
@@ -329,8 +329,8 @@
         754
       ],
       "declaration_path": "FiniteAvalanchesCurrent/SplitEstimateExpectations.lean",
-      "declaration_sha256": "d728d86bfb1a3e29193abfc6e1d1aff03e98fb2abba92fabdc37b5432a35acf5",
-      "declaration_code_sha256": "b8fff8e8ad3c117b755d374311f1ead1f5f0b09167d03a77d49d1774e027af8f",
+      "declaration_sha256": "a72a5f51bd4a5355e421154f24e018d35fa92f1710c234ae3b64e8bc555006ea",
+      "declaration_code_sha256": "03cbdda158cc06a7e4d8a0aedbde21c74953b8d209691d63ea77bf6253b0d39f",
       "final_statement_and_proof_review": "PASS"
     }
   ],
