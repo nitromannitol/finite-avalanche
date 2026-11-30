@@ -289,6 +289,8 @@ theorem IsAcyclic.mem_of_isLink_of_mem_walkVertices (hac : G.IsAcyclic) (hP : G.
  
 
 
+/-- The repository's bridge predicate: an edge of `G` that lies on no cycle. It differs from Mathlib's
+`Graph.IsBridge`, which is a one-edge cut. -/
 def IsBridgeEdge (G : Graph α β) (e : β) : Prop := e ∈ E(G) ∧ ¬ G.LiesOnCycle e
 
 theorem IsBridgeEdge.edge_mem (h : G.IsBridgeEdge e) : e ∈ E(G) := h.1
