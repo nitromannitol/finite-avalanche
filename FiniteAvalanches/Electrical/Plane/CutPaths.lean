@@ -11,12 +11,12 @@ theorem cut_current_eq_abs {V E : Type*} [Fintype E] (a b : E → V) (phi : V �
     (e : CutCopy a b phi t) : current a b phi (cutDart a b phi t e) = |phi (a e.val)-phi (b e.val)| := by
   have hp := cut_current_pos a b phi t e
   by_cases h : phi (a e.val) < t
-  · simp only [cutDart,if_pos h] at hp ⊢
+  · simp only [cutDart,ite_eq_left h] at hp ⊢
     change phi (b e.val)-phi (a e.val) = _
     change 0 < phi (b e.val)-phi (a e.val) at hp
     rw [abs_sub_comm]
     exact (abs_of_pos hp).symm
-  · simp only [cutDart,if_neg h] at hp ⊢
+  · simp only [cutDart,ite_eq_right h] at hp ⊢
     exact (abs_of_pos hp).symm
 
 /-- One simple directed dual path exhausts every original crossing copy once. -/

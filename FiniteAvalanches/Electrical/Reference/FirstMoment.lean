@@ -42,7 +42,7 @@ theorem forestMean_eq_boundary_voltage
   apply Finset.sum_congr rfl
   intro z _
   by_cases hz : Plane.tail (copyA D P marked) (copyB D P marked) z = alpha D P
-  · simp only [hz, true_and, if_true]
+  · simp only [hz, true_and, ite_true]
     rw [indicator_average_eq_colorMass, vertexColorMass_eq_voltage D P marked hD]
   · simp [hz]
 

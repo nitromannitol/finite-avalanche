@@ -13,7 +13,7 @@ theorem cut_square_open_stream {V E : Type*} [Fintype E] {a b : E → V}
     (e : CutCopy a b phi t) {z : ℝ × ℝ}
     (hz : z ∈ (incrementSquare R da db phi psi (e.val,false) (hp (.inl (e.val,false)))).openCarrier) :
     z.2 ∈ Set.Ioo (psi (cutA R da db phi t e)) (psi (cutB R da db phi t e)) := by
-  rw [← Square.interior_carrier,incrementSquare_carrier,← cut_rectangle_eq_original R da db phi t psi e] at hz
+  rw [← Square.interior_carrier,incrementSquare_carrier R da db phi psi (e.val,false) (hp (.inl (e.val,false))),← cut_rectangle_eq_original R da db phi t psi e] at hz
   simp only [potentialRectangle,rectangle,interior_prod_eq,interior_Icc] at hz
   have hi := cut_stream_increasing R da db phi M t psi hp e
   change _ ∧ z.2 ∈ Set.Ioo (min (psi (cutB R da db phi t e)) (psi (cutA R da db phi t e)))

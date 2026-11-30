@@ -31,7 +31,7 @@ private theorem exists_direction_exit (S : Finset (Site 2)) (hS : S.Nonempty)
     refine ⟨x,hx,?_⟩
     intro h
     have hh := hmin (x + step (i,false)) h
-    simp only [step, Bool.false_eq_true, if_false, Pi.add_apply,
+    simp only [step, Bool.false_eq_true, ite_false, Pi.add_apply,
       Pi.neg_apply, unit, Pi.single_eq_same] at hh
     omega
   | true =>
@@ -39,7 +39,7 @@ private theorem exists_direction_exit (S : Finset (Site 2)) (hS : S.Nonempty)
     refine ⟨x,hx,?_⟩
     intro h
     have hh := hmax (x + step (i,true)) h
-    simp only [step, if_true, Pi.add_apply, unit, Pi.single_eq_same] at hh
+    simp only [step, ite_true, Pi.add_apply, unit, Pi.single_eq_same] at hh
     omega
 
 private theorem incidentID_mem_exits (S : Finset (Site 2))
@@ -50,8 +50,8 @@ private theorem incidentID_mem_exits (S : Finset (Site 2))
   cases b with
   | false =>
     right
-    simpa only [incidentID, if_false, originalA, originalB, sub_add_cancel,
-      step, Bool.false_eq_true, if_false, ← sub_eq_add_neg] using And.intro hx hout
+    simpa only [incidentID, ite_false, originalA, originalB, sub_add_cancel,
+      step, Bool.false_eq_true, ite_false, ← sub_eq_add_neg] using And.intro hx hout
   | true =>
     left
     exact ⟨hx,hout⟩
@@ -77,13 +77,13 @@ theorem latticeExits_card_ge_four (S : Finset (Site 2)) (hS : S.Nonempty) :
       apply False.elim
       apply hout
       change x (i,false) - unit i = x (i,true) at hp
-      simpa only [step, Bool.false_eq_true, if_false, ← sub_eq_add_neg, hp] using (hx (i,true)).1
+      simpa only [step, Bool.false_eq_true, ite_false, ← sub_eq_add_neg, hp] using (hx (i,true)).1
     · have hp := congrArg Prod.fst he
       have hout := (hx (i,false)).2
       apply False.elim
       apply hout
       change x (i,true) = x (i,false) - unit i at hp
-      simpa only [step, Bool.false_eq_true, if_false, ← sub_eq_add_neg, ← hp] using (hx (i,true)).1
+      simpa only [step, Bool.false_eq_true, ite_false, ← sub_eq_add_neg, ← hp] using (hx (i,true)).1
     · rfl
   have hh := Fintype.card_le_of_injective f hf
   simpa only [Direction, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool,

@@ -121,7 +121,7 @@ theorem graph_connected (D : Finset (Site 2)) (P : OneSet D)
     (hD : ((lattice 2).induce (↑D : Set (Site 2))).Connected)
     (marked : MarkedCopy D P) :
     (supportGraph (copyA D P marked) (copyB D P marked)).Connected := by
-  haveI : Nonempty (Vertex D P) := ⟨alpha D P⟩
+  have : Nonempty (Vertex D P) := ⟨alpha D P⟩
   exact ⟨(StatementTypes.graph D P marked).supportGraph_preconnected_of_reaches
     (graph_reaches D P hD marked)⟩
 
@@ -140,7 +140,7 @@ theorem forest_card_pos (D : Finset (Site 2)) (P : OneSet D)
     (marked : MarkedCopy D P) :
     0 < Fintype.card ((StatementTypes.graph D P marked).RootedForest
       ({alpha D P, beta D P} : Set (Vertex D P))) := by
-  haveI := forest_nonempty D P hD marked
+  have := forest_nonempty D P hD marked
   exact Fintype.card_pos
 
 end

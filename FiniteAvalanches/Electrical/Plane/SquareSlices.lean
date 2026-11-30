@@ -50,9 +50,9 @@ theorem cut_rectangle_eq_original {V E : Type*} [Fintype E] {a b : E → V}
     potentialRectangle R da db phi psi (cutDart a b phi t e) =
       potentialRectangle R da db phi psi (e.val,false) := by
   by_cases h : phi (a e.val) < t
-  · simp only [cutDart,if_pos h]
+  · simp only [cutDart,ite_eq_left h]
     exact potentialRectangle_reverse R da db phi psi (e.val,false)
-  · simp only [cutDart,if_neg h]
+  · simp only [cutDart,ite_eq_right h]
 
 /-- The actual closed slice is the interval between the path copy's ascending stream values. -/
 theorem cut_square_slice {V E : Type*} [Fintype E] {a b : E → V}
@@ -62,17 +62,17 @@ theorem cut_square_slice {V E : Type*} [Fintype E] {a b : E → V}
     (e : CutCopy a b phi t) (u : ℝ) :
     (t,u) ∈ (incrementSquare R da db phi psi (e.val,false) (hp (.inl (e.val,false)))).carrier ↔
       psi (cutA R da db phi t e) ≤ u ∧ u ≤ psi (cutB R da db phi t e) := by
-  rw [incrementSquare_carrier,← cut_rectangle_eq_original R da db phi t psi e]
+  rw [incrementSquare_carrier R da db phi psi (e.val,false) (hp (.inl (e.val,false))),← cut_rectangle_eq_original R da db phi t psi e]
   have hi := cut_stream_increasing R da db phi M t psi hp e
   have hv := cut_voltage_bounds a b phi t e
   change (_ ∧ _) ↔ _
   have hvol : t ∈ Set.Icc (min (phi (tail a b (cutDart a b phi t e))) (phi (head a b (cutDart a b phi t e))))
       (max (phi (tail a b (cutDart a b phi t e))) (phi (head a b (cutDart a b phi t e)))) := by
     by_cases h : phi (a e.val) < t
-    · rw [cutDart,if_pos h]
+    · rw [cutDart,ite_eq_left h]
       change min (phi (b e.val)) (phi (a e.val)) ≤ t ∧ t ≤ max (phi (b e.val)) (phi (a e.val))
       simpa only [min_comm,max_comm] using hv
-    · rw [cutDart,if_neg h]
+    · rw [cutDart,ite_eq_right h]
       exact hv
   change (_ ∧ u ∈ Set.Icc (min (psi (cutB R da db phi t e)) (psi (cutA R da db phi t e)))
     (max (psi (cutB R da db phi t e)) (psi (cutA R da db phi t e)))) ↔ _

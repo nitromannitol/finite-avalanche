@@ -21,7 +21,7 @@ theorem existsUnique_voltage (D : Finset (Site 2)) (P : OneSet D)
     (copyA D P marked) (copyB D P marked) {alpha D P, beta D P} hB
     (fun x => if x = beta D P then (1 : ℝ) else 0)
   refine ⟨f, ⟨?_, ?_, ?_⟩, ?_⟩
-  · simpa only [if_neg hne] using hf.1 (alpha D P) (by simp)
+  · simpa only [ite_eq_right hne] using hf.1 (alpha D P) (by simp)
   · simpa using hf.1 (beta D P) (by simp)
   · intro x ha hb
     exact hf.2 x (by simp [ha, hb])
@@ -31,7 +31,7 @@ theorem existsUnique_voltage (D : Finset (Site 2)) (P : OneSet D)
     · intro x hx
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx
       rcases hx with rfl | rfl
-      · simpa only [if_neg hne] using hg.1
+      · simpa only [ite_eq_right hne] using hg.1
       · simpa using hg.2.1
     · intro x hx
       exact hg.2.2 x (by intro h; exact hx (by simp [h]))

@@ -99,7 +99,7 @@ theorem voltage_energy_le_original_exits (D : Finset (Site 2)) (P : OneSet D)
     rcases hx with rfl | rfl
     · rw [hs.1]; simp only [trial, ↓reduceIte]
     · rw [hs.2.1]; simp only [trial, beta, alpha, Sum.inl.injEq, Bool.true_eq_false,
-        if_false]
+        ite_false]
   have hh : ∀ x, x ∉ ({alpha D P,beta D P} : Finset (Vertex D P)) →
       laplacian (copyA D P marked) (copyB D P marked) (Repair8.voltage D P hD marked) x = 0 := by
     intro x hx
