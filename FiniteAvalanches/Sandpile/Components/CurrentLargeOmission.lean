@@ -71,10 +71,10 @@ theorem large_core_omission_le_path_cuts {N : ℕ} (o : FiniteWired.Active N)
           insideSupport (coreShape g.val) ∈
             {D | ¬D ⊆ {v : FiniteWired.Vertex N | insideVertex B v}}} := by
         ext g
-        simp only [A, Set.mem_setOf_eq, inside_support_subset_iff]
+        simp only [A, Set.mem_ofPred_eq, inside_support_subset_iff]
         rfl
       rw [ha]
-      simpa only [Set.mem_setOf_eq, (WiredTrees.graph N).mem_rootPathCopies, and_assoc] using he
+      simpa only [Set.mem_ofPred_eq, (WiredTrees.graph N).mem_rootPathCopies, and_assoc] using he
 
 end
 end FiniteAvalanches.Sandpile.Components.CurrentCounting
