@@ -9,14 +9,10 @@ A Lean 4 formalization of the paper
 > [*Sandpile avalanches in two dimensions are finite*](https://arxiv.org/abs/2610.13940),
 > arXiv:2610.13940.
 
-In the abelian sandpile on the plane lattice `ℤ²`, a site with four or more grains topples, and one
-added grain can start an avalanche of topplings. Athreya and Járai asked whether such an avalanche
-is almost surely finite. The paper shows that it is, and that the avalanche has a radius with a
-logarithmic tail.
-
-All 17 numbered statements of the paper are proved in Lean, the main theorem among them. Every
-result of other works that the proofs use is proved in Lean as well. So Theorem 1.1 holds in Lean
-with no hypothesis at all.
+In the abelian sandpile on $\mathbb Z^2$, one added grain can start an avalanche of topplings.
+Athreya and Járai asked whether this avalanche is almost surely finite when the sandpile starts from its stationary law.
+The paper proves that it is and gives a logarithmic tail bound for its radius.
+Lean proves all 17 numbered statements, including Theorem 1.1. The results from the literature used in their proofs are proved in Lean too.
 
 ## The paper
 
