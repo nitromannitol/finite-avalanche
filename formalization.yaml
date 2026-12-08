@@ -17,7 +17,12 @@ project:
     comparator check runs in continuous integration.
   authors:
     - "Ahmed Bou-Rabee"
+  responsible_maintainers:
+    - "Ahmed Bou-Rabee"
   license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
 
 sources:
   - title: "Sandpile avalanches in two dimensions are finite"
